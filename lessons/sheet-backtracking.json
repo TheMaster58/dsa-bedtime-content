@@ -1,0 +1,66 @@
+{
+ "blocks": [
+  {
+   "text": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "all combinations / permutations / subsets",
+    "list every way",
+    "place pieces on a board",
+    "small input sizes (n ≤ 20)"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def combinations(cands, target):\n    res, path = [], []\n\n    def dfs(start, remain):\n        if remain == 0:\n            res.append(path[:])        # save a copy\n            return\n        for i in range(start, len(cands)):\n            if cands[i] > remain:      # prune (cands is sorted)\n                break\n            path.append(cands[i])      # choose\n            dfs(i, remain - cands[i])  # explore (i: reuse allowed)\n            path.pop()                 # un-choose\n\n    cands.sort()\n    dfs(0, target)\n    return res",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Combination Sum** · O(n^(t/m)) time · O(t/m) space",
+    "**Word Search** · O(m · n · 4^L) time · O(L) space",
+    "**Word Search II** · O(m · n · 4 · 3^(L-1)) time · O(total letters) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Appending `path` instead of `path[:]`.",
+    "Starting the loop at 0 every time, producing the same combination in different orders."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Backtracking"
+ ],
+ "schema": 2,
+ "signals": [
+  "Backtracking"
+ ],
+ "slug": "sheet-backtracking",
+ "tagline": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
+ "title": "Backtracking"
+}

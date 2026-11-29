@@ -1,0 +1,199 @@
+{
+ "blocks": [
+  {
+   "text": "Every call waits on the call stack until the calls it makes return. Python caps the stack at about 1,000 frames and raises `RecursionError` beyond that, so a recursive DFS on a 10,000-node chain fails.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "fact(4) calls fact(3), which calls fact(2)… each call waits on the call stack.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "call stack",
+       "values": [
+        "fact(4)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "fact(4) is waiting for fact(3).",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "call stack",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "fact(4)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "fact(3) is waiting for fact(2).",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "call stack",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "fact(4)",
+        "fact(3)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "fact(2) is waiting for fact(1).",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "call stack",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "fact(4)",
+        "fact(3)",
+        "fact(2)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "fact(1) is the base case: it returns 1 without calling again.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "call stack",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "fact(4)",
+        "fact(3)",
+        "fact(2)",
+        "fact(1)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "fact(2) gets its answer back and returns 2 × 1 = 2.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "call stack",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "fact(4)",
+        "fact(3)",
+        "fact(2)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "fact(3) gets its answer back and returns 3 × 2 = 6.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "call stack",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "fact(4)",
+        "fact(3)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "fact(4) gets its answer back and returns 4 × 6 = 24.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "call stack",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "fact(4)"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "The call stack",
+   "type": "viz"
+  },
+  {
+   "text": "The limit",
+   "type": "heading"
+  },
+  {
+   "code": "import sys\nprint(sys.getrecursionlimit())  # 1000\ndef depth(n):\n    return 0 if n == 0 else 1 + depth(n - 1)\ntry:\n    depth(5000)\nexcept RecursionError:\n    print(\"too deep\")  # too deep\nsys.setrecursionlimit(10_000)\nprint(depth(5000))  # 5000",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "It works on LeetCode for inputs up to ~10⁴ deep, but very deep recursion can still crash. For really long chains, switch to an explicit stack or a loop.",
+   "title": "Raising the limit isn't free",
+   "type": "callout"
+  },
+  {
+   "text": "@cache: memoization in one line",
+   "type": "heading"
+  },
+  {
+   "text": "`functools.cache` remembers each argument's result. A plain recursive Fibonacci is O(2ⁿ); cached, it's O(n).",
+   "type": "p"
+  },
+  {
+   "code": "from functools import cache\ncalls = 0\n@cache\ndef fib(n):\n    global calls\n    calls += 1\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\nprint(fib(30), calls)  # 832040 31",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "items": [
+    "Arguments must be hashable: pass tuples, not lists.",
+    "Inside a LeetCode method, define the cached helper inside the method so each test starts fresh.",
+    "`@lru_cache(None)` is the same thing on Python < 3.9."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "About 2.7 million (2 · fib(31) − 1 = 2,692,537). With it, 31.",
+   "question": "Without @cache, how many calls does fib(30) make?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Python",
+ "minutes": 5,
+ "patterns": [
+  "Recursion, the recursion limit and @cache"
+ ],
+ "schema": 2,
+ "signals": [
+  "Recursion, the recursion limit and @cache"
+ ],
+ "slug": "py-recursion",
+ "tagline": "How deep Python lets you go, how to go deeper, and memoizing in one line.",
+ "title": "Recursion, the recursion limit and @cache"
+}

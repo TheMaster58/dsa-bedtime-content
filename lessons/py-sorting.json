@@ -1,0 +1,129 @@
+{
+ "blocks": [
+  {
+   "text": "Python's sort (Timsort) is O(n log n) and **stable**: items that compare equal keep their original order. `nums.sort()` sorts in place and returns None; `sorted(x)` returns a new list from any iterable.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Four (name, age) pairs.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "people",
+       "values": [
+        "cat 31",
+        "ann 25",
+        "bob 31",
+        "dan 19"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "sorted(people): tuples compare the first item, so this sorts by name.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "people",
+       "values": [
+        "ann 25",
+        "bob 31",
+        "cat 31",
+        "dan 19"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "key=lambda p: p[1] sorts by age. cat and bob tie at 31 and keep their original order (sort is stable).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "people",
+       "marks": {
+        "2": "compare",
+        "3": "compare"
+       },
+       "values": [
+        "dan 19",
+        "ann 25",
+        "cat 31",
+        "bob 31"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "key=lambda p: (-p[1], p[0]): oldest first, then by name to break ties.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "people",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "bob 31",
+        "cat 31",
+        "ann 25",
+        "dan 19"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "Sorting records",
+   "type": "viz"
+  },
+  {
+   "text": "key, reverse and tuples",
+   "type": "heading"
+  },
+  {
+   "code": "words = [\"pear\", \"fig\", \"kiwi\", \"apple\"]\nprint(sorted(words))  # ['apple', 'fig', 'kiwi', 'pear']\nprint(sorted(words, key=len))\n# ['fig', 'pear', 'kiwi', 'apple']\nprint(sorted(words, key=len, reverse=True))\n# ['apple', 'pear', 'kiwi', 'fig']\nprint(sorted(words, key=lambda w: (len(w), w)))\n# ['fig', 'kiwi', 'pear', 'apple']\nintervals = [[5, 7], [1, 3], [2, 4]]\nintervals.sort(key=lambda iv: iv[0])\nprint(intervals)  # [[1, 3], [2, 4], [5, 7]]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "insight",
+   "text": "`key=lambda p: (-p.score, p.name)` means highest score first, then alphabetical. Negating only works for numbers; for strings, sort twice using stability (secondary key first).",
+   "title": "A tuple key is \"sort by this, then that\"",
+   "type": "callout"
+  },
+  {
+   "text": "Common slip",
+   "type": "heading"
+  },
+  {
+   "code": "nums = [3, 1, 2]\nresult = nums.sort()\nprint(result, nums)  # None [1, 2, 3]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "sorted(words, key=lambda w: -counts[w]), or key=counts.get with reverse=True.",
+   "question": "Sort a list of strings by how often each appears in `counts` (a dict), most frequent first.",
+   "type": "quiz"
+  }
+ ],
+ "category": "Python",
+ "minutes": 5,
+ "patterns": [
+  "Sorting with key and tuples"
+ ],
+ "schema": 2,
+ "signals": [
+  "Sorting with key and tuples"
+ ],
+ "slug": "py-sorting",
+ "tagline": "sorted(), .sort(), key functions, reverse, and tuples for multi-level ordering.",
+ "title": "Sorting with key and tuples"
+}

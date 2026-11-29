@@ -242,5 +242,412 @@
   ],
   "subtitle": "21 techniques behind the 75 problems",
   "title": "Patterns course"
+ },
+ {
+  "icon": "python",
+  "id": "python",
+  "items": [
+   {
+    "id": "py-lists",
+    "problems": [
+     "valid-palindrome",
+     "rotate-image",
+     "3sum",
+     "product-of-array-except-self"
+    ],
+    "summary": "Indexes, negative indexes, slices and the list methods you'll use every day.",
+    "title": "Lists and slicing"
+   },
+   {
+    "id": "py-dicts",
+    "problems": [
+     "two-sum",
+     "contains-duplicate",
+     "valid-anagram",
+     "group-anagrams",
+     "top-k-frequent-elements"
+    ],
+    "summary": "O(1) lookups, and the three helpers that remove most of the boilerplate.",
+    "title": "Dicts, sets, defaultdict and Counter"
+   },
+   {
+    "id": "py-heapq",
+    "problems": [
+     "top-k-frequent-elements",
+     "find-median-from-data-stream",
+     "merge-k-sorted-lists",
+     "meeting-rooms-ii"
+    ],
+    "summary": "A min-heap on a plain list: push, pop the smallest, and the negation trick for max-heaps.",
+    "title": "heapq (and max-heaps)"
+   },
+   {
+    "id": "py-deque",
+    "problems": [
+     "binary-tree-level-order-traversal",
+     "number-of-islands",
+     "course-schedule",
+     "pacific-atlantic-water-flow",
+     "clone-graph"
+    ],
+    "summary": "O(1) at both ends: the right tool for queues, BFS and sliding windows.",
+    "title": "deque for queues and BFS"
+   },
+   {
+    "id": "py-bisect",
+    "problems": [
+     "longest-increasing-subsequence",
+     "insert-interval",
+     "search-in-rotated-sorted-array"
+    ],
+    "summary": "Let the standard library do the off-by-one-prone part of binary search.",
+    "title": "bisect for binary search"
+   },
+   {
+    "id": "py-sorting",
+    "problems": [
+     "merge-intervals",
+     "non-overlapping-intervals",
+     "meeting-rooms",
+     "meeting-rooms-ii",
+     "3sum",
+     "group-anagrams"
+    ],
+    "summary": "sorted(), .sort(), key functions, reverse, and tuples for multi-level ordering.",
+    "title": "Sorting with key and tuples"
+   },
+   {
+    "id": "py-strings",
+    "problems": [
+     "valid-anagram",
+     "group-anagrams",
+     "encode-and-decode-strings",
+     "valid-palindrome",
+     "longest-substring-without-repeating-characters"
+    ],
+    "summary": "Strings are immutable: build lists and join them, and use ord() to map letters to indexes.",
+    "title": "Strings: building, joining, ord and chr"
+   },
+   {
+    "id": "py-recursion",
+    "problems": [
+     "climbing-stairs",
+     "coin-change",
+     "word-break",
+     "decode-ways",
+     "maximum-depth-of-binary-tree",
+     "longest-common-subsequence"
+    ],
+    "summary": "How deep Python lets you go, how to go deeper, and memoizing in one line.",
+    "title": "Recursion, the recursion limit and @cache"
+   },
+   {
+    "id": "py-numbers",
+    "problems": [
+     "sum-of-two-integers",
+     "reverse-bits",
+     "coin-change",
+     "maximum-subarray",
+     "find-median-from-data-stream"
+    ],
+    "summary": "Floor division rounds down, % follows the divisor's sign, ints never overflow.",
+    "title": "Integer quirks: //, % and infinity"
+   },
+   {
+    "id": "py-traps",
+    "problems": [
+     "unique-paths",
+     "longest-common-subsequence",
+     "combination-sum",
+     "set-matrix-zeroes"
+    ],
+    "summary": "Shared rows, mutable defaults, saving a list that keeps changing, and editing while looping.",
+    "title": "Classic traps"
+   },
+   {
+    "id": "py-iteration",
+    "problems": [
+     "two-sum",
+     "best-time-to-buy-and-sell-stock",
+     "product-of-array-except-self",
+     "merge-two-sorted-lists",
+     "word-search"
+    ],
+    "summary": "enumerate, zip, reversed and backwards ranges, any/all, and itertools basics.",
+    "title": "Iteration helpers"
+   },
+   {
+    "id": "py-classes",
+    "problems": [
+     "reverse-linked-list",
+     "implement-trie-prefix-tree",
+     "design-add-and-search-words-data-structure",
+     "clone-graph",
+     "serialize-and-deserialize-binary-tree",
+     "find-median-from-data-stream"
+    ],
+    "summary": "ListNode, TreeNode, the Solution class, and designing your own data structure.",
+    "title": "Classes the way LeetCode expects"
+   }
+  ],
+  "subtitle": "12 short lessons on the Python LeetCode needs",
+  "title": "Python for interviews"
+ },
+ {
+  "icon": "cheatsheets",
+  "id": "cheatsheets",
+  "items": [
+   {
+    "id": "sheet-all",
+    "problems": [],
+    "summary": "Pattern and complexity for every problem, by category.",
+    "title": "All 75 problems at a glance"
+   },
+   {
+    "id": "sheet-python",
+    "problems": [],
+    "summary": "Lists, dicts, heapq, deque, bisect, strings and the classic traps.",
+    "title": "Python toolkit"
+   },
+   {
+    "id": "sheet-hash-map",
+    "problems": [
+     "two-sum",
+     "contains-duplicate",
+     "valid-anagram",
+     "group-anagrams",
+     "longest-consecutive-sequence",
+     "top-k-frequent-elements"
+    ],
+    "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
+    "title": "Hash maps and sets"
+   },
+   {
+    "id": "sheet-two-pointers",
+    "problems": [
+     "valid-palindrome",
+     "3sum",
+     "container-with-most-water",
+     "longest-palindromic-substring",
+     "palindromic-substrings",
+     "remove-nth-node-from-end-of-list"
+    ],
+    "summary": "Two indexes moving towards each other (or in step) replace a nested loop.",
+    "title": "Two pointers"
+   },
+   {
+    "id": "sheet-sliding-window",
+    "problems": [
+     "longest-substring-without-repeating-characters",
+     "longest-repeating-character-replacement",
+     "minimum-window-substring",
+     "best-time-to-buy-and-sell-stock"
+    ],
+    "summary": "Grow a window on the right, shrink it on the left, and never move backwards.",
+    "title": "Sliding window"
+   },
+   {
+    "id": "sheet-prefix-sums",
+    "problems": [
+     "product-of-array-except-self",
+     "maximum-subarray"
+    ],
+    "summary": "Precompute running totals from the left (and right) so any range or \"everything except me\" is O(1).",
+    "title": "Prefix and suffix"
+   },
+   {
+    "id": "sheet-binary-search",
+    "problems": [
+     "find-minimum-in-rotated-sorted-array",
+     "search-in-rotated-sorted-array",
+     "longest-increasing-subsequence"
+    ],
+    "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
+    "title": "Binary search"
+   },
+   {
+    "id": "sheet-stack",
+    "problems": [
+     "valid-parentheses",
+     "kth-smallest-element-in-a-bst"
+    ],
+    "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
+    "title": "Stack"
+   },
+   {
+    "id": "sheet-linked-list",
+    "problems": [
+     "reverse-linked-list",
+     "linked-list-cycle",
+     "merge-two-sorted-lists",
+     "remove-nth-node-from-end-of-list",
+     "reorder-list",
+     "merge-k-sorted-lists"
+    ],
+    "summary": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
+    "title": "Linked list techniques"
+   },
+   {
+    "id": "sheet-intervals",
+    "problems": [
+     "merge-intervals",
+     "insert-interval",
+     "non-overlapping-intervals",
+     "meeting-rooms",
+     "meeting-rooms-ii"
+    ],
+    "summary": "Sort by start (or end), then compare each interval only with the last one kept.",
+    "title": "Intervals"
+   },
+   {
+    "id": "sheet-greedy",
+    "problems": [
+     "jump-game",
+     "best-time-to-buy-and-sell-stock",
+     "maximum-subarray",
+     "non-overlapping-intervals"
+    ],
+    "summary": "Make the locally best choice at each step, when you can argue it never hurts.",
+    "title": "Greedy"
+   },
+   {
+    "id": "sheet-bits",
+    "problems": [
+     "number-of-1-bits",
+     "counting-bits",
+     "reverse-bits",
+     "missing-number",
+     "sum-of-two-integers"
+    ],
+    "summary": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
+    "title": "Bit manipulation"
+   },
+   {
+    "id": "sheet-tree-dfs",
+    "problems": [
+     "maximum-depth-of-binary-tree",
+     "same-tree",
+     "invert-binary-tree",
+     "subtree-of-another-tree",
+     "binary-tree-maximum-path-sum",
+     "validate-binary-search-tree",
+     "lowest-common-ancestor-of-a-binary-search-tree",
+     "kth-smallest-element-in-a-bst",
+     "construct-binary-tree-from-preorder-and-inorder-traversal",
+     "serialize-and-deserialize-binary-tree"
+    ],
+    "summary": "Trust the recursive call for each subtree, then combine at the node.",
+    "title": "Tree DFS (and BSTs)"
+   },
+   {
+    "id": "sheet-tree-bfs",
+    "problems": [
+     "binary-tree-level-order-traversal",
+     "maximum-depth-of-binary-tree"
+    ],
+    "summary": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
+    "title": "Tree BFS"
+   },
+   {
+    "id": "sheet-heap",
+    "problems": [
+     "top-k-frequent-elements",
+     "find-median-from-data-stream",
+     "merge-k-sorted-lists",
+     "meeting-rooms-ii"
+    ],
+    "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
+    "title": "Heaps and top-k"
+   },
+   {
+    "id": "sheet-trie",
+    "problems": [
+     "implement-trie-prefix-tree",
+     "design-add-and-search-words-data-structure",
+     "word-search-ii"
+    ],
+    "summary": "A tree of letters where words sharing a prefix share a path.",
+    "title": "Tries"
+   },
+   {
+    "id": "sheet-graph-traversal",
+    "problems": [
+     "number-of-islands",
+     "pacific-atlantic-water-flow",
+     "clone-graph",
+     "word-search"
+    ],
+    "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
+    "title": "Graph BFS and DFS"
+   },
+   {
+    "id": "sheet-topological-sort",
+    "problems": [
+     "course-schedule",
+     "alien-dictionary"
+    ],
+    "summary": "Order things with \"before\" rules by repeatedly taking whatever has nothing left before it.",
+    "title": "Topological sort"
+   },
+   {
+    "id": "sheet-union-find",
+    "problems": [
+     "number-of-connected-components-in-an-undirected-graph",
+     "graph-valid-tree",
+     "longest-consecutive-sequence"
+    ],
+    "summary": "Track groups that merge over time: find a node's group root, join two roots.",
+    "title": "Union-find"
+   },
+   {
+    "id": "sheet-backtracking",
+    "problems": [
+     "combination-sum",
+     "word-search",
+     "word-search-ii"
+    ],
+    "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
+    "title": "Backtracking"
+   },
+   {
+    "id": "sheet-dp-1d",
+    "problems": [
+     "climbing-stairs",
+     "house-robber",
+     "house-robber-ii",
+     "decode-ways",
+     "coin-change",
+     "word-break",
+     "longest-increasing-subsequence",
+     "maximum-product-subarray",
+     "counting-bits"
+    ],
+    "summary": "Define dp[i] in words, write it from smaller i, fill from small to large.",
+    "title": "1-D dynamic programming"
+   },
+   {
+    "id": "sheet-dp-2d",
+    "problems": [
+     "longest-common-subsequence",
+     "unique-paths"
+    ],
+    "summary": "Two indexes (two strings, a grid): dp[i][j] from its top, left and diagonal neighbours.",
+    "title": "2-D dynamic programming"
+   },
+   {
+    "id": "sheet-simulation",
+    "problems": [
+     "spiral-matrix",
+     "rotate-image",
+     "set-matrix-zeroes",
+     "encode-and-decode-strings"
+    ],
+    "summary": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
+    "title": "Simulation and in-place tricks"
+   }
+  ],
+  "reference": true,
+  "subtitle": "23 one-page summaries for quick review",
+  "title": "Cheat sheets"
  }
 ]

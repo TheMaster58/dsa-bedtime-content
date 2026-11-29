@@ -1,0 +1,65 @@
+{
+ "blocks": [
+  {
+   "text": "Order things with \"before\" rules by repeatedly taking whatever has nothing left before it.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "prerequisites",
+    "dependencies, build order",
+    "\"a must come before b\"",
+    "detect a cycle in a directed graph"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\ndef topo_order(n, edges):              # edges: (a, b) means a before b\n    after = [[] for _ in range(n)]\n    indegree = [0] * n\n    for a, b in edges:\n        after[a].append(b)\n        indegree[b] += 1\n    queue = deque(i for i in range(n) if indegree[i] == 0)\n    order = []\n    while queue:\n        a = queue.popleft()\n        order.append(a)\n        for b in after[a]:\n            indegree[b] -= 1\n            if indegree[b] == 0:\n                queue.append(b)\n    return order if len(order) == n else []   # [] = cycle",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Course Schedule** · O(V + E) time · O(V + E) space",
+    "**Alien Dictionary** · O(C) time · O(1) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Reversing the edge direction (prerequisite → course, not the other way).",
+    "Counting a repeated rule twice in the in-degree."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Topological sort"
+ ],
+ "schema": 2,
+ "signals": [
+  "Topological sort"
+ ],
+ "slug": "sheet-topological-sort",
+ "tagline": "Order things with \"before\" rules by repeatedly taking whatever has nothing left before it.",
+ "title": "Topological sort"
+}

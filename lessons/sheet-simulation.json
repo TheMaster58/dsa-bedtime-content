@@ -1,0 +1,67 @@
+{
+ "blocks": [
+  {
+   "text": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "walk a matrix in an order",
+    "rotate / flip in place",
+    "O(1) extra space on a matrix",
+    "design a format that must survive any input"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def rotate_clockwise(m):\n    n = len(m)\n    for i in range(n):\n        for j in range(i + 1, n):\n            m[i][j], m[j][i] = m[j][i], m[i][j]   # transpose\n    for row in m:\n        row.reverse()                             # mirror left-right",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Spiral Matrix** · O(m × n) time · O(1) extra space",
+    "**Rotate Image** · O(n²) time · O(1) space",
+    "**Set Matrix Zeroes** · O(m × n) time · O(1) space",
+    "**Encode and Decode Strings** · O(n) time · O(n) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Off-by-one at the walls: re-check single-row and single-column inputs.",
+    "Overwriting a cell you still need (save it, or use a marker)."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Simulation and in-place tricks"
+ ],
+ "schema": 2,
+ "signals": [
+  "Simulation and in-place tricks"
+ ],
+ "slug": "sheet-simulation",
+ "tagline": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
+ "title": "Simulation and in-place tricks"
+}

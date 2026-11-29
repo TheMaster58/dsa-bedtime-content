@@ -1,0 +1,65 @@
+{
+ "blocks": [
+  {
+   "text": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "matching brackets or tags",
+    "most recent unmatched …",
+    "next greater / smaller element",
+    "undo, or evaluate an expression"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def next_greater(nums):\n    res = [-1] * len(nums)\n    stack = []                     # indexes still waiting for a bigger value\n    for i, x in enumerate(nums):\n        while stack and nums[stack[-1]] < x:\n            res[stack.pop()] = x   # x is the next greater for that index\n        stack.append(i)\n    return res",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Valid Parentheses** · O(n) time · O(n) space",
+    "**Kth Smallest Element in a BST** · O(h + k) time · O(h) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Popping an empty stack: check `if stack` first.",
+    "Forgetting that items still on the stack at the end may mean \"invalid\"."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "Stack"
+ ],
+ "slug": "sheet-stack",
+ "tagline": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
+ "title": "Stack"
+}

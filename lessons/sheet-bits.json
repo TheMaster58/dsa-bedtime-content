@@ -1,0 +1,58 @@
+{
+ "blocks": [
+  {
+   "text": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "without using + or -",
+    "O(1) extra space with pairs that cancel",
+    "count bits",
+    "powers of two",
+    "single / missing number"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def bits_set(n):\n    count = 0\n    while n:\n        n &= n - 1          # drop the lowest 1 bit\n        count += 1\n    return count\n\ndef is_power_of_two(n):\n    return n > 0 and n & (n - 1) == 0",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Number of 1 Bits** · O(k) time · O(1) space",
+    "**Counting Bits** · O(n) time · O(1) extra space",
+    "**Reverse Bits** · O(1) time · O(1) space",
+    "**Missing Number** · O(n) time · O(1) space",
+    "**Sum of Two Integers** · O(1) time · O(1) space"
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Bit manipulation"
+ ],
+ "schema": 2,
+ "signals": [
+  "Bit manipulation"
+ ],
+ "slug": "sheet-bits",
+ "tagline": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
+ "title": "Bit manipulation"
+}

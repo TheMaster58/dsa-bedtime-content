@@ -1,0 +1,128 @@
+{
+ "blocks": [
+  {
+   "text": "The Python you need for interview solutions, with costs.",
+   "type": "p"
+  },
+  {
+   "text": "list",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`a[i]`, `a[i] = x`, `append`, `pop()`: O(1)",
+    "`pop(0)`, `insert(0, x)`, `x in a`, `a.index(x)`: O(n)",
+    "`a[i:j]` copies j − i items; `a[::-1]` reverses into a copy",
+    "`sort()` in place, `sorted(a)` new list: O(n log n), stable"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "dict / set",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`d[k]`, `k in d`, `d.get(k, 0)`, `s.add(x)`: O(1) average",
+    "keys must be hashable: tuples yes, lists no",
+    "`defaultdict(list)` / `defaultdict(int)`: no missing-key checks",
+    "`Counter(s)`, `.most_common(k)`, `Counter(a) == Counter(b)`"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "heapq",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`heappush`, `heappop`: O(log n); `heapify(a)`: O(n)",
+    "`heap[0]` is the smallest; push `-x` for a max-heap",
+    "push `(priority, counter, item)` so ties never compare items"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "deque",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`append`, `appendleft`, `pop`, `popleft`: O(1)",
+    "use for every BFS queue; `deque(maxlen=k)` keeps the last k"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "bisect (sorted list)",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`bisect_left(a, x)`: first index with a[i] ≥ x",
+    "`bisect_right(a, x)`: first index with a[i] > x",
+    "`insort(a, x)`: O(n) because of the shift"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "strings",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "immutable: build a list, then `''.join(parts)`",
+    "`ord('a')` = 97, `chr(97)` = 'a', `ord(c) - ord('a')` = 0..25",
+    "`isalnum()`, `isdigit()`, `lower()`, `split()`"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "numbers",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`-7 // 2` = -4 (rounds down); `int(-7 / 2)` = -3",
+    "`-7 % 3` = 2; `divmod(a, b)`; ints never overflow",
+    "`float('inf')`; 32-bit: `& 0xFFFFFFFF`"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "recursion",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "limit ≈ 1,000: `sys.setrecursionlimit(10**4)`",
+    "`@cache` from functools memoizes (hashable args only)"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "traps",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`[[0] * n for _ in range(m)]`, never `[[0] * n] * m`",
+    "no mutable defaults: `def f(x, items=None)`",
+    "save `path[:]`, not `path`; loop over `list(d)` to delete keys"
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Python toolkit"
+ ],
+ "schema": 2,
+ "signals": [
+  "Python toolkit"
+ ],
+ "slug": "sheet-python",
+ "tagline": "Lists, dicts, heapq, deque, bisect, strings and the classic traps.",
+ "title": "Python toolkit"
+}

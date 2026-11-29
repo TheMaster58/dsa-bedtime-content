@@ -1,0 +1,73 @@
+{
+ "blocks": [
+  {
+   "text": "Trust the recursive call for each subtree, then combine at the node.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "binary tree",
+    "depth, height, paths",
+    "compare two trees",
+    "BST: sorted order, ranges"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def solve(node):\n    if not node:\n        return 0                  # answer for an empty tree\n    left = solve(node.left)       # trust these\n    right = solve(node.right)\n    return 1 + max(left, right)   # combine at this node",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Maximum Depth of Binary Tree** · O(n) time · O(h) space",
+    "**Same Tree** · O(n) time · O(h) space",
+    "**Invert/Flip Binary Tree** · O(n) time · O(h) space",
+    "**Subtree of Another Tree** · O(m · n) time · O(h) space",
+    "**Binary Tree Maximum Path Sum** · O(n) time · O(h) space",
+    "**Validate Binary Search Tree** · O(n) time · O(h) space",
+    "**Lowest Common Ancestor of BST** · O(h) time · O(1) space",
+    "**Kth Smallest Element in a BST** · O(h + k) time · O(h) space",
+    "**Construct Binary Tree from Preorder and Inorder Traversal** · O(n) time · O(n) space",
+    "**Serialize and Deserialize Binary Tree** · O(n) time · O(n) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Checking a BST only against the parent instead of a (low, high) range.",
+    "Deep recursion on a long chain: Python's default limit is about 1,000."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS (and BSTs)"
+ ],
+ "schema": 2,
+ "signals": [
+  "Tree DFS (and BSTs)"
+ ],
+ "slug": "sheet-tree-dfs",
+ "tagline": "Trust the recursive call for each subtree, then combine at the node.",
+ "title": "Tree DFS (and BSTs)"
+}

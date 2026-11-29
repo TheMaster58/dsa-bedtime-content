@@ -1,0 +1,147 @@
+{
+ "blocks": [
+  {
+   "text": "`collections.deque` (\"deck\") is a double-ended queue. Adding or removing at either end is O(1). A list can only do that at the right end: `list.pop(0)` shifts every element, O(n).",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "q = deque([2, 3])",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "q",
+       "values": [
+        "2",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "q.append(4): add on the right.",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "q",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "q.appendleft(1): add on the left, also O(1).",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "q",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "q.popleft() returns 1: the oldest item leaves first (FIFO).",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "q",
+       "values": [
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "q.pop() returns 4: the right end works like a stack.",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "q",
+       "values": [
+        "2",
+        "3"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "Both ends of a deque",
+   "type": "viz"
+  },
+  {
+   "text": "A queue",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\nq = deque([1, 2])\nq.append(3)\nprint(q.popleft(), q.popleft())  # 1 2\nprint(len(q), q[0])  # 1 3",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "BFS, the classic use",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\ngraph = {1: [2, 3], 2: [4], 3: [4], 4: []}\nseen = {1}\nq = deque([1])\norder = []\nwhile q:\n    node = q.popleft()\n    order.append(node)\n    for nxt in graph[node]:\n        if nxt not in seen:\n            seen.add(nxt)\n            q.append(nxt)\nprint(order)  # [1, 2, 3, 4]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "`deque(maxlen=3)` drops the oldest item automatically when a fourth arrives: handy for \"last k values\" windows.",
+   "title": "Fixed-length history",
+   "type": "callout"
+  },
+  {
+   "code": "from collections import deque\nlast = deque(maxlen=3)\nfor x in [1, 2, 3, 4, 5]:\n    last.append(x)\nprint(list(last))  # [3, 4, 5]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Indexing a deque is O(1) only near the ends; the middle is O(n). Use a list for random access.",
+   "question": "Why is `q[len(q) // 2]` a bad idea on a big deque?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Python",
+ "minutes": 5,
+ "patterns": [
+  "deque for queues and BFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "deque for queues and BFS"
+ ],
+ "slug": "py-deque",
+ "tagline": "O(1) at both ends: the right tool for queues, BFS and sliding windows.",
+ "title": "deque for queues and BFS"
+}

@@ -1,0 +1,135 @@
+{
+ "blocks": [
+  {
+   "text": "LeetCode wraps your answer in a class. You'll meet three shapes: a `Solution` class with one method, node classes it gives you (`ListNode`, `TreeNode`), and \"design\" problems where you write the whole class.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "ListNode(1, ListNode(2, ListNode(3))): each node holds a value and a link.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        }
+       ],
+       "pointers": {
+        "head": "0"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "TreeNode(1, TreeNode(2), TreeNode(3, TreeNode(4))): left and right links.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "Nodes",
+   "type": "viz"
+  },
+  {
+   "text": "The node classes",
+   "type": "heading"
+  },
+  {
+   "code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\nhead = ListNode(1, ListNode(2, ListNode(3)))\nvals = []\nnode = head\nwhile node:\n    vals.append(node.val)\n    node = node.next\nprint(vals)  # [1, 2, 3]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "`TreeNode` is the same with `left` and `right`. LeetCode defines these for you; you only write them yourself in a practice file.",
+   "type": "p"
+  },
+  {
+   "text": "The Solution class",
+   "type": "heading"
+  },
+  {
+   "code": "from typing import List\n\nclass Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        seen = {}\n        for i, x in enumerate(nums):\n            if target - x in seen:\n                return [seen[target - x], i]\n            seen[x] = i\n        return []\n\nprint(Solution().twoSum([2, 7, 11, 15], 9))  # [0, 1]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "items": [
+    "`self` is the object; you rarely use it except to call another method (`self.helper()`).",
+    "Type hints like `List[int]` are documentation: Python doesn't check them.",
+    "Helpers can be nested functions inside the method; they see its variables."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Design problems",
+   "type": "heading"
+  },
+  {
+   "text": "Store the state in `__init__`, and make every method keep it valid. Here is a trie node and its insert:",
+   "type": "p"
+  },
+  {
+   "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_word = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word):\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.is_word = True\n\nt = Trie()\nt.insert(\"cat\")\nprint(sorted(t.root.children), t.root.children[\"c\"].is_word)\n# ['c'] False",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Reading works automatically. To assign, declare it with `nonlocal best` inside the helper, or keep it on `self`.",
+   "title": "Changing an outer variable from a nested helper",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Each method needs a different operation to be fast: the dict gives O(1) lookup, the other gives O(1) order or random choice.",
+   "question": "Why do design problems often keep a dict *and* a list, or a dict *and* a linked list?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Python",
+ "minutes": 5,
+ "patterns": [
+  "Classes the way LeetCode expects"
+ ],
+ "schema": 2,
+ "signals": [
+  "Classes the way LeetCode expects"
+ ],
+ "slug": "py-classes",
+ "tagline": "ListNode, TreeNode, the Solution class, and designing your own data structure.",
+ "title": "Classes the way LeetCode expects"
+}

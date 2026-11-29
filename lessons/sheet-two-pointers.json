@@ -1,0 +1,70 @@
+{
+ "blocks": [
+  {
+   "text": "Two indexes moving towards each other (or in step) replace a nested loop.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "sorted array",
+    "pair or triplet with a target sum",
+    "palindrome",
+    "compare from both ends",
+    "in place with O(1) extra space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def solve(nums, target):          # nums is sorted\n    l, r = 0, len(nums) - 1\n    while l < r:\n        s = nums[l] + nums[r]\n        if s == target:\n            return [l, r]\n        if s < target:\n            l += 1                # need bigger: move the left up\n        else:\n            r -= 1                # need smaller: move the right down\n    return []",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Valid Palindrome** · O(n) time · O(1) space",
+    "**3Sum** · O(n²) time · O(1) extra space",
+    "**Container With Most Water** · O(n) time · O(1) space",
+    "**Longest Palindromic Substring** · O(n²) time · O(1) space",
+    "**Palindromic Substrings** · O(n²) time · O(1) space",
+    "**Remove Nth Node From End Of List** · O(L) time · O(1) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Forgetting to sort first.",
+    "Using `<=` in `while l < r` and pairing an element with itself."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "Two pointers"
+ ],
+ "slug": "sheet-two-pointers",
+ "tagline": "Two indexes moving towards each other (or in step) replace a nested loop.",
+ "title": "Two pointers"
+}

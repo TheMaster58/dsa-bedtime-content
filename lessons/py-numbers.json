@@ -1,0 +1,125 @@
+{
+ "blocks": [
+  {
+   "text": "Python's integers have no size limit and `//` always rounds **down** (towards −∞), not towards zero like C or Java. Both surprise people with negative numbers.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "7 // 2 = 3 and 7 % 2 = 1, as you'd expect.",
+     "parts": [
+      {
+       "items": [
+        [
+         "7 // 2",
+         "3"
+        ],
+        [
+         "7 % 2",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "-7 // 2 = -4: rounded down, below -3.5. And -7 % 2 = 1, so that (-4)·2 + 1 = -7.",
+     "parts": [
+      {
+       "items": [
+        [
+         "-7 // 2",
+         "-4"
+        ],
+        [
+         "-7 % 2",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "To round towards zero like C, use int(-7 / 2) = -3.",
+     "parts": [
+      {
+       "items": [
+        [
+         "int(-7 / 2)",
+         "-3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "title": "Division with negatives",
+   "type": "viz"
+  },
+  {
+   "text": "Division",
+   "type": "heading"
+  },
+  {
+   "code": "print(7 // 2, -7 // 2, int(-7 / 2))  # 3 -4 -3\nprint(7 % 3, -7 % 3)  # 1 2\nprint(divmod(17, 5))  # (3, 2)\nprint(7 / 2, 6 / 2)  # 3.5 3.0\nprint((3 + 8) // 2)  # 5",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "`(i - 1) % n` wraps an index around a circle even when i is 0. In C that would give -1.",
+   "title": "% with a negative is usually what you want",
+   "type": "callout"
+  },
+  {
+   "text": "Infinity and big numbers",
+   "type": "heading"
+  },
+  {
+   "code": "best = float(\"inf\")\nbest = min(best, 12)\nprint(best, float(\"-inf\") < -10**18)  # 12 True\nprint(2 ** 100)  # 1267650600228229401496703205376\nprint(abs(-5), pow(2, 10, 1000))  # 5 24",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "32-bit problems",
+   "type": "heading"
+  },
+  {
+   "text": "Problems like Sum of Two Integers expect 32-bit wrap-around. Python never wraps, so mask with `& 0xFFFFFFFF` and convert back at the end:",
+   "type": "p"
+  },
+  {
+   "code": "MASK = 0xFFFFFFFF\nx = (-1) & MASK\nprint(x)  # 4294967295\ndef to_signed(v):\n    return v if v < 2**31 else v - 2**32\nprint(to_signed(x))  # -1",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "-1. It rounds down from -0.5.",
+   "question": "What is -1 // 2?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Python",
+ "minutes": 5,
+ "patterns": [
+  "Integer quirks: //, % and infinity"
+ ],
+ "schema": 2,
+ "signals": [
+  "Integer quirks: //, % and infinity"
+ ],
+ "slug": "py-numbers",
+ "tagline": "Floor division rounds down, % follows the divisor's sign, ints never overflow.",
+ "title": "Integer quirks: //, % and infinity"
+}

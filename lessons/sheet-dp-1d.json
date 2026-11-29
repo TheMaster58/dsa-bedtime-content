@@ -1,0 +1,72 @@
+{
+ "blocks": [
+  {
+   "text": "Define dp[i] in words, write it from smaller i, fill from small to large.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "number of ways",
+    "minimum / maximum cost",
+    "can you make / reach …",
+    "choices at each step that depend on earlier ones"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def ways_to_climb(n):\n    dp = [0] * (n + 1)\n    dp[0] = 1                        # base case: one way to stand still\n    for i in range(1, n + 1):\n        dp[i] = dp[i - 1] + (dp[i - 2] if i >= 2 else 0)   # last step 1 or 2\n    return dp[n]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Climbing Stairs** · O(n) time · O(1) space",
+    "**House Robber** · O(n) time · O(1) space",
+    "**House Robber II** · O(n) time · O(n) space",
+    "**Decode Ways** · O(n) time · O(1) space",
+    "**Coin Change** · O(amount × coins) time · O(amount) space",
+    "**Word Break Problem** · O(n² · k) time · O(n) space",
+    "**Longest Increasing Subsequence** · O(n²) time · O(n) space",
+    "**Maximum Product Subarray** · O(n) time · O(1) space",
+    "**Counting Bits** · O(n) time · O(1) extra space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Starting with code instead of the state sentence.",
+    "Greedy where DP is needed (try a counterexample)."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "1-D dynamic programming"
+ ],
+ "schema": 2,
+ "signals": [
+  "1-D dynamic programming"
+ ],
+ "slug": "sheet-dp-1d",
+ "tagline": "Define dp[i] in words, write it from smaller i, fill from small to large.",
+ "title": "1-D dynamic programming"
+}

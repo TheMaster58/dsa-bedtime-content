@@ -1,0 +1,71 @@
+{
+ "blocks": [
+  {
+   "text": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "in place, O(1) extra space",
+    "find the middle",
+    "cycle",
+    "k-th from the end",
+    "the head might change"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow        # for even lengths, the second of the two middles",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Reverse a Linked List** · O(n) time · O(1) space",
+    "**Detect Cycle in a Linked List** · O(n) time · O(1) space",
+    "**Merge Two Sorted Lists** · O(n + m) time · O(1) space",
+    "**Remove Nth Node From End Of List** · O(L) time · O(1) space",
+    "**Reorder List** · O(n) time · O(1) space",
+    "**Merge K Sorted Lists** · O(N log k) time · O(k) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Changing `node.next` before saving it.",
+    "Checking `fast.next.next` without first checking `fast.next`.",
+    "Comparing nodes with `==` on values when you meant identity (`is`)."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Linked list techniques"
+ ],
+ "schema": 2,
+ "signals": [
+  "Linked list techniques"
+ ],
+ "slug": "sheet-linked-list",
+ "tagline": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
+ "title": "Linked list techniques"
+}

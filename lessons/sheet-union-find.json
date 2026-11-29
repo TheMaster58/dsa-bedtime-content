@@ -1,0 +1,66 @@
+{
+ "blocks": [
+  {
+   "text": "Track groups that merge over time: find a node's group root, join two roots.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "connected components",
+    "edges arrive one at a time",
+    "would this edge make a cycle?",
+    "merge accounts / groups"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "class DSU:\n    def __init__(self, n):\n        self.parent = list(range(n))\n\n    def find(self, x):\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]   # path compression\n            x = self.parent[x]\n        return x\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False       # already together (in a graph: a cycle)\n        self.parent[ra] = rb\n        return True",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Number of Connected Components in an Undirected Graph** · O(n + E · α(n)) time · O(n) space",
+    "**Graph Valid Tree** · O(n · α(n)) time · O(n) space",
+    "**Longest Consecutive Sequence** · O(n) time · O(n) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Setting `parent[a] = b` instead of joining the *roots*.",
+    "Forgetting path compression on large inputs."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Union-find"
+ ],
+ "schema": 2,
+ "signals": [
+  "Union-find"
+ ],
+ "slug": "sheet-union-find",
+ "tagline": "Track groups that merge over time: find a node's group root, join two roots.",
+ "title": "Union-find"
+}

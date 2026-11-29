@@ -1,0 +1,67 @@
+{
+ "blocks": [
+  {
+   "text": "Visit every reachable node once, with a visited set; grids are graphs too.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "connected",
+    "islands, regions, components",
+    "shortest path in steps",
+    "grid with up/down/left/right moves"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\ndef bfs(grid, start):\n    rows, cols = len(grid), len(grid[0])\n    seen = {start}\n    queue = deque([start])\n    while queue:\n        r, c = queue.popleft()\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in seen:\n                seen.add((nr, nc))          # mark when queued\n                queue.append((nr, nc))\n    return seen",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Number of Islands** · O(m · n) time · O(min(m, n)) space",
+    "**Pacific Atlantic Water Flow** · O(m · n) time · O(m · n) space",
+    "**Clone Graph** · O(V + E) time · O(V) space",
+    "**Word Search** · O(m · n · 4^L) time · O(L) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Marking visited when popping instead of when pushing (cells get queued twice).",
+    "Recursive DFS on big grids hitting the recursion limit."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS and DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "Graph BFS and DFS"
+ ],
+ "slug": "sheet-graph-traversal",
+ "tagline": "Visit every reachable node once, with a visited set; grids are graphs too.",
+ "title": "Graph BFS and DFS"
+}

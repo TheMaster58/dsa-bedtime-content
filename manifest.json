@@ -301,8 +301,8 @@
    "sha256": "a89567f1a500e7a33a7e9f0e1a102adb9aef489cf5906ac359c81f4b6aa807c1"
   },
   "courses.json": {
-   "bytes": 6854,
-   "sha256": "7cf1addac5422bb50f132bc7a92966824007918ea90f2cddf25af1b25c63b206"
+   "bytes": 18392,
+   "sha256": "265136fe7c7e6715209d828cc38c1f1b698560510247260a68e3460b9aba16a1"
   },
   "gallery.json": {
    "bytes": 56025,
@@ -360,6 +360,146 @@
    "bytes": 10172,
    "sha256": "44d41563396fd22ac8ba47b482149430d96c044fa39cf39e039a5d935783e66b"
   },
+  "lessons/py-bisect.json": {
+   "bytes": 3868,
+   "sha256": "501efe02c9f519ac51fea7f358f9e0795b259063389f69a70b4a617634f45806"
+  },
+  "lessons/py-classes.json": {
+   "bytes": 4177,
+   "sha256": "00c26b5694fbbc3f4f65765e6ad438de1beafada5d24b2044dc7a7fd97212d04"
+  },
+  "lessons/py-deque.json": {
+   "bytes": 3335,
+   "sha256": "0f0215577ae0ce98771e3c8ea036afe7ddd66949e0af35cd0d3d6e91f860fd7b"
+  },
+  "lessons/py-dicts.json": {
+   "bytes": 7058,
+   "sha256": "cddaaadd7200c5d685cc75c0ff6a444b2c2f53c541c3e8ce11f482ebe91c9a2f"
+  },
+  "lessons/py-heapq.json": {
+   "bytes": 9248,
+   "sha256": "933e1d1ce023655526917344e069898460b0c3ba5d4dfe1a9b89a8db85a2ba62"
+  },
+  "lessons/py-iteration.json": {
+   "bytes": 4579,
+   "sha256": "de89cf685203acdd8b045c21be410c15943561b6bcb3fe28387488f7c42db5e4"
+  },
+  "lessons/py-lists.json": {
+   "bytes": 4368,
+   "sha256": "2c2beda6537c0575161baf06c03c806f478af1e43a489468e18ebcd97b5ce03e"
+  },
+  "lessons/py-numbers.json": {
+   "bytes": 2917,
+   "sha256": "af1a350b81cb2a3dba56462ce41d1ad031e2aed7988b0e7c068d527a8d3e2272"
+  },
+  "lessons/py-recursion.json": {
+   "bytes": 4612,
+   "sha256": "393e00d2b1a8c29b3dcf1a3b30d2a5488ff51bef71564e1aeaa4ca179e0b87c0"
+  },
+  "lessons/py-sorting.json": {
+   "bytes": 3353,
+   "sha256": "db95f8c6147cb39734ab3600bfde0e885bf00961f623760e53dbf351cf3e53a0"
+  },
+  "lessons/py-strings.json": {
+   "bytes": 4424,
+   "sha256": "4c47bf61a394bcaa16f5b0604b102dd8885d2c86a490ba23c40a3e54bbac40f5"
+  },
+  "lessons/py-traps.json": {
+   "bytes": 4018,
+   "sha256": "d2bfbd795cb0e46117dc5b2c3307c7e9dbc22d9596513e63814213b75bf5be0e"
+  },
+  "lessons/sheet-all.json": {
+   "bytes": 7710,
+   "sha256": "c7eb611d8d0c7173de5a5816884ff801b687ab618f2ff5228a64478b3a8e0738"
+  },
+  "lessons/sheet-backtracking.json": {
+   "bytes": 1901,
+   "sha256": "16254e65d46da2824ee500d7a72b5f5d4b60a7d14d5815667ccaa47c6df2c9cf"
+  },
+  "lessons/sheet-binary-search.json": {
+   "bytes": 1716,
+   "sha256": "efc498d2d9631fa00d7d69f89763471f782292553bcc60271de3c8ba2fd363b9"
+  },
+  "lessons/sheet-bits.json": {
+   "bytes": 1383,
+   "sha256": "b23ef5adfcdea85e0bce56eec5e3a0c62824b8fe9cf62654af685e6edefdb985"
+  },
+  "lessons/sheet-dp-1d.json": {
+   "bytes": 1905,
+   "sha256": "4ca3bf2b367f388e8cabeea099b05252f212a822efc9e29e03456d162e840043"
+  },
+  "lessons/sheet-dp-2d.json": {
+   "bytes": 1626,
+   "sha256": "596ce93074932577e9e622c7bab91ac50efdc1aa310508e37f29f815bdd18975"
+  },
+  "lessons/sheet-graph-traversal.json": {
+   "bytes": 1863,
+   "sha256": "7102820d5ad516cba8902873006384ebec21aee2184a5e4df6565ba5dc989a90"
+  },
+  "lessons/sheet-greedy.json": {
+   "bytes": 1585,
+   "sha256": "db5cf28de601043f08e52dff8a589e4877cf78c1fa24512ff3ea7b62a5d4f083"
+  },
+  "lessons/sheet-hash-map.json": {
+   "bytes": 1895,
+   "sha256": "23dd9b4f6ae248553edc7857d138c75d8a8365edd2d5469745a336cb30f2c993"
+  },
+  "lessons/sheet-heap.json": {
+   "bytes": 1695,
+   "sha256": "28bce8c52e1016a156466914be868e7658667619d5f670558c607f93177a1fb4"
+  },
+  "lessons/sheet-intervals.json": {
+   "bytes": 1747,
+   "sha256": "ce32b0cf01b0cad610996ce790394014641ff9c8ff33cb0724e92b9010a5e868"
+  },
+  "lessons/sheet-linked-list.json": {
+   "bytes": 1794,
+   "sha256": "abda006154b6c36756cad038cea12d7f35ccc52c856606d7291671bc28c7c096"
+  },
+  "lessons/sheet-prefix-sums.json": {
+   "bytes": 1573,
+   "sha256": "755665fa8002d37b9dff168091689badc0448747a379dde74844880252c5e5aa"
+  },
+  "lessons/sheet-python.json": {
+   "bytes": 2903,
+   "sha256": "50534bcee63352d94c745d2999384e98871eebe96ff668fb839dcb8ca81aa07f"
+  },
+  "lessons/sheet-simulation.json": {
+   "bytes": 1746,
+   "sha256": "007092943a93d45b3e9d6216132a3319bcc7ee310b309119fe9005cdd11b8d31"
+  },
+  "lessons/sheet-sliding-window.json": {
+   "bytes": 1886,
+   "sha256": "719fbc0a7c52478e59ce886e05bb67fd0a27a6d3ffbf62beba4c3f08cfacc574"
+  },
+  "lessons/sheet-stack.json": {
+   "bytes": 1571,
+   "sha256": "582c94b9056aed3a6a01f9933d0d43d93bdde2bf4d217309d848014b9d9f94d5"
+  },
+  "lessons/sheet-topological-sort.json": {
+   "bytes": 1856,
+   "sha256": "5edd8425f8a833c5eddb6ba1b14e3ea11053a46b69928876b85090be638013a1"
+  },
+  "lessons/sheet-tree-bfs.json": {
+   "bytes": 1621,
+   "sha256": "6c2580a2d45e8597c1acc71b12e9438b33eb85f2860a6d89ad9cd3892aeba13d"
+  },
+  "lessons/sheet-tree-dfs.json": {
+   "bytes": 2035,
+   "sha256": "cbc321fac0e29046137c6a8f486541c182a83bd39899cc9b4e624331e03f4f05"
+  },
+  "lessons/sheet-trie.json": {
+   "bytes": 1686,
+   "sha256": "f3692c9c180ce65e7cc1f0a7d6191478b5af6c4294bf2b543da430925930b842"
+  },
+  "lessons/sheet-two-pointers.json": {
+   "bytes": 1841,
+   "sha256": "7a627df3809a296f9e0773826d3b6226e19512a6213d2e659d1800e370526d32"
+  },
+  "lessons/sheet-union-find.json": {
+   "bytes": 1811,
+   "sha256": "626dc5b4747f86d5993192831bfc3828b3c718b5dda71e001aa9c9fe2b1c2714"
+  },
   "lessons/simulation.json": {
    "bytes": 7173,
    "sha256": "5b1105e8bc464271edb69fea895790ec3fe5afe28a6f5c70c240fb6aecfb9e6e"
@@ -398,8 +538,8 @@
   }
  },
  "flags": {},
- "hash": "076b33f73c8816b8",
+ "hash": "db3bcb00d197f05e",
  "minApp": 2,
  "schema": 2,
- "version": 18
+ "version": 20
 }

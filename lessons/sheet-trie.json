@@ -1,0 +1,66 @@
+{
+ "blocks": [
+  {
+   "text": "A tree of letters where words sharing a prefix share a path.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "prefix",
+    "starts with",
+    "autocomplete",
+    "search many words at once"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def build_trie(words):\n    root = {}\n    for w in words:\n        node = root\n        for ch in w:\n            node = node.setdefault(ch, {})\n        node['$'] = True          # a word ends here\n    return root\n\ndef has_prefix(root, prefix):\n    node = root\n    for ch in prefix:\n        if ch not in node:\n            return False\n        node = node[ch]\n    return True",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Implement Trie (Prefix Tree)** · O(L) per call time · O(total letters) space",
+    "**Add and Search Word** · O(L) add; O(26^d · L) search time · O(total letters) space",
+    "**Word Search II** · O(m · n · 4 · 3^(L-1)) time · O(total letters) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Forgetting the end-of-word flag, so every prefix looks like a word.",
+    "Rebuilding words from paths when you could store the word at its end node."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Tries"
+ ],
+ "schema": 2,
+ "signals": [
+  "Tries"
+ ],
+ "slug": "sheet-trie",
+ "tagline": "A tree of letters where words sharing a prefix share a path.",
+ "title": "Tries"
+}

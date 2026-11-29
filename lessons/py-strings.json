@@ -1,0 +1,215 @@
+{
+ "blocks": [
+  {
+   "text": "A string can't be changed in place. `s += c` in a loop builds a new string each time, which can be O(n²). Collect the pieces in a list and `''.join` them once at the end.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Every character has a number: ord('a') is 97.",
+     "parts": [
+      {
+       "indexLabels": [
+        "99",
+        "97",
+        "98"
+       ],
+       "kind": "array",
+       "label": "word",
+       "values": [
+        "c",
+        "a",
+        "b"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "ord('c') − ord('a') = 2: count it in slot 2.",
+     "parts": [
+      {
+       "indexLabels": [
+        "99",
+        "97",
+        "98"
+       ],
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "indexLabels": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "kind": "array",
+       "label": "count",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "ord('a') − ord('a') = 0: count it in slot 0.",
+     "parts": [
+      {
+       "indexLabels": [
+        "99",
+        "97",
+        "98"
+       ],
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "indexLabels": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "kind": "array",
+       "label": "count",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "ord('b') − ord('a') = 1: count it in slot 1.",
+     "parts": [
+      {
+       "indexLabels": [
+        "99",
+        "97",
+        "98"
+       ],
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "indexLabels": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ],
+       "kind": "array",
+       "label": "count",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "Letters as indexes",
+   "type": "viz"
+  },
+  {
+   "text": "Building and splitting",
+   "type": "heading"
+  },
+  {
+   "code": "parts = []\nfor i in range(3):\n    parts.append(str(i))\nprint(\"-\".join(parts))  # 0-1-2\nprint(\"a,b,,c\".split(\",\"))  # ['a', 'b', '', 'c']\nprint(\"  two  words \".split())  # ['two', 'words']\nprint(\"Hello\".lower(), \"abc\".upper())  # hello ABC\nprint(\"ab\" * 3, \"x\" in \"box\")  # ababab True",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Characters",
+   "type": "heading"
+  },
+  {
+   "code": "print(ord(\"a\"), ord(\"b\"), chr(99))  # 97 98 c\nprint(ord(\"e\") - ord(\"a\"))  # 4\nprint(\"a1 B\".isalnum(), \"7\".isdigit(), \"Q\".isalpha())\n# False True True\ns = \"A man, a plan\"\nprint(\"\".join(c.lower() for c in s if c.isalnum()))\n# amanaplan",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Turn the counts into a tuple: `tuple(counts)` groups anagrams in O(n · k) instead of sorting each word.",
+   "title": "A 26-slot count is a fine dict key",
+   "type": "callout"
+  },
+  {
+   "code": "def key(word):\n    counts = [0] * 26\n    for c in word:\n        counts[ord(c) - ord(\"a\")] += 1\n    return tuple(counts)\nprint(key(\"tea\") == key(\"eat\"))  # True",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "'z'.",
+   "question": "What is `chr(ord('a') + 25)`?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Python",
+ "minutes": 5,
+ "patterns": [
+  "Strings: building, joining, ord and chr"
+ ],
+ "schema": 2,
+ "signals": [
+  "Strings: building, joining, ord and chr"
+ ],
+ "slug": "py-strings",
+ "tagline": "Strings are immutable: build lists and join them, and use ord() to map letters to indexes.",
+ "title": "Strings: building, joining, ord and chr"
+}

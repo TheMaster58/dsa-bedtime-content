@@ -1,0 +1,67 @@
+{
+ "blocks": [
+  {
+   "text": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "k largest / smallest / most frequent",
+    "merge k sorted …",
+    "running median",
+    "the next earliest event"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\n\ndef k_largest(nums, k):\n    heap = []\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)    # drop the smallest of the k + 1\n    return heap                    # the k largest, in heap order",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Top K Frequent Elements** · O(n) time · O(n) space",
+    "**Find Median from Data Stream** · O(log n) add, O(1) median time · O(n) space",
+    "**Merge K Sorted Lists** · O(N log k) time · O(k) space",
+    "**Meeting Rooms II** · O(n log n) time · O(n) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Pushing tuples whose second item can't be compared (add a tie-breaking counter).",
+    "Expecting the heap list to be fully sorted: only heap[0] is guaranteed."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Heaps and top-k"
+ ],
+ "schema": 2,
+ "signals": [
+  "Heaps and top-k"
+ ],
+ "slug": "sheet-heap",
+ "tagline": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
+ "title": "Heaps and top-k"
+}

@@ -1,0 +1,66 @@
+{
+ "blocks": [
+  {
+   "text": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "sorted (even partly)",
+    "O(log n) required",
+    "find the smallest x such that …",
+    "minimum / maximum that still works"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def first_true(lo, hi, ok):        # smallest x in [lo, hi] with ok(x)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid):\n            hi = mid               # mid might be the answer: keep it\n        else:\n            lo = mid + 1           # mid is too small: drop it\n    return lo",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Find Minimum in Rotated Sorted Array** · O(log n) time · O(1) space",
+    "**Search in Rotated Sorted Array** · O(log n) time · O(1) space",
+    "**Longest Increasing Subsequence** · O(n²) time · O(n) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Infinite loops: with `lo = mid` the range may never shrink; use `lo = mid + 1`.",
+    "Mixing `while lo <= hi` (exact match) with `hi = mid` (boundary search)."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Binary search"
+ ],
+ "schema": 2,
+ "signals": [
+  "Binary search"
+ ],
+ "slug": "sheet-binary-search",
+ "tagline": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
+ "title": "Binary search"
+}

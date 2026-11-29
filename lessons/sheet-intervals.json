@@ -1,0 +1,68 @@
+{
+ "blocks": [
+  {
+   "text": "Sort by start (or end), then compare each interval only with the last one kept.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "[start, end] pairs",
+    "overlapping",
+    "meetings, bookings, ranges",
+    "minimum rooms / arrows / removals"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def merge(intervals):\n    intervals.sort(key=lambda iv: iv[0])\n    merged = []\n    for start, end in intervals:\n        if merged and start <= merged[-1][1]:       # overlaps the last one\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Merge Intervals** · O(n log n) time · O(n) space",
+    "**Insert Interval** · O(n) time · O(n) space",
+    "**Non-overlapping Intervals** · O(n log n) time · O(1) extra space",
+    "**Meeting Rooms** · O(n log n) time · O(1) extra space",
+    "**Meeting Rooms II** · O(n log n) time · O(n) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Not checking whether touching ends ([1, 2] and [2, 3]) count as overlapping.",
+    "Using `end` instead of `max(last_end, end)` when merging."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Intervals"
+ ],
+ "schema": 2,
+ "signals": [
+  "Intervals"
+ ],
+ "slug": "sheet-intervals",
+ "tagline": "Sort by start (or end), then compare each interval only with the last one kept.",
+ "title": "Intervals"
+}

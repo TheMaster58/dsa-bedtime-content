@@ -1,0 +1,67 @@
+{
+ "blocks": [
+  {
+   "text": "Make the locally best choice at each step, when you can argue it never hurts.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "maximum / minimum number of …",
+    "can you reach …",
+    "one pass seems enough",
+    "a DP whose table collapses to one value"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def can_reach_end(nums):\n    far = 0\n    for i, step in enumerate(nums):\n        if i > far:            # this index can't be reached\n            return False\n        far = max(far, i + step)\n    return True",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Jump Game** · O(n) time · O(1) space",
+    "**Best Time to Buy and Sell Stock** · O(n) time · O(1) space",
+    "**Maximum Subarray** · O(n) time · O(1) space",
+    "**Non-overlapping Intervals** · O(n log n) time · O(1) extra space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Using greedy without an exchange argument (\"swapping in the greedy choice never makes it worse\").",
+    "Sorting by the wrong key (start vs end)."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "Greedy"
+ ],
+ "slug": "sheet-greedy",
+ "tagline": "Make the locally best choice at each step, when you can argue it never hurts.",
+ "title": "Greedy"
+}

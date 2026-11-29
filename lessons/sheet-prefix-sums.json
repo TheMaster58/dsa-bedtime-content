@@ -1,0 +1,65 @@
+{
+ "blocks": [
+  {
+   "text": "Precompute running totals from the left (and right) so any range or \"everything except me\" is O(1).",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "sum of a range, many times",
+    "everything except index i",
+    "subarray sum equals k",
+    "without division"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def build_prefix(nums):\n    prefix = [0] * (len(nums) + 1)   # prefix[i] = sum of nums[:i]\n    for i, x in enumerate(nums):\n        prefix[i + 1] = prefix[i] + x\n    return prefix\n\ndef range_sum(prefix, i, j):          # sum of nums[i:j]\n    return prefix[j] - prefix[i]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Product of Array Except Self** · O(n) time · O(1) extra space",
+    "**Maximum Subarray** · O(n) time · O(1) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Off-by-one: make prefix one longer than nums so prefix[0] = 0.",
+    "Dividing to get \"everything except i\": zeros break it."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Prefix and suffix"
+ ],
+ "schema": 2,
+ "signals": [
+  "Prefix and suffix"
+ ],
+ "slug": "sheet-prefix-sums",
+ "tagline": "Precompute running totals from the left (and right) so any range or \"everything except me\" is O(1).",
+ "title": "Prefix and suffix"
+}

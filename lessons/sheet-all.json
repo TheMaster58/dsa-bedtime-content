@@ -1,0 +1,185 @@
+{
+ "blocks": [
+  {
+   "text": "Every problem on one page: the main pattern, and the complexity of the solution in its article.",
+   "type": "p"
+  },
+  {
+   "text": "Arrays",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Two Sum** · O(n) time · O(n) space · Hash map",
+    "**Best Time to Buy and Sell Stock** · O(n) time · O(1) space · Running minimum, Greedy",
+    "**Contains Duplicate** · O(n) time · O(n) space · Hash set",
+    "**Product of Array Except Self** · O(n) time · O(1) extra space · Prefix & suffix",
+    "**Maximum Subarray** · O(n) time · O(1) space · Kadane / 1-D DP",
+    "**Maximum Product Subarray** · O(n) time · O(1) space · Kadane / 1-D DP",
+    "**Find Minimum in Rotated Sorted Array** · O(log n) time · O(1) space · Binary search",
+    "**Search in Rotated Sorted Array** · O(log n) time · O(1) space · Binary search",
+    "**3Sum** · O(n²) time · O(1) extra space · Sort + two pointers",
+    "**Container With Most Water** · O(n) time · O(1) space · Two pointers"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Binary",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Sum of Two Integers** · O(1) time · O(1) space · Bit manipulation",
+    "**Number of 1 Bits** · O(k) time · O(1) space · Bit manipulation",
+    "**Counting Bits** · O(n) time · O(1) extra space · Bit manipulation, 1-D DP",
+    "**Missing Number** · O(n) time · O(1) space · Math / XOR",
+    "**Reverse Bits** · O(1) time · O(1) space · Bit manipulation"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Dynamic Programming",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Climbing Stairs** · O(n) time · O(1) space · 1-D DP",
+    "**Coin Change** · O(amount × coins) time · O(amount) space · 1-D DP, Unbounded knapsack",
+    "**Longest Increasing Subsequence** · O(n²) time · O(n) space · 1-D DP, Binary search",
+    "**Longest Common Subsequence** · O(m × n) time · O(m × n) space · 2-D DP",
+    "**Word Break Problem** · O(n² · k) time · O(n) space · 1-D DP",
+    "**Combination Sum** · O(n^(t/m)) time · O(t/m) space · Backtracking",
+    "**House Robber** · O(n) time · O(1) space · 1-D DP",
+    "**House Robber II** · O(n) time · O(n) space · 1-D DP",
+    "**Decode Ways** · O(n) time · O(1) space · 1-D DP",
+    "**Unique Paths** · O(m × n) time · O(n) space · 2-D DP",
+    "**Jump Game** · O(n) time · O(1) space · Greedy"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Graph",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Clone Graph** · O(V + E) time · O(V) space · Graph DFS, Hash map",
+    "**Course Schedule** · O(V + E) time · O(V + E) space · Topological sort",
+    "**Pacific Atlantic Water Flow** · O(m · n) time · O(m · n) space · Graph BFS, Multi-source search",
+    "**Number of Islands** · O(m · n) time · O(min(m, n)) space · Graph BFS, Grid flood fill",
+    "**Longest Consecutive Sequence** · O(n) time · O(n) space · Hash set",
+    "**Alien Dictionary** · O(C) time · O(1) space · Topological sort",
+    "**Graph Valid Tree** · O(n · α(n)) time · O(n) space · Union-find",
+    "**Number of Connected Components in an Undirected Graph** · O(n + E · α(n)) time · O(n) space · Union-find"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Interval",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Insert Interval** · O(n) time · O(n) space · Intervals",
+    "**Merge Intervals** · O(n log n) time · O(n) space · Intervals, Sorting",
+    "**Non-overlapping Intervals** · O(n log n) time · O(1) extra space · Intervals, Greedy",
+    "**Meeting Rooms** · O(n log n) time · O(1) extra space · Intervals, Sorting",
+    "**Meeting Rooms II** · O(n log n) time · O(n) space · Intervals, Heap"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Linked List",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Reverse a Linked List** · O(n) time · O(1) space · Linked list",
+    "**Detect Cycle in a Linked List** · O(n) time · O(1) space · Fast & slow pointers",
+    "**Merge Two Sorted Lists** · O(n + m) time · O(1) space · Linked list, Merge",
+    "**Merge K Sorted Lists** · O(N log k) time · O(k) space · Heap, K-way merge",
+    "**Remove Nth Node From End Of List** · O(L) time · O(1) space · Two pointers",
+    "**Reorder List** · O(n) time · O(1) space · Fast & slow pointers, Linked list"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Matrix",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Set Matrix Zeroes** · O(m × n) time · O(1) space · Matrix, In-place markers",
+    "**Spiral Matrix** · O(m × n) time · O(1) extra space · Matrix, Simulation",
+    "**Rotate Image** · O(n²) time · O(1) space · Matrix",
+    "**Word Search** · O(m · n · 4^L) time · O(L) space · Backtracking, Grid DFS"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "String",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Longest Substring Without Repeating Characters** · O(n) time · O(k) space · Sliding window",
+    "**Longest Repeating Character Replacement** · O(n) time · O(26) space · Sliding window",
+    "**Minimum Window Substring** · O(|s| + |t|) time · O(k) space · Sliding window",
+    "**Valid Anagram** · O(n) time · O(1) space · Hash map, Counting",
+    "**Group Anagrams** · O(n · k) time · O(n · k) space · Hash map, Canonical key",
+    "**Valid Parentheses** · O(n) time · O(n) space · Stack",
+    "**Valid Palindrome** · O(n) time · O(1) space · Two pointers",
+    "**Longest Palindromic Substring** · O(n²) time · O(1) space · Expand around centre",
+    "**Palindromic Substrings** · O(n²) time · O(1) space · Expand around centre",
+    "**Encode and Decode Strings** · O(n) time · O(n) space · String design"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Tree",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Maximum Depth of Binary Tree** · O(n) time · O(h) space · Tree DFS",
+    "**Same Tree** · O(n) time · O(h) space · Tree DFS",
+    "**Invert/Flip Binary Tree** · O(n) time · O(h) space · Tree DFS",
+    "**Binary Tree Maximum Path Sum** · O(n) time · O(h) space · Tree DFS, Post-order",
+    "**Binary Tree Level Order Traversal** · O(n) time · O(w) space · Tree BFS",
+    "**Serialize and Deserialize Binary Tree** · O(n) time · O(n) space · Tree DFS, Design",
+    "**Subtree of Another Tree** · O(m · n) time · O(h) space · Tree DFS",
+    "**Construct Binary Tree from Preorder and Inorder Traversal** · O(n) time · O(n) space · Tree DFS, Hash map",
+    "**Validate Binary Search Tree** · O(n) time · O(h) space · Tree DFS, BST",
+    "**Kth Smallest Element in a BST** · O(h + k) time · O(h) space · BST, In-order traversal",
+    "**Lowest Common Ancestor of BST** · O(h) time · O(1) space · BST",
+    "**Implement Trie (Prefix Tree)** · O(L) per call time · O(total letters) space · Trie",
+    "**Add and Search Word** · O(L) add; O(26^d · L) search time · O(total letters) space · Trie, DFS",
+    "**Word Search II** · O(m · n · 4 · 3^(L-1)) time · O(total letters) space · Trie, Backtracking"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Heap",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Top K Frequent Elements** · O(n) time · O(n) space · Heap, Bucket sort",
+    "**Find Median from Data Stream** · O(log n) add, O(1) median time · O(n) space · Two heaps"
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 6,
+ "patterns": [
+  "All 75 problems at a glance"
+ ],
+ "schema": 2,
+ "signals": [
+  "All 75 problems at a glance"
+ ],
+ "slug": "sheet-all",
+ "tagline": "Pattern and complexity for every problem, by category.",
+ "title": "All 75 problems at a glance"
+}

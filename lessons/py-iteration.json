@@ -1,0 +1,213 @@
+{
+ "blocks": [
+  {
+   "text": "Interview code reads better and has fewer index bugs when you let Python hand you what you need: the index and the value, two lists in step, or a range that runs backwards.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "zip(a, b) walks two lists in step.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "a",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "b",
+       "values": [
+        "x",
+        "y",
+        "z"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pair 0: (1, 'x')",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "b",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "x",
+        "y",
+        "z"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pair 1: (2, 'y')",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "b",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "x",
+        "y",
+        "z"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pair 2: (3, 'z')",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "b",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "x",
+        "y",
+        "z"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "range(len(a) - 1, -1, -1) goes 2, 1, 0: right to left.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "good"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "zip and a backwards range",
+   "type": "viz"
+  },
+  {
+   "text": "enumerate and zip",
+   "type": "heading"
+  },
+  {
+   "code": "for i, ch in enumerate(\"abc\"):\n    print(i, ch)  # 0 a; 1 b; 2 c\nfor i, ch in enumerate(\"ab\", start=1):\n    print(i, ch)  # 1 a; 2 b\nprint(list(zip([1, 2, 3], \"xyz\")))\n# [(1, 'x'), (2, 'y'), (3, 'z')]\nprint(list(zip([1, 2, 3], [9, 8])))  # [(1, 9), (2, 8)]\nprices = [7, 1, 5, 3]\nprint([b - a for a, b in zip(prices, prices[1:])])\n# [-6, 4, -2]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Backwards",
+   "type": "heading"
+  },
+  {
+   "code": "print(list(range(5, 0, -1)))  # [5, 4, 3, 2, 1]\nnums = [1, 2, 3]\nprint(list(range(len(nums) - 1, -1, -1)))  # [2, 1, 0]\nprint(list(reversed(nums)))  # [3, 2, 1]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "`for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):` reads far better than four copies of the same if-block.",
+   "title": "Neighbours in a grid",
+   "type": "callout"
+  },
+  {
+   "text": "any, all, sum, max with key",
+   "type": "heading"
+  },
+  {
+   "code": "nums = [3, -1, 4]\nprint(any(x < 0 for x in nums), all(x > 0 for x in nums))\n# True False\nprint(sum(x > 0 for x in nums))  # 2\nwords = [\"fig\", \"banana\", \"kiwi\"]\nprint(max(words, key=len), min(nums, default=0))\n# banana -1",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "itertools in a pinch",
+   "type": "heading"
+  },
+  {
+   "code": "from itertools import combinations, permutations, accumulate\nprint(list(combinations([1, 2, 3], 2)))\n# [(1, 2), (1, 3), (2, 3)]\nprint(len(list(permutations(\"abc\"))))  # 6\nprint(list(accumulate([1, 2, 3, 4])))  # [1, 3, 6, 10]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[('a', 'x'), ('b', 'y')]. zip stops at the shorter one.",
+   "question": "What does `list(zip('ab', 'xyz'))` give?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Python",
+ "minutes": 5,
+ "patterns": [
+  "Iteration helpers"
+ ],
+ "schema": 2,
+ "signals": [
+  "Iteration helpers"
+ ],
+ "slug": "py-iteration",
+ "tagline": "enumerate, zip, reversed and backwards ranges, any/all, and itertools basics.",
+ "title": "Iteration helpers"
+}

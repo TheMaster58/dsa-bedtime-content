@@ -1,0 +1,65 @@
+{
+ "blocks": [
+  {
+   "text": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "level by level",
+    "right side view",
+    "minimum depth",
+    "zigzag"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\ndef levels(root):\n    if not root:\n        return []\n    res, queue = [], deque([root])\n    while queue:\n        level = []\n        for _ in range(len(queue)):       # exactly this level\n            node = queue.popleft()\n            level.append(node.val)\n            queue.extend(c for c in (node.left, node.right) if c)\n        res.append(level)\n    return res",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Binary Tree Level Order Traversal** · O(n) time · O(w) space",
+    "**Maximum Depth of Binary Tree** · O(n) time · O(h) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Using `list.pop(0)`: it's O(n). Use `collections.deque`.",
+    "Reading `len(queue)` inside the loop after children were added."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Tree BFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "Tree BFS"
+ ],
+ "slug": "sheet-tree-bfs",
+ "tagline": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
+ "title": "Tree BFS"
+}

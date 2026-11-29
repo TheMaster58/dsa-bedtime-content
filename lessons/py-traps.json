@@ -1,0 +1,169 @@
+{
+ "blocks": [
+  {
+   "text": "These bugs pass the small example and fail later. All of them come from the same fact: Python variables are names for objects, and several names can point to one object.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "grid = [[0] * 3] * 3 looks like a 3 × 3 grid…",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "rows": [
+        [
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "…but all three rows are the same list. grid[0][0] = 1 changes every row.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "bad",
+        "1,0": "bad",
+        "2,0": "bad"
+       },
+       "rows": [
+        [
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[[0] * 3 for _ in range(3)] builds three separate rows. Now only one cell changes.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "The shared-row grid",
+   "type": "viz"
+  },
+  {
+   "text": "1. [[0] * n] * m",
+   "type": "heading"
+  },
+  {
+   "code": "bad = [[0] * 3] * 2\nbad[0][0] = 1\nprint(bad)  # [[1, 0, 0], [1, 0, 0]]\ngood = [[0] * 3 for _ in range(2)]\ngood[0][0] = 1\nprint(good)  # [[1, 0, 0], [0, 0, 0]]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "2. Mutable default arguments",
+   "type": "heading"
+  },
+  {
+   "text": "A default value is created once, when the function is defined, and shared by every call.",
+   "type": "p"
+  },
+  {
+   "code": "def add(x, items=[]):\n    items.append(x)\n    return items\nprint(add(1), add(2))  # [1, 2] [1, 2]\ndef add_fixed(x, items=None):\n    items = [] if items is None else items\n    items.append(x)\n    return items\nprint(add_fixed(1), add_fixed(2))  # [1] [2]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "3. Saving a list you keep changing",
+   "type": "heading"
+  },
+  {
+   "text": "In backtracking, `res.append(path)` stores the same list object over and over; by the end it's empty. Save a copy.",
+   "type": "p"
+  },
+  {
+   "code": "res, path = [], []\nfor x in [1, 2]:\n    path.append(x)\n    res.append(path)\nprint(res)  # [[1, 2], [1, 2]]\nres, path = [], []\nfor x in [1, 2]:\n    path.append(x)\n    res.append(path[:])\nprint(res)  # [[1], [1, 2]]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "4. Changing a dict while looping over it",
+   "type": "heading"
+  },
+  {
+   "code": "counts = {\"a\": 0, \"b\": 2}\ntry:\n    for k in counts:\n        if counts[k] == 0:\n            del counts[k]\nexcept RuntimeError:\n    print(\"error: dict changed size\")\n    # error: dict changed size\ncounts = {\"a\": 0, \"b\": 2}\nfor k in list(counts):\n    if counts[k] == 0:\n        del counts[k]\nprint(counts)  # {'b': 2}",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[1, 2, 3]. a and b are two names for the same list.",
+   "question": "`a = [1, 2]; b = a; b.append(3)`. What is a?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Python",
+ "minutes": 5,
+ "patterns": [
+  "Classic traps"
+ ],
+ "schema": 2,
+ "signals": [
+  "Classic traps"
+ ],
+ "slug": "py-traps",
+ "tagline": "Shared rows, mutable defaults, saving a list that keeps changing, and editing while looping.",
+ "title": "Classic traps"
+}

@@ -1,0 +1,67 @@
+{
+ "blocks": [
+  {
+   "text": "Grow a window on the right, shrink it on the left, and never move backwards.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "contiguous subarray or substring",
+    "longest / shortest / maximum",
+    "at most k …",
+    "contains all of …"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def longest(s):\n    state = {}                     # whatever describes the window\n    left = best = 0\n    for right, ch in enumerate(s):\n        state[ch] = state.get(ch, 0) + 1          # add s[right]\n        while state[ch] > 1:                      # window broke the rule\n            state[s[left]] -= 1                   # remove s[left]\n            left += 1\n        best = max(best, right - left + 1)        # window is valid\n    return best",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Longest Substring Without Repeating Characters** · O(n) time · O(k) space",
+    "**Longest Repeating Character Replacement** · O(n) time · O(26) space",
+    "**Minimum Window Substring** · O(|s| + |t|) time · O(k) space",
+    "**Best Time to Buy and Sell Stock** · O(n) time · O(1) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Recomputing the window's state from scratch each step (that's O(n²) again).",
+    "Recording the answer while the window is invalid."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Sliding window"
+ ],
+ "schema": 2,
+ "signals": [
+  "Sliding window"
+ ],
+ "slug": "sheet-sliding-window",
+ "tagline": "Grow a window on the right, shrink it on the left, and never move backwards.",
+ "title": "Sliding window"
+}

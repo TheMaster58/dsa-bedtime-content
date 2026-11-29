@@ -1,0 +1,380 @@
+{
+ "blocks": [
+  {
+   "text": "Dicts and sets are hash tables: adding, removing and checking `in` are O(1) on average. Keys must be hashable: numbers, strings and tuples work; lists and sets don't.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Counting the letters of \"banana\" with a dict.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "counts"
+      }
+     ]
+    },
+    {
+     "caption": "'b' → counts['b'] = 1",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ]
+       ],
+       "hot": "b",
+       "kind": "map",
+       "label": "counts"
+      }
+     ]
+    },
+    {
+     "caption": "'a' → counts['a'] = 1",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "a",
+         "1"
+        ]
+       ],
+       "hot": "a",
+       "kind": "map",
+       "label": "counts"
+      }
+     ]
+    },
+    {
+     "caption": "'n' → counts['n'] = 1",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "a",
+         "1"
+        ],
+        [
+         "n",
+         "1"
+        ]
+       ],
+       "hot": "n",
+       "kind": "map",
+       "label": "counts"
+      }
+     ]
+    },
+    {
+     "caption": "'a' → counts['a'] = 2",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "a",
+         "2"
+        ],
+        [
+         "n",
+         "1"
+        ]
+       ],
+       "hot": "a",
+       "kind": "map",
+       "label": "counts"
+      }
+     ]
+    },
+    {
+     "caption": "'n' → counts['n'] = 2",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "a",
+         "2"
+        ],
+        [
+         "n",
+         "2"
+        ]
+       ],
+       "hot": "n",
+       "kind": "map",
+       "label": "counts"
+      }
+     ]
+    },
+    {
+     "caption": "'a' → counts['a'] = 3",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "5": "active"
+       },
+       "pointers": {
+        "i": 5
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "a",
+         "3"
+        ],
+        [
+         "n",
+         "2"
+        ]
+       ],
+       "hot": "a",
+       "kind": "map",
+       "label": "counts"
+      }
+     ]
+    },
+    {
+     "caption": "Counter(\"banana\") builds the same thing in one call.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a",
+         "3"
+        ],
+        [
+         "n",
+         "2"
+        ],
+        [
+         "b",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "Counter"
+      }
+     ]
+    }
+   ],
+   "title": "Counting with a dict",
+   "type": "viz"
+  },
+  {
+   "text": "dict and set",
+   "type": "heading"
+  },
+  {
+   "code": "ages = {\"ann\": 31, \"bob\": 25}\nages[\"cat\"] = 40\nprint(ages.get(\"dan\"), ages.get(\"dan\", 0))  # None 0\nprint(\"ann\" in ages, len(ages))  # True 3\nfor name, age in ages.items():\n    print(name, age)  # ann 31; bob 25; cat 40\nseen = set()\nseen.add(3)\nprint(3 in seen, 4 in seen)  # True False",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Since Python 3.7, a dict loops over keys in the order they were first added. Sets have no such promise.",
+   "title": "Dicts remember order",
+   "type": "callout"
+  },
+  {
+   "text": "defaultdict: no more \"if key not in\"",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import defaultdict\ngroups = defaultdict(list)\nfor w in [\"eat\", \"tea\", \"tan\", \"ate\"]:\n    groups[\"\".join(sorted(w))].append(w)\nprint(dict(groups))\n# {'aet': ['eat', 'tea', 'ate'], 'ant': ['tan']}\ngraph = defaultdict(list)\ngraph[1].append(2)\nprint(graph[1], graph[7])  # [2] []",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "A missing key is created on first touch with `list()`, `int()` (0) or `set()`. Note `graph[7]` just created an empty entry: check with `in` when you don't want that.",
+   "type": "p"
+  },
+  {
+   "text": "Counter: counting in one line",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import Counter\nc = Counter(\"banana\")\nprint(c[\"a\"], c[\"z\"])  # 3 0\nprint(c.most_common(2))  # [('a', 3), ('n', 2)]\nprint(Counter(\"listen\") == Counter(\"silent\"))  # True",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Lists can change, so they aren't hashable. Use the tuple (1, 2) as the key.",
+   "question": "Why does `{[1, 2]: 'x'}` fail?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Python",
+ "minutes": 5,
+ "patterns": [
+  "Dicts, sets, defaultdict and Counter"
+ ],
+ "schema": 2,
+ "signals": [
+  "Dicts, sets, defaultdict and Counter"
+ ],
+ "slug": "py-dicts",
+ "tagline": "O(1) lookups, and the three helpers that remove most of the boilerplate.",
+ "title": "Dicts, sets, defaultdict and Counter"
+}

@@ -1,0 +1,65 @@
+{
+ "blocks": [
+  {
+   "text": "Two indexes (two strings, a grid): dp[i][j] from its top, left and diagonal neighbours.",
+   "type": "p"
+  },
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "two strings",
+    "grid with right/down moves",
+    "edit distance",
+    "subsequence of both"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def lcs(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]   # extra row/col = empty prefix\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    return dp[m][n]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Problems",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Longest Common Subsequence** · O(m × n) time · O(m × n) space",
+    "**Unique Paths** · O(m × n) time · O(n) space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Watch out",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`[[0] * n] * m` shares one row m times.",
+    "Off-by-one between dp indexes (prefix lengths) and string indexes."
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "2-D dynamic programming"
+ ],
+ "schema": 2,
+ "signals": [
+  "2-D dynamic programming"
+ ],
+ "slug": "sheet-dp-2d",
+ "tagline": "Two indexes (two strings, a grid): dp[i][j] from its top, left and diagonal neighbours.",
+ "title": "2-D dynamic programming"
+}
