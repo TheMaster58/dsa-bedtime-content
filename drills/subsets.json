@@ -1,0 +1,53 @@
+{
+ "code": "class Solution:\n    def subsets(self, nums: List[int]) -> List[List[int]]:\n        res = [[]]\n        for x in nums:\n            res += [s + [x] for s in res]\n        return res",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(1)",
+   "O(n log n)",
+   "O(n + m)",
+   "O(n · 2ⁿ)"
+  ],
+  "space": "O(n · 2ⁿ)",
+  "why": "2ⁿ subsets, each up to n long, all in the output."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def subsets(self, nums: List[int]) -> List[List[int]]:",
+   "        res = [[]]",
+   "        for x in nums:\n            res += [s + [x] for s in res]",
+   "        return res"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "subsets",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "1-D dynamic programming",
+   "Binary search",
+   "Tree BFS",
+   "Backtracking"
+  ],
+  "lesson": "backtracking",
+  "patterns": [
+   "Backtracking"
+  ],
+  "problem": [
+   {
+    "text": "Given a list of **distinct** integers, return all its subsets (the power set), in any order, without duplicates.",
+    "type": "p"
+   },
+   {
+    "input": "nums = [1, 2, 3]",
+    "output": "[[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "all subsets",
+   "distinct integers"
+  ]
+ }
+}

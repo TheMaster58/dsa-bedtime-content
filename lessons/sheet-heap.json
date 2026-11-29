@@ -41,7 +41,8 @@
     "**Last Stone Weight** · O(n log n) time · O(n) space",
     "**K Closest Points to Origin** · O(n log k) time · O(k) space",
     "**Kth Largest Element in an Array** · O(n log k) time · O(k) space",
-    "**Task Scheduler** · O(n) time · O(1) space"
+    "**Task Scheduler** · O(n) time · O(1) space",
+    "**Design Twitter** · O(f + 10 log f) per feed time · O(users + tweets + follows) space"
    ],
    "type": "bullets"
   },

@@ -182,7 +182,8 @@
      "last-stone-weight",
      "k-closest-points-to-origin",
      "kth-largest-element-in-an-array",
-     "task-scheduler"
+     "task-scheduler",
+     "design-twitter"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -203,7 +204,12 @@
      "number-of-islands",
      "pacific-atlantic-water-flow",
      "clone-graph",
-     "word-search"
+     "word-search",
+     "max-area-of-island",
+     "surrounded-regions",
+     "rotting-oranges",
+     "walls-and-gates",
+     "word-ladder"
     ],
     "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
     "title": "Graph BFS and DFS"
@@ -212,7 +218,8 @@
     "id": "topological-sort",
     "problems": [
      "course-schedule",
-     "alien-dictionary"
+     "alien-dictionary",
+     "course-schedule-ii"
     ],
     "summary": "Order things with \"before\" rules by repeatedly taking whatever has nothing left before it.",
     "title": "Topological sort"
@@ -222,7 +229,8 @@
     "problems": [
      "number-of-connected-components-in-an-undirected-graph",
      "graph-valid-tree",
-     "longest-consecutive-sequence"
+     "longest-consecutive-sequence",
+     "redundant-connection"
     ],
     "summary": "Track groups that merge over time: find a node's group root, join two roots.",
     "title": "Union-find"
@@ -233,7 +241,14 @@
      "combination-sum",
      "word-search",
      "word-search-ii",
-     "generate-parentheses"
+     "generate-parentheses",
+     "subsets",
+     "subsets-ii",
+     "permutations",
+     "combination-sum-ii",
+     "palindrome-partitioning",
+     "letter-combinations-of-a-phone-number",
+     "n-queens"
     ],
     "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
     "title": "Backtracking"
@@ -436,7 +451,7 @@
     "id": "sheet-all",
     "problems": [],
     "summary": "Pattern and complexity for every problem, by category.",
-    "title": "All 105 problems at a glance"
+    "title": "All 120 problems at a glance"
    },
    {
     "id": "sheet-python",
@@ -623,7 +638,8 @@
      "last-stone-weight",
      "k-closest-points-to-origin",
      "kth-largest-element-in-an-array",
-     "task-scheduler"
+     "task-scheduler",
+     "design-twitter"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -644,7 +660,12 @@
      "number-of-islands",
      "pacific-atlantic-water-flow",
      "clone-graph",
-     "word-search"
+     "word-search",
+     "max-area-of-island",
+     "surrounded-regions",
+     "rotting-oranges",
+     "walls-and-gates",
+     "word-ladder"
     ],
     "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
     "title": "Graph BFS and DFS"
@@ -653,7 +674,8 @@
     "id": "sheet-topological-sort",
     "problems": [
      "course-schedule",
-     "alien-dictionary"
+     "alien-dictionary",
+     "course-schedule-ii"
     ],
     "summary": "Order things with \"before\" rules by repeatedly taking whatever has nothing left before it.",
     "title": "Topological sort"
@@ -663,7 +685,8 @@
     "problems": [
      "number-of-connected-components-in-an-undirected-graph",
      "graph-valid-tree",
-     "longest-consecutive-sequence"
+     "longest-consecutive-sequence",
+     "redundant-connection"
     ],
     "summary": "Track groups that merge over time: find a node's group root, join two roots.",
     "title": "Union-find"
@@ -674,7 +697,14 @@
      "combination-sum",
      "word-search",
      "word-search-ii",
-     "generate-parentheses"
+     "generate-parentheses",
+     "subsets",
+     "subsets-ii",
+     "permutations",
+     "combination-sum-ii",
+     "palindrome-partitioning",
+     "letter-combinations-of-a-phone-number",
+     "n-queens"
     ],
     "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
     "title": "Backtracking"

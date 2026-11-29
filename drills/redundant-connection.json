@@ -1,0 +1,90 @@
+{
+ "bugs": [
+  {
+   "buggy": "parent = list(range(len(edges)))",
+   "got": "raises IndexError",
+   "input": "edges = [[1, 2], [1, 3], [2, 3]]",
+   "kind": "off-by-one",
+   "line": 3,
+   "want": "[2, 3]",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if ra != rb:",
+   "got": "[1, 2]",
+   "input": "edges = [[1, 2], [1, 3], [2, 3]]",
+   "kind": "comparison",
+   "line": 11,
+   "want": "[2, 3]",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:\n        parent = list(range(len(edges) + 1))\n        def find(x):\n            while parent[x] != x:\n                parent[x] = parent[parent[x]]\n                x = parent[x]\n            return x\n        for a, b in edges:\n            ra, rb = find(a), find(b)\n            if ra == rb:\n                return [a, b]\n            parent[rb] = ra\n        return []",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(2ⁿ)",
+   "O(n · α(n))",
+   "O(n³)",
+   "O(n²)"
+  ],
+  "space": "O(n)",
+  "why": "Nearly constant time per edge with path compression (union by rank adds the guarantee)."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def findRedundantConnection(self, edges: List[List[int]]) -> List[int]:",
+   "        parent = list(range(len(edges) + 1))",
+   "        def find(x):",
+   "            while parent[x] != x:",
+   "                parent[x] = parent[parent[x]]",
+   "                x = parent[x]",
+   "            return x",
+   "        for a, b in edges:",
+   "            ra, rb = find(a), find(b)",
+   "            if ra == rb:\n                return [a, b]",
+   "            parent[rb] = ra",
+   "        return []"
+  ],
+  "groups": [
+   [
+    4,
+    5
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "redundant-connection",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Union-find",
+   "Hash maps and sets",
+   "Bit manipulation",
+   "Topological sort"
+  ],
+  "lesson": "union-find",
+  "patterns": [
+   "Union-find"
+  ],
+  "problem": [
+   {
+    "text": "A tree with nodes 1 to n had one extra edge added. Given the edges, return an edge you can remove so the rest is a tree. If several work, return the one that appears **last** in the input.",
+    "type": "p"
+   },
+   {
+    "input": "edges = [[1, 2], [1, 3], [2, 3]]",
+    "output": "[2, 3]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "tree plus one extra edge",
+   "last edge that can be removed"
+  ]
+ }
+}

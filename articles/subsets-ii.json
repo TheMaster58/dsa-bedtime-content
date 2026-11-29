@@ -1,0 +1,245 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Same as Subsets, but `nums` may contain **duplicates**. Return every distinct subset once.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [1, 2, 2]",
+   "output": "[[], [1], [2], [1, 2], [2, 2], [1, 2, 2]]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Generate all 2ⁿ subsets, sort each one and keep them in a set. It works, but it still generates every duplicate first.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "After sorting, equal numbers are side by side. When `x` equals the number before it, adding `x` to an *old* subset rebuilds one we made last round. So a repeat only extends the subsets created in the previous round, which all already contain the earlier copy.",
+   "title": "Repeats may only extend the newest subsets",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Sort first so equal numbers sit together. Grow the list as in Subsets, with one twist for repeats.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "values": [
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "subsets",
+         "[[]]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1 is new: add it to every subset so far: [[1]].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "subsets",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "[]",
+        "[1]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 is new: add it to every subset so far: [[2], [1, 2]].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "subsets",
+       "marks": {
+        "2": "good",
+        "3": "good"
+       },
+       "values": [
+        "[]",
+        "[1]",
+        "[2]",
+        "[1, 2]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 repeats the number before it. Adding it to the older subsets would rebuild ones we already have, so only extend the 2 made in the last round: [[2, 2], [1, 2, 2]].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "subsets",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "4": "good",
+        "5": "good"
+       },
+       "values": [
+        "[]",
+        "[1]",
+        "[2]",
+        "[1, 2]",
+        "[2, 2]",
+        "[1, 2, 2]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "6 subsets, no repeats.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "[[], [1], [2], [1, 2], [2, 2], [1, 2, 2]]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        res = [[]]\n        start = 0\n        for i, x in enumerate(nums):\n            begin = start if i > 0 and x == nums[i - 1] else 0\n            start = len(res)\n            res += [s + [x] for s in res[begin:]]\n        return res",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Puts equal numbers next to each other."
+    },
+    {
+     "line": 7,
+     "text": "A repeat starts where the last round's new subsets begin."
+    },
+    {
+     "line": 8,
+     "text": "Remember where this round's new subsets will begin."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "In `go(start, path)`, loop `i` from `start`; skip `i > start and nums[i] == nums[i - 1]`. That rule, \"don't pick the same value twice at one level\", also solves Combination Sum II.",
+   "title": "The backtracking version",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n · 2ⁿ)",
+   "time": "O(n · 2ⁿ)",
+   "type": "complexity",
+   "why": "Sorting is O(n log n); the output dominates."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Duplicates in a backtracking problem → sort, then skip a value equal to the previous one at the same level of choice.",
+   "title": "Pattern: sort to handle duplicates",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "4: [], [2], [2, 2], [2, 2, 2].",
+   "question": "How many distinct subsets does [2, 2, 2] have?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Backtracking",
+ "minutes": 5,
+ "patterns": [
+  "Backtracking",
+  "Sorting"
+ ],
+ "schema": 2,
+ "signals": [
+  "all subsets",
+  "may contain duplicates",
+  "no duplicate subsets"
+ ],
+ "slug": "subsets-ii",
+ "tagline": "Sort, then a repeated number only extends the subsets made in the last round.",
+ "title": "Subsets II"
+}

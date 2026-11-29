@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "fresh = 1",
+   "got": "-1",
+   "input": "grid = [[0, 2]]",
+   "kind": "start-value",
+   "line": 6,
+   "want": "0",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "elif grid[r][c] != 1:",
+   "got": "-1",
+   "input": "grid = [[0, 2]]",
+   "kind": "comparison",
+   "line": 11,
+   "want": "0",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "fresh += 2",
+   "got": "-1",
+   "input": "grid = [[2, 1, 1], [1, 1, 0], [0, 1, 1]]",
+   "kind": "step",
+   "line": 12,
+   "want": "4",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  }
+ ],
+ "code": "from collections import deque\nclass Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n        q = deque()\n        fresh = 0\n        for r in range(rows):\n            for c in range(cols):\n                if grid[r][c] == 2:\n                    q.append((r, c))\n                elif grid[r][c] == 1:\n                    fresh += 1\n        minutes = 0\n        while q and fresh:\n            for _ in range(len(q)):\n                r, c = q.popleft()\n                for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                    if 0 <= x < rows and 0 <= y < cols and grid[x][y] == 1:\n                        grid[x][y] = 2\n                        fresh -= 1\n                        q.append((x, y))\n            minutes += 1\n        return minutes if fresh == 0 else -1",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n + m)",
+   "O(rows · cols)",
+   "O(n²)",
+   "O(log n)"
+  ],
+  "space": "O(rows · cols)",
+  "why": "Each orange is queued at most once."
+ },
+ "order": {
+  "chunks": [
+   "from collections import deque",
+   "class Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:",
+   "        rows, cols = len(grid), len(grid[0])\n        q = deque()\n        fresh = 0",
+   "        for r in range(rows):\n            for c in range(cols):",
+   "                if grid[r][c] == 2:\n                    q.append((r, c))",
+   "                elif grid[r][c] == 1:\n                    fresh += 1",
+   "        minutes = 0\n        while q and fresh:\n            for _ in range(len(q)):\n                r, c = q.popleft()",
+   "                for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
+   "                    if 0 <= x < rows and 0 <= y < cols and grid[x][y] == 1:",
+   "                        grid[x][y] = 2\n                        fresh -= 1\n                        q.append((x, y))",
+   "            minutes += 1",
+   "        return minutes if fresh == 0 else -1"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "rotting-oranges",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "1-D dynamic programming",
+   "Graph BFS and DFS",
+   "Two pointers",
+   "Heaps and top-k"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph BFS",
+   "Multi-source search"
+  ],
+  "problem": [
+   {
+    "text": "In a grid, 0 is empty, 1 is a fresh orange and 2 is a rotten one. Every minute, each fresh orange next to a rotten one (up, down, left, right) becomes rotten. Return the minutes until no fresh orange is left, or −1 if that can never happen.",
+    "type": "p"
+   },
+   {
+    "input": "grid = [[2, 1, 1], [1, 1, 0], [0, 1, 1]]",
+    "output": "4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "minutes until",
+   "spreads to neighbours every minute"
+  ]
+ }
+}

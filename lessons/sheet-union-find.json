@@ -35,7 +35,8 @@
    "items": [
     "**Number of Connected Components in an Undirected Graph** · O(n + E · α(n)) time · O(n) space",
     "**Graph Valid Tree** · O(n · α(n)) time · O(n) space",
-    "**Longest Consecutive Sequence** · O(n) time · O(n) space"
+    "**Longest Consecutive Sequence** · O(n) time · O(n) space",
+    "**Redundant Connection** · O(n · α(n)) time · O(n) space"
    ],
    "type": "bullets"
   },

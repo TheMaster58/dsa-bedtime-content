@@ -1,0 +1,76 @@
+{
+ "bugs": [
+  {
+   "buggy": "if digits:",
+   "got": "['']",
+   "input": "digits = ''",
+   "kind": "logic",
+   "line": 3,
+   "want": "[]",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "words = [w - c for w in words for c in keys[d]]",
+   "got": "raises TypeError",
+   "input": "digits = '2'",
+   "kind": "arithmetic",
+   "line": 9,
+   "want": "['a', 'b', 'c']",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        if not digits:\n            return []\n        keys = {\"2\": \"abc\", \"3\": \"def\", \"4\": \"ghi\", \"5\": \"jkl\",\n                \"6\": \"mno\", \"7\": \"pqrs\", \"8\": \"tuv\", \"9\": \"wxyz\"}\n        words = [\"\"]\n        for d in digits:\n            words = [w + c for w in words for c in keys[d]]\n        return words",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(log n)",
+   "O(2ⁿ)",
+   "O(n · 4ⁿ)",
+   "O(n²)"
+  ],
+  "space": "O(n · 4ⁿ)",
+  "why": "Up to 4 letters per digit, and each word is n long."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def letterCombinations(self, digits: str) -> List[str]:",
+   "        if not digits:\n            return []",
+   "        keys = {\"2\": \"abc\", \"3\": \"def\", \"4\": \"ghi\", \"5\": \"jkl\",",
+   "                \"6\": \"mno\", \"7\": \"pqrs\", \"8\": \"tuv\", \"9\": \"wxyz\"}",
+   "        words = [\"\"]",
+   "        for d in digits:\n            words = [w + c for w in words for c in keys[d]]",
+   "        return words"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "letter-combinations-of-a-phone-number",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Bit manipulation",
+   "Backtracking",
+   "2-D dynamic programming",
+   "Tree BFS"
+  ],
+  "lesson": "backtracking",
+  "patterns": [
+   "Backtracking"
+  ],
+  "problem": [
+   {
+    "text": "Given a string of digits 2–9, return every letter string they could spell on a phone keypad (2 = abc, 3 = def, …, 7 = pqrs, 9 = wxyz). An empty input gives an empty list.",
+    "type": "p"
+   },
+   {
+    "input": "digits = \"23\"",
+    "output": "[\"ad\", \"ae\", \"af\", \"bd\", \"be\", \"bf\", \"cd\", \"ce\", \"cf\"]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "phone keypad",
+   "all letter combinations"
+  ]
+ }
+}

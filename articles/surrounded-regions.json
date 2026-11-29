@@ -1,0 +1,280 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A board holds `'X'` and `'O'`. Capture every region of Os that is completely surrounded by Xs, by flipping its Os to X, **in place**. A region touching the board's edge is not surrounded.",
+   "type": "p"
+  },
+  {
+   "explain": "the bottom O touches the edge",
+   "input": "[[X, X, X, X], [X, O, O, X], [X, X, O, X], [X, O, X, X]]",
+   "output": "[[X, X, X, X], [X, X, X, X], [X, X, X, X], [X, O, X, X]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Deciding \"is this region surrounded?\" is awkward. The opposite is easy: any O connected to a border O is safe. So flood fill from every border O, marking cells with a temporary `'S'`. Then one sweep: remaining Os become X, and S cells go back to O.",
+   "title": "Think backwards from the border",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "An O region survives only if it touches the border. Instead of checking every region, start from the border's Os and mark everything they reach as safe.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "board",
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "O",
+         "O"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Border Os at [(4, 2), (4, 3)] and everything connected to them: mark safe.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "board",
+       "marks": {
+        "4,2": "good",
+        "4,3": "good"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "O",
+         "O"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Every other O is surrounded: 4 cells.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "board",
+       "marks": {
+        "1,1": "bad",
+        "1,2": "bad",
+        "2,2": "bad",
+        "3,1": "bad",
+        "4,2": "good",
+        "4,3": "good"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "O",
+         "O"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Flip them to X. The safe Os stay.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "board",
+       "marks": {
+        "4,2": "good",
+        "4,3": "good"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "O",
+         "O"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def solve(self, board: List[List[str]]) -> None:\n        rows, cols = len(board), len(board[0])\n\n        def save(r, c):\n            if 0 <= r < rows and 0 <= c < cols and board[r][c] == \"O\":\n                board[r][c] = \"S\"\n                save(r + 1, c)\n                save(r - 1, c)\n                save(r, c + 1)\n                save(r, c - 1)\n\n        for r in range(rows):\n            save(r, 0)\n            save(r, cols - 1)\n        for c in range(cols):\n            save(0, c)\n            save(rows - 1, c)\n        for r in range(rows):\n            for c in range(cols):\n                if board[r][c] == \"O\":\n                    board[r][c] = \"X\"\n                elif board[r][c] == \"S\":\n                    board[r][c] = \"O\"",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "A temporary mark: safe, and already visited."
+    },
+    {
+     "line": 13,
+     "text": "Start a flood from every cell on the left and right edges."
+    },
+    {
+     "line": 23,
+     "text": "Restore the safe cells."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(rows · cols)",
+   "time": "O(rows · cols)",
+   "type": "complexity",
+   "why": "Each cell is marked at most once; recursion depth can reach the board size."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When a condition is about reaching the edge (Pacific Atlantic, enclaves), start the search from the edge instead of from every cell.",
+   "title": "Pattern: search from the boundary",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "You only know a region is surrounded after exploring all of it; starting from the border avoids that.",
+   "question": "Why not flip Os as soon as you find a region?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph DFS",
+  "Search from the boundary"
+ ],
+ "schema": 2,
+ "signals": [
+  "captured if surrounded",
+  "border cells",
+  "in place"
+ ],
+ "slug": "surrounded-regions",
+ "tagline": "Save what touches the border; flip everything else.",
+ "title": "Surrounded Regions"
+}

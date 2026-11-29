@@ -1,0 +1,83 @@
+{
+ "bugs": [
+  {
+   "buggy": "q = deque(c for c in range(numCourses) if indeg[c] != 0)",
+   "got": "[]",
+   "input": "numCourses = 1, prerequisites = []",
+   "kind": "comparison",
+   "line": 9,
+   "want": "(1, [])",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return order if len(order) != numCourses else []",
+   "got": "[]",
+   "input": "numCourses = 1, prerequisites = []",
+   "kind": "comparison",
+   "line": 18,
+   "want": "(1, [])",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "from collections import deque\nclass Solution:\n    def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:\n        after = [[] for _ in range(numCourses)]\n        indeg = [0] * numCourses\n        for course, pre in prerequisites:\n            after[pre].append(course)\n            indeg[course] += 1\n        q = deque(c for c in range(numCourses) if indeg[c] == 0)\n        order = []\n        while q:\n            c = q.popleft()\n            order.append(c)\n            for nxt in after[c]:\n                indeg[nxt] -= 1\n                if indeg[nxt] == 0:\n                    q.append(nxt)\n        return order if len(order) == numCourses else []",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n²)",
+   "O(V + E)",
+   "O(1)",
+   "O(n log n)"
+  ],
+  "space": "O(V + E)",
+  "why": "Each course and each prerequisite is handled once."
+ },
+ "order": {
+  "chunks": [
+   "from collections import deque",
+   "class Solution:",
+   "    def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:",
+   "        after = [[] for _ in range(numCourses)]",
+   "        indeg = [0] * numCourses\n        for course, pre in prerequisites:",
+   "            after[pre].append(course)\n            indeg[course] += 1",
+   "        q = deque(c for c in range(numCourses) if indeg[c] == 0)",
+   "        order = []\n        while q:",
+   "            c = q.popleft()\n            order.append(c)",
+   "            for nxt in after[c]:\n                indeg[nxt] -= 1",
+   "                if indeg[nxt] == 0:\n                    q.append(nxt)",
+   "        return order if len(order) == numCourses else []"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "course-schedule-ii",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Topological sort",
+   "Prefix and suffix",
+   "Tree BFS",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "topological-sort",
+  "patterns": [
+   "Topological sort"
+  ],
+  "problem": [
+   {
+    "text": "There are `numCourses` courses and pairs `[a, b]` meaning \"take b before a\". Return any order that finishes every course, or `[]` if it's impossible.",
+    "type": "p"
+   },
+   {
+    "explain": "[0, 2, 1, 3] is also right",
+    "input": "numCourses = 4, prerequisites = [[1, 0], [2, 0], [3, 1], [3, 2]]",
+    "output": "[0, 1, 2, 3]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "prerequisites",
+   "return an order",
+   "empty if impossible"
+  ]
+ }
+}

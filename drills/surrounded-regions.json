@@ -1,0 +1,98 @@
+{
+ "bugs": [
+  {
+   "buggy": "if 0 <= r < rows and 0 <= c < cols and board[r][c] != \"O\":",
+   "got": "[['O']]",
+   "input": "board = [['X']]",
+   "kind": "comparison",
+   "line": 5,
+   "want": "[['X']]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "save(r, cols + 1)",
+   "got": "[['X', 'X'], ['X', 'X'], ['X', 'X']]",
+   "input": "board = [['X', 'X'], ['X', 'O'], ['X', 'X']]",
+   "kind": "arithmetic",
+   "line": 13,
+   "want": "[['X', 'X'], ['X', 'O'], ['X', 'X']]",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "save(rows, c)",
+   "got": "[['X', 'X', 'X'], ['X', 'X', 'X']]",
+   "input": "board = [['X', 'X', 'X'], ['X', 'O', 'X']]",
+   "kind": "off-by-one",
+   "line": 16,
+   "want": "[['X', 'X', 'X'], ['X', 'O', 'X']]",
+   "why": "A `- 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def solve(self, board: List[List[str]]) -> None:\n        rows, cols = len(board), len(board[0])\n        def save(r, c):\n            if 0 <= r < rows and 0 <= c < cols and board[r][c] == \"O\":\n                board[r][c] = \"S\"\n                save(r + 1, c)\n                save(r - 1, c)\n                save(r, c + 1)\n                save(r, c - 1)\n        for r in range(rows):\n            save(r, 0)\n            save(r, cols - 1)\n        for c in range(cols):\n            save(0, c)\n            save(rows - 1, c)\n        for r in range(rows):\n            for c in range(cols):\n                if board[r][c] == \"O\":\n                    board[r][c] = \"X\"\n                elif board[r][c] == \"S\":\n                    board[r][c] = \"O\"",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n log n)",
+   "O(rows · cols)",
+   "O(n²)",
+   "O(n³)"
+  ],
+  "space": "O(rows · cols)",
+  "why": "Each cell is marked at most once; recursion depth can reach the board size."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def solve(self, board: List[List[str]]) -> None:",
+   "        rows, cols = len(board), len(board[0])\n        def save(r, c):",
+   "            if 0 <= r < rows and 0 <= c < cols and board[r][c] == \"O\":",
+   "                board[r][c] = \"S\"",
+   "                save(r + 1, c)\n                save(r - 1, c)",
+   "                save(r, c + 1)\n                save(r, c - 1)",
+   "        for r in range(rows):\n            save(r, 0)\n            save(r, cols - 1)",
+   "        for c in range(cols):\n            save(0, c)",
+   "            save(rows - 1, c)",
+   "        for r in range(rows):\n            for c in range(cols):",
+   "                if board[r][c] == \"O\":\n                    board[r][c] = \"X\"",
+   "                elif board[r][c] == \"S\":\n                    board[r][c] = \"O\""
+  ],
+  "groups": [
+   [
+    4,
+    5
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "surrounded-regions",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "2-D dynamic programming",
+   "Graph BFS and DFS",
+   "Backtracking",
+   "Sliding window"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph DFS",
+   "Search from the boundary"
+  ],
+  "problem": [
+   {
+    "text": "A board holds `'X'` and `'O'`. Capture every region of Os that is completely surrounded by Xs, by flipping its Os to X, **in place**. A region touching the board's edge is not surrounded.",
+    "type": "p"
+   },
+   {
+    "explain": "the bottom O touches the edge",
+    "input": "[[X, X, X, X], [X, O, O, X], [X, X, O, X], [X, O, X, X]]",
+    "output": "[[X, X, X, X], [X, X, X, X], [X, X, X, X], [X, O, X, X]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "captured if surrounded",
+   "border cells",
+   "in place"
+  ]
+ }
+}

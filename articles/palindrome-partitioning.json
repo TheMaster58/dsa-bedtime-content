@@ -1,0 +1,368 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Split a string `s` into pieces so that every piece is a palindrome. Return every possible way to do it.",
+   "type": "p"
+  },
+  {
+   "input": "s = \"aab\"",
+   "output": "[[\"a\", \"a\", \"b\"], [\"aa\", \"b\"]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Any partition starts with some prefix of the string. So try every prefix of what's left; if it's a palindrome, take it as the next piece and partition the rest the same way. Reaching the end of the string means the pieces so far are one answer.",
+   "title": "The next piece is a prefix",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Cut the string from the left. At each step, try every prefix of what's left; only a palindrome may be the next piece.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "From position 0, try \"a\": a palindrome, take it and continue.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "pieces",
+       "values": [
+        "a"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "From position 1, try \"a\": a palindrome, take it and continue.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "dim",
+        "1": "good"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "pieces",
+       "values": [
+        "a",
+        "a"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "From position 2, try \"b\": a palindrome, take it and continue.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "good"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "pieces",
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reached the end: record a | a | b.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "pieces",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "From position 1, try \"ab\": not a palindrome, skip.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "dim",
+        "1": "bad",
+        "2": "bad"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "pieces",
+       "values": [
+        "a"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "From position 0, try \"aa\": a palindrome, take it and continue.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "pieces",
+       "values": [
+        "aa"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "From position 2, try \"b\": a palindrome, take it and continue.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "good"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "pieces",
+       "values": [
+        "aa",
+        "b"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reached the end: record aa | b.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "pieces",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "aa",
+        "b"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "From position 0, try \"aab\": not a palindrome, skip.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "bad",
+        "1": "bad",
+        "2": "bad"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "pieces",
+       "values": [
+        "empty"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Answer: a | a | b, aa | b.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def partition(self, s: str) -> List[List[str]]:\n        res, path = [], []\n\n        def go(start):\n            if start == len(s):\n                res.append(path[:])\n                return\n            for end in range(start + 1, len(s) + 1):\n                piece = s[start:end]\n                if piece == piece[::-1]:\n                    path.append(piece)\n                    go(end)\n                    path.pop()\n\n        go(0)\n        return res",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 9,
+     "text": "Every possible next piece: s[start:end]."
+    },
+    {
+     "line": 11,
+     "text": "Only palindromes may be pieces."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n · 2ⁿ)",
+   "type": "complexity",
+   "why": "There are up to 2ⁿ⁻¹ ways to cut; each check is O(n). A DP table of palindromes can speed up the checks."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"All ways to split a string\" (palindromes, Word Break II, IP addresses) → loop over the next cut, check the piece, recurse on the rest.",
+   "title": "Pattern: backtracking over cut points",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "4: a|a|a, a|aa, aa|a, aaa.",
+   "question": "How many partitions does \"aaa\" have?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Backtracking",
+ "minutes": 5,
+ "patterns": [
+  "Backtracking"
+ ],
+ "schema": 2,
+ "signals": [
+  "every piece a palindrome",
+  "all possible partitions"
+ ],
+ "slug": "palindrome-partitioning",
+ "tagline": "Try each palindromic prefix as the next piece, then partition the rest.",
+ "title": "Palindrome Partitioning"
+}

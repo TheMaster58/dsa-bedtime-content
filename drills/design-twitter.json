@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "i = len(self.tweets[u])",
+   "detail": "raises IndexError",
+   "kind": "off-by-one",
+   "line": 15,
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "while heap or len(feed) < 10:",
+   "detail": "raises IndexError",
+   "kind": "logic",
+   "line": 20,
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "t, nid = self.tweets[u][i + 1]",
+   "detail": "raises IndexError",
+   "kind": "arithmetic",
+   "line": 24,
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "import heapq\nfrom collections import defaultdict\nclass Twitter:\n    def __init__(self):\n        self.time = 0\n        self.tweets = defaultdict(list)\n        self.follows = defaultdict(set)\n    def postTweet(self, userId: int, tweetId: int) -> None:\n        self.time += 1\n        self.tweets[userId].append((self.time, tweetId))\n    def getNewsFeed(self, userId: int) -> List[int]:\n        heap = []\n        for u in self.follows[userId] | {userId}:\n            if self.tweets[u]:\n                i = len(self.tweets[u]) - 1\n                t, tid = self.tweets[u][i]\n                heap.append((-t, tid, u, i))\n        heapq.heapify(heap)\n        feed = []\n        while heap and len(feed) < 10:\n            _, tid, u, i = heapq.heappop(heap)\n            feed.append(tid)\n            if i > 0:\n                t, nid = self.tweets[u][i - 1]\n                heapq.heappush(heap, (-t, nid, u, i - 1))\n        return feed\n    def follow(self, followerId: int, followeeId: int) -> None:\n        if followerId != followeeId:\n            self.follows[followerId].add(followeeId)\n    def unfollow(self, followerId: int, followeeId: int) -> None:\n        self.follows[followerId].discard(followeeId)",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(2ⁿ)",
+   "O(log n)",
+   "O(k log n)",
+   "O(f + 10 log f) per feed"
+  ],
+  "space": "O(users + tweets + follows)",
+  "why": "f = number of followees; post, follow and unfollow are O(1)."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "from collections import defaultdict\nclass Twitter:\n    def __init__(self):\n        self.time = 0",
+   "        self.tweets = defaultdict(list)\n        self.follows = defaultdict(set)",
+   "    def postTweet(self, userId: int, tweetId: int) -> None:\n        self.time += 1\n        self.tweets[userId].append((self.time, tweetId))",
+   "    def getNewsFeed(self, userId: int) -> List[int]:\n        heap = []\n        for u in self.follows[userId] | {userId}:",
+   "            if self.tweets[u]:\n                i = len(self.tweets[u]) - 1\n                t, tid = self.tweets[u][i]\n                heap.append((-t, tid, u, i))",
+   "        heapq.heapify(heap)\n        feed = []\n        while heap and len(feed) < 10:",
+   "            _, tid, u, i = heapq.heappop(heap)\n            feed.append(tid)\n            if i > 0:",
+   "                t, nid = self.tweets[u][i - 1]\n                heapq.heappush(heap, (-t, nid, u, i - 1))",
+   "        return feed",
+   "    def follow(self, followerId: int, followeeId: int) -> None:\n        if followerId != followeeId:\n            self.follows[followerId].add(followeeId)",
+   "    def unfollow(self, followerId: int, followeeId: int) -> None:\n        self.follows[followerId].discard(followeeId)"
+  ],
+  "groups": [
+   [
+    10,
+    11
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "design-twitter",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Heaps and top-k",
+   "Sliding window",
+   "Intervals",
+   "Greedy"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Heap",
+   "Hash map",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design a small Twitter: `postTweet(userId, tweetId)`, `follow(followerId, followeeId)`, `unfollow(followerId, followeeId)` and `getNewsFeed(userId)`, which returns the 10 most recent tweet ids from the user and everyone they follow, newest first.",
+    "type": "p"
+   },
+   {
+    "input": "post(1, 5); feed(1); follow(1, 2); post(2, 6); feed(1); unfollow(1, 2); feed(1)",
+    "output": "[5], [6, 5], [5]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "10 most recent",
+   "follow and unfollow"
+  ]
+ }
+}

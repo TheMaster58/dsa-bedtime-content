@@ -2221,166 +2221,309 @@
  {
   "category": "Heap",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 106,
   "leetcode": "https://leetcode.com/problems/design-twitter/",
+  "patterns": [
+   "Heap",
+   "Hash map",
+   "Design"
+  ],
   "premium": false,
   "slug": "design-twitter",
-  "tagline": "",
+  "tagline": "Per-user tweet lists, follow sets, and a heap to merge the newest 10.",
   "title": "Design Twitter"
  },
  {
   "category": "Backtracking",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 107,
   "leetcode": "https://leetcode.com/problems/subsets/",
+  "patterns": [
+   "Backtracking"
+  ],
   "premium": false,
   "slug": "subsets",
-  "tagline": "",
+  "tagline": "Every number is in or out: each one doubles the list.",
   "title": "Subsets"
  },
  {
   "category": "Backtracking",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 108,
   "leetcode": "https://leetcode.com/problems/permutations/",
+  "patterns": [
+   "Backtracking"
+  ],
   "premium": false,
   "slug": "permutations",
-  "tagline": "",
+  "tagline": "Choose an unused number for each position; undo and try the next.",
   "title": "Permutations"
  },
  {
   "category": "Backtracking",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 109,
   "leetcode": "https://leetcode.com/problems/subsets-ii/",
+  "patterns": [
+   "Backtracking",
+   "Sorting"
+  ],
   "premium": false,
   "slug": "subsets-ii",
-  "tagline": "",
+  "tagline": "Sort, then a repeated number only extends the subsets made in the last round.",
   "title": "Subsets II"
  },
  {
   "category": "Backtracking",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 110,
   "leetcode": "https://leetcode.com/problems/combination-sum-ii/",
+  "patterns": [
+   "Backtracking",
+   "Sorting"
+  ],
   "premium": false,
   "slug": "combination-sum-ii",
-  "tagline": "",
+  "tagline": "Sort, use each number once, and never pick the same value twice at one level.",
   "title": "Combination Sum II"
  },
  {
   "category": "Backtracking",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 111,
   "leetcode": "https://leetcode.com/problems/palindrome-partitioning/",
+  "patterns": [
+   "Backtracking"
+  ],
   "premium": false,
   "slug": "palindrome-partitioning",
-  "tagline": "",
+  "tagline": "Try each palindromic prefix as the next piece, then partition the rest.",
   "title": "Palindrome Partitioning"
  },
  {
   "category": "Backtracking",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 112,
   "leetcode": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+  "patterns": [
+   "Backtracking"
+  ],
   "premium": false,
   "slug": "letter-combinations-of-a-phone-number",
-  "tagline": "",
+  "tagline": "Every word so far × every letter of the next digit.",
   "title": "Letter Combinations of a Phone Number"
  },
  {
   "category": "Backtracking",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 113,
   "leetcode": "https://leetcode.com/problems/n-queens/",
+  "patterns": [
+   "Backtracking"
+  ],
   "premium": false,
   "slug": "n-queens",
-  "tagline": "",
+  "tagline": "One queen per row; sets of used columns and diagonals make each check O(1).",
   "title": "N-Queens"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 114,
   "leetcode": "https://leetcode.com/problems/max-area-of-island/",
+  "patterns": [
+   "Graph DFS",
+   "Grid flood fill"
+  ],
   "premium": false,
   "slug": "max-area-of-island",
-  "tagline": "",
+  "tagline": "Number of Islands, but each flood fill returns its size.",
   "title": "Max Area of Island"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 115,
   "leetcode": "https://leetcode.com/problems/surrounded-regions/",
+  "patterns": [
+   "Graph DFS",
+   "Search from the boundary"
+  ],
   "premium": false,
   "slug": "surrounded-regions",
-  "tagline": "",
+  "tagline": "Save what touches the border; flip everything else.",
   "title": "Surrounded Regions"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 116,
   "leetcode": "https://leetcode.com/problems/rotting-oranges/",
+  "patterns": [
+   "Graph BFS",
+   "Multi-source search"
+  ],
   "premium": false,
   "slug": "rotting-oranges",
-  "tagline": "",
+  "tagline": "Multi-source BFS: one BFS level is one minute.",
   "title": "Rotting Oranges"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 117,
   "leetcode": "https://leetcode.com/problems/walls-and-gates/",
+  "patterns": [
+   "Graph BFS",
+   "Multi-source search"
+  ],
   "premium": false,
   "slug": "walls-and-gates",
-  "tagline": "",
+  "tagline": "BFS outward from every gate at once; the first wave to reach a room wins.",
   "title": "Walls and Gates"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 118,
   "leetcode": "https://leetcode.com/problems/course-schedule-ii/",
+  "patterns": [
+   "Topological sort"
+  ],
   "premium": false,
   "slug": "course-schedule-ii",
-  "tagline": "",
+  "tagline": "Kahn's algorithm: the order courses leave the queue is the answer.",
   "title": "Course Schedule II"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 119,
   "leetcode": "https://leetcode.com/problems/redundant-connection/",
+  "patterns": [
+   "Union-find"
+  ],
   "premium": false,
   "slug": "redundant-connection",
-  "tagline": "",
+  "tagline": "Union-find: the first edge joining two already-connected nodes is extra.",
   "title": "Redundant Connection"
  },
  {
   "category": "Graph",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 120,
   "leetcode": "https://leetcode.com/problems/word-ladder/",
+  "patterns": [
+   "Graph BFS"
+  ],
   "premium": false,
   "slug": "word-ladder",
-  "tagline": "",
+  "tagline": "Shortest path between words: BFS, with wildcard patterns to find neighbours.",
   "title": "Word Ladder"
  },
  {

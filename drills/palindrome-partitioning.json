@@ -1,0 +1,90 @@
+{
+ "bugs": [
+  {
+   "buggy": "if start != len(s):",
+   "got": "[[]]",
+   "input": "s = 'a'",
+   "kind": "comparison",
+   "line": 5,
+   "want": "[('a',)]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "for end in range(start, len(s) + 1):",
+   "got": "raises RecursionError (it never stops recursing)",
+   "input": "s = 'a'",
+   "kind": "off-by-one",
+   "line": 8,
+   "want": "[('a',)]",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if piece != piece[::-1]:",
+   "got": "[]",
+   "input": "s = 'a'",
+   "kind": "comparison",
+   "line": 10,
+   "want": "[('a',)]",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def partition(self, s: str) -> List[List[str]]:\n        res, path = [], []\n        def go(start):\n            if start == len(s):\n                res.append(path[:])\n                return\n            for end in range(start + 1, len(s) + 1):\n                piece = s[start:end]\n                if piece == piece[::-1]:\n                    path.append(piece)\n                    go(end)\n                    path.pop()\n        go(0)\n        return res",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n³)",
+   "O(1)",
+   "O(n · 2ⁿ)",
+   "O(n + m)"
+  ],
+  "space": "O(n)",
+  "why": "There are up to 2ⁿ⁻¹ ways to cut; each check is O(n). A DP table of palindromes can speed up the checks."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def partition(self, s: str) -> List[List[str]]:",
+   "        res, path = [], []\n        def go(start):",
+   "            if start == len(s):",
+   "                res.append(path[:])",
+   "                return",
+   "            for end in range(start + 1, len(s) + 1):",
+   "                piece = s[start:end]",
+   "                if piece == piece[::-1]:",
+   "                    path.append(piece)",
+   "                    go(end)",
+   "                    path.pop()",
+   "        go(0)\n        return res"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "palindrome-partitioning",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Backtracking",
+   "Greedy",
+   "Stack",
+   "1-D dynamic programming"
+  ],
+  "lesson": "backtracking",
+  "patterns": [
+   "Backtracking"
+  ],
+  "problem": [
+   {
+    "text": "Split a string `s` into pieces so that every piece is a palindrome. Return every possible way to do it.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"aab\"",
+    "output": "[[\"a\", \"a\", \"b\"], [\"aa\", \"b\"]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "every piece a palindrome",
+   "all possible partitions"
+  ]
+ }
+}

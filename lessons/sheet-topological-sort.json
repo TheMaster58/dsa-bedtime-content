@@ -34,7 +34,8 @@
   {
    "items": [
     "**Course Schedule** · O(V + E) time · O(V + E) space",
-    "**Alien Dictionary** · O(C) time · O(1) space"
+    "**Alien Dictionary** · O(C) time · O(1) space",
+    "**Course Schedule II** · O(V + E) time · O(V + E) space"
    ],
    "type": "bullets"
   },

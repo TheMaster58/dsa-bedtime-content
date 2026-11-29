@@ -1,0 +1,581 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a list of **distinct** integers, return every ordering (permutation) of them, in any order.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [1, 2, 3]",
+   "output": "[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Fill positions left to right. For the next position, try each number not used yet: mark it used, append it, recurse, then pop it and unmark it so the next choice starts clean. When the path is full, record a copy.",
+   "title": "Choose, explore, unchoose",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Build the permutation one position at a time. At each step try every number not used yet; after exploring, undo the choice (backtrack).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Position 1: pick 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Position 2: pick 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Position 3: pick 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "All 3 positions filled: record [1, 2, 3].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Position 2: pick 3 (back up, then try the next choice).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Position 3: pick 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "active",
+        "2": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "3",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "All 3 positions filled: record [1, 3, 2].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "1",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Position 1: pick 2 (back up, then try the next choice).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "All 3 positions filled: record [2, 1, 3].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "2",
+        "1",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "All 3 positions filled: record [2, 3, 1].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "2",
+        "3",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Position 1: pick 3 (back up, then try the next choice).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "All 3 positions filled: record [3, 1, 2].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "3",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "All 3 positions filled: record [3, 2, 1].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "3",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "3! = 6 permutations: [[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]].",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def permute(self, nums: List[int]) -> List[List[int]]:\n        res, path = [], []\n        used = [False] * len(nums)\n\n        def go():\n            if len(path) == len(nums):\n                res.append(path[:])\n                return\n            for i, x in enumerate(nums):\n                if used[i]:\n                    continue\n                used[i] = True\n                path.append(x)\n                go()\n                path.pop()\n                used[i] = False\n\n        go()\n        return res",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 8,
+     "text": "Copy it: path keeps changing after this."
+    },
+    {
+     "line": 16,
+     "text": "Undo the choice so the loop can try the next number."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n) besides the output",
+   "time": "O(n · n!)",
+   "type": "complexity",
+   "why": "n! permutations, each n long; recursion depth n."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "`choose → recurse → unchoose`, with a `used` array for \"each element once\". Order matters → permutations; order doesn't → start the loop at `start` instead (combinations).",
+   "title": "Pattern: the backtracking template",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "path is one list that keeps changing; without a copy every recorded answer would end up empty.",
+   "question": "Why `path[:]` and not `path`?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Backtracking",
+ "minutes": 5,
+ "patterns": [
+  "Backtracking"
+ ],
+ "schema": 2,
+ "signals": [
+  "all orderings",
+  "distinct integers"
+ ],
+ "slug": "permutations",
+ "tagline": "Choose an unused number for each position; undo and try the next.",
+ "title": "Permutations"
+}

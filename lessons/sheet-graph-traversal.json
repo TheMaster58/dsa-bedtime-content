@@ -36,7 +36,12 @@
     "**Number of Islands** · O(m · n) time · O(min(m, n)) space",
     "**Pacific Atlantic Water Flow** · O(m · n) time · O(m · n) space",
     "**Clone Graph** · O(V + E) time · O(V) space",
-    "**Word Search** · O(m · n · 4^L) time · O(L) space"
+    "**Word Search** · O(m · n · 4^L) time · O(L) space",
+    "**Max Area of Island** · O(rows · cols) time · O(rows · cols) space",
+    "**Surrounded Regions** · O(rows · cols) time · O(rows · cols) space",
+    "**Rotting Oranges** · O(rows · cols) time · O(rows · cols) space",
+    "**Walls and Gates** · O(rows · cols) time · O(rows · cols) space",
+    "**Word Ladder** · O(n · L²) time · O(n · L²) space"
    ],
    "type": "bullets"
   },

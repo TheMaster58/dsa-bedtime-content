@@ -1,0 +1,90 @@
+{
+ "bugs": [
+  {
+   "buggy": "if r != n:",
+   "got": "[['Q.', 'Q.']]",
+   "input": "n = 2",
+   "kind": "comparison",
+   "line": 7,
+   "want": "[]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "res.append([\".\" * c + \"Q\" + \".\" * (n - c) for c in queen_col])",
+   "got": "[['Q.']]",
+   "input": "n = 1",
+   "kind": "off-by-one",
+   "line": 8,
+   "want": "[['Q']]",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if c in cols and r - c in diag or r + c in anti:",
+   "got": "raises KeyError",
+   "input": "n = 2",
+   "kind": "logic",
+   "line": 11,
+   "want": "[]",
+   "why": "`or` became `and`, so the condition is far too strict."
+  }
+ ],
+ "code": "class Solution:\n    def solveNQueens(self, n: int) -> List[List[str]]:\n        res = []\n        queen_col = [0] * n\n        cols, diag, anti = set(), set(), set()\n        def go(r):\n            if r == n:\n                res.append([\".\" * c + \"Q\" + \".\" * (n - c - 1) for c in queen_col])\n                return\n            for c in range(n):\n                if c in cols or r - c in diag or r + c in anti:\n                    continue\n                queen_col[r] = c\n                cols.add(c)\n                diag.add(r - c)\n                anti.add(r + c)\n                go(r + 1)\n                cols.remove(c)\n                diag.remove(r - c)\n                anti.remove(r + c)\n        go(0)\n        return res",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n²)",
+   "O(k log n)",
+   "O(n!)",
+   "O(n + m)"
+  ],
+  "space": "O(n)",
+  "why": "Row r has at most n − r safe columns; recursion depth n."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def solveNQueens(self, n: int) -> List[List[str]]:",
+   "        res = []\n        queen_col = [0] * n",
+   "        cols, diag, anti = set(), set(), set()\n        def go(r):\n            if r == n:",
+   "                res.append([\".\" * c + \"Q\" + \".\" * (n - c - 1) for c in queen_col])",
+   "                return",
+   "            for c in range(n):",
+   "                if c in cols or r - c in diag or r + c in anti:\n                    continue",
+   "                queen_col[r] = c",
+   "                cols.add(c)\n                diag.add(r - c)",
+   "                anti.add(r + c)\n                go(r + 1)\n                cols.remove(c)",
+   "                diag.remove(r - c)\n                anti.remove(r + c)",
+   "        go(0)\n        return res"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "n-queens",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Tries",
+   "Hash maps and sets",
+   "1-D dynamic programming",
+   "Backtracking"
+  ],
+  "lesson": "backtracking",
+  "patterns": [
+   "Backtracking"
+  ],
+  "problem": [
+   {
+    "text": "Place `n` queens on an `n × n` chessboard so that no two attack each other (same row, column or diagonal). Return every solution, each board as a list of strings with `'Q'` and `'.'`.",
+    "type": "p"
+   },
+   {
+    "input": "n = 4",
+    "output": "[[\".Q..\", \"...Q\", \"Q...\", \"..Q.\"], [\"..Q.\", \"Q...\", \"...Q\", \".Q..\"]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "no two queens attack",
+   "all distinct solutions"
+  ]
+ }
+}

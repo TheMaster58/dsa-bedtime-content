@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "if not (0 <= r < rows and 0 <= c < cols) or grid[r][c] != 0:",
+   "got": "raises RecursionError (it never stops recursing)",
+   "input": "grid = [[0, 0]]",
+   "kind": "comparison",
+   "line": 5,
+   "want": "0",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "grid[r][c] = 1",
+   "got": "raises RecursionError (it never stops recursing)",
+   "input": "grid = [[0, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 1, 0, 1, 1, 0], [0, 0, 0, 0, 1, 0]]",
+   "kind": "start-value",
+   "line": 7,
+   "want": "5",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "return 1 + area(r, c) + area(r - 1, c) + area(r, c + 1) + area(r, c - 1)",
+   "got": "2",
+   "input": "grid = [[0, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 1, 0, 1, 1, 0], [0, 0, 0, 0, 1, 0]]",
+   "kind": "off-by-one",
+   "line": 8,
+   "want": "5",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n        def area(r, c):\n            if not (0 <= r < rows and 0 <= c < cols) or grid[r][c] == 0:\n                return 0\n            grid[r][c] = 0\n            return 1 + area(r + 1, c) + area(r - 1, c) + area(r, c + 1) + area(r, c - 1)\n        return max(area(r, c) for r in range(rows) for c in range(cols))",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(2ⁿ)",
+   "O(n log n)",
+   "O(n + m)",
+   "O(rows · cols)"
+  ],
+  "space": "O(rows · cols)",
+  "why": "Each cell is sunk once; recursion can go as deep as one big island."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:",
+   "        rows, cols = len(grid), len(grid[0])",
+   "        def area(r, c):",
+   "            if not (0 <= r < rows and 0 <= c < cols) or grid[r][c] == 0:\n                return 0",
+   "            grid[r][c] = 0",
+   "            return 1 + area(r + 1, c) + area(r - 1, c) + area(r, c + 1) + area(r, c - 1)",
+   "        return max(area(r, c) for r in range(rows) for c in range(cols))"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "max-area-of-island",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Stack",
+   "Graph BFS and DFS",
+   "Heaps and top-k",
+   "2-D dynamic programming"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph DFS",
+   "Grid flood fill"
+  ],
+  "problem": [
+   {
+    "text": "A grid holds 1s (land) and 0s (water). An island is a group of 1s connected up, down, left or right. Return the area (number of cells) of the largest island, or 0 if there's none.",
+    "type": "p"
+   },
+   {
+    "input": "grid = [[1, 1, 0], [0, 1, 0], [0, 0, 1]]",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "largest island",
+   "connected 4-directionally"
+  ]
+ }
+}

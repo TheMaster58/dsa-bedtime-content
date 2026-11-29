@@ -36,7 +36,14 @@
     "**Combination Sum** · O(n^(t/m)) time · O(t/m) space",
     "**Word Search** · O(m · n · 4^L) time · O(L) space",
     "**Word Search II** · O(m · n · 4 · 3^(L-1)) time · O(total letters) space",
-    "**Generate Parentheses** · O(4ⁿ / √n) time · O(n) space"
+    "**Generate Parentheses** · O(4ⁿ / √n) time · O(n) space",
+    "**Subsets** · O(n · 2ⁿ) time · O(n · 2ⁿ) space",
+    "**Subsets II** · O(n · 2ⁿ) time · O(n · 2ⁿ) space",
+    "**Permutations** · O(n · n!) time · O(n) besides the output space",
+    "**Combination Sum II** · O(2ⁿ · n) time · O(n) space",
+    "**Palindrome Partitioning** · O(n · 2ⁿ) time · O(n) space",
+    "**Letter Combinations of a Phone Number** · O(n · 4ⁿ) time · O(n · 4ⁿ) space",
+    "**N-Queens** · O(n!) time · O(n) space"
    ],
    "type": "bullets"
   },

@@ -1,0 +1,358 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "In a grid, 0 is empty, 1 is a fresh orange and 2 is a rotten one. Every minute, each fresh orange next to a rotten one (up, down, left, right) becomes rotten. Return the minutes until no fresh orange is left, or −1 if that can never happen.",
+   "type": "p"
+  },
+  {
+   "input": "grid = [[2, 1, 1], [1, 1, 0], [0, 1, 1]]",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Rot spreads from every rotten orange at the same time, so put all of them in the queue at the start. Processing one whole level of the queue is one minute. Count fresh oranges up front; if any are left when the queue empties, answer −1.",
+   "title": "Start the BFS from all sources at once",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "2 = rotten, 1 = fresh, 0 = empty. All rotten oranges spread at once, so start a BFS from every rotten orange together. Fresh: 6.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "minute 0",
+       "marks": {
+        "0,0": "bad"
+       },
+       "rows": [
+        [
+         "2",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "minute",
+         "0"
+        ],
+        [
+         "fresh",
+         "6"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Minute 1: 2 fresh oranges next to rotten ones rot. 4 fresh left.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "minute 1",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "bad",
+        "1,0": "bad"
+       },
+       "rows": [
+        [
+         "2",
+         "2",
+         "1"
+        ],
+        [
+         "2",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "minute",
+         "1",
+         "hot"
+        ],
+        [
+         "fresh",
+         "4"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "-1",
+       "0",
+       "2",
+       "4"
+      ],
+      "question": "What is fresh after this step?"
+     },
+     "caption": "Minute 2: 2 fresh oranges next to rotten ones rot. 2 fresh left.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "minute 2",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "bad",
+        "1,0": "dim",
+        "1,1": "bad"
+       },
+       "rows": [
+        [
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "2",
+         "0"
+        ],
+        [
+         "0",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "minute",
+         "2",
+         "hot"
+        ],
+        [
+         "fresh",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Minute 3: 1 fresh orange next to rotten ones rot. 1 fresh left.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "minute 3",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "1,0": "dim",
+        "1,1": "dim",
+        "2,1": "bad"
+       },
+       "rows": [
+        [
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "2",
+         "0"
+        ],
+        [
+         "0",
+         "2",
+         "1"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "minute",
+         "3",
+         "hot"
+        ],
+        [
+         "fresh",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Minute 4: 1 fresh orange next to rotten ones rot. 0 fresh left.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "minute 4",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "1,0": "dim",
+        "1,1": "dim",
+        "2,1": "dim",
+        "2,2": "bad"
+       },
+       "rows": [
+        [
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "2",
+         "0"
+        ],
+        [
+         "0",
+         "2",
+         "2"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "minute",
+         "4",
+         "hot"
+        ],
+        [
+         "fresh",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "No fresh oranges left after 4 minutes.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\nclass Solution:\n    def orangesRotting(self, grid: List[List[int]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n        q = deque()\n        fresh = 0\n        for r in range(rows):\n            for c in range(cols):\n                if grid[r][c] == 2:\n                    q.append((r, c))\n                elif grid[r][c] == 1:\n                    fresh += 1\n        minutes = 0\n        while q and fresh:\n            for _ in range(len(q)):\n                r, c = q.popleft()\n                for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                    if 0 <= x < rows and 0 <= y < cols and grid[x][y] == 1:\n                        grid[x][y] = 2\n                        fresh -= 1\n                        q.append((x, y))\n            minutes += 1\n        return minutes if fresh == 0 else -1",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "Every rotten orange is a starting point."
+    },
+    {
+     "line": 15,
+     "text": "Stop when nothing is fresh, or nothing more can spread."
+    },
+    {
+     "line": 16,
+     "text": "One level of the BFS = one minute."
+    },
+    {
+     "line": 20,
+     "text": "Mark it rotten when queued, so it isn't queued twice."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(rows · cols)",
+   "time": "O(rows · cols)",
+   "type": "complexity",
+   "why": "Each orange is queued at most once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Spreads from many places at once\" or \"distance to the nearest X\" → queue every source first, then BFS. Walls and Gates is the same.",
+   "title": "Pattern: multi-source BFS",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: the loop never runs.",
+   "question": "What if the grid has no fresh oranges at all?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS",
+  "Multi-source search"
+ ],
+ "schema": 2,
+ "signals": [
+  "minutes until",
+  "spreads to neighbours every minute"
+ ],
+ "slug": "rotting-oranges",
+ "tagline": "Multi-source BFS: one BFS level is one minute.",
+ "title": "Rotting Oranges"
+}

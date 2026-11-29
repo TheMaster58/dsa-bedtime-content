@@ -1,0 +1,608 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given `beginWord`, `endWord` and a `wordList`, find the number of words in the shortest chain from begin to end where each step changes one letter and every word after the first is in the list. Return 0 if there's no chain.",
+   "type": "p"
+  },
+  {
+   "explain": "hit → hot → dot → dog → cog",
+   "input": "hit → cog, wordList = [hot, dot, dog, lot, log, cog]",
+   "output": "5",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Words are nodes; one-letter differences are edges. Shortest chain → BFS from `beginWord`. To find neighbours fast, group words by pattern: `hot` belongs to `*ot`, `h*t` and `ho*`. Words sharing a pattern are neighbours, so no pair-by-pair comparison is needed.",
+   "title": "It's an unweighted shortest path",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Words one letter apart are neighbours. The shortest chain from hit to cog is a shortest path: BFS, one level per step.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "hit",
+         "hot"
+        ],
+        [
+         "hot",
+         "dot"
+        ],
+        [
+         "hot",
+         "lot"
+        ],
+        [
+         "dot",
+         "dog"
+        ],
+        [
+         "dot",
+         "lot"
+        ],
+        [
+         "dog",
+         "log"
+        ],
+        [
+         "dog",
+         "cog"
+        ],
+        [
+         "lot",
+         "log"
+        ],
+        [
+         "log",
+         "cog"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "words",
+       "marks": {
+        "cog": "compare",
+        "hit": "active"
+       },
+       "nodes": [
+        {
+         "id": "hit",
+         "x": 0.04,
+         "y": 0.5
+        },
+        {
+         "id": "hot",
+         "x": 0.24,
+         "y": 0.5
+        },
+        {
+         "id": "dot",
+         "x": 0.46,
+         "y": 0.15
+        },
+        {
+         "id": "lot",
+         "x": 0.46,
+         "y": 0.85
+        },
+        {
+         "id": "dog",
+         "x": 0.72,
+         "y": 0.15
+        },
+        {
+         "id": "log",
+         "x": 0.72,
+         "y": 0.85
+        },
+        {
+         "id": "cog",
+         "x": 0.96,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "length",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Level 2: words one change away from the last level: hot.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "hit",
+         "hot"
+        ],
+        [
+         "hot",
+         "dot"
+        ],
+        [
+         "hot",
+         "lot"
+        ],
+        [
+         "dot",
+         "dog"
+        ],
+        [
+         "dot",
+         "lot"
+        ],
+        [
+         "dog",
+         "log"
+        ],
+        [
+         "dog",
+         "cog"
+        ],
+        [
+         "lot",
+         "log"
+        ],
+        [
+         "log",
+         "cog"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "words",
+       "marks": {
+        "hit": "dim",
+        "hot": "active"
+       },
+       "nodes": [
+        {
+         "id": "hit",
+         "x": 0.04,
+         "y": 0.5
+        },
+        {
+         "id": "hot",
+         "x": 0.24,
+         "y": 0.5
+        },
+        {
+         "id": "dot",
+         "x": 0.46,
+         "y": 0.15
+        },
+        {
+         "id": "lot",
+         "x": 0.46,
+         "y": 0.85
+        },
+        {
+         "id": "dog",
+         "x": 0.72,
+         "y": 0.15
+        },
+        {
+         "id": "log",
+         "x": 0.72,
+         "y": 0.85
+        },
+        {
+         "id": "cog",
+         "x": 0.96,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "length",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Level 3: words one change away from the last level: dot, lot.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "hit",
+         "hot"
+        ],
+        [
+         "hot",
+         "dot"
+        ],
+        [
+         "hot",
+         "lot"
+        ],
+        [
+         "dot",
+         "dog"
+        ],
+        [
+         "dot",
+         "lot"
+        ],
+        [
+         "dog",
+         "log"
+        ],
+        [
+         "dog",
+         "cog"
+        ],
+        [
+         "lot",
+         "log"
+        ],
+        [
+         "log",
+         "cog"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "words",
+       "marks": {
+        "dot": "active",
+        "hit": "dim",
+        "hot": "dim",
+        "lot": "active"
+       },
+       "nodes": [
+        {
+         "id": "hit",
+         "x": 0.04,
+         "y": 0.5
+        },
+        {
+         "id": "hot",
+         "x": 0.24,
+         "y": 0.5
+        },
+        {
+         "id": "dot",
+         "x": 0.46,
+         "y": 0.15
+        },
+        {
+         "id": "lot",
+         "x": 0.46,
+         "y": 0.85
+        },
+        {
+         "id": "dog",
+         "x": 0.72,
+         "y": 0.15
+        },
+        {
+         "id": "log",
+         "x": 0.72,
+         "y": 0.85
+        },
+        {
+         "id": "cog",
+         "x": 0.96,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "length",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Level 4: words one change away from the last level: dog, log.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "hit",
+         "hot"
+        ],
+        [
+         "hot",
+         "dot"
+        ],
+        [
+         "hot",
+         "lot"
+        ],
+        [
+         "dot",
+         "dog"
+        ],
+        [
+         "dot",
+         "lot"
+        ],
+        [
+         "dog",
+         "log"
+        ],
+        [
+         "dog",
+         "cog"
+        ],
+        [
+         "lot",
+         "log"
+        ],
+        [
+         "log",
+         "cog"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "words",
+       "marks": {
+        "dog": "active",
+        "dot": "dim",
+        "hit": "dim",
+        "hot": "dim",
+        "log": "active",
+        "lot": "dim"
+       },
+       "nodes": [
+        {
+         "id": "hit",
+         "x": 0.04,
+         "y": 0.5
+        },
+        {
+         "id": "hot",
+         "x": 0.24,
+         "y": 0.5
+        },
+        {
+         "id": "dot",
+         "x": 0.46,
+         "y": 0.15
+        },
+        {
+         "id": "lot",
+         "x": 0.46,
+         "y": 0.85
+        },
+        {
+         "id": "dog",
+         "x": 0.72,
+         "y": 0.15
+        },
+        {
+         "id": "log",
+         "x": 0.72,
+         "y": 0.85
+        },
+        {
+         "id": "cog",
+         "x": 0.96,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "length",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Level 5: cog. cog is here, so the chain has 5 words.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "hit",
+         "hot"
+        ],
+        [
+         "hot",
+         "dot"
+        ],
+        [
+         "hot",
+         "lot"
+        ],
+        [
+         "dot",
+         "dog"
+        ],
+        [
+         "dot",
+         "lot"
+        ],
+        [
+         "dog",
+         "log"
+        ],
+        [
+         "dog",
+         "cog"
+        ],
+        [
+         "lot",
+         "log"
+        ],
+        [
+         "log",
+         "cog"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "words",
+       "marks": {
+        "cog": "good",
+        "dog": "dim",
+        "dot": "dim",
+        "hit": "dim",
+        "hot": "dim",
+        "log": "dim",
+        "lot": "dim"
+       },
+       "nodes": [
+        {
+         "id": "hit",
+         "x": 0.04,
+         "y": 0.5
+        },
+        {
+         "id": "hot",
+         "x": 0.24,
+         "y": 0.5
+        },
+        {
+         "id": "dot",
+         "x": 0.46,
+         "y": 0.15
+        },
+        {
+         "id": "lot",
+         "x": 0.46,
+         "y": 0.85
+        },
+        {
+         "id": "dog",
+         "x": 0.72,
+         "y": 0.15
+        },
+        {
+         "id": "log",
+         "x": 0.72,
+         "y": 0.85
+        },
+        {
+         "id": "cog",
+         "x": 0.96,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "length",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import defaultdict, deque\n\nclass Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        if endWord not in wordList:\n            return 0\n        groups = defaultdict(list)\n        for w in wordList:\n            for i in range(len(w)):\n                groups[w[:i] + \"*\" + w[i + 1:]].append(w)\n        q = deque([beginWord])\n        seen = {beginWord}\n        length = 1\n        while q:\n            for _ in range(len(q)):\n                w = q.popleft()\n                if w == endWord:\n                    return length\n                for i in range(len(w)):\n                    for nxt in groups[w[:i] + \"*\" + w[i + 1:]]:\n                        if nxt not in seen:\n                            seen.add(nxt)\n                            q.append(nxt)\n            length += 1\n        return 0",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "Each word joins one group per letter position."
+    },
+    {
+     "line": 15,
+     "text": "One BFS level = one more word in the chain."
+    },
+    {
+     "line": 21,
+     "text": "Mark when queued, so no word is queued twice."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n · L²)",
+   "time": "O(n · L²)",
+   "type": "complexity",
+   "why": "n words of length L; each makes L patterns of length L."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Fewest steps, one small change at a time\" (word ladder, open the lock, gene mutation) → BFS over states, generating neighbours on the fly.",
+   "title": "Pattern: implicit graph + BFS",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "No, but endWord does; otherwise the answer is 0.",
+   "question": "Does beginWord need to be in wordList?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "change one letter at a time",
+  "shortest transformation"
+ ],
+ "slug": "word-ladder",
+ "tagline": "Shortest path between words: BFS, with wildcard patterns to find neighbours.",
+ "title": "Word Ladder"
+}

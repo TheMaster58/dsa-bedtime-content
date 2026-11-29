@@ -1,0 +1,259 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design a small Twitter: `postTweet(userId, tweetId)`, `follow(followerId, followeeId)`, `unfollow(followerId, followeeId)` and `getNewsFeed(userId)`, which returns the 10 most recent tweet ids from the user and everyone they follow, newest first.",
+   "type": "p"
+  },
+  {
+   "input": "post(1, 5); feed(1); follow(1, 2); post(2, 6); feed(1); unfollow(1, 2); feed(1)",
+   "output": "[5], [6, 5], [5]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Give every tweet a global timestamp from a counter. Each user's own tweets are then already sorted by time. The feed is \"the 10 newest from a few sorted lists\": put each list's newest tweet in a max-heap; pop the newest, push the next older one from the same user, 10 times.",
+   "title": "The feed is a merge of sorted lists",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Each user keeps their own tweets, oldest first, with a global time. User 1 follows 2 and 3. The feed needs the 10 newest tweets across user 1, 2 and 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "user 1",
+       "values": [
+        "t1:#5",
+        "t4:#11"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "user 2",
+       "values": [
+        "t2:#6",
+        "t5:#13"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "user 3",
+       "values": [
+        "t3:#9"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Put each user's newest tweet in a heap keyed by −time: the newest overall is on top.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap, newest first",
+       "values": [
+        "t5 (user 2)",
+        "t4 (user 1)",
+        "t3 (user 3)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pop time 5, tweet #13 from user 2, into the feed. Push user 2's next older tweet (time 2).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "feed",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "13"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap, newest first",
+       "values": [
+        "t4 (user 1)",
+        "t3 (user 3)",
+        "t2 (user 2)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pop time 4, tweet #11 from user 1, into the feed. Push user 1's next older tweet (time 1).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "feed",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "13",
+        "11"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap, newest first",
+       "values": [
+        "t3 (user 3)",
+        "t2 (user 2)",
+        "t1 (user 1)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pop time 3, tweet #9 from user 3, into the feed.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "feed",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "13",
+        "11",
+        "9"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap, newest first",
+       "values": [
+        "t2 (user 2)",
+        "t1 (user 1)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pop time 2, tweet #6 from user 2, into the feed.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "feed",
+       "marks": {
+        "3": "good"
+       },
+       "values": [
+        "13",
+        "11",
+        "9",
+        "6"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap, newest first",
+       "values": [
+        "t1 (user 1)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Stop at 10 tweets or when the heap is empty. Like merging k sorted lists, but only 10 deep.",
+     "parts": [
+      {
+       "items": [
+        [
+         "feed",
+         "[13, 11, 9, 6]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\nfrom collections import defaultdict\n\nclass Twitter:\n    def __init__(self):\n        self.time = 0\n        self.tweets = defaultdict(list)   # user -> [(time, tweetId)], oldest first\n        self.follows = defaultdict(set)\n\n    def postTweet(self, userId: int, tweetId: int) -> None:\n        self.time += 1\n        self.tweets[userId].append((self.time, tweetId))\n\n    def getNewsFeed(self, userId: int) -> List[int]:\n        heap = []\n        for u in self.follows[userId] | {userId}:\n            if self.tweets[u]:\n                i = len(self.tweets[u]) - 1\n                t, tid = self.tweets[u][i]\n                heap.append((-t, tid, u, i))\n        heapq.heapify(heap)\n        feed = []\n        while heap and len(feed) < 10:\n            _, tid, u, i = heapq.heappop(heap)\n            feed.append(tid)\n            if i > 0:\n                t, nid = self.tweets[u][i - 1]\n                heapq.heappush(heap, (-t, nid, u, i - 1))\n        return feed\n\n    def follow(self, followerId: int, followeeId: int) -> None:\n        if followerId != followeeId:\n            self.follows[followerId].add(followeeId)\n\n    def unfollow(self, followerId: int, followeeId: int) -> None:\n        self.follows[followerId].discard(followeeId)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "A global clock: later tweets have bigger times."
+    },
+    {
+     "line": 16,
+     "text": "The user's own tweets count too."
+    },
+    {
+     "line": 28,
+     "text": "Replace the popped tweet with that user's next older one."
+    },
+    {
+     "line": 36,
+     "text": "discard, not remove: unfollowing someone you don't follow is fine."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(users + tweets + follows)",
+   "time": "O(f + 10 log f) per feed",
+   "type": "complexity",
+   "why": "f = number of followees; post, follow and unfollow are O(1)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Top k across several sorted sources\" → one entry per source in a heap; pop, then push that source's next item.",
+   "title": "Pattern: merge k sorted lists with a heap",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Tweet ids aren't in time order; only the post order defines \"most recent\".",
+   "question": "Why store a global counter instead of using the tweet id?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Heap",
+ "minutes": 5,
+ "patterns": [
+  "Heap",
+  "Hash map",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "10 most recent",
+  "follow and unfollow"
+ ],
+ "slug": "design-twitter",
+ "tagline": "Per-user tweet lists, follow sets, and a heap to merge the newest 10.",
+ "title": "Design Twitter"
+}

@@ -71,7 +71,14 @@
     "**Longest Consecutive Sequence** · O(n) time · O(n) space · Hash set",
     "**Alien Dictionary** · O(C) time · O(1) space · Topological sort",
     "**Graph Valid Tree** · O(n · α(n)) time · O(n) space · Union-find",
-    "**Number of Connected Components in an Undirected Graph** · O(n + E · α(n)) time · O(n) space · Union-find"
+    "**Number of Connected Components in an Undirected Graph** · O(n + E · α(n)) time · O(n) space · Union-find",
+    "**Max Area of Island** · O(rows · cols) time · O(rows · cols) space · Graph DFS, Grid flood fill",
+    "**Surrounded Regions** · O(rows · cols) time · O(rows · cols) space · Graph DFS, Search from the boundary",
+    "**Rotting Oranges** · O(rows · cols) time · O(rows · cols) space · Graph BFS, Multi-source search",
+    "**Walls and Gates** · O(rows · cols) time · O(rows · cols) space · Graph BFS, Multi-source search",
+    "**Course Schedule II** · O(V + E) time · O(V + E) space · Topological sort",
+    "**Redundant Connection** · O(n · α(n)) time · O(n) space · Union-find",
+    "**Word Ladder** · O(n · L²) time · O(n · L²) space · Graph BFS"
    ],
    "type": "bullets"
   },
@@ -180,7 +187,8 @@
     "**Last Stone Weight** · O(n log n) time · O(n) space · Heap",
     "**K Closest Points to Origin** · O(n log k) time · O(k) space · Heap",
     "**Kth Largest Element in an Array** · O(n log k) time · O(k) space · Heap, Quickselect",
-    "**Task Scheduler** · O(n) time · O(1) space · Greedy, Counting"
+    "**Task Scheduler** · O(n) time · O(1) space · Greedy, Counting",
+    "**Design Twitter** · O(f + 10 log f) per feed time · O(users + tweets + follows) space · Heap, Hash map, Design"
    ],
    "type": "bullets"
   },
@@ -234,18 +242,34 @@
     "**Median of Two Sorted Arrays** · O(log(min(m, n))) time · O(1) space · Binary search, Partition"
    ],
    "type": "bullets"
+  },
+  {
+   "text": "Backtracking",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Subsets** · O(n · 2ⁿ) time · O(n · 2ⁿ) space · Backtracking",
+    "**Permutations** · O(n · n!) time · O(n) besides the output space · Backtracking",
+    "**Subsets II** · O(n · 2ⁿ) time · O(n · 2ⁿ) space · Backtracking, Sorting",
+    "**Combination Sum II** · O(2ⁿ · n) time · O(n) space · Backtracking, Sorting",
+    "**Palindrome Partitioning** · O(n · 2ⁿ) time · O(n) space · Backtracking",
+    "**Letter Combinations of a Phone Number** · O(n · 4ⁿ) time · O(n · 4ⁿ) space · Backtracking",
+    "**N-Queens** · O(n!) time · O(n) space · Backtracking"
+   ],
+   "type": "bullets"
   }
  ],
  "category": "Cheat sheets",
- "minutes": 8,
+ "minutes": 9,
  "patterns": [
-  "All 105 problems at a glance"
+  "All 120 problems at a glance"
  ],
  "schema": 2,
  "signals": [
-  "All 105 problems at a glance"
+  "All 120 problems at a glance"
  ],
  "slug": "sheet-all",
  "tagline": "Pattern and complexity for every problem, by category.",
- "title": "All 105 problems at a glance"
+ "title": "All 120 problems at a glance"
 }

@@ -1,0 +1,362 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A grid holds 1s (land) and 0s (water). An island is a group of 1s connected up, down, left or right. Return the area (number of cells) of the largest island, or 0 if there's none.",
+   "type": "p"
+  },
+  {
+   "input": "grid = [[1, 1, 0], [0, 1, 0], [0, 0, 1]]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Same scan as Number of Islands. The DFS that floods an island returns `1 + ` the areas found from its four neighbours. Sink each cell (set it to 0) as you visit it, so nothing is counted twice.",
+   "title": "Make the flood fill count",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Scan the cells. Each time you hit land that isn't visited, flood the whole island (DFS) and count its cells.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "rows": [
+        [
+         "0",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "0",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Land at (0, 2): flood it. This island has 1 cell.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,2": "good"
+       },
+       "rows": [
+        [
+         "0",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "0",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "1"
+        ],
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "1",
+       "2",
+       "3",
+       "5"
+      ],
+      "question": "What is area after this step?"
+     },
+     "caption": "Land at (1, 0): flood it. This island has 3 cells.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,2": "dim",
+        "1,0": "good",
+        "1,1": "good",
+        "2,1": "good"
+       },
+       "rows": [
+        [
+         "0",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "0",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "3"
+        ],
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Land at (1, 4): flood it. This island has 5 cells.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,2": "dim",
+        "1,0": "dim",
+        "1,1": "dim",
+        "1,4": "good",
+        "1,5": "good",
+        "2,1": "dim",
+        "2,3": "good",
+        "2,4": "good",
+        "3,4": "good"
+       },
+       "rows": [
+        [
+         "0",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "0",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "5"
+        ],
+        [
+         "best",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The biggest island has 5 cells.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n\n        def area(r, c):\n            if not (0 <= r < rows and 0 <= c < cols) or grid[r][c] == 0:\n                return 0\n            grid[r][c] = 0\n            return 1 + area(r + 1, c) + area(r - 1, c) + area(r, c + 1) + area(r, c - 1)\n\n        return max(area(r, c) for r in range(rows) for c in range(cols))",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 8,
+     "text": "Sink the cell before recursing, so neighbours don't count it again."
+    },
+    {
+     "line": 11,
+     "text": "Water cells give 0, so an all-water grid answers 0."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(rows · cols)",
+   "time": "O(rows · cols)",
+   "type": "complexity",
+   "why": "Each cell is sunk once; recursion can go as deep as one big island."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "A grid DFS can return something (a size, a perimeter, whether it touched the edge). Sinking cells in place saves a visited set.",
+   "title": "Pattern: flood fill with a result",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "No: only up, down, left and right.",
+   "question": "Do diagonal 1s join an island?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph DFS",
+  "Grid flood fill"
+ ],
+ "schema": 2,
+ "signals": [
+  "largest island",
+  "connected 4-directionally"
+ ],
+ "slug": "max-area-of-island",
+ "tagline": "Number of Islands, but each flood fill returns its size.",
+ "title": "Max Area of Island"
+}

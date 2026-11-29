@@ -1,0 +1,222 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a string of digits 2–9, return every letter string they could spell on a phone keypad (2 = abc, 3 = def, …, 7 = pqrs, 9 = wxyz). An empty input gives an empty list.",
+   "type": "p"
+  },
+  {
+   "input": "digits = \"23\"",
+   "output": "[\"ad\", \"ae\", \"af\", \"bd\", \"be\", \"bf\", \"cd\", \"ce\", \"cf\"]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Each digit is an independent choice among 3 or 4 letters. Keep the list of words built so far; each digit replaces it with every word followed by every letter. (Backtracking does the same thing depth-first.)",
+   "title": "A product of choices",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Each digit stands for a few letters (2 → abc, 3 → def, …). Start with one empty word and extend it digit by digit.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "digits",
+       "values": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "2",
+         "abc"
+        ],
+        [
+         "3",
+         "def"
+        ]
+       ],
+       "kind": "map",
+       "label": "keypad"
+      }
+     ]
+    },
+    {
+     "caption": "Digit 2: put each of a, b, c after every word so far. 3 words.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "digits",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "a",
+        "b",
+        "c"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "2",
+         "abc"
+        ],
+        [
+         "3",
+         "def"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "keypad"
+      }
+     ]
+    },
+    {
+     "caption": "Digit 3: put each of d, e, f after every word so far. 9 words.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "digits",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good",
+        "6": "good",
+        "7": "good",
+        "8": "good"
+       },
+       "values": [
+        "ad",
+        "ae",
+        "af",
+        "bd",
+        "be",
+        "bf",
+        "cd",
+        "ce",
+        "cf"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "2",
+         "abc"
+        ],
+        [
+         "3",
+         "def"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "keypad"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        if not digits:\n            return []\n        keys = {\"2\": \"abc\", \"3\": \"def\", \"4\": \"ghi\", \"5\": \"jkl\",\n                \"6\": \"mno\", \"7\": \"pqrs\", \"8\": \"tuv\", \"9\": \"wxyz\"}\n        words = [\"\"]\n        for d in digits:\n            words = [w + c for w in words for c in keys[d]]\n        return words",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Without this, \"\" would return [\"\"] instead of []."
+    },
+    {
+     "line": 9,
+     "text": "Every word so far, followed by every letter of this digit."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n · 4ⁿ)",
+   "time": "O(n · 4ⁿ)",
+   "type": "complexity",
+   "why": "Up to 4 letters per digit, and each word is n long."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Independent choices at each position → grow the list one position at a time, or backtrack. `itertools.product` does it in one line.",
+   "title": "Pattern: cartesian product",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "16: 7 and 9 both have 4 letters.",
+   "question": "How many words for \"79\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Backtracking",
+ "minutes": 5,
+ "patterns": [
+  "Backtracking"
+ ],
+ "schema": 2,
+ "signals": [
+  "phone keypad",
+  "all letter combinations"
+ ],
+ "slug": "letter-combinations-of-a-phone-number",
+ "tagline": "Every word so far × every letter of the next digit.",
+ "title": "Letter Combinations of a Phone Number"
+}
