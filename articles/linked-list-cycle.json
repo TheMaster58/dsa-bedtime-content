@@ -1,0 +1,356 @@
+{
+ "schema": 2,
+ "slug": "linked-list-cycle",
+ "title": "Detect Cycle in a Linked List",
+ "category": "Linked List",
+ "tagline": "A fast runner on a circular track always laps the slow one.",
+ "patterns": [
+  "Fast & slow pointers"
+ ],
+ "signals": [
+  "cycle in the linked list",
+  "O(1) memory"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Return `True` if the linked list has a **cycle**: following `next` from the head eventually revisits a node. Can you do it with O(1) memory?"
+  },
+  {
+   "type": "example",
+   "input": "1 → 2 → 3 → 4 → 5 → 6 → (back to 3)",
+   "output": "True"
+  },
+  {
+   "type": "heading",
+   "text": "The obvious way"
+  },
+  {
+   "type": "p",
+   "text": "Walk the list and store every node in a set; if you see a node twice, there's a cycle. O(n) time, but O(n) memory."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Floyd's tortoise and hare",
+   "text": "Move `slow` one step and `fast` two steps at a time. With no cycle, fast reaches the end. With a cycle, both end up going round it, and each step fast gains exactly one node on slow, so it can't jump over it. They must meet."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "The last node links back to node 3: a cycle. `slow` moves 1 step at a time, `fast` moves 2.",
+     "parts": [
+      {
+       "kind": "list",
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ],
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "2"
+       },
+       "label": "list",
+       "pointers": {
+        "slow": "0",
+        "fast": "0"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Step 1: slow → 2, fast → 3. Not the same node yet.",
+     "parts": [
+      {
+       "kind": "list",
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ],
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "2"
+       },
+       "label": "list",
+       "marks": {
+        "1": "compare",
+        "2": "active"
+       },
+       "pointers": {
+        "slow": "1",
+        "fast": "2"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Step 2: slow → 3, fast → 5. Not the same node yet.",
+     "parts": [
+      {
+       "kind": "list",
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ],
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "2"
+       },
+       "label": "list",
+       "marks": {
+        "2": "compare",
+        "4": "active"
+       },
+       "pointers": {
+        "slow": "2",
+        "fast": "4"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Step 3: slow → 4, fast → 3. Not the same node yet.",
+     "parts": [
+      {
+       "kind": "list",
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ],
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "2"
+       },
+       "label": "list",
+       "marks": {
+        "3": "compare",
+        "2": "active"
+       },
+       "pointers": {
+        "slow": "3",
+        "fast": "2"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Step 4: they land on the same node (5). Only a cycle lets the fast pointer come round behind the slow one: **True**.",
+     "parts": [
+      {
+       "kind": "list",
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ],
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "2"
+       },
+       "label": "list",
+       "marks": {
+        "4": "good"
+       },
+       "pointers": {
+        "slow": "4",
+        "fast": "4"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:\n                return True\n        return False",
+   "notes": [
+    {
+     "line": 10,
+     "text": "Check both: fast needs a next node *and* a next-next node to jump."
+    },
+    {
+     "line": 13,
+     "text": "`is` compares node identity. Two different nodes can hold the same value."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(1)",
+   "why": "Before the cycle, slow takes at most n steps; inside it, fast closes the gap by one node per step. Two pointers, no set."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Fast and slow pointers",
+   "text": "Two speeds solve several list puzzles: detect a cycle, find where it starts (Linked List Cycle II), and find the middle (when fast reaches the end, slow is halfway). Reorder List uses that last one."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "Why can't fast jump over slow inside the cycle?",
+   "answer": "Each step the gap between them shrinks by exactly 1 (fast +2, slow +1). A gap that shrinks by 1 must pass through 0."
+  },
+  {
+   "type": "quiz",
+   "question": "How do you find the node where the cycle starts?",
+   "answer": "After they meet, move one pointer back to the head and step both one at a time. They meet again exactly at the cycle's start."
+  }
+ ]
+}

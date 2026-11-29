@@ -498,8 +498,11 @@
   "slug": "insert-interval",
   "id": 35,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Copy what ends before it, swallow what overlaps it, copy what starts after it.",
+  "patterns": [
+   "Intervals"
+  ]
  },
  {
   "video": "https://youtu.be/44H3cEC2fFM",
@@ -510,8 +513,12 @@
   "slug": "merge-intervals",
   "id": 36,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Sort by start; each interval either extends the last merged one or starts a new one.",
+  "patterns": [
+   "Intervals",
+   "Sorting"
+  ]
  },
  {
   "video": "https://youtu.be/nONCGxWoUfM",
@@ -522,8 +529,12 @@
   "slug": "non-overlapping-intervals",
   "id": 37,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Sort by end and keep whatever finishes first; everything that clashes with it is removed.",
+  "patterns": [
+   "Intervals",
+   "Greedy"
+  ]
  },
  {
   "video": "https://youtu.be/PaJxqZVPhbg",
@@ -534,8 +545,12 @@
   "slug": "meeting-rooms",
   "id": 38,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Sort by start time; a person can attend everything unless some meeting starts before the previous one ends.",
+  "patterns": [
+   "Intervals",
+   "Sorting"
+  ]
  },
  {
   "video": "https://youtu.be/FdzJmTCVyJU",
@@ -546,8 +561,12 @@
   "slug": "meeting-rooms-ii",
   "id": 39,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Sort by start; reuse the room that frees up earliest (a min-heap of end times), or open a new one.",
+  "patterns": [
+   "Intervals",
+   "Heap"
+  ]
  },
  {
   "video": "https://youtu.be/G0_I-ZF0S38",
@@ -558,8 +577,11 @@
   "slug": "reverse-linked-list",
   "id": 40,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Walk the list once, turning each arrow around; remember the next node before you lose it.",
+  "patterns": [
+   "Linked list"
+  ]
  },
  {
   "video": "https://youtu.be/gBTe7lFR3vc",
@@ -570,8 +592,11 @@
   "slug": "linked-list-cycle",
   "id": 41,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "A fast runner on a circular track always laps the slow one.",
+  "patterns": [
+   "Fast & slow pointers"
+  ]
  },
  {
   "video": "https://youtu.be/XIdigk956u0",
@@ -582,8 +607,12 @@
   "slug": "merge-two-sorted-lists",
   "id": 42,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Keep taking the smaller head; when one list runs out, attach the rest of the other.",
+  "patterns": [
+   "Linked list",
+   "Merge"
+  ]
  },
  {
   "video": "https://youtu.be/q5a5OiGbT6Q",
@@ -594,8 +623,12 @@
   "slug": "merge-k-sorted-lists",
   "id": 43,
   "difficulty": "Hard",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "A min-heap of the k current heads hands you the next smallest node every time.",
+  "patterns": [
+   "Heap",
+   "K-way merge"
+  ]
  },
  {
   "video": "https://youtu.be/XVuQxVej6y8",
@@ -606,8 +639,11 @@
   "slug": "remove-nth-node-from-end-of-list",
   "id": 44,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Give one pointer an n-node head start; when it hits the end, the other is right before the target.",
+  "patterns": [
+   "Two pointers"
+  ]
  },
  {
   "video": "https://youtu.be/S5bfdUTrKLM",
@@ -618,8 +654,12 @@
   "slug": "reorder-list",
   "id": 45,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Find the middle, reverse the second half, then weave the two halves together.",
+  "patterns": [
+   "Fast & slow pointers",
+   "Linked list"
+  ]
  },
  {
   "video": "https://youtu.be/T41rL0L3Pnw",
@@ -630,8 +670,12 @@
   "slug": "set-matrix-zeroes",
   "id": 46,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Use the first row and column as notepads for which rows and columns must be cleared.",
+  "patterns": [
+   "Matrix",
+   "In-place markers"
+  ]
  },
  {
   "video": "https://youtu.be/BJnMZNwUk1M",
@@ -642,8 +686,12 @@
   "slug": "spiral-matrix",
   "id": 47,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Four walls: walk along each one, then move it inward, until they cross.",
+  "patterns": [
+   "Matrix",
+   "Simulation"
+  ]
  },
  {
   "video": "https://youtu.be/fMSJSS7eO1w",
@@ -654,8 +702,11 @@
   "slug": "rotate-image",
   "id": 48,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "A clockwise turn is a transpose followed by reversing each row.",
+  "patterns": [
+   "Matrix"
+  ]
  },
  {
   "video": "https://youtu.be/pfiQ_PS1g8E",
@@ -666,8 +717,12 @@
   "slug": "word-search",
   "id": 49,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Depth-first search from every cell, marking cells used on the current path and un-marking on the way back.",
+  "patterns": [
+   "Backtracking",
+   "Grid DFS"
+  ]
  },
  {
   "video": "https://youtu.be/wiGpQwVHdE0",

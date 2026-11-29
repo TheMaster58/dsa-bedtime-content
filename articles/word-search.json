@@ -1,0 +1,688 @@
+{
+ "schema": 2,
+ "slug": "word-search",
+ "title": "Word Search",
+ "category": "Matrix",
+ "tagline": "Depth-first search from every cell, marking cells used on the current path and un-marking on the way back.",
+ "patterns": [
+  "Backtracking",
+  "Grid DFS"
+ ],
+ "signals": [
+  "adjacent cells",
+  "same cell may not be used more than once"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Given a grid of letters and a `word`, return `True` if the word can be spelled by moving between **adjacent** cells (up, down, left, right). A cell can't be used twice in the same word."
+  },
+  {
+   "type": "example",
+   "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"",
+   "output": "True"
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Backtracking on a grid",
+   "text": "From a cell matching the next letter, try all four neighbours for the letter after that. To avoid reusing a cell, mark it while it's on the current path and **restore** it when backing up, so other paths can still use it."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "Find **ABCCED** by moving up, down, left or right, never reusing a cell. Try each cell as a start.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "A",
+         "B",
+         "C",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "C",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "E",
+         "E"
+        ]
+       ],
+       "label": "board"
+      }
+     ]
+    },
+    {
+     "caption": "(0, 0) is 'A', letter 1 of 6. Mark it used and look at its neighbours.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "marks": {
+        "0": "good"
+       },
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "A",
+         "B",
+         "C",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "C",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "E",
+         "E"
+        ]
+       ],
+       "label": "board",
+       "marks": {
+        "0,0": "active"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "(1, 0) is 'S', not 'B'. Dead end.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "marks": {
+        "0": "good"
+       },
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "#",
+         "B",
+         "C",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "C",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "E",
+         "E"
+        ]
+       ],
+       "label": "board",
+       "marks": {
+        "0,0": "good",
+        "1,0": "bad"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "(0, 1) is 'B', letter 2 of 6. Mark it used and look at its neighbours.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "#",
+         "B",
+         "C",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "C",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "E",
+         "E"
+        ]
+       ],
+       "label": "board",
+       "marks": {
+        "0,0": "good",
+        "0,1": "active"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "(1, 1) is 'F', not 'C'. Dead end.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "#",
+         "#",
+         "C",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "C",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "E",
+         "E"
+        ]
+       ],
+       "label": "board",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "1,1": "bad"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "(0, 2) is 'C', letter 3 of 6. Mark it used and look at its neighbours.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "#",
+         "#",
+         "C",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "C",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "E",
+         "E"
+        ]
+       ],
+       "label": "board",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "active"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "(1, 2) is 'C', letter 4 of 6. Mark it used and look at its neighbours.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good"
+       },
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "#",
+         "#",
+         "#",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "C",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "E",
+         "E"
+        ]
+       ],
+       "label": "board",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "1,2": "active"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "(2, 2) is 'E', letter 5 of 6. Mark it used and look at its neighbours.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "#",
+         "#",
+         "#",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "#",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "E",
+         "E"
+        ]
+       ],
+       "label": "board",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "1,2": "good",
+        "2,2": "active"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "(2, 3) is 'E', not 'D'. Dead end.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "#",
+         "#",
+         "#",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "#",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "#",
+         "E"
+        ]
+       ],
+       "label": "board",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "1,2": "good",
+        "2,2": "good",
+        "2,3": "bad"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "(2, 1) is 'D', letter 6 of 6. Mark it used and look at its neighbours.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good"
+       },
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "#",
+         "#",
+         "#",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "#",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "#",
+         "E"
+        ]
+       ],
+       "label": "board",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "1,2": "good",
+        "2,2": "good",
+        "2,1": "active"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "All 6 letters matched: **True**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "B",
+        "C",
+        "C",
+        "E",
+        "D"
+       ],
+       "label": "word",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good"
+       },
+       "compact": true
+      },
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "A",
+         "B",
+         "C",
+         "E"
+        ],
+        [
+         "S",
+         "F",
+         "C",
+         "S"
+        ],
+        [
+         "A",
+         "D",
+         "E",
+         "E"
+        ]
+       ],
+       "label": "board",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "1,2": "good",
+        "2,2": "good",
+        "2,1": "good"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        rows, cols = len(board), len(board[0])\n\n        def dfs(r, c, i):\n            if i == len(word):\n                return True\n            if (r < 0 or c < 0 or r >= rows or c >= cols\n                    or board[r][c] != word[i]):\n                return False\n            board[r][c] = '#'          # used on this path\n            found = (dfs(r + 1, c, i + 1) or dfs(r - 1, c, i + 1) or\n                     dfs(r, c + 1, i + 1) or dfs(r, c - 1, i + 1))\n            board[r][c] = word[i]      # free it again\n            return found\n\n        for r in range(rows):\n            for c in range(cols):\n                if dfs(r, c, 0):\n                    return True\n        return False",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Every letter matched."
+    },
+    {
+     "line": 9,
+     "text": "Off the grid, wrong letter, or '#' (already on this path)."
+    },
+    {
+     "line": 11,
+     "text": "Marking in place avoids a separate visited set."
+    },
+    {
+     "line": 14,
+     "text": "Restore on the way back: another path may need this cell."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(m · n · 4^L)",
+   "space": "O(L)",
+   "why": "Up to m × n starting cells; each search branches up to 4 ways (really 3 after the first step) for L letters. The recursion is L deep."
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "Cheap speed-ups",
+   "text": "If the word has more of some letter than the board does, return False before searching. And if the word's last letter is rarer on the board than its first, search for the reversed word."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Grid DFS with undo",
+   "text": "Mark → explore neighbours → unmark. Word Search II runs the same search for many words at once using a trie."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "Same board, word \"ABCB\"?",
+   "answer": "False. The only B next to the C at (0, 2) is the one already used at (0, 1)."
+  },
+  {
+   "type": "quiz",
+   "question": "Why restore the cell instead of leaving it marked?",
+   "answer": "A failed path might go through a cell that a later, successful path needs. Leaving the mark would wrongly block it."
+  }
+ ]
+}

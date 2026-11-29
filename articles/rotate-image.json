@@ -1,0 +1,398 @@
+{
+ "schema": 2,
+ "slug": "rotate-image",
+ "title": "Rotate Image",
+ "category": "Matrix",
+ "tagline": "A clockwise turn is a transpose followed by reversing each row.",
+ "patterns": [
+  "Matrix"
+ ],
+ "signals": [
+  "rotate by 90 degrees clockwise",
+  "in place"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Rotate an `n × n` matrix by 90° **clockwise**, in place (no second matrix)."
+  },
+  {
+   "type": "example",
+   "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+   "output": "[[7,4,1],[8,5,2],[9,6,3]]"
+  },
+  {
+   "type": "heading",
+   "text": "Where each cell goes"
+  },
+  {
+   "type": "p",
+   "text": "After a clockwise turn, the cell at row r, column c ends up at row c, column n-1-r. Moving every cell there directly needs careful four-way swaps around each ring. There's an easier route."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Two easy flips make one rotation",
+   "text": "**Transposing** (swap (r, c) with (c, r)) sends r, c to c, r. **Reversing each row** then sends c, r to c, n-1-r. Together that's exactly (r, c) → (c, n-1-r): a clockwise rotation."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "Rotate 90° clockwise **in place**. Trick: transpose (flip across the diagonal), then reverse each row.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ],
+        [
+         "7",
+         "8",
+         "9"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "0,0": "window",
+        "1,1": "window",
+        "2,2": "window"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Transpose: swap (0, 1) with (1, 0).",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "1",
+         "4",
+         "3"
+        ],
+        [
+         "2",
+         "5",
+         "6"
+        ],
+        [
+         "7",
+         "8",
+         "9"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "0,1": "active",
+        "1,0": "active",
+        "0,0": "window",
+        "1,1": "window",
+        "2,2": "window"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Transpose: swap (0, 2) with (2, 0).",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "1",
+         "4",
+         "7"
+        ],
+        [
+         "2",
+         "5",
+         "6"
+        ],
+        [
+         "3",
+         "8",
+         "9"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "0,2": "active",
+        "2,0": "active",
+        "0,0": "window",
+        "1,1": "window",
+        "2,2": "window"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Transpose: swap (1, 2) with (2, 1).",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "1",
+         "4",
+         "7"
+        ],
+        [
+         "2",
+         "5",
+         "8"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "1,2": "active",
+        "2,1": "active",
+        "0,0": "window",
+        "1,1": "window",
+        "2,2": "window"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Transposed: rows became columns. Now each row is the right column of the answer, just backwards.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "1",
+         "4",
+         "7"
+        ],
+        [
+         "2",
+         "5",
+         "8"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ],
+       "label": "matrix"
+      }
+     ]
+    },
+    {
+     "caption": "Reverse row 0.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "2",
+         "5",
+         "8"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Reverse row 1.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "8",
+         "5",
+         "2"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "1,0": "good",
+        "1,1": "good",
+        "1,2": "good"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Reverse row 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "8",
+         "5",
+         "2"
+        ],
+        [
+         "9",
+         "6",
+         "3"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "2,0": "good",
+        "2,1": "good",
+        "2,2": "good"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Rotated. The first column, read bottom to top, became the top row.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "8",
+         "5",
+         "2"
+        ],
+        [
+         "9",
+         "6",
+         "3"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "1,0": "good",
+        "1,1": "good",
+        "1,2": "good",
+        "2,0": "good",
+        "2,1": "good",
+        "2,2": "good"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        n = len(matrix)\n        for i in range(n):                 # transpose\n            for j in range(i + 1, n):\n                matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]\n        for row in matrix:                 # mirror left-right\n            row.reverse()",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Only above the diagonal; swapping every pair would undo itself."
+    },
+    {
+     "line": 8,
+     "text": "Reverses the list in place, so it's still the same row object in matrix."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "Other turns",
+   "text": "Counter-clockwise: transpose, then reverse each *column* (or reverse the rows' order first, then transpose). 180°: reverse the rows' order and reverse each row."
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n²)",
+   "space": "O(1)",
+   "why": "Each cell is swapped a constant number of times."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Rotation = reflections",
+   "text": "Any 90° rotation is two reflections. When the direct formula is messy, look for simpler moves that combine into it."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "What happens if the inner loop starts at 0 instead of i + 1?",
+   "answer": "Each pair is swapped twice, which puts it back. The matrix ends up unchanged before the row reversals."
+  },
+  {
+   "type": "quiz",
+   "question": "Where does the bottom-left cell end up?",
+   "answer": "Top-left. (n-1, 0) → (0, n-1-(n-1)) = (0, 0)."
+  }
+ ]
+}

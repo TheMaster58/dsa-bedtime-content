@@ -1,0 +1,510 @@
+{
+ "schema": 2,
+ "slug": "set-matrix-zeroes",
+ "title": "Set Matrix Zeroes",
+ "category": "Matrix",
+ "tagline": "Use the first row and column as notepads for which rows and columns must be cleared.",
+ "patterns": [
+  "Matrix",
+  "In-place markers"
+ ],
+ "signals": [
+  "set its entire row and column to 0",
+  "in place"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "If a cell of an `m × n` matrix is 0, set its **entire row and column** to 0. Do it **in place**. The follow-up asks for O(1) extra space."
+  },
+  {
+   "type": "example",
+   "input": "matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]",
+   "output": "[[0,0,0,0],[0,4,5,0],[0,3,1,0]]"
+  },
+  {
+   "type": "heading",
+   "text": "Why you can't zero as you go"
+  },
+  {
+   "type": "p",
+   "text": "If you clear a row the moment you see a 0, later you'll find those new zeros and clear their columns too, until the whole matrix is 0. You must first *record* which rows and columns to clear, then clear them."
+  },
+  {
+   "type": "heading",
+   "text": "The simple way"
+  },
+  {
+   "type": "p",
+   "text": "Two sets, `zero_rows` and `zero_cols`, filled in one pass and applied in a second. O(m + n) extra space, and a perfectly good first answer in an interview."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Store the notes inside the matrix",
+   "text": "Row 0 can hold the column notes and column 0 the row notes: if (r, c) is 0, set matrix[0][c] and matrix[r][0] to 0. Those cells are getting cleared anyway. The only catch is that row 0's own note would be lost, so remember it in one extra variable first."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "Every 0 must wipe out its whole row and column. We can't zero cells as we find them, or new zeros would spread further.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "5",
+         "0",
+         "7",
+         "8"
+        ],
+        [
+         "0",
+         "10",
+         "11",
+         "12"
+        ],
+        [
+         "13",
+         "14",
+         "15",
+         "0"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "1,1": "bad",
+        "3,3": "bad",
+        "2,0": "bad"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Remember separately whether row 0 itself has a 0: **False**. Row 0 and column 0 are about to be reused as notes.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "5",
+         "0",
+         "7",
+         "8"
+        ],
+        [
+         "0",
+         "10",
+         "11",
+         "12"
+        ],
+        [
+         "13",
+         "14",
+         "15",
+         "0"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "0,0": "compare",
+        "0,1": "compare",
+        "0,2": "compare",
+        "0,3": "compare"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "first_row_zero",
+         "False",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "0 at (1, 1): write a 0 note at the top of its column (0, 1) and the start of its row (1, 0).",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "1",
+         "0",
+         "3",
+         "4"
+        ],
+        [
+         "0",
+         "0",
+         "7",
+         "8"
+        ],
+        [
+         "0",
+         "10",
+         "11",
+         "12"
+        ],
+        [
+         "13",
+         "14",
+         "15",
+         "0"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "1,1": "bad",
+        "0,1": "compare",
+        "1,0": "compare"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "first_row_zero",
+         "False"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "0 at (2, 0): write a 0 note at the top of its column (0, 0) and the start of its row (2, 0).",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "0",
+         "0",
+         "3",
+         "4"
+        ],
+        [
+         "0",
+         "0",
+         "7",
+         "8"
+        ],
+        [
+         "0",
+         "10",
+         "11",
+         "12"
+        ],
+        [
+         "13",
+         "14",
+         "15",
+         "0"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "2,0": "compare",
+        "0,0": "compare"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "first_row_zero",
+         "False"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "0 at (3, 3): write a 0 note at the top of its column (0, 3) and the start of its row (3, 0).",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "0",
+         "0",
+         "3",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "7",
+         "8"
+        ],
+        [
+         "0",
+         "10",
+         "11",
+         "12"
+        ],
+        [
+         "0",
+         "14",
+         "15",
+         "0"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "3,3": "bad",
+        "0,3": "compare",
+        "3,0": "compare"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "first_row_zero",
+         "False"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Now fill the inside: a cell becomes 0 if the note at the top of its column or the start of its row is 0.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "0",
+         "0",
+         "3",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "1,1": "bad",
+        "1,2": "bad",
+        "1,3": "bad",
+        "2,1": "bad",
+        "2,2": "bad",
+        "2,3": "bad",
+        "3,1": "bad",
+        "3,2": "bad",
+        "3,3": "bad",
+        "0,0": "compare",
+        "0,1": "compare",
+        "0,2": "compare",
+        "0,3": "compare",
+        "1,0": "compare",
+        "2,0": "compare",
+        "3,0": "compare"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "first_row_zero",
+         "False"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "matrix[0][0] is 0, which means column 0 had a zero: clear column 0.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "0",
+         "0",
+         "3",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "0,0": "bad",
+        "1,0": "bad",
+        "2,0": "bad",
+        "3,0": "bad"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "first_row_zero",
+         "False"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Done, using no extra grid: the matrix stored its own notes.",
+     "parts": [
+      {
+       "kind": "grid",
+       "rows": [
+        [
+         "0",
+         "0",
+         "3",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ],
+       "label": "matrix",
+       "marks": {
+        "0,2": "good"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:\n        rows, cols = len(matrix), len(matrix[0])\n        first_row_zero = any(matrix[0][c] == 0 for c in range(cols))\n        # 1. Write notes in row 0 (columns) and column 0 (rows).\n        for r in range(1, rows):\n            for c in range(cols):\n                if matrix[r][c] == 0:\n                    matrix[0][c] = 0\n                    matrix[r][0] = 0\n        # 2. Clear the inside using the notes.\n        for r in range(1, rows):\n            for c in range(1, cols):\n                if matrix[0][c] == 0 or matrix[r][0] == 0:\n                    matrix[r][c] = 0\n        # 3. Column 0, then row 0, using their own notes.\n        if matrix[0][0] == 0:\n            for r in range(rows):\n                matrix[r][0] = 0\n        if first_row_zero:\n            for c in range(cols):\n                matrix[0][c] = 0",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Saved before row 0 gets overwritten with notes."
+    },
+    {
+     "line": 14,
+     "text": "Row 0 and column 0 are skipped here, so their notes survive until we're done reading them."
+    },
+    {
+     "line": 17,
+     "text": "matrix[0][0] is the note for column 0 (set by a 0 anywhere in column 0)."
+    },
+    {
+     "line": 20,
+     "text": "Row 0 goes last: clearing it earlier would erase the column notes."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(m × n)",
+   "space": "O(1)",
+   "why": "A few passes over the matrix and one boolean."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Reuse the input as memory",
+   "text": "When O(1) space is required, look for part of the input that can hold notes: a row, a column, the sign of a number (First Missing Positive), or a marker character (Word Search)."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "Why must row 0 be cleared last?",
+   "answer": "Row 0 holds the column notes. Clearing it first would make every column look like it contained a zero."
+  },
+  {
+   "type": "quiz",
+   "question": "Why do we need first_row_zero but not first_col_zero?",
+   "answer": "matrix[0][0] can only store one note. We let it mean \"column 0 has a zero\", so row 0's note needs its own variable."
+  }
+ ]
+}
