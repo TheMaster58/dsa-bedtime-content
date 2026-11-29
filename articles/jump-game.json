@@ -1,0 +1,257 @@
+{
+ "schema": 2,
+ "slug": "jump-game",
+ "title": "Jump Game",
+ "category": "Dynamic Programming",
+ "tagline": "Walk backwards, moving the goal to any index that can reach it.",
+ "patterns": [
+  "Greedy"
+ ],
+ "signals": [
+  "maximum jump length",
+  "reach the last index"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "You start at index 0 of `nums`. From index i you can jump **up to** `nums[i]` steps forward. Return `True` if you can reach the last index."
+  },
+  {
+   "type": "example",
+   "input": "nums = [2, 3, 1, 1, 4]",
+   "output": "True",
+   "explain": "0 → 1 → 4."
+  },
+  {
+   "type": "heading",
+   "text": "The DP way"
+  },
+  {
+   "type": "p",
+   "text": "Mark the last index as good, then for each index from right to left, check whether any index within its jump range is good. That's O(n²) in the worst case, and it hides a simplification."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Only the nearest good index matters",
+   "text": "If index i can reach *any* good index, it can reach the leftmost one, because jumps can stop anywhere in range. So keep a single `goal`: the leftmost index known to reach the end. Walking backwards, if i + nums[i] ≥ goal, move goal to i."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "Work backwards. `goal` is the leftmost index we know can reach the end. At first that's the last index itself.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "4": "good"
+       },
+       "pointers": {
+        "goal": 4
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Index 3 can jump up to 1, reaching index 4 ≥ goal (4). So index 3 can reach the end too: **goal = 3**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "3": "good",
+        "4": "compare"
+       },
+       "pointers": {
+        "i": 3,
+        "goal": 3
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Index 2 can jump up to 1, reaching index 3 ≥ goal (3). So index 2 can reach the end too: **goal = 2**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "2": "good",
+        "3": "compare"
+       },
+       "pointers": {
+        "i": 2,
+        "goal": 2
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Index 1 can jump up to 3, reaching index 4 ≥ goal (2). So index 1 can reach the end too: **goal = 1**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "1": "good",
+        "2": "compare"
+       },
+       "pointers": {
+        "i": 1,
+        "goal": 1
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Index 0 can jump up to 2, reaching index 2 ≥ goal (1). So index 0 can reach the end too: **goal = 0**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "compare"
+       },
+       "pointers": {
+        "i": 0,
+        "goal": 0
+       }
+      }
+     ]
+    },
+    {
+     "caption": "goal reached index 0, so the start can reach the end: **True**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "good"
+       },
+       "pointers": {
+        "goal": 0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def canJump(self, nums: List[int]) -> bool:\n        goal = len(nums) - 1\n        for i in range(len(nums) - 2, -1, -1):\n            if i + nums[i] >= goal:\n                goal = i\n        return goal == 0",
+   "notes": [
+    {
+     "line": 3,
+     "text": "The last index trivially reaches itself."
+    },
+    {
+     "line": 5,
+     "text": "Any jump length up to nums[i] is allowed, so if i can reach goal or beyond, it can land exactly on goal."
+    },
+    {
+     "line": 7,
+     "text": "If the goal moved all the way to the start, the start can reach the end."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "Forward version",
+   "text": "Equivalently, track the furthest index reachable so far: `far = max(far, i + nums[i])`, and fail if you ever reach an i > far."
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(1)",
+   "why": "One backward pass with one variable."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "DP that collapses to greedy",
+   "text": "Write the DP first, then ask whether you need the whole table. Here only one number (the nearest good index) ever matters, so the DP becomes a greedy scan."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "What about [3, 2, 1, 0, 4]?",
+   "answer": "False. Every path lands on index 3, where nums[3] = 0. goal stays at 4 because no index can reach past 3."
+  },
+  {
+   "type": "quiz",
+   "question": "Why can we jump *up to* nums[i] and not exactly nums[i]?",
+   "answer": "That's the rule of this problem, and it's what makes the greedy work: any target inside the range is reachable."
+  }
+ ]
+}

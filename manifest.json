@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "version": 1,
- "hash": "ee06f233acd7b963",
+ "version": 3,
+ "hash": "a4f94df5499c6a6a",
  "minApp": 2,
  "flags": {},
  "files": {
@@ -13,6 +13,18 @@
    "sha256": "b962d849fa876192ece3d83afa5bafaa071200ec49e3601e2bc1609a88414c78",
    "bytes": 9393
   },
+  "articles/climbing-stairs.json": {
+   "sha256": "9322f3715e150a98ae11fb0d7ffa9f0cacfabcdb09ebdda42152d6d99bab252d",
+   "bytes": 5971
+  },
+  "articles/coin-change.json": {
+   "sha256": "3aeb06cb875a405a7162bfd4137311ec960862d648e2c9a55d33ec8745fcbe43",
+   "bytes": 7130
+  },
+  "articles/combination-sum.json": {
+   "sha256": "bad8772f86f3f6f43584b0718eafea5fce1e3bc27c7ad668d5d75fe6380798a4",
+   "bytes": 18322
+  },
   "articles/container-with-most-water.json": {
    "sha256": "a415e61062550c2440f382a6d1b6ca19d31cd83a9791478b6cdf6a909b97cb30",
    "bytes": 11391
@@ -21,9 +33,37 @@
    "sha256": "48091a4d7a760dc6151e610abc6f23bc9589f9f2c1f0a565f4aa858a17aea979",
    "bytes": 7116
   },
+  "articles/counting-bits.json": {
+   "sha256": "41e616f3481fbcc9e36fd1b94ca8e7bcbf5e152fb1e7c29990be746ada697219",
+   "bytes": 10288
+  },
+  "articles/decode-ways.json": {
+   "sha256": "1be4906ddca46bde8fb46a325e883b895cd6de88d9837db2827e434bba8191c7",
+   "bytes": 6998
+  },
   "articles/find-minimum-in-rotated-sorted-array.json": {
    "sha256": "5d5388dc82a45a87e0dd0e03b10ca5b22f9b4c4be266b13280a3939a872137fe",
    "bytes": 7685
+  },
+  "articles/house-robber-ii.json": {
+   "sha256": "b260884fb9c85ddb581c0442e043ef75829799d766b8c859ed5c4a2a5826625b",
+   "bytes": 5012
+  },
+  "articles/house-robber.json": {
+   "sha256": "8597bfda63bdced9d37c6a9d8ac88942d42c7f20bf20ab3cfac85a5cbf593647",
+   "bytes": 7873
+  },
+  "articles/jump-game.json": {
+   "sha256": "aab13898fda6dcf224589c79db240990d2084a29d0c32753bb1d8a737bd92943",
+   "bytes": 5936
+  },
+  "articles/longest-common-subsequence.json": {
+   "sha256": "ed3138ee590ae12a888395f28d6b83086f917ad2c0c24421d461409756df3d5e",
+   "bytes": 19971
+  },
+  "articles/longest-increasing-subsequence.json": {
+   "sha256": "2f092b7c3690e4e97a48626d6aeae97f5490c8906c0a75fbf5fa27b875703fb2",
+   "bytes": 11178
   },
   "articles/maximum-product-subarray.json": {
    "sha256": "4c42baa618d1f72d8ef5f18f04de1f385c0923e3532db0727a043020bd9fcf53",
@@ -33,25 +73,49 @@
    "sha256": "42935032a53638e5f7ad83b8f41d0c0f5495abf59d8b5ea39d9365d988377051",
    "bytes": 11148
   },
+  "articles/missing-number.json": {
+   "sha256": "73573180014b4862bc79d617dd7f73affda86c828299107a86502d45ea511263",
+   "bytes": 6906
+  },
+  "articles/number-of-1-bits.json": {
+   "sha256": "ac4c910c4e70be1522533ea4a8fdf69f4fbba13d5685d8d72615990218427564",
+   "bytes": 9410
+  },
   "articles/product-of-array-except-self.json": {
    "sha256": "16d1b944f6cf3542e994011c0fcdd82e003a61549aa9e1ffd548a9c205bfd4a9",
    "bytes": 12348
+  },
+  "articles/reverse-bits.json": {
+   "sha256": "2260b2a9ad660663053a73d82868ee37dbeaf0414924af450f26da39147caa50",
+   "bytes": 11735
   },
   "articles/search-in-rotated-sorted-array.json": {
    "sha256": "a533e200ae7474d89f24607892735b8fba86c6e436afb6db48f77316b286aa7c",
    "bytes": 7078
   },
+  "articles/sum-of-two-integers.json": {
+   "sha256": "cc74a9548b9f6530a30fea1b5c9fdcf55d5f311af5ea2707c05941cd35a4948b",
+   "bytes": 14471
+  },
   "articles/two-sum.json": {
    "sha256": "67ee1b28dc9ce0c410400bb2f233985b9c127ab1aa3d6642889d8badeea0befa",
    "bytes": 10685
+  },
+  "articles/unique-paths.json": {
+   "sha256": "29b8c6b6b1a1d7a8102960f0ce85ecc780c72fdafca1fcf3c8184e484f6d7b14",
+   "bytes": 8544
+  },
+  "articles/word-break.json": {
+   "sha256": "c048bed970a475abdcd57d8845c0f4cde84cc885751347ac85a446c262ce34f2",
+   "bytes": 10622
   },
   "gallery.json": {
    "sha256": "9018b0f8015e8746b74732ca97b941c735c6f507003ca628e5974b91e73d1f0a",
    "bytes": 56025
   },
   "index.json": {
-   "sha256": "572f16327fc9ca6c12ae5e98067ceaad34be652609dbb199b77f7554ad3c8f29",
-   "bytes": 24719
+   "sha256": "00b95c4e232cb3723270abc00307614b11c07edd456661041be8ba248f5912f0",
+   "bytes": 26622
   }
  }
 }

@@ -159,8 +159,11 @@
   "slug": "sum-of-two-integers",
   "id": 11,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "XOR adds without carrying; AND, shifted left, is the carry. Repeat until the carry is gone.",
+  "patterns": [
+   "Bit manipulation"
+  ]
  },
  {
   "video": "https://youtu.be/5Km3utixwZs",
@@ -171,8 +174,11 @@
   "slug": "number-of-1-bits",
   "id": 12,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "n & (n - 1) deletes the lowest 1 bit, so count how many times you can do it.",
+  "patterns": [
+   "Bit manipulation"
+  ]
  },
  {
   "video": "https://youtu.be/RyBM56RIWrM",
@@ -183,8 +189,12 @@
   "slug": "counting-bits",
   "id": 13,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "i has the same 1 bits as i >> 1, plus its own last bit.",
+  "patterns": [
+   "Bit manipulation",
+   "1-D DP"
+  ]
  },
  {
   "video": "https://youtu.be/WnPLSRLSANE",
@@ -195,8 +205,11 @@
   "slug": "missing-number",
   "id": 14,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "You know what 0..n should add up to. The shortfall is the missing number.",
+  "patterns": [
+   "Math / XOR"
+  ]
  },
  {
   "video": "https://youtu.be/UcoN6UjAI64",
@@ -207,8 +220,11 @@
   "slug": "reverse-bits",
   "id": 15,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Pop bits off the right of n and push them onto the right of the result.",
+  "patterns": [
+   "Bit manipulation"
+  ]
  },
  {
   "video": "https://youtu.be/Y0lT9Fck7qI",
@@ -219,8 +235,11 @@
   "slug": "climbing-stairs",
   "id": 16,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "The ways to reach step n = ways to reach n - 1 plus ways to reach n - 2.",
+  "patterns": [
+   "1-D DP"
+  ]
  },
  {
   "video": "https://youtu.be/H9bfqozjoqs",
@@ -231,8 +250,12 @@
   "slug": "coin-change",
   "id": 17,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "The fewest coins for amount a = 1 + the fewest for a minus the last coin.",
+  "patterns": [
+   "1-D DP",
+   "Unbounded knapsack"
+  ]
  },
  {
   "video": "https://youtu.be/cjWnW0hdF1Y",
@@ -243,8 +266,12 @@
   "slug": "longest-increasing-subsequence",
   "id": 18,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "For each number, the best run ending there is 1 + the best run ending at any smaller number before it.",
+  "patterns": [
+   "1-D DP",
+   "Binary search"
+  ]
  },
  {
   "video": "https://youtu.be/Ua0GhsJSlWM",
@@ -255,8 +282,11 @@
   "slug": "longest-common-subsequence",
   "id": 19,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Compare the last letters: a match extends the diagonal, a mismatch drops one letter.",
+  "patterns": [
+   "2-D DP"
+  ]
  },
  {
   "video": "https://youtu.be/Sx9NNgInc3A",
@@ -267,8 +297,11 @@
   "slug": "word-break",
   "id": 20,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "A prefix can be split if a shorter splittable prefix is followed by a dictionary word.",
+  "patterns": [
+   "1-D DP"
+  ]
  },
  {
   "video": "https://youtu.be/GBKI9VSKdGg",
@@ -279,8 +312,11 @@
   "slug": "combination-sum",
   "id": 21,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Choose numbers one at a time, only from your current position onwards, and back up when you overshoot.",
+  "patterns": [
+   "Backtracking"
+  ]
  },
  {
   "video": "https://youtu.be/73r3KWiEvyk",
@@ -291,8 +327,11 @@
   "slug": "house-robber",
   "id": 22,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "At each house: skip it, or rob it plus the best from two houses back.",
+  "patterns": [
+   "1-D DP"
+  ]
  },
  {
   "video": "https://youtu.be/rWAJCfYYOvM",
@@ -303,8 +342,11 @@
   "slug": "house-robber-ii",
   "id": 23,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "In a circle, the first and last house can't both be robbed: solve the row twice, once without each.",
+  "patterns": [
+   "1-D DP"
+  ]
  },
  {
   "video": "https://youtu.be/6aEyTjOwlJU",
@@ -315,8 +357,11 @@
   "slug": "decode-ways",
   "id": 24,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "The last letter used one digit or two: add the ways for both, if they're valid letters.",
+  "patterns": [
+   "1-D DP"
+  ]
  },
  {
   "video": "https://youtu.be/IlEsdxuD4lY",
@@ -327,8 +372,11 @@
   "slug": "unique-paths",
   "id": 25,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Paths into a cell = paths into the cell above + paths into the cell on the left.",
+  "patterns": [
+   "2-D DP"
+  ]
  },
  {
   "video": "https://youtu.be/Yan0cv2cLy8",
@@ -339,8 +387,11 @@
   "slug": "jump-game",
   "id": 26,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Walk backwards, moving the goal to any index that can reach it.",
+  "patterns": [
+   "Greedy"
+  ]
  },
  {
   "video": "https://youtu.be/mQeF6bN8hMk",

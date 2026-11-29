@@ -1,0 +1,354 @@
+{
+ "schema": 2,
+ "slug": "missing-number",
+ "title": "Missing Number",
+ "category": "Binary",
+ "tagline": "You know what 0..n should add up to. The shortfall is the missing number.",
+ "patterns": [
+  "Math / XOR"
+ ],
+ "signals": [
+  "distinct numbers in the range 0..n",
+  "one is missing",
+  "O(1) extra space"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "`nums` holds `n` distinct numbers taken from the range `0..n`, so exactly one number in that range is missing. Return it, in O(n) time and O(1) extra space."
+  },
+  {
+   "type": "example",
+   "input": "nums = [3, 0, 1]",
+   "output": "2"
+  },
+  {
+   "type": "heading",
+   "text": "The obvious ways"
+  },
+  {
+   "type": "p",
+   "text": "Sort and look for the gap: O(n log n). Or put everything in a set and check 0..n: O(n) time but O(n) space. We can do better than both."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Compare with the complete sum",
+   "text": "The numbers 0..n always add up to n(n + 1) / 2. Our list is that set minus one number, so its sum is smaller by exactly the missing number."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "5 numbers from the range 0..5, so exactly one is missing. If none were missing, they'd add up to 0 + 1 + … + 5 = **15**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ],
+       "label": "nums"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "expected",
+         "15"
+        ],
+        [
+         "total",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add nums[0] = 3. Running total: **3**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "expected",
+         "15"
+        ],
+        [
+         "total",
+         "3",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add nums[1] = 0. Running total: **3**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "expected",
+         "15"
+        ],
+        [
+         "total",
+         "3",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add nums[2] = 1. Running total: **4**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "expected",
+         "15"
+        ],
+        [
+         "total",
+         "4",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add nums[3] = 5. Running total: **9**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "expected",
+         "15"
+        ],
+        [
+         "total",
+         "9",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add nums[4] = 2. Running total: **11**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "expected",
+         "15"
+        ],
+        [
+         "total",
+         "11",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The gap between what we expected and what we got is the missing number: 15 - 11 = **4**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ],
+       "label": "nums"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        n = len(nums)\n        return n * (n + 1) // 2 - sum(nums)",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Gauss's formula for 0 + 1 + … + n. Use `//` so the result stays an int."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "The XOR version",
+   "text": "XOR every index 0..n with every value. Each number that's present appears twice and cancels (x ^ x = 0); the missing one is left over. It avoids huge sums in languages where ints overflow: `res = len(nums)` then `for i, x in enumerate(nums): res ^= i ^ x`."
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(1)",
+   "why": "One pass to sum. Python ints can't overflow, so the sum is safe."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Expected minus actual",
+   "text": "When the full set is known in advance (0..n, 1..n), compare against it with a sum or an XOR instead of searching. The same idea finds a duplicated number."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "What does the formula give for `[0, 1]`?",
+   "answer": "n = 2, expected = 3, actual = 1, so the answer is 2. The missing number can be n itself."
+  },
+  {
+   "type": "quiz",
+   "question": "Why does the XOR trick work?",
+   "answer": "x ^ x = 0 and x ^ 0 = x, and order doesn't matter. Every number present shows up once as an index and once as a value, so it cancels. Only the missing number appears once."
+  }
+ ]
+}

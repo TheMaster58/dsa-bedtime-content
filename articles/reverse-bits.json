@@ -1,0 +1,661 @@
+{
+ "schema": 2,
+ "slug": "reverse-bits",
+ "title": "Reverse Bits",
+ "category": "Binary",
+ "tagline": "Pop bits off the right of n and push them onto the right of the result.",
+ "patterns": [
+  "Bit manipulation"
+ ],
+ "signals": [
+  "reverse bits",
+  "32-bit unsigned integer"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Reverse the bits of a 32-bit unsigned integer `n`: bit 0 swaps with bit 31, bit 1 with bit 30, and so on."
+  },
+  {
+   "type": "example",
+   "input": "n = 00000010100101000001111010011100 (43261596)",
+   "output": "00111001011110000010100101000000 (964176192)"
+  },
+  {
+   "type": "heading",
+   "text": "The idea"
+  },
+  {
+   "type": "p",
+   "text": "Think of n as a stack of bits read from the right. Pop the lowest bit with `n & 1`, then shift n right to expose the next one. Push each popped bit onto the result by shifting the result left and OR-ing the bit in. The first bit popped ends up furthest left, which is exactly a reversal."
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Exactly 32 rounds",
+   "text": "Don't stop when n becomes 0. Leading zeros of n become trailing zeros of the result, and the result only lands in the right place after all 32 shifts."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "Reverse the 8 bits of n = 11 (the real problem uses 32). Take bits off n's right end and push them onto the result's right end.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       "label": "n = 11",
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "label": "result = 0",
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 1: n's last bit is **1**. Shift result left and put 1 at its end: result = 1. Then shift n right.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "1"
+       ],
+       "label": "n = 11",
+       "marks": {
+        "7": "active"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       "label": "result = 1",
+       "marks": {
+        "7": "good"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 2: n's last bit is **1**. Shift result left and put 1 at its end: result = 3. Then shift n right.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1"
+       ],
+       "label": "n = 5",
+       "marks": {
+        "7": "active"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ],
+       "label": "result = 3",
+       "marks": {
+        "7": "good"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 3: n's last bit is **0**. Shift result left and put 0 at its end: result = 6. Then shift n right.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ],
+       "label": "n = 2",
+       "marks": {
+        "7": "active"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0"
+       ],
+       "label": "result = 6",
+       "marks": {
+        "7": "good"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 4: n's last bit is **1**. Shift result left and put 1 at its end: result = 13. Then shift n right.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+       ],
+       "label": "n = 1",
+       "marks": {
+        "7": "active"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ],
+       "label": "result = 13",
+       "marks": {
+        "7": "good"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 5: n's last bit is **0**. Shift result left and put 0 at its end: result = 26. Then shift n right.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "label": "n = 0",
+       "marks": {
+        "7": "active"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "0"
+       ],
+       "label": "result = 26",
+       "marks": {
+        "7": "good"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 6: n's last bit is **0**. Shift result left and put 0 at its end: result = 52. Then shift n right.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "label": "n = 0",
+       "marks": {
+        "7": "active"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0"
+       ],
+       "label": "result = 52",
+       "marks": {
+        "7": "good"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 7: n's last bit is **0**. Shift result left and put 0 at its end: result = 104. Then shift n right.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "label": "n = 0",
+       "marks": {
+        "7": "active"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ],
+       "label": "result = 104",
+       "marks": {
+        "7": "good"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 8: n's last bit is **0**. Shift result left and put 0 at its end: result = 208. Then shift n right.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "label": "n = 0",
+       "marks": {
+        "7": "active"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "label": "result = 208",
+       "marks": {
+        "7": "good"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "After 8 steps every bit has moved to the mirror position: **208**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "label": "result = 208",
+       "marks": {
+        "3": "good",
+        "1": "good",
+        "0": "good"
+       },
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def reverseBits(self, n: int) -> int:\n        result = 0\n        for _ in range(32):\n            result = (result << 1) | (n & 1)\n            n >>= 1\n        return result",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Always 32 rounds, even after n runs out of 1 bits."
+    },
+    {
+     "line": 5,
+     "text": "Make room on the right, then drop n's last bit into it."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(1)",
+   "space": "O(1)",
+   "why": "Always 32 steps, whatever the input."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Building a number bit by bit",
+   "text": "`result = (result << 1) | bit` appends a bit, exactly like `x = x * 10 + digit` appends a decimal digit. You'll use it whenever you assemble a number from bits."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "Why can't we stop as soon as n is 0?",
+   "answer": "n = 1 would stop after one round and return 1. The 1 needs to end up in bit 31, which only happens after all 32 shifts."
+  },
+  {
+   "type": "quiz",
+   "question": "If you reversed bits many times, how could you speed it up?",
+   "answer": "Precompute the reversal of every 8-bit byte (256 entries) and reverse 4 bytes at a time with a lookup table."
+  }
+ ]
+}

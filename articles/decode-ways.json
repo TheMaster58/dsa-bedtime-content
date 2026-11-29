@@ -1,0 +1,338 @@
+{
+ "schema": 2,
+ "slug": "decode-ways",
+ "title": "Decode Ways",
+ "category": "Dynamic Programming",
+ "tagline": "The last letter used one digit or two: add the ways for both, if they're valid letters.",
+ "patterns": [
+  "1-D DP"
+ ],
+ "signals": [
+  "number of ways to decode",
+  "A = 1 … Z = 26"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Letters are encoded as numbers: A = 1, B = 2, …, Z = 26. Given a digit string `s`, return how many ways it can be decoded. \"06\" is not valid, and 0 alone is not a letter."
+  },
+  {
+   "type": "example",
+   "input": "s = \"226\"",
+   "output": "3",
+   "explain": "\"BZ\" (2 26), \"VF\" (22 6), \"BBF\" (2 2 6)."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Look at the last letter",
+   "text": "Like Climbing Stairs: the last letter used either **one** digit or **two**. One digit is valid if it isn't 0. Two digits are valid if they form 10 to 26. dp[i] = (dp[i-1] if one digit works) + (dp[i-2] if two digits work)."
+  },
+  {
+   "type": "p",
+   "text": "Zeros are the whole difficulty. A 0 can only appear as the second half of 10 or 20; anything else makes that path worth 0."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "dp[i] = number of ways to decode the first i digits. dp[0] = 1 (empty), dp[1] = 1 (the first digit isn't 0).",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "6"
+       ],
+       "label": "s",
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "dp",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Digit 2 is '1'. '1' alone is a letter → +dp[1] = 1; '11' is a letter → +dp[0] = 1. dp[2] = **2**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "6"
+       ],
+       "label": "s",
+       "marks": {
+        "0": "window",
+        "1": "active"
+       },
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "dp",
+       "marks": {
+        "1": "compare",
+        "0": "compare",
+        "2": "good"
+       },
+       "pointers": {
+        "i": 2
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Digit 3 is '1'. '1' alone is a letter → +dp[2] = 2; '11' is a letter → +dp[1] = 1. dp[3] = **3**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "6"
+       ],
+       "label": "s",
+       "marks": {
+        "1": "window",
+        "2": "active"
+       },
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "·",
+        "·"
+       ],
+       "label": "dp",
+       "marks": {
+        "2": "compare",
+        "1": "compare",
+        "3": "good"
+       },
+       "pointers": {
+        "i": 3
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Digit 4 is '0'. '0' alone isn't a letter; '10' is a letter → +dp[2] = 2. dp[4] = **2**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "6"
+       ],
+       "label": "s",
+       "marks": {
+        "2": "window",
+        "3": "active"
+       },
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "2",
+        "·"
+       ],
+       "label": "dp",
+       "marks": {
+        "2": "compare",
+        "4": "good"
+       },
+       "pointers": {
+        "i": 4
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Digit 5 is '6'. '6' alone is a letter → +dp[4] = 2; '06' isn't 10..26. dp[5] = **2**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "6"
+       ],
+       "label": "s",
+       "marks": {
+        "3": "window",
+        "4": "active"
+       },
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "2",
+        "2"
+       ],
+       "label": "dp",
+       "marks": {
+        "4": "compare",
+        "5": "good"
+       },
+       "pointers": {
+        "i": 5
+       }
+      }
+     ]
+    },
+    {
+     "caption": "**2** ways: 1 1 10 6 and 11 10 6. The 0 must pair with the 1 before it.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "6"
+       ],
+       "label": "s",
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "2",
+        "2"
+       ],
+       "label": "dp",
+       "marks": {
+        "5": "good"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        if s[0] == '0':\n            return 0\n        prev2, prev1 = 1, 1  # dp[i-2], dp[i-1]\n        for i in range(1, len(s)):\n            cur = 0\n            if s[i] != '0':\n                cur += prev1\n            if 10 <= int(s[i - 1:i + 1]) <= 26:\n                cur += prev2\n            prev2, prev1 = prev1, cur\n        return prev1",
+   "notes": [
+    {
+     "line": 3,
+     "text": "A leading 0 can't start any letter."
+    },
+    {
+     "line": 8,
+     "text": "One digit on its own: valid unless it's 0."
+    },
+    {
+     "line": 10,
+     "text": "Two digits: valid only from 10 to 26, which also rules out '06'."
+    },
+    {
+     "line": 12,
+     "text": "Shift the window, as in Climbing Stairs."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(1)",
+   "why": "One pass, two running values."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Climbing Stairs with conditions",
+   "text": "Counting ways to split a sequence into pieces of size 1 or 2 is Fibonacci-like. Add a validity check on each piece and you get Decode Ways."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "How many ways for \"100\"?",
+   "answer": "0. \"10\" uses the first 0, and the last 0 has nothing to pair with (\"00\" isn't valid)."
+  },
+  {
+   "type": "quiz",
+   "question": "How many ways for \"27\"?",
+   "answer": "1. 27 is above 26, so only 2 7 works."
+  }
+ ]
+}

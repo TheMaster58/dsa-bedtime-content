@@ -1,0 +1,426 @@
+{
+ "schema": 2,
+ "slug": "house-robber",
+ "title": "House Robber",
+ "category": "Dynamic Programming",
+ "tagline": "At each house: skip it, or rob it plus the best from two houses back.",
+ "patterns": [
+  "1-D DP"
+ ],
+ "signals": [
+  "adjacent houses",
+  "maximum amount"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Houses in a row hold `nums[i]` money. Robbing two **adjacent** houses sets off the alarm. Return the most money you can take."
+  },
+  {
+   "type": "example",
+   "input": "nums = [2, 7, 9, 3, 1]",
+   "output": "12",
+   "explain": "Rob houses 0, 2 and 4: 2 + 9 + 1."
+  },
+  {
+   "type": "heading",
+   "text": "Why greedy fails"
+  },
+  {
+   "type": "p",
+   "text": "Taking the biggest house first or alternating houses both break easily. For [2, 1, 1, 2] the best is 2 + 2 = 4, using houses 0 and 3, which neither \"every other house\" pattern finds."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Two choices at every house",
+   "text": "For house i, either you **skip** it, keeping the best from houses 0..i-1, or you **rob** it, getting nums[i] plus the best from houses 0..i-2 (its neighbour must be skipped). best[i] = max(best[i-1], best[i-2] + nums[i])."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "best[i] = most money from houses 0..i without robbing two neighbours. At each house: skip it, or rob it plus the best from two houses back.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "label": "houses"
+      },
+      {
+       "kind": "array",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "best"
+      }
+     ]
+    },
+    {
+     "caption": "House 0 has 2. Rob it: 0 + 2 = 2. Skip it: 0. best[0] = **2**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "label": "houses",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "best",
+       "marks": {
+        "0": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "rob",
+         "2",
+         "hot"
+        ],
+        [
+         "skip",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "House 1 has 7. Rob it: 0 + 7 = 7. Skip it: 2. best[1] = **7**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "label": "houses",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "best",
+       "marks": {
+        "0": "compare",
+        "1": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "rob",
+         "7",
+         "hot"
+        ],
+        [
+         "skip",
+         "2"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "House 2 has 9. Rob it: 2 + 9 = 11. Skip it: 7. best[2] = **11**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "label": "houses",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "11",
+        "·",
+        "·"
+       ],
+       "label": "best",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "rob",
+         "11",
+         "hot"
+        ],
+        [
+         "skip",
+         "7"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "House 3 has 3. Rob it: 7 + 3 = 10. Skip it: 11. best[3] = **11**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "label": "houses",
+       "marks": {
+        "3": "dim"
+       },
+       "pointers": {
+        "i": 3
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "11",
+        "11",
+        "·"
+       ],
+       "label": "best",
+       "marks": {
+        "1": "compare",
+        "2": "compare",
+        "3": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "rob",
+         "10"
+        ],
+        [
+         "skip",
+         "11",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "House 4 has 1. Rob it: 11 + 1 = 12. Skip it: 11. best[4] = **12**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "label": "houses",
+       "marks": {
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "11",
+        "11",
+        "12"
+       ],
+       "label": "best",
+       "marks": {
+        "2": "compare",
+        "3": "compare",
+        "4": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "rob",
+         "12",
+         "hot"
+        ],
+        [
+         "skip",
+         "11"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Answer: **12** (houses 0, 2 and 4: 2 + 9 + 1).",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ],
+       "label": "houses",
+       "marks": {
+        "0": "good",
+        "2": "good",
+        "4": "good"
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "7",
+        "11",
+        "11",
+        "12"
+       ],
+       "label": "best",
+       "marks": {
+        "4": "good"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        prev2, prev1 = 0, 0  # best up to i-2 and i-1\n        for x in nums:\n            prev2, prev1 = prev1, max(prev1, prev2 + x)\n        return prev1",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Starting both at 0 means 'no houses yet' and handles the first two houses without special cases."
+    },
+    {
+     "line": 5,
+     "text": "skip = prev1, rob = prev2 + x. Then everything shifts along by one house."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(1)",
+   "why": "One pass, two variables."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Take it or leave it",
+   "text": "\"Pick items, but not two neighbours\" → dp[i] = max(dp[i-1], dp[i-2] + value). It's Climbing Stairs with a max instead of a sum."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "What's the answer for [2, 1, 1, 2]?",
+   "answer": "4: rob houses 0 and 3."
+  },
+  {
+   "type": "quiz",
+   "question": "What if the houses are in a circle?",
+   "answer": "Then the first and last are neighbours. That's House Robber II, next."
+  }
+ ]
+}
