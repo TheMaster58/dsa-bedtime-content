@@ -1,0 +1,653 @@
+{
+ "schema": 2,
+ "slug": "3sum",
+ "title": "3Sum",
+ "category": "Arrays",
+ "tagline": "Sort, fix one number, then it's Two Sum with two pointers.",
+ "patterns": [
+  "Sort + two pointers"
+ ],
+ "signals": [
+  "triplets that sum to zero",
+  "no duplicate triplets"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Return every **unique** triple `[a, b, c]` from `nums` (at three different positions) where `a + b + c == 0`. The output must not contain the same triple twice."
+  },
+  {
+   "type": "example",
+   "input": "nums = [-1, 0, 1, 2, -1, -4]",
+   "output": "[[-1, -1, 2], [-1, 0, 1]]",
+   "explain": "[-1, 0, 1] can be built two ways (with either -1), but it's listed once."
+  },
+  {
+   "type": "heading",
+   "text": "The obvious way"
+  },
+  {
+   "type": "p",
+   "text": "Three nested loops check every triple: O(n³). On top of that you need a set of sorted tuples to remove duplicates. It works, but it's slow and messy."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Fix one, Two Sum the rest",
+   "text": "If we fix the first number `a`, we need two numbers that sum to `-a`. That's Two Sum! And on a **sorted** list, Two Sum is two pointers: if the sum is too small move the left pointer up, if it's too big move the right pointer down."
+  },
+  {
+   "type": "p",
+   "text": "Sorting also solves duplicates neatly: equal numbers sit side by side, so we can just skip a number that equals the one before it."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "First, **sort**: [-1, 0, 1, 2, -1, -4] → [-4, -1, -1, 0, 1, 2]. Sorting lets us use two pointers and makes duplicates sit next to each other.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "found",
+         "[]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Fix **nums[0] = -4**. Now find two numbers in the rest that sum to **4**, using pointers at both ends.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0,
+        "L": 1,
+        "R": 5
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "found",
+         "none yet"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "L = 1, R = 5: -4 + -1 + 2 = **-3**, too small. Move **L right** to pick a bigger number.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "0": "active",
+        "1": "compare",
+        "5": "compare"
+       },
+       "pointers": {
+        "i": 0,
+        "L": 1,
+        "R": 5
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "sum",
+         "-3",
+         "hot"
+        ],
+        [
+         "found",
+         "none yet"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "L = 2, R = 5: -4 + -1 + 2 = **-3**, too small. Move **L right** to pick a bigger number.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "0": "active",
+        "2": "compare",
+        "5": "compare"
+       },
+       "pointers": {
+        "i": 0,
+        "L": 2,
+        "R": 5
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "sum",
+         "-3",
+         "hot"
+        ],
+        [
+         "found",
+         "none yet"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "L = 3, R = 5: -4 + 0 + 2 = **-2**, too small. Move **L right** to pick a bigger number.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "0": "active",
+        "3": "compare",
+        "5": "compare"
+       },
+       "pointers": {
+        "i": 0,
+        "L": 3,
+        "R": 5
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "sum",
+         "-2",
+         "hot"
+        ],
+        [
+         "found",
+         "none yet"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "L = 4, R = 5: -4 + 1 + 2 = **-1**, too small. Move **L right** to pick a bigger number.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "0": "active",
+        "4": "compare",
+        "5": "compare"
+       },
+       "pointers": {
+        "i": 0,
+        "L": 4,
+        "R": 5
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "sum",
+         "-1",
+         "hot"
+        ],
+        [
+         "found",
+         "none yet"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Fix **nums[1] = -1**. Now find two numbers in the rest that sum to **1**, using pointers at both ends.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1,
+        "L": 2,
+        "R": 5
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "found",
+         "none yet"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "L = 2, R = 5: -1 + -1 + 2 = **0**. Found one! Save it, then move both pointers inward (skipping repeats of L).",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "0": "dim",
+        "1": "good",
+        "2": "good",
+        "5": "good"
+       },
+       "pointers": {
+        "i": 1,
+        "L": 2,
+        "R": 5
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "sum",
+         "0",
+         "hot"
+        ],
+        [
+         "found",
+         "[-1, -1, 2]",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "L = 3, R = 4: -1 + 0 + 1 = **0**. Found one! Save it, then move both pointers inward (skipping repeats of L).",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "0": "dim",
+        "1": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "pointers": {
+        "i": 1,
+        "L": 3,
+        "R": 4
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "sum",
+         "0",
+         "hot"
+        ],
+        [
+         "found",
+         "[-1, -1, 2], [-1, 0, 1]",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[2] = -1 is the same as the previous fixed number. Any triple it makes was already found, so **skip** it.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "2": "dim",
+        "1": "compare"
+       },
+       "pointers": {
+        "i": 2
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "found",
+         "[-1, -1, 2], [-1, 0, 1]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Fix **nums[3] = 0**. Now find two numbers in the rest that sum to **0**, using pointers at both ends.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3,
+        "L": 4,
+        "R": 5
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "found",
+         "[-1, -1, 2], [-1, 0, 1]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "L = 4, R = 5: 0 + 1 + 2 = **3**, too big. Move **R left** to pick a smaller number.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "active",
+        "4": "compare",
+        "5": "compare"
+       },
+       "pointers": {
+        "i": 3,
+        "L": 4,
+        "R": 5
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "sum",
+         "3",
+         "hot"
+        ],
+        [
+         "found",
+         "[-1, -1, 2], [-1, 0, 1]"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[4] = 1 is positive. Everything after it is positive too, so no triple can reach 0. **Stop.**",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums",
+       "marks": {
+        "4": "dim",
+        "5": "dim"
+       },
+       "pointers": {
+        "i": 4
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "found",
+         "[-1, -1, 2], [-1, 0, 1]",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "All unique triples: **[-1, -1, 2], [-1, 0, 1]**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "sorted nums"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "answer",
+         "[-1, -1, 2], [-1, 0, 1]",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "The approach"
+  },
+  {
+   "type": "steps",
+   "items": [
+    "Sort `nums`.",
+    "For each index `i`: if `nums[i] > 0`, stop. Three positives can't make 0.",
+    "If `nums[i]` equals `nums[i - 1]`, skip it, because it would repeat triples.",
+    "Set `l = i + 1`, `r = len(nums) - 1` and run two pointers on the sum.",
+    "On a hit, save the triple, move both pointers, and skip repeated values of `nums[l]`."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        res = []\n        for i in range(len(nums)):\n            if nums[i] > 0:\n                break\n            if i > 0 and nums[i] == nums[i - 1]:\n                continue\n            l, r = i + 1, len(nums) - 1\n            while l < r:\n                s = nums[i] + nums[l] + nums[r]\n                if s < 0:\n                    l += 1\n                elif s > 0:\n                    r -= 1\n                else:\n                    res.append([nums[i], nums[l], nums[r]])\n                    l += 1\n                    r -= 1\n                    while l < r and nums[l] == nums[l - 1]:\n                        l += 1\n        return res",
+   "notes": [
+    {
+     "line": 3,
+     "text": "O(n log n), cheap next to the O(n²) that follows."
+    },
+    {
+     "line": 6,
+     "text": "An early exit: the smallest remaining number is positive."
+    },
+    {
+     "line": 8,
+     "text": "Skip duplicate *fixed* numbers. Compare with the previous one, not the next."
+    },
+    {
+     "line": 13,
+     "text": "Sorted order is what makes this move safe: bigger values are to the right."
+    },
+    {
+     "line": 21,
+     "text": "Skip duplicate *second* numbers so the same triple isn't added again."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n²)",
+   "space": "O(1) extra",
+   "why": "For each of n fixed numbers, the two pointers sweep the rest once. Sorting adds O(n log n), which is smaller. (Python's sort uses some memory internally, but we add nothing big ourselves.)"
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Pattern: reduce k-Sum to Two Sum",
+   "text": "Sort, fix one element, and solve the smaller problem with two pointers. 4Sum is the same with one more loop. And sorting is often the easiest way to handle *unique* results."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "Why skip using `nums[i] == nums[i - 1]` rather than `nums[i] == nums[i + 1]`?",
+   "answer": "Checking the *next* element would skip the first -1 in `[-1, -1, 2]`, and we'd lose the triple that uses both -1s. Checking the previous one means we always process the first copy, with all its partners still available."
+  },
+  {
+   "type": "quiz",
+   "question": "Why don't we also skip duplicates for `r`?",
+   "answer": "After moving `l` past duplicates, the sum changes, so the pointers naturally move off repeated `r` values. Adding the skip is harmless, but it isn't needed."
+  }
+ ]
+}

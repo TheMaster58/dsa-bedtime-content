@@ -1,0 +1,602 @@
+{
+ "schema": 2,
+ "slug": "product-of-array-except-self",
+ "title": "Product of Array Except Self",
+ "category": "Arrays",
+ "tagline": "Everything except me = everything on my left × everything on my right.",
+ "patterns": [
+  "Prefix & suffix"
+ ],
+ "signals": [
+  "product of all elements except self",
+  "without division",
+  "O(n) time"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Given `nums`, return a list `answer` where `answer[i]` is the product of **every number except `nums[i]`**. The catch: you must run in O(n) time and you're **not allowed to use division**."
+  },
+  {
+   "type": "example",
+   "input": "nums = [1, 2, 3, 4]",
+   "output": "[24, 12, 8, 6]",
+   "explain": "answer[0] = 2×3×4 = 24, answer[1] = 1×3×4 = 12, and so on."
+  },
+  {
+   "type": "heading",
+   "text": "Why not just divide?"
+  },
+  {
+   "type": "p",
+   "text": "You could multiply everything (24) and divide by each number. But division is banned, and it also breaks with zeros: if `nums` contains a 0, the total is 0 and dividing by 0 is an error."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Split \"everything except me\" in two",
+   "text": "The numbers that aren't at index `i` are exactly the ones **left of i** and the ones **right of i**. So answer[i] = (product of the left side) × (product of the right side). Both sides can be built up with one running product each."
+  },
+  {
+   "type": "p",
+   "text": "Picture standing at index 2 in `[1, 2, 3, 4]`. To your left: 1 × 2 = 2. To your right: 4. Answer: 2 × 4 = 8. No division needed."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "**Pass 1, left to right.** `prefix` is the product of everything *left* of the current index. Nothing is left of index 0, so it starts at 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums"
+      },
+      {
+       "kind": "array",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "answer"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "prefix",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i = 0: everything left of it is nothing, so answer[0] = **1**. Then multiply nums[0] = 1 into prefix.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "answer",
+       "marks": {
+        "0": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "prefix",
+         "1 → 1",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i = 1: everything left of it is 1, so answer[1] = **1**. Then multiply nums[1] = 2 into prefix.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "·",
+        "·"
+       ],
+       "label": "answer",
+       "marks": {
+        "1": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "prefix",
+         "1 → 2",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i = 2: everything left of it is 1 × 2, so answer[2] = **2**. Then multiply nums[2] = 3 into prefix.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "·"
+       ],
+       "label": "answer",
+       "marks": {
+        "2": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "prefix",
+         "2 → 6",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i = 3: everything left of it is 1 × 2 × 3, so answer[3] = **6**. Then multiply nums[3] = 4 into prefix.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "6"
+       ],
+       "label": "answer",
+       "marks": {
+        "3": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "prefix",
+         "6 → 24",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "**Pass 2, right to left.** Each answer cell already holds its left product. Now `suffix` (the product of everything to the *right*) gets multiplied in.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums"
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "6"
+       ],
+       "label": "answer"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "suffix",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i = 3: right of it is nothing, so answer[3] = 6 × 1 = **6**. Then multiply 4 into suffix.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "6"
+       ],
+       "label": "answer",
+       "marks": {
+        "3": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "suffix",
+         "1 → 4",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i = 2: right of it is 4, so answer[2] = 2 × 4 = **8**. Then multiply 3 into suffix.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "3": "window",
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "8",
+        "6"
+       ],
+       "label": "answer",
+       "marks": {
+        "2": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "suffix",
+         "4 → 12",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i = 1: right of it is 3 × 4, so answer[1] = 1 × 12 = **12**. Then multiply 2 into suffix.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "12",
+        "8",
+        "6"
+       ],
+       "label": "answer",
+       "marks": {
+        "1": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "suffix",
+         "12 → 24",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i = 0: right of it is 2 × 3 × 4, so answer[0] = 1 × 24 = **24**. Then multiply 1 into suffix.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums",
+       "marks": {
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "24",
+        "12",
+        "8",
+        "6"
+       ],
+       "label": "answer",
+       "marks": {
+        "0": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "suffix",
+         "24 → 24",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Done: **[24, 12, 8, 6]**. Every cell is (left product) × (right product), with no division used.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "label": "nums"
+      },
+      {
+       "kind": "array",
+       "values": [
+        "24",
+        "12",
+        "8",
+        "6"
+       ],
+       "label": "answer",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "The approach"
+  },
+  {
+   "type": "steps",
+   "items": [
+    "Make `answer = [1] * n`.",
+    "Left-to-right pass: keep a running `prefix`. Write it into `answer[i]`, *then* multiply `nums[i]` into it.",
+    "Right-to-left pass: keep a running `suffix`. Multiply it into `answer[i]`, *then* multiply `nums[i]` into it.",
+    "Return `answer`."
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "Why write first, multiply after?",
+   "text": "`answer[i]` must exclude `nums[i]` itself. Writing the running product before folding in `nums[i]` keeps the current number out of its own answer."
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        answer = [1] * n\n        prefix = 1\n        for i in range(n):\n            answer[i] = prefix\n            prefix *= nums[i]\n        suffix = 1\n        for i in range(n - 1, -1, -1):\n            answer[i] *= suffix\n            suffix *= nums[i]\n        return answer",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Product of everything strictly left of i."
+    },
+    {
+     "line": 8,
+     "text": "Now include nums[i], ready for the next index."
+    },
+    {
+     "line": 10,
+     "text": "`range(n - 1, -1, -1)` counts down from n-1 to 0."
+    },
+    {
+     "line": 11,
+     "text": "`*=` combines the left product already stored with the right product."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(1) extra",
+   "why": "Two passes over the list. Apart from the output list (which doesn't count, by the problem's rules) we only keep two numbers."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Pattern: prefix + suffix",
+   "text": "When each answer depends on *everything before* and *everything after*, precompute both directions in two passes. The same trick powers prefix sums, Trapping Rain Water, and more."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "What is the answer for `[2, 0, 3]`?",
+   "answer": "`[0, 6, 0]`. Index 1 excludes the zero (2 × 3 = 6). Every other index includes the zero, so it's 0. Division would have crashed here."
+  },
+  {
+   "type": "quiz",
+   "question": "Could you do it with two separate lists, `left` and `right`?",
+   "answer": "Yes. That's O(n) extra space and easier to picture at first. Reusing `answer` for the left products is just the memory-saving version."
+  }
+ ]
+}

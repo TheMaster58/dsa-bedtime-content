@@ -1,0 +1,398 @@
+{
+ "schema": 2,
+ "slug": "maximum-product-subarray",
+ "title": "Maximum Product Subarray",
+ "category": "Arrays",
+ "tagline": "Negatives flip the biggest into the smallest, so keep track of both.",
+ "patterns": [
+  "Kadane / 1-D DP"
+ ],
+ "signals": [
+  "contiguous subarray",
+  "largest product",
+  "negative numbers"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Find the contiguous stretch of `nums` with the largest **product**, and return that product."
+  },
+  {
+   "type": "example",
+   "input": "nums = [2, 3, -2, 4, -1]",
+   "output": "48",
+   "explain": "The whole array: 2 × 3 × -2 × 4 × -1 = 48. The two negatives cancel."
+  },
+  {
+   "type": "heading",
+   "text": "Why Kadane alone fails"
+  },
+  {
+   "type": "p",
+   "text": "In Maximum Subarray we kept only the best sum ending here. With products that breaks: a very *negative* product is bad now but becomes *great* the moment you multiply by another negative. Throwing it away loses the answer."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Carry the max and the min",
+   "text": "At each index keep both the **largest** and the **smallest** product of a stretch ending here. The next number `x` produces three candidates: `x` alone, `x × max`, and `x × min`. The new max and min are simply the largest and smallest of those three."
+  },
+  {
+   "type": "p",
+   "text": "Why three? `x × max` wins when `x` is positive. `x × min` wins when `x` is negative and `min` is negative too. `x` alone wins when starting fresh is better, for example right after a zero."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "We track **two** running products: the biggest (`hi`) and the smallest (`lo`) product of a stretch ending here. Both start at 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "label": "nums"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "hi",
+         "1"
+        ],
+        [
+         "lo",
+         "1"
+        ],
+        [
+         "res",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "x = **2**. Options: 2 alone, 2×hi = 2, 2×lo = 2. New hi = **2**, lo = **2**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "hi",
+         "2",
+         "hot"
+        ],
+        [
+         "lo",
+         "2"
+        ],
+        [
+         "res",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "x = **3**. Options: 3 alone, 3×hi = 6, 3×lo = 6. New hi = **6**, lo = **3**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "hi",
+         "6",
+         "hot"
+        ],
+        [
+         "lo",
+         "3"
+        ],
+        [
+         "res",
+         "6"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "x = **-2**. Options: -2 alone, -2×hi = -12, -2×lo = -6. New hi = **-2**, lo = **-12**. A negative flips signs: the old biggest × -2 is now the *smallest* (-12). Keep it, it may flip back later.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "hi",
+         "-2",
+         "hot"
+        ],
+        [
+         "lo",
+         "-12"
+        ],
+        [
+         "res",
+         "6"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "x = **4**. Options: 4 alone, 4×hi = -8, 4×lo = -48. New hi = **4**, lo = **-48**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "hi",
+         "4",
+         "hot"
+        ],
+        [
+         "lo",
+         "-48"
+        ],
+        [
+         "res",
+         "6"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "x = **-1**. Options: -1 alone, -1×hi = -4, -1×lo = 48. New hi = **48**, lo = **-4**. A negative flips signs: the old *smallest* times -1 becomes the new *biggest*.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "hi",
+         "48",
+         "hot"
+        ],
+        [
+         "lo",
+         "-4"
+        ],
+        [
+         "res",
+         "48"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Answer: **48**. Without tracking `lo`, we'd have lost the negative products that later flipped into the winner.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "answer",
+         "48",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        res = max(nums)\n        cur_max, cur_min = 1, 1\n        for x in nums:\n            candidates = (x, x * cur_max, x * cur_min)\n            cur_max = max(candidates)\n            cur_min = min(candidates)\n            res = max(res, cur_max)\n        return res",
+   "notes": [
+    {
+     "line": 3,
+     "text": "A safe starting answer: the best single element."
+    },
+    {
+     "line": 6,
+     "text": "Build the candidates from the *old* values before overwriting either."
+    },
+    {
+     "line": 7,
+     "text": "Compute both from the same tuple. Updating one, then using it for the other, is the most common bug here."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "warning",
+   "title": "The overwrite trap",
+   "text": "Writing `cur_max = max(x, x*cur_max, x*cur_min)` and then `cur_min = min(x, x*cur_max, x*cur_min)` is wrong, because the second line uses the *new* `cur_max`. Building the tuple first avoids it."
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(1)",
+   "why": "One pass, three variables."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Pattern: track both extremes",
+   "text": "When an operation can flip order (multiplying by a negative), the worst value can become the best one. Keep both ends."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "What's the answer for `[-2, 0, -1]`?",
+   "answer": "`0`. Every stretch containing both negatives also contains the zero. On their own, -2 and -1 are negative, so 0 is the best."
+  },
+  {
+   "type": "quiz",
+   "question": "Why is `x` alone one of the candidates?",
+   "answer": "It lets the stretch restart. After a zero, both `cur_max` and `cur_min` are 0, and only `x` alone can bring us back."
+  }
+ ]
+}

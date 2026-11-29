@@ -1,0 +1,354 @@
+{
+ "schema": 2,
+ "slug": "contains-duplicate",
+ "title": "Contains Duplicate",
+ "category": "Arrays",
+ "tagline": "A set remembers everything you've seen and answers \"seen it?\" instantly.",
+ "patterns": [
+  "Hash set"
+ ],
+ "signals": [
+  "any value appears at least twice"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Given a list `nums`, return `True` if any value appears **at least twice**, and `False` if every value is distinct."
+  },
+  {
+   "type": "example",
+   "input": "nums = [4, 1, 7, 3, 1, 9]",
+   "output": "True",
+   "explain": "1 appears at index 1 and index 4."
+  },
+  {
+   "type": "heading",
+   "text": "Three ways to do it"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**Compare every pair.** O(n²) time, O(1) space. Too slow for big inputs.",
+    "**Sort first**, then any duplicates end up side by side, so check neighbours. O(n log n) time, and it changes the input order.",
+    "**Use a set.** O(n) time, O(n) space. This is the one interviewers expect."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Membership questions want a set",
+   "text": "The only question we ever ask is *have I seen this before?* A Python `set` is built for exactly that: `x in seen` is O(1) on average, while `x in some_list` is O(n)."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "We walk the list once, dropping every number into a set. If we ever meet a number that's already in the set, that's a duplicate.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "1",
+        "7",
+        "3",
+        "1",
+        "9"
+       ],
+       "label": "nums"
+      },
+      {
+       "kind": "map",
+       "label": "seen  (set)",
+       "entries": []
+      }
+     ]
+    },
+    {
+     "caption": "Index 0: is **4** in the set? No. Add it.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "1",
+        "7",
+        "3",
+        "1",
+        "9"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       }
+      },
+      {
+       "kind": "map",
+       "label": "seen  (set)",
+       "entries": [
+        [
+         "4"
+        ]
+       ],
+       "hot": "4"
+      }
+     ]
+    },
+    {
+     "caption": "Index 1: is **1** in the set? No. Add it.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "1",
+        "7",
+        "3",
+        "1",
+        "9"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       }
+      },
+      {
+       "kind": "map",
+       "label": "seen  (set)",
+       "entries": [
+        [
+         "4"
+        ],
+        [
+         "1"
+        ]
+       ],
+       "hot": "1"
+      }
+     ]
+    },
+    {
+     "caption": "Index 2: is **7** in the set? No. Add it.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "1",
+        "7",
+        "3",
+        "1",
+        "9"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       }
+      },
+      {
+       "kind": "map",
+       "label": "seen  (set)",
+       "entries": [
+        [
+         "4"
+        ],
+        [
+         "1"
+        ],
+        [
+         "7"
+        ]
+       ],
+       "hot": "7"
+      }
+     ]
+    },
+    {
+     "caption": "Index 3: is **3** in the set? No. Add it.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "1",
+        "7",
+        "3",
+        "1",
+        "9"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       }
+      },
+      {
+       "kind": "map",
+       "label": "seen  (set)",
+       "entries": [
+        [
+         "4"
+        ],
+        [
+         "1"
+        ],
+        [
+         "7"
+        ],
+        [
+         "3"
+        ]
+       ],
+       "hot": "3"
+      }
+     ]
+    },
+    {
+     "caption": "Index 4: **1** is already in the set (we saw it at index 1). Return **True** immediately.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "1",
+        "7",
+        "3",
+        "1",
+        "9"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "good",
+        "2": "dim",
+        "3": "dim",
+        "4": "bad"
+       },
+       "pointers": {
+        "i": 4
+       }
+      },
+      {
+       "kind": "map",
+       "label": "seen  (set)",
+       "entries": [
+        [
+         "4"
+        ],
+        [
+         "1"
+        ],
+        [
+         "7"
+        ],
+        [
+         "3"
+        ]
+       ],
+       "hot": "1"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        seen = set()\n        for x in nums:\n            if x in seen:\n                return True\n            seen.add(x)\n        return False",
+   "notes": [
+    {
+     "line": 3,
+     "text": "An empty set. Use `set()`, because `{}` makes an empty *dict*."
+    },
+    {
+     "line": 5,
+     "text": "O(1) average membership test, thanks to hashing."
+    },
+    {
+     "line": 6,
+     "text": "Stop as soon as we find one. No need to look at the rest."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "The one-liner",
+   "text": "`return len(set(nums)) != len(nums)` also works: a set throws away duplicates, so if it's shorter than the list, something repeated. It's neat, but it always builds the whole set, while the loop can stop early."
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(n)",
+   "why": "Each element is checked and inserted once. In the worst case (no duplicates) the set ends up holding all n values."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Pattern: seen-set",
+   "text": "Any time you catch yourself thinking *have I seen this before?*, reach for a set. If you also need *where* or *how many times*, upgrade to a dict."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "When might you prefer the sorting approach?",
+   "answer": "When memory is tight. Sorting in place uses O(1) extra space, at the cost of O(n log n) time."
+  },
+  {
+   "type": "quiz",
+   "question": "How would you return *which* number is duplicated?",
+   "answer": "Return `x` instead of `True` on the line where `x in seen`."
+  }
+ ]
+}

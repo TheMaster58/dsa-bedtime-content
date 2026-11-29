@@ -1,0 +1,570 @@
+{
+ "schema": 2,
+ "slug": "container-with-most-water",
+ "title": "Container With Most Water",
+ "category": "Arrays",
+ "tagline": "The shorter wall sets the limit, so it's the only wall worth moving.",
+ "patterns": [
+  "Two pointers"
+ ],
+ "signals": [
+  "two lines",
+  "most water",
+  "width times the shorter height"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "`height[i]` is the height of a vertical wall at position `i`. Pick two walls that, together with the floor, hold the **most water**. Return that amount. The water is `width × shorter wall`."
+  },
+  {
+   "type": "example",
+   "input": "height = [1, 8, 6, 2, 5, 4, 8, 3, 7]",
+   "output": "49",
+   "explain": "Walls at index 1 (height 8) and index 8 (height 7): width 7 × height 7 = 49."
+  },
+  {
+   "type": "heading",
+   "text": "The obvious way"
+  },
+  {
+   "type": "p",
+   "text": "Try every pair of walls: O(n²). That's fine for 100 walls and hopeless for 100,000."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Never move the taller wall",
+   "text": "Start with the widest container (first and last walls). Any move inward makes the width smaller. If we move the **taller** wall, the height is still capped by the same shorter wall, so the area can only shrink. The only move that *might* help is replacing the **shorter** wall with a taller one."
+  },
+  {
+   "type": "p",
+   "text": "So every step we can safely rule out the shorter wall forever. It has already made its best possible container: the widest one, which we just measured."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "Each bar is a wall. Water between two walls fills up to the **shorter** one. Start with the widest container: the first and last walls.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ],
+       "label": "height",
+       "pointers": {
+        "L": 0,
+        "R": 8
+       },
+       "bars": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "best",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 8 × height min(1, 7) = **8**. New best! The shorter wall is 1, so move **L** inward.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ],
+       "label": "height",
+       "marks": {
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "0": "active",
+        "8": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 8
+       },
+       "bars": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "area",
+         "8",
+         "hot"
+        ],
+        [
+         "best",
+         "8"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 7 × height min(8, 7) = **49**. New best! The shorter wall is 7, so move **R** inward.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ],
+       "label": "height",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "1": "active",
+        "8": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 8
+       },
+       "bars": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "area",
+         "49",
+         "hot"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 6 × height min(8, 3) = **18**. (best stays 49) The shorter wall is 3, so move **R** inward.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ],
+       "label": "height",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "1": "active",
+        "7": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 7
+       },
+       "bars": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "area",
+         "18"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 5 × height min(8, 8) = **40**. (best stays 49) The shorter wall is 8, so move **R** inward.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ],
+       "label": "height",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "1": "active",
+        "6": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 6
+       },
+       "bars": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "area",
+         "40"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 4 × height min(8, 4) = **16**. (best stays 49) The shorter wall is 4, so move **R** inward.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ],
+       "label": "height",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "1": "active",
+        "5": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 5
+       },
+       "bars": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "area",
+         "16"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 3 × height min(8, 5) = **15**. (best stays 49) The shorter wall is 5, so move **R** inward.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ],
+       "label": "height",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "1": "active",
+        "4": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 4
+       },
+       "bars": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "area",
+         "15"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 2 × height min(8, 2) = **4**. (best stays 49) The shorter wall is 2, so move **R** inward.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ],
+       "label": "height",
+       "marks": {
+        "2": "window",
+        "1": "active",
+        "3": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 3
+       },
+       "bars": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "area",
+         "4"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Width 1 × height min(8, 6) = **6**. (best stays 49) The shorter wall is 6, so move **R** inward.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ],
+       "label": "height",
+       "marks": {
+        "1": "active",
+        "2": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 2
+       },
+       "bars": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "area",
+         "6"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pointers met. The best container uses walls 1 and 8: 7 × 7 = **49**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ],
+       "label": "height",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "1": "good",
+        "8": "good"
+       },
+       "bars": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "answer",
+         "49",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "The approach"
+  },
+  {
+   "type": "steps",
+   "items": [
+    "`l = 0`, `r = len(height) - 1`, `best = 0`.",
+    "While `l < r`: area = `(r - l) * min(height[l], height[r])`. Update `best`.",
+    "Move the pointer at the **shorter** wall inward. If they're equal, move either.",
+    "Return `best`."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def maxArea(self, height: List[int]) -> int:\n        l, r = 0, len(height) - 1\n        best = 0\n        while l < r:\n            area = (r - l) * min(height[l], height[r])\n            best = max(best, area)\n            if height[l] < height[r]:\n                l += 1\n            else:\n                r -= 1\n        return best",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Start as wide as possible."
+    },
+    {
+     "line": 6,
+     "text": "The water level can't rise above the shorter wall."
+    },
+    {
+     "line": 8,
+     "text": "Greedy step: the shorter wall can't do better with any narrower partner."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(1)",
+   "why": "Each step moves one pointer inward, so there are at most n - 1 steps."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Pattern: shrink from both ends",
+   "text": "Two pointers starting at the ends work when you can prove one side is *done* after each comparison. Ask yourself: which pointer can never be part of a better answer? Move that one."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "What does the code return for `[1, 1]`?",
+   "answer": "`1`: width 1 × height 1. The pointers then meet and the loop ends."
+  },
+  {
+   "type": "quiz",
+   "question": "Is this the same as Trapping Rain Water?",
+   "answer": "No. Here only **two** walls hold water and the walls between them are ignored. In Trapping Rain Water, every bar traps its own water. The two-pointer idea carries over, though."
+  }
+ ]
+}

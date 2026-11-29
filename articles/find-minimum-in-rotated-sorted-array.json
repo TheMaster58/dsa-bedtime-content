@@ -1,0 +1,352 @@
+{
+ "schema": 2,
+ "slug": "find-minimum-in-rotated-sorted-array",
+ "title": "Find Minimum in Rotated Sorted Array",
+ "category": "Arrays",
+ "tagline": "Compare the middle with the right end: that tells you which side the drop is on.",
+ "patterns": [
+  "Binary search"
+ ],
+ "signals": [
+  "sorted then rotated",
+  "O(log n) time",
+  "minimum"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "A sorted list of distinct numbers was **rotated**: some prefix was moved to the end. `[0, 1, 2, 4, 5, 6, 7]` might become `[4, 5, 6, 7, 0, 1, 2]`. Find the minimum in **O(log n)** time."
+  },
+  {
+   "type": "example",
+   "input": "nums = [4, 5, 6, 7, 0, 1, 2]",
+   "output": "0"
+  },
+  {
+   "type": "heading",
+   "text": "Why not just scan?"
+  },
+  {
+   "type": "p",
+   "text": "`min(nums)` is O(n) and gives the right answer, but the problem demands O(log n). O(log n) on a sorted-ish array almost always means **binary search**: throw away half the list every step."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "A rotated array is two sorted runs",
+   "text": "Picture the numbers as a staircase that goes up, **drops** once, then goes up again. The minimum is right after the drop. Compare the middle with the **right end**: if `nums[m] > nums[r]`, the drop is between m and r. Otherwise m..r climbs smoothly, and the drop (or the start) is at m or to its left."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "A sorted list was rotated, so somewhere there's a **drop**. The number right after the drop is the minimum. We binary search for it.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "nums",
+       "pointers": {
+        "l": 0,
+        "r": 6
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "l",
+         "0"
+        ],
+        [
+         "r",
+         "6"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "m = 3: nums[m] = **7** > nums[r] = 2. The drop must be between them, so the min is **right of m**. Set l = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "nums",
+       "marks": {
+        "3": "active",
+        "6": "compare"
+       },
+       "pointers": {
+        "l": 0,
+        "m": 3,
+        "r": 6
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "l",
+         "0"
+        ],
+        [
+         "m",
+         "3"
+        ],
+        [
+         "r",
+         "6"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "m = 5: nums[m] = **1** ≤ nums[r] = 2. So m..r is sorted with no drop. The min is **at m or left of it**. Set r = 5.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "5": "active",
+        "6": "compare"
+       },
+       "pointers": {
+        "l": 4,
+        "m": 5,
+        "r": 6
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "l",
+         "4"
+        ],
+        [
+         "m",
+         "5"
+        ],
+        [
+         "r",
+         "6"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "m = 4: nums[m] = **0** ≤ nums[r] = 1. So m..r is sorted with no drop. The min is **at m or left of it**. Set r = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "6": "dim",
+        "4": "active",
+        "5": "compare"
+       },
+       "pointers": {
+        "l": 4,
+        "m": 4,
+        "r": 5
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "l",
+         "4"
+        ],
+        [
+         "m",
+         "4"
+        ],
+        [
+         "r",
+         "5"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "l and r met at index 4. The minimum is **0**, found in 3 steps instead of checking all 7.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ],
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "5": "dim",
+        "6": "dim",
+        "4": "good"
+       },
+       "pointers": {
+        "l": 4,
+        "r": 4
+       }
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "answer",
+         "0",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "The approach"
+  },
+  {
+   "type": "steps",
+   "items": [
+    "`l = 0`, `r = len(nums) - 1`.",
+    "While `l < r`: `m = (l + r) // 2`.",
+    "If `nums[m] > nums[r]`, the min is right of m: `l = m + 1`.",
+    "Otherwise the min is at m or left of it: `r = m` (keep m, it might be the min).",
+    "When `l == r`, that's the minimum."
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        l, r = 0, len(nums) - 1\n        while l < r:\n            m = (l + r) // 2\n            if nums[m] > nums[r]:\n                l = m + 1\n            else:\n                r = m\n        return nums[l]",
+   "notes": [
+    {
+     "line": 4,
+     "text": "`<`, not `<=`. We stop when one candidate remains."
+    },
+    {
+     "line": 6,
+     "text": "Compare with the *right* end. That comparison is never ambiguous here."
+    },
+    {
+     "line": 7,
+     "text": "m can't be the min (something to its right is smaller), so skip it."
+    },
+    {
+     "line": 9,
+     "text": "m might be the min, so keep it in range: `r = m`, not `m - 1`."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "Why the right end and not the left?",
+   "text": "If the array isn't rotated at all, e.g. `[1, 2, 3]`, comparing with the left end can't tell you which way to go. Comparing with the right end works in every case."
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(log n)",
+   "space": "O(1)",
+   "why": "The search range halves every loop."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Pattern: binary search on a property",
+   "text": "Binary search doesn't need a fully sorted list. It needs a yes/no question that splits the range cleanly: here, *is nums[m] bigger than nums[r]?* Look for that question in any O(log n) problem."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "What happens with a list that wasn't rotated, `[1, 2, 3, 4]`?",
+   "answer": "nums[m] is always ≤ nums[r], so r keeps moving left until it reaches 0. The answer is 1."
+  },
+  {
+   "type": "quiz",
+   "question": "Why `r = m` instead of `r = m - 1`?",
+   "answer": "When nums[m] ≤ nums[r], m itself might be the minimum. `m - 1` could skip right over it."
+  }
+ ]
+}
