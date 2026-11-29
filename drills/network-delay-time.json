@@ -1,0 +1,96 @@
+{
+ "bugs": [
+  {
+   "buggy": "if v in dist:",
+   "got": "-1",
+   "input": "times = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, k = 2",
+   "kind": "logic",
+   "line": 16,
+   "want": "2",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "heapq.heappush(heap, (d - w, v))",
+   "got": "0",
+   "input": "times = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, k = 2",
+   "kind": "arithmetic",
+   "line": 17,
+   "want": "2",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "return max(dist.values()) if len(dist) != n else -1",
+   "got": "0",
+   "input": "times = [[1, 2, 1]], n = 2, k = 2",
+   "kind": "comparison",
+   "line": 18,
+   "want": "-1",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "import heapq\nfrom collections import defaultdict\nclass Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        adj = defaultdict(list)\n        for u, v, w in times:\n            adj[u].append((v, w))\n        dist = {}\n        heap = [(0, k)]\n        while heap:\n            d, u = heapq.heappop(heap)\n            if u in dist:\n                continue\n            dist[u] = d\n            for v, w in adj[u]:\n                if v not in dist:\n                    heapq.heappush(heap, (d + w, v))\n        return max(dist.values()) if len(dist) == n else -1",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n + m)",
+   "O(E log E)",
+   "O(n²)",
+   "O(n)"
+  ],
+  "space": "O(V + E)",
+  "why": "Each edge can push one heap entry."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "from collections import defaultdict\nclass Solution:",
+   "    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:",
+   "        adj = defaultdict(list)",
+   "        for u, v, w in times:\n            adj[u].append((v, w))",
+   "        dist = {}\n        heap = [(0, k)]",
+   "        while heap:",
+   "            d, u = heapq.heappop(heap)",
+   "            if u in dist:\n                continue",
+   "            dist[u] = d\n            for v, w in adj[u]:",
+   "                if v not in dist:\n                    heapq.heappush(heap, (d + w, v))",
+   "        return max(dist.values()) if len(dist) == n else -1"
+  ],
+  "groups": [
+   [
+    4,
+    5
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "network-delay-time",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Bit manipulation",
+   "Heaps and top-k",
+   "Tries"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Dijkstra",
+   "Heap"
+  ],
+  "problem": [
+   {
+    "text": "A network has `n` nodes (1 to n) and directed edges `[u, v, w]`: a signal takes `w` time to travel from u to v. A signal starts at node `k`. Return how long until every node has received it, or −1 if some node never does.",
+    "type": "p"
+   },
+   {
+    "input": "times = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, k = 2",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "weighted directed edges",
+   "time for all nodes to receive"
+  ]
+ }
+}

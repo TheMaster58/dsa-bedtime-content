@@ -2529,166 +2529,308 @@
  {
   "category": "Graph",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 121,
   "leetcode": "https://leetcode.com/problems/reconstruct-itinerary/",
+  "patterns": [
+   "Graph DFS",
+   "Eulerian path"
+  ],
   "premium": false,
   "slug": "reconstruct-itinerary",
-  "tagline": "",
+  "tagline": "Hierholzer's algorithm: walk greedily, and add airports to the route as you get stuck.",
   "title": "Reconstruct Itinerary"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 122,
   "leetcode": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+  "patterns": [
+   "Minimum spanning tree",
+   "Heap"
+  ],
   "premium": false,
   "slug": "min-cost-to-connect-all-points",
-  "tagline": "",
+  "tagline": "Minimum spanning tree: Prim's algorithm with a heap.",
   "title": "Min Cost to Connect All Points"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 123,
   "leetcode": "https://leetcode.com/problems/network-delay-time/",
+  "patterns": [
+   "Dijkstra",
+   "Heap"
+  ],
   "premium": false,
   "slug": "network-delay-time",
-  "tagline": "",
+  "tagline": "Dijkstra from the source; the answer is the largest shortest distance.",
   "title": "Network Delay Time"
  },
  {
   "category": "Graph",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 124,
   "leetcode": "https://leetcode.com/problems/swim-in-rising-water/",
+  "patterns": [
+   "Dijkstra",
+   "Heap"
+  ],
   "premium": false,
   "slug": "swim-in-rising-water",
-  "tagline": "",
+  "tagline": "Dijkstra where a path costs its highest cell, not its sum.",
   "title": "Swim in Rising Water"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 125,
   "leetcode": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+  "patterns": [
+   "Bellman-Ford"
+  ],
   "premium": false,
   "slug": "cheapest-flights-within-k-stops",
-  "tagline": "",
+  "tagline": "Bellman-Ford with k + 1 rounds, each reading last round's prices.",
   "title": "Cheapest Flights Within K Stops"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Easy",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 126,
   "leetcode": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+  "patterns": [
+   "1-D DP"
+  ],
   "premium": false,
   "slug": "min-cost-climbing-stairs",
-  "tagline": "",
+  "tagline": "Climbing Stairs with prices: take the cheaper of the two ways in.",
   "title": "Min Cost Climbing Stairs"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 127,
   "leetcode": "https://leetcode.com/problems/partition-equal-subset-sum/",
+  "patterns": [
+   "0/1 knapsack",
+   "1-D DP"
+  ],
   "premium": false,
   "slug": "partition-equal-subset-sum",
-  "tagline": "",
+  "tagline": "Can a subset reach half the total? Track the reachable sums.",
   "title": "Partition Equal Subset Sum"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 128,
   "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
+  "patterns": [
+   "State machine DP"
+  ],
   "premium": false,
   "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
-  "tagline": "",
+  "tagline": "Three states per day: holding, just sold, resting.",
   "title": "Best Time to Buy and Sell Stock with Cooldown"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 129,
   "leetcode": "https://leetcode.com/problems/coin-change-ii/",
+  "patterns": [
+   "Unbounded knapsack",
+   "1-D DP"
+  ],
   "premium": false,
   "slug": "coin-change-ii",
-  "tagline": "",
+  "tagline": "Count combinations: coins in the outer loop so order doesn't matter.",
   "title": "Coin Change II"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 130,
   "leetcode": "https://leetcode.com/problems/target-sum/",
+  "patterns": [
+   "DP over sums"
+  ],
   "premium": false,
   "slug": "target-sum",
-  "tagline": "",
+  "tagline": "Count ways per running total; each number splits every total into +x and −x.",
   "title": "Target Sum"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 131,
   "leetcode": "https://leetcode.com/problems/interleaving-string/",
+  "patterns": [
+   "2-D DP"
+  ],
   "premium": false,
   "slug": "interleaving-string",
-  "tagline": "",
+  "tagline": "A grid of \"used i of s1 and j of s2\": step down with s1 or right with s2.",
   "title": "Interleaving String"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 132,
   "leetcode": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
+  "patterns": [
+   "Memoised DFS",
+   "2-D DP"
+  ],
   "premium": false,
   "slug": "longest-increasing-path-in-a-matrix",
-  "tagline": "",
+  "tagline": "DFS with memo: each cell's answer is 1 + its best bigger neighbour.",
   "title": "Longest Increasing Path in a Matrix"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 133,
   "leetcode": "https://leetcode.com/problems/distinct-subsequences/",
+  "patterns": [
+   "2-D DP"
+  ],
   "premium": false,
   "slug": "distinct-subsequences",
-  "tagline": "",
+  "tagline": "For each letter of s: skip it, or (if it matches) use it.",
   "title": "Distinct Subsequences"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 134,
   "leetcode": "https://leetcode.com/problems/edit-distance/",
+  "patterns": [
+   "2-D DP"
+  ],
   "premium": false,
   "slug": "edit-distance",
-  "tagline": "",
+  "tagline": "Match → diagonal; otherwise 1 + the best of delete, insert, replace.",
   "title": "Edit Distance"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 135,
   "leetcode": "https://leetcode.com/problems/burst-balloons/",
+  "patterns": [
+   "Interval DP"
+  ],
   "premium": false,
   "slug": "burst-balloons",
-  "tagline": "",
+  "tagline": "Interval DP: pick the balloon burst last, so its neighbours are the range's ends.",
   "title": "Burst Balloons"
  },
  {

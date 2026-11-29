@@ -1,0 +1,76 @@
+{
+ "bugs": [
+  {
+   "buggy": "for a in range(c, amount):",
+   "got": "0",
+   "input": "amount = 10, coins = [10]",
+   "kind": "off-by-one",
+   "line": 5,
+   "want": "1",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "dp[a] += dp[a + c]",
+   "got": "raises IndexError",
+   "input": "amount = 3, coins = [2]",
+   "kind": "arithmetic",
+   "line": 6,
+   "want": "0",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def change(self, amount: int, coins: List[int]) -> int:\n        dp = [1] + [0] * amount\n        for c in coins:\n            for a in range(c, amount + 1):\n                dp[a] += dp[a - c]\n        return dp[amount]",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(coins · amount)",
+   "O(1)",
+   "O(n · m)",
+   "O(n + m)"
+  ],
+  "space": "O(amount)",
+  "why": "One pass over the amounts per coin."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def change(self, amount: int, coins: List[int]) -> int:",
+   "        dp = [1] + [0] * amount",
+   "        for c in coins:",
+   "            for a in range(c, amount + 1):\n                dp[a] += dp[a - c]",
+   "        return dp[amount]"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "coin-change-ii",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Prefix and suffix",
+   "Greedy",
+   "1-D dynamic programming",
+   "Sliding window"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "Unbounded knapsack",
+   "1-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Given coin values (unlimited of each) and an `amount`, return the number of **combinations** that make the amount. 2 + 1 + 2 and 1 + 2 + 2 are the same combination.",
+    "type": "p"
+   },
+   {
+    "explain": "5, 2+2+1, 2+1+1+1, 1+1+1+1+1",
+    "input": "amount = 5, coins = [1, 2, 5]",
+    "output": "4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "number of combinations",
+   "unlimited coins"
+  ]
+ }
+}

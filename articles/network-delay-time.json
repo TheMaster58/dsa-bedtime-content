@@ -1,0 +1,795 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A network has `n` nodes (1 to n) and directed edges `[u, v, w]`: a signal takes `w` time to travel from u to v. A signal starts at node `k`. Return how long until every node has received it, or −1 if some node never does.",
+   "type": "p"
+  },
+  {
+   "input": "times = [[2, 1, 1], [2, 3, 1], [3, 4, 1]], n = 4, k = 2",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Each node hears the signal at its shortest distance from `k`. With non-negative weights that's Dijkstra: a min-heap of (time, node); the first time a node is popped, its time is final. The answer is the largest final time, or −1 if not every node was reached.",
+   "title": "Shortest paths, then the maximum",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A signal starts at node 1. Each node hears it at its shortest-path time; the answer is the latest of those. Dijkstra: always settle the closest node not settled yet.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "1",
+         "2",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "1"
+        ],
+        [
+         "3",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "1"
+        ],
+        [
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "4",
+         "5",
+         "3"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "network",
+       "marks": {
+        "1": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.4,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.4,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.7,
+         "y": 0.5
+        },
+        {
+         "id": "5",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "kind": "array",
+       "label": "time",
+       "values": [
+        "∞",
+        "∞",
+        "∞",
+        "∞",
+        "∞"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Settle node 1 at time 0. Push its neighbours: 2 at 4, 3 at 1.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "1-2": "active",
+        "1-3": "active"
+       },
+       "edges": [
+        [
+         "1",
+         "2",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "1"
+        ],
+        [
+         "3",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "1"
+        ],
+        [
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "4",
+         "5",
+         "3"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "network",
+       "marks": {
+        "1": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.4,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.4,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.7,
+         "y": 0.5
+        },
+        {
+         "id": "5",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "kind": "array",
+       "label": "time",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "0",
+        "∞",
+        "∞",
+        "∞",
+        "∞"
+       ]
+      },
+      {
+       "items": [
+        [
+         "heap",
+         "[(1, 3), (4, 2)]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Settle node 3 at time 1. Push its neighbours: 2 at 3, 4 at 6.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "3-2": "active",
+        "3-4": "active"
+       },
+       "edges": [
+        [
+         "1",
+         "2",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "1"
+        ],
+        [
+         "3",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "1"
+        ],
+        [
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "4",
+         "5",
+         "3"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "network",
+       "marks": {
+        "1": "good",
+        "3": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.4,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.4,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.7,
+         "y": 0.5
+        },
+        {
+         "id": "5",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "kind": "array",
+       "label": "time",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "0",
+        "∞",
+        "1",
+        "∞",
+        "∞"
+       ]
+      },
+      {
+       "items": [
+        [
+         "heap",
+         "[(3, 2), (4, 2), (6, 4)]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Settle node 2 at time 3. Push its neighbours: 4 at 4.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "2-4": "active"
+       },
+       "edges": [
+        [
+         "1",
+         "2",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "1"
+        ],
+        [
+         "3",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "1"
+        ],
+        [
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "4",
+         "5",
+         "3"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "network",
+       "marks": {
+        "1": "good",
+        "2": "active",
+        "3": "good"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.4,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.4,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.7,
+         "y": 0.5
+        },
+        {
+         "id": "5",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "kind": "array",
+       "label": "time",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "0",
+        "3",
+        "1",
+        "∞",
+        "∞"
+       ]
+      },
+      {
+       "items": [
+        [
+         "heap",
+         "[(4, 2), (4, 4), (6, 4)]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop node 2 at time 4: it's already settled at 3, so skip this older entry.",
+     "parts": [
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "kind": "array",
+       "label": "time",
+       "marks": {
+        "1": "dim"
+       },
+       "values": [
+        "0",
+        "3",
+        "1",
+        "∞",
+        "∞"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Settle node 4 at time 4. Push its neighbours: 5 at 7.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "4-5": "active"
+       },
+       "edges": [
+        [
+         "1",
+         "2",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "1"
+        ],
+        [
+         "3",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "1"
+        ],
+        [
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "4",
+         "5",
+         "3"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "network",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.4,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.4,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.7,
+         "y": 0.5
+        },
+        {
+         "id": "5",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "kind": "array",
+       "label": "time",
+       "marks": {
+        "3": "good"
+       },
+       "values": [
+        "0",
+        "3",
+        "1",
+        "4",
+        "∞"
+       ]
+      },
+      {
+       "items": [
+        [
+         "heap",
+         "[(6, 4), (7, 5)]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop node 4 at time 6: it's already settled at 4, so skip this older entry.",
+     "parts": [
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "kind": "array",
+       "label": "time",
+       "marks": {
+        "3": "dim"
+       },
+       "values": [
+        "0",
+        "3",
+        "1",
+        "4",
+        "∞"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Settle node 5 at time 7.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "1",
+         "2",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "1"
+        ],
+        [
+         "3",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "1"
+        ],
+        [
+         "3",
+         "4",
+         "5"
+        ],
+        [
+         "4",
+         "5",
+         "3"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "network",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.4,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.4,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.7,
+         "y": 0.5
+        },
+        {
+         "id": "5",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ],
+       "kind": "array",
+       "label": "time",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "0",
+        "3",
+        "1",
+        "4",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "heap",
+         "[]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Every node is settled. The last to hear the signal does so at time 7.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\nfrom collections import defaultdict\n\nclass Solution:\n    def networkDelayTime(self, times: List[List[int]], n: int, k: int) -> int:\n        adj = defaultdict(list)\n        for u, v, w in times:\n            adj[u].append((v, w))\n        dist = {}\n        heap = [(0, k)]\n        while heap:\n            d, u = heapq.heappop(heap)\n            if u in dist:\n                continue\n            dist[u] = d\n            for v, w in adj[u]:\n                if v not in dist:\n                    heapq.heappush(heap, (d + w, v))\n        return max(dist.values()) if len(dist) == n else -1",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 13,
+     "text": "Already settled with a smaller time: this entry is stale."
+    },
+    {
+     "line": 15,
+     "text": "The first pop of a node is its shortest time."
+    },
+    {
+     "line": 19,
+     "text": "Some node was never reached → −1."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(V + E)",
+   "time": "O(E log E)",
+   "type": "complexity",
+   "why": "Each edge can push one heap entry."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Weighted shortest paths with weights ≥ 0 → min-heap of (distance, node), settle on first pop, skip stale entries. Unweighted → plain BFS.",
+   "title": "Pattern: Dijkstra",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "A settled node could later get a shorter path through a negative edge.",
+   "question": "Why can't Dijkstra handle negative weights?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Dijkstra",
+  "Heap"
+ ],
+ "schema": 2,
+ "signals": [
+  "weighted directed edges",
+  "time for all nodes to receive"
+ ],
+ "slug": "network-delay-time",
+ "tagline": "Dijkstra from the source; the answer is the largest shortest distance.",
+ "title": "Network Delay Time"
+}

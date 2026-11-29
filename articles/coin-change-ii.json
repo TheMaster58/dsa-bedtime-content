@@ -1,0 +1,246 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given coin values (unlimited of each) and an `amount`, return the number of **combinations** that make the amount. 2 + 1 + 2 and 1 + 2 + 2 are the same combination.",
+   "type": "p"
+  },
+  {
+   "explain": "5, 2+2+1, 2+1+1+1, 1+1+1+1+1",
+   "input": "amount = 5, coins = [1, 2, 5]",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "`dp[a] += dp[a − c]` counts ways that finish with coin c. If coins are the outer loop, all 1s are placed before any 2s and so on, so each combination appears once. Swap the loops and you count orderings instead (that's Combination Sum IV).",
+   "title": "Loop order decides what's counted",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "dp[a] = number of ways to make amount a. dp[0] = 1 (use no coins). Coins go in the OUTER loop, so each combination is built in one fixed coin order and counted once.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "coins",
+       "values": [
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Allow coin 1: for a from 1 up, dp[a] += dp[a − 1] (ways that end with a 1).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "coins",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Allow coin 2: for a from 2 up, dp[a] += dp[a − 2] (ways that end with a 2).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "coins",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good"
+       },
+       "values": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Allow coin 5: for a from 5 up, dp[a] += dp[a − 5] (ways that end with a 5).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "coins",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "5": "good"
+       },
+       "values": [
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[5] = 4 ways.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def change(self, amount: int, coins: List[int]) -> int:\n        dp = [1] + [0] * amount\n        for c in coins:\n            for a in range(c, amount + 1):\n                dp[a] += dp[a - c]\n        return dp[amount]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "One way to make 0: take nothing."
+    },
+    {
+     "line": 4,
+     "text": "Outer loop over coins → combinations, not orderings."
+    },
+    {
+     "line": 5,
+     "text": "Upwards, so the same coin can be used again (unlimited supply)."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(amount)",
+   "time": "O(coins · amount)",
+   "type": "complexity",
+   "why": "One pass over the amounts per coin."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Items outer, capacity inner and upwards → combinations with reuse. Capacity downwards → each item once (0/1 knapsack).",
+   "title": "Pattern: unbounded knapsack counting",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: no way to make 3 from 2s.",
+   "question": "amount = 3, coins = [2]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "Unbounded knapsack",
+  "1-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "number of combinations",
+  "unlimited coins"
+ ],
+ "slug": "coin-change-ii",
+ "tagline": "Count combinations: coins in the outer loop so order doesn't matter.",
+ "title": "Coin Change II"
+}

@@ -54,7 +54,17 @@
     "**House Robber II** · O(n) time · O(n) space · 1-D DP",
     "**Decode Ways** · O(n) time · O(1) space · 1-D DP",
     "**Unique Paths** · O(m × n) time · O(n) space · 2-D DP",
-    "**Jump Game** · O(n) time · O(1) space · Greedy"
+    "**Jump Game** · O(n) time · O(1) space · Greedy",
+    "**Min Cost Climbing Stairs** · O(n) time · O(1) space · 1-D DP",
+    "**Partition Equal Subset Sum** · O(n · target) time · O(target) space · 0/1 knapsack, 1-D DP",
+    "**Best Time to Buy and Sell Stock with Cooldown** · O(n) time · O(1) space · State machine DP",
+    "**Coin Change II** · O(coins · amount) time · O(amount) space · Unbounded knapsack, 1-D DP",
+    "**Target Sum** · O(n · S) time · O(S) space · DP over sums",
+    "**Interleaving String** · O(m · n) time · O(m · n) space · 2-D DP",
+    "**Longest Increasing Path in a Matrix** · O(rows · cols) time · O(rows · cols) space · Memoised DFS, 2-D DP",
+    "**Distinct Subsequences** · O(m · n) time · O(m · n) space · 2-D DP",
+    "**Edit Distance** · O(m · n) time · O(m · n) space · 2-D DP",
+    "**Burst Balloons** · O(n³) time · O(n²) space · Interval DP"
    ],
    "type": "bullets"
   },
@@ -78,7 +88,12 @@
     "**Walls and Gates** · O(rows · cols) time · O(rows · cols) space · Graph BFS, Multi-source search",
     "**Course Schedule II** · O(V + E) time · O(V + E) space · Topological sort",
     "**Redundant Connection** · O(n · α(n)) time · O(n) space · Union-find",
-    "**Word Ladder** · O(n · L²) time · O(n · L²) space · Graph BFS"
+    "**Word Ladder** · O(n · L²) time · O(n · L²) space · Graph BFS",
+    "**Reconstruct Itinerary** · O(E log E) time · O(E) space · Graph DFS, Eulerian path",
+    "**Min Cost to Connect All Points** · O(n² log n) time · O(n²) space · Minimum spanning tree, Heap",
+    "**Network Delay Time** · O(E log E) time · O(V + E) space · Dijkstra, Heap",
+    "**Swim in Rising Water** · O(n² log n) time · O(n²) space · Dijkstra, Heap",
+    "**Cheapest Flights Within K Stops** · O(k · E) time · O(n) space · Bellman-Ford"
    ],
    "type": "bullets"
   },
@@ -261,15 +276,15 @@
   }
  ],
  "category": "Cheat sheets",
- "minutes": 9,
+ "minutes": 11,
  "patterns": [
-  "All 120 problems at a glance"
+  "All 135 problems at a glance"
  ],
  "schema": 2,
  "signals": [
-  "All 120 problems at a glance"
+  "All 135 problems at a glance"
  ],
  "slug": "sheet-all",
  "tagline": "Pattern and complexity for every problem, by category.",
- "title": "All 120 problems at a glance"
+ "title": "All 135 problems at a glance"
 }

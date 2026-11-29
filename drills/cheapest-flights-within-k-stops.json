@@ -1,0 +1,89 @@
+{
+ "bugs": [
+  {
+   "buggy": "INF = 0",
+   "got": "-1",
+   "input": "n = 3, flights = [[0, 1, 100], [1, 2, 100], [0, 2, 500]], src = 0, dst = 2, k = 1",
+   "kind": "start-value",
+   "line": 3,
+   "want": "200",
+   "why": "The starting value should be infinity; `0` beats every real answer."
+  },
+  {
+   "buggy": "for _ in range(k):",
+   "got": "500",
+   "input": "n = 3, flights = [[0, 1, 100], [1, 2, 100], [0, 2, 500]], src = 0, dst = 2, k = 1",
+   "kind": "off-by-one",
+   "line": 6,
+   "want": "200",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "return price[dst] if price[dst] <= INF else -1",
+   "got": "inf",
+   "input": "n = 3, flights = [], src = 0, dst = 1, k = 1",
+   "kind": "comparison",
+   "line": 12,
+   "want": "-1",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "class Solution:\n    def findCheapestPrice(self, n: int, flights: List[List[int]], src: int, dst: int, k: int) -> int:\n        INF = float(\"inf\")\n        price = [INF] * n\n        price[src] = 0\n        for _ in range(k + 1):\n            new = price[:]\n            for a, b, cost in flights:\n                if price[a] + cost < new[b]:\n                    new[b] = price[a] + cost\n            price = new\n        return price[dst] if price[dst] < INF else -1",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(k · E)",
+   "O(n)",
+   "O(n²)",
+   "O(n · m)"
+  ],
+  "space": "O(n)",
+  "why": "k + 1 passes over all flights."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def findCheapestPrice(self, n: int, flights: List[List[int]], src: int, dst: int, k: int) -> int:",
+   "        INF = float(\"inf\")",
+   "        price = [INF] * n",
+   "        price[src] = 0",
+   "        for _ in range(k + 1):",
+   "            new = price[:]",
+   "            for a, b, cost in flights:",
+   "                if price[a] + cost < new[b]:\n                    new[b] = price[a] + cost",
+   "            price = new",
+   "        return price[dst] if price[dst] < INF else -1"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "cheapest-flights-within-k-stops",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Tries",
+   "Linked list techniques",
+   "Graph BFS and DFS",
+   "Two pointers"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Bellman-Ford"
+  ],
+  "problem": [
+   {
+    "text": "There are `n` cities and flights `[from, to, price]`. Return the cheapest price from `src` to `dst` with **at most `k` stops** (k + 1 flights), or −1 if there's no such route.",
+    "type": "p"
+   },
+   {
+    "explain": "0 → 1 → 3; the 400 route has two stops",
+    "input": "n = 4, flights = [[0,1,100], [1,2,100], [2,0,100], [1,3,600], [2,3,200]], src = 0, dst = 3, k = 1",
+    "output": "700",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "cheapest price",
+   "at most k stops"
+  ]
+ }
+}

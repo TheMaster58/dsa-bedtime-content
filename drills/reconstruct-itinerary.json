@@ -1,0 +1,94 @@
+{
+ "bugs": [
+  {
+   "buggy": "for a, b in sorted(tickets, reverse=False):",
+   "got": "['JFK', 'SFO', 'ATL', 'JFK', 'ATL', 'SFO']",
+   "input": "tickets = [['JFK', 'SFO'], ['JFK', 'ATL'], ['SFO', 'ATL'], ['ATL', 'JFK'], ['ATL', 'SFO']]",
+   "kind": "flag",
+   "line": 5,
+   "want": "['JFK', 'ATL', 'JFK', 'SFO', 'ATL', 'SFO']",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "if adj[stack[0]]:",
+   "got": "raises IndexError",
+   "input": "tickets = [['JFK', 'KUL'], ['JFK', 'NRT'], ['NRT', 'JFK']]",
+   "kind": "index",
+   "line": 9,
+   "want": "['JFK', 'NRT', 'JFK', 'KUL']",
+   "why": "`[-1]` (the last item) became `[0]` (the first)."
+  },
+  {
+   "buggy": "stack.append(adj[stack[0]].pop())",
+   "got": "raises IndexError",
+   "input": "tickets = [['JFK', 'KUL'], ['JFK', 'NRT'], ['NRT', 'JFK']]",
+   "kind": "index",
+   "line": 10,
+   "want": "['JFK', 'NRT', 'JFK', 'KUL']",
+   "why": "`[-1]` (the last item) became `[0]` (the first)."
+  }
+ ],
+ "code": "from collections import defaultdict\nclass Solution:\n    def findItinerary(self, tickets: List[List[str]]) -> List[str]:\n        adj = defaultdict(list)\n        for a, b in sorted(tickets, reverse=True):\n            adj[a].append(b)\n        stack, route = [\"JFK\"], []\n        while stack:\n            if adj[stack[-1]]:\n                stack.append(adj[stack[-1]].pop())\n            else:\n                route.append(stack.pop())\n        return route[::-1]",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n · m)",
+   "O(n)",
+   "O(1)",
+   "O(E log E)"
+  ],
+  "space": "O(E)",
+  "why": "Sorting the tickets; then each ticket is pushed and popped once."
+ },
+ "order": {
+  "chunks": [
+   "from collections import defaultdict",
+   "class Solution:",
+   "    def findItinerary(self, tickets: List[List[str]]) -> List[str]:",
+   "        adj = defaultdict(list)",
+   "        for a, b in sorted(tickets, reverse=True):\n            adj[a].append(b)",
+   "        stack, route = [\"JFK\"], []",
+   "        while stack:",
+   "            if adj[stack[-1]]:\n                stack.append(adj[stack[-1]].pop())",
+   "            else:\n                route.append(stack.pop())",
+   "        return route[::-1]"
+  ],
+  "groups": [
+   [
+    4,
+    5
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "reconstruct-itinerary",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Graph BFS and DFS",
+   "Stack",
+   "Binary search",
+   "Backtracking"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph DFS",
+   "Eulerian path"
+  ],
+  "problem": [
+   {
+    "text": "Given airline tickets `[from, to]`, rebuild the itinerary that uses every ticket exactly once, starting at `\"JFK\"`. If several itineraries work, return the one that is smallest in alphabetical order. At least one valid itinerary exists.",
+    "type": "p"
+   },
+   {
+    "input": "[[\"JFK\",\"KUL\"], [\"JFK\",\"NRT\"], [\"NRT\",\"JFK\"]]",
+    "output": "[\"JFK\", \"NRT\", \"JFK\", \"KUL\"]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "use every ticket once",
+   "smallest lexical order"
+  ]
+ }
+}

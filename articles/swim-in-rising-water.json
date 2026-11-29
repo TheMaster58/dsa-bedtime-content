@@ -1,0 +1,699 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "An `n × n` grid holds distinct heights. Rain raises the water to level `t` at time `t`; you can swim between adjacent cells only if both are at most `t` high, and swimming takes no time. Return the least time to get from the top-left to the bottom-right.",
+   "type": "p"
+  },
+  {
+   "explain": "the bottom-right itself is 3 high",
+   "input": "grid = [[0, 2], [1, 3]]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The time for a path is its highest cell. Dijkstra still works when \"distance\" is the max so far instead of a sum: always expand the lowest reachable cell (min-heap by height), and track the highest height popped. The moment you pop the target, that's the answer.",
+   "title": "Minimise the maximum",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "At time t you can swim through any cell with height ≤ t. We want the smallest t that connects the top-left to the bottom-right: the path whose highest cell is as low as possible.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "heights",
+       "marks": {
+        "0,0": "active",
+        "4,4": "compare"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "24",
+         "23",
+         "22",
+         "21",
+         "5"
+        ],
+        [
+         "12",
+         "13",
+         "14",
+         "15",
+         "16"
+        ],
+        [
+         "11",
+         "17",
+         "18",
+         "19",
+         "20"
+        ],
+        [
+         "10",
+         "9",
+         "8",
+         "7",
+         "6"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "t",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop the lowest reachable cell, height 0 at (0, 0).",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "heights",
+       "marks": {
+        "0,0": "active",
+        "0,1": "compare",
+        "1,0": "compare"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "24",
+         "23",
+         "22",
+         "21",
+         "5"
+        ],
+        [
+         "12",
+         "13",
+         "14",
+         "15",
+         "16"
+        ],
+        [
+         "11",
+         "17",
+         "18",
+         "19",
+         "20"
+        ],
+        [
+         "10",
+         "9",
+         "8",
+         "7",
+         "6"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "t",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop the lowest reachable cell, height 1 at (0, 1). It's higher than anything so far, so the water must rise to 1.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "heights",
+       "marks": {
+        "0,0": "good",
+        "0,1": "active",
+        "0,2": "compare",
+        "1,0": "compare",
+        "1,1": "compare"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "24",
+         "23",
+         "22",
+         "21",
+         "5"
+        ],
+        [
+         "12",
+         "13",
+         "14",
+         "15",
+         "16"
+        ],
+        [
+         "11",
+         "17",
+         "18",
+         "19",
+         "20"
+        ],
+        [
+         "10",
+         "9",
+         "8",
+         "7",
+         "6"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "t",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop the lowest reachable cell, height 2 at (0, 2). It's higher than anything so far, so the water must rise to 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "heights",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "active",
+        "0,3": "compare",
+        "1,0": "compare",
+        "1,1": "compare",
+        "1,2": "compare"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "24",
+         "23",
+         "22",
+         "21",
+         "5"
+        ],
+        [
+         "12",
+         "13",
+         "14",
+         "15",
+         "16"
+        ],
+        [
+         "11",
+         "17",
+         "18",
+         "19",
+         "20"
+        ],
+        [
+         "10",
+         "9",
+         "8",
+         "7",
+         "6"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "t",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop the lowest reachable cell, height 3 at (0, 3). It's higher than anything so far, so the water must rise to 3.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "heights",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "0,3": "active",
+        "0,4": "compare",
+        "1,0": "compare",
+        "1,1": "compare",
+        "1,2": "compare",
+        "1,3": "compare"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "24",
+         "23",
+         "22",
+         "21",
+         "5"
+        ],
+        [
+         "12",
+         "13",
+         "14",
+         "15",
+         "16"
+        ],
+        [
+         "11",
+         "17",
+         "18",
+         "19",
+         "20"
+        ],
+        [
+         "10",
+         "9",
+         "8",
+         "7",
+         "6"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "t",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop the lowest reachable cell, height 4 at (0, 4). It's higher than anything so far, so the water must rise to 4.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "heights",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "0,3": "good",
+        "0,4": "active",
+        "1,0": "compare",
+        "1,1": "compare",
+        "1,2": "compare",
+        "1,3": "compare",
+        "1,4": "compare"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "24",
+         "23",
+         "22",
+         "21",
+         "5"
+        ],
+        [
+         "12",
+         "13",
+         "14",
+         "15",
+         "16"
+        ],
+        [
+         "11",
+         "17",
+         "18",
+         "19",
+         "20"
+        ],
+        [
+         "10",
+         "9",
+         "8",
+         "7",
+         "6"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "t",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop the lowest reachable cell, height 5 at (1, 4). It's higher than anything so far, so the water must rise to 5.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "heights",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "0,3": "good",
+        "0,4": "good",
+        "1,0": "compare",
+        "1,1": "compare",
+        "1,2": "compare",
+        "1,3": "compare",
+        "1,4": "active",
+        "2,4": "compare"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "24",
+         "23",
+         "22",
+         "21",
+         "5"
+        ],
+        [
+         "12",
+         "13",
+         "14",
+         "15",
+         "16"
+        ],
+        [
+         "11",
+         "17",
+         "18",
+         "19",
+         "20"
+        ],
+        [
+         "10",
+         "9",
+         "8",
+         "7",
+         "6"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "t",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop the lowest reachable cell, height 16 at (2, 4). It's higher than anything so far, so the water must rise to 16.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "heights",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "0,3": "good",
+        "0,4": "good",
+        "1,0": "compare",
+        "1,1": "compare",
+        "1,2": "compare",
+        "1,3": "compare",
+        "1,4": "good",
+        "2,3": "compare",
+        "2,4": "active",
+        "3,4": "compare"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "24",
+         "23",
+         "22",
+         "21",
+         "5"
+        ],
+        [
+         "12",
+         "13",
+         "14",
+         "15",
+         "16"
+        ],
+        [
+         "11",
+         "17",
+         "18",
+         "19",
+         "20"
+        ],
+        [
+         "10",
+         "9",
+         "8",
+         "7",
+         "6"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "t",
+         "16",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Reached the bottom-right. The highest cell on the way was 16: the answer.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "heights",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "0,3": "good",
+        "0,4": "good",
+        "1,4": "good",
+        "2,0": "good",
+        "2,1": "good",
+        "2,2": "good",
+        "2,3": "good",
+        "2,4": "good",
+        "3,0": "good",
+        "4,0": "good",
+        "4,1": "good",
+        "4,2": "good",
+        "4,3": "good",
+        "4,4": "active"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "24",
+         "23",
+         "22",
+         "21",
+         "5"
+        ],
+        [
+         "12",
+         "13",
+         "14",
+         "15",
+         "16"
+        ],
+        [
+         "11",
+         "17",
+         "18",
+         "19",
+         "20"
+        ],
+        [
+         "10",
+         "9",
+         "8",
+         "7",
+         "6"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "16",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\n\nclass Solution:\n    def swimInWater(self, grid: List[List[int]]) -> int:\n        n = len(grid)\n        heap = [(grid[0][0], 0, 0)]\n        seen = {(0, 0)}\n        t = 0\n        while heap:\n            h, r, c = heapq.heappop(heap)\n            t = max(t, h)\n            if (r, c) == (n - 1, n - 1):\n                return t\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < n and 0 <= y < n and (x, y) not in seen:\n                    seen.add((x, y))\n                    heapq.heappush(heap, (grid[x][y], x, y))\n        return t",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "The water only ever needs to rise; it's the highest cell used so far."
+    },
+    {
+     "line": 17,
+     "text": "Keyed by height: the lowest frontier cell comes out first."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Binary search on t from 0 to n² − 1, checking with BFS whether the corners connect using cells ≤ t: O(n² log n) as well.",
+   "title": "Another way",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n²)",
+   "time": "O(n² log n)",
+   "type": "complexity",
+   "why": "Each cell enters the heap once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Minimise the largest step/height on a path\" → Dijkstra with max instead of +, or binary search plus BFS (Path With Minimum Effort too).",
+   "title": "Pattern: minimax path",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "No: you have to stand in it, so t is at least its height.",
+   "question": "Can the answer be smaller than the bottom-right cell's height?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Dijkstra",
+  "Heap"
+ ],
+ "schema": 2,
+ "signals": [
+  "minimise the highest cell on a path",
+  "water level rises"
+ ],
+ "slug": "swim-in-rising-water",
+ "tagline": "Dijkstra where a path costs its highest cell, not its sum.",
+ "title": "Swim in Rising Water"
+}

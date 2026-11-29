@@ -1,0 +1,349 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "`prices[i]` is a stock's price on day i. Buy and sell as many times as you like, holding at most one share, but after selling you must wait one day (cooldown) before buying again. Return the maximum profit.",
+   "type": "p"
+  },
+  {
+   "explain": "buy, sell, cooldown, buy, sell",
+   "input": "prices = [1, 2, 3, 0, 2]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "At the end of a day you are in one of three states. **hold**: keep yesterday's share, or buy today from **rest** (not from sold, that's the cooldown). **sold**: sell yesterday's held share today. **rest**: you were resting, or you sold yesterday. Update all three from yesterday's values.",
+   "title": "Name the states",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Three states at the end of each day: **hold** (own a share), **sold** (just sold today, so tomorrow is a cooldown), **rest** (no share, free to buy).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "price",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "states",
+       "values": [
+        "hold",
+        "sold",
+        "rest"
+       ]
+      },
+      {
+       "items": [
+        [
+         "hold",
+         "-1"
+        ],
+        [
+         "sold",
+         "−∞"
+        ],
+        [
+         "rest",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Day 1, price 2: hold = max(keep -1, buy from rest 0 − 2) = -1; sold = hold -1 + 2 = 1; rest = max(0, yesterday's sold −∞) = 0.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "price",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "hold",
+         "-1"
+        ],
+        [
+         "sold",
+         "1",
+         "hot"
+        ],
+        [
+         "rest",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Day 2, price 3: hold = max(keep -1, buy from rest 0 − 3) = -1; sold = hold -1 + 3 = 2; rest = max(0, yesterday's sold 1) = 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "price",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "hold",
+         "-1"
+        ],
+        [
+         "sold",
+         "2",
+         "hot"
+        ],
+        [
+         "rest",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "-2",
+       "-1",
+       "1",
+       "2"
+      ],
+      "question": "What is hold after this step?"
+     },
+     "caption": "Day 3, price 0: hold = max(keep -1, buy from rest 1 − 0) = 1; sold = hold -1 + 0 = -1; rest = max(1, yesterday's sold 2) = 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "price",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "hold",
+         "1"
+        ],
+        [
+         "sold",
+         "-1",
+         "hot"
+        ],
+        [
+         "rest",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Day 4, price 2: hold = max(keep 1, buy from rest 2 − 2) = 1; sold = hold 1 + 2 = 3; rest = max(2, yesterday's sold -1) = 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "price",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "0",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "hold",
+         "1"
+        ],
+        [
+         "sold",
+         "3",
+         "hot"
+        ],
+        [
+         "rest",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Best ending without a share: max(sold, rest) = 3. (Buy 1, sell 2, cool down, buy 0, sell 2.)",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "by day",
+       "rowLabels": [
+        "hold",
+        "sold",
+        "rest"
+       ],
+       "rows": [
+        [
+         "-1",
+         "-1",
+         "-1",
+         "1",
+         "1"
+        ],
+        [
+         "−∞",
+         "1",
+         "2",
+         "-1",
+         "3"
+        ],
+        [
+         "0",
+         "0",
+         "1",
+         "2",
+         "2"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        hold, sold, rest = -prices[0], float(\"-inf\"), 0\n        for p in prices[1:]:\n            hold, sold, rest = max(hold, rest - p), hold + p, max(rest, sold)\n        return max(sold, rest)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Day 0: buy (−price) or do nothing; you can't have sold yet."
+    },
+    {
+     "line": 5,
+     "text": "Buying needs rest: a sale yesterday forces today's cooldown."
+    },
+    {
+     "line": 5,
+     "text": "Yesterday's sale turns into rest after the cooldown day."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Three numbers updated per day."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "The stock problems are all \"a few states per day, transitions between them\". Fees, cooldowns and k-transaction limits just add states.",
+   "title": "Pattern: state machine DP",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "All three new values must come from yesterday's values, not from ones already updated today.",
+   "question": "Why is the tuple assignment important?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "State machine DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "cooldown after selling",
+  "maximum profit"
+ ],
+ "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+ "tagline": "Three states per day: holding, just sold, resting.",
+ "title": "Best Time to Buy and Sell Stock with Cooldown"
+}

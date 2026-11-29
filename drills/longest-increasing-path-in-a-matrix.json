@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "for x, y in ((r, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
+   "got": "3",
+   "input": "matrix = [[3, 4, 5], [3, 2, 6], [2, 2, 1]]",
+   "kind": "off-by-one",
+   "line": 8,
+   "want": "4",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if 0 <= x <= rows and 0 <= y < cols and matrix[x][y] > matrix[r][c]:",
+   "got": "raises IndexError",
+   "input": "matrix = [[1]]",
+   "kind": "comparison",
+   "line": 9,
+   "want": "1",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "best = min(best, 1 + longest(x, y))",
+   "got": "1",
+   "input": "matrix = [[9, 9, 4], [6, 6, 8], [2, 1, 1]]",
+   "kind": "min-max",
+   "line": 10,
+   "want": "4",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "from functools import cache\nclass Solution:\n    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        rows, cols = len(matrix), len(matrix[0])\n        @cache\n        def longest(r, c):\n            best = 1\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < rows and 0 <= y < cols and matrix[x][y] > matrix[r][c]:\n                    best = max(best, 1 + longest(x, y))\n            return best\n        return max(longest(r, c) for r in range(rows) for c in range(cols))",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(1)",
+   "O(log n)",
+   "O(n · m)",
+   "O(rows · cols)"
+  ],
+  "space": "O(rows · cols)",
+  "why": "Each cell is solved once, looking at 4 neighbours."
+ },
+ "order": {
+  "chunks": [
+   "from functools import cache",
+   "class Solution:",
+   "    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:",
+   "        rows, cols = len(matrix), len(matrix[0])",
+   "        @cache",
+   "        def longest(r, c):",
+   "            best = 1",
+   "            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
+   "                if 0 <= x < rows and 0 <= y < cols and matrix[x][y] > matrix[r][c]:\n                    best = max(best, 1 + longest(x, y))",
+   "            return best",
+   "        return max(longest(r, c) for r in range(rows) for c in range(cols))"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "longest-increasing-path-in-a-matrix",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Backtracking",
+   "2-D dynamic programming",
+   "Greedy",
+   "Hash maps and sets"
+  ],
+  "lesson": "dp-2d",
+  "patterns": [
+   "Memoised DFS",
+   "2-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Return the length of the longest strictly increasing path in a matrix, moving up, down, left or right (no diagonals, no wrapping).",
+    "type": "p"
+   },
+   {
+    "explain": "1 → 2 → 6 → 9",
+    "input": "matrix = [[9, 9, 4], [6, 6, 8], [2, 1, 1]]",
+    "output": "4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "strictly increasing path",
+   "four directions"
+  ]
+ }
+}

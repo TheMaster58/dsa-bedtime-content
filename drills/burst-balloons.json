@@ -1,0 +1,88 @@
+{
+ "bugs": [
+  {
+   "buggy": "for l in range(0, n + length):",
+   "got": "raises IndexError",
+   "input": "nums = [5]",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "5",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "dp[l][r] = min(dp[l][r], dp[l][k] + v[l] * v[k] * v[r] + dp[k][r])",
+   "got": "0",
+   "input": "nums = [5]",
+   "kind": "min-max",
+   "line": 10,
+   "want": "5",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "return dp[0][n]",
+   "got": "raises IndexError",
+   "input": "nums = [5]",
+   "kind": "off-by-one",
+   "line": 11,
+   "want": "5",
+   "why": "A `- 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def maxCoins(self, nums: List[int]) -> int:\n        v = [1] + nums + [1]\n        n = len(v)\n        dp = [[0] * n for _ in range(n)]\n        for length in range(2, n):\n            for l in range(0, n - length):\n                r = l + length\n                for k in range(l + 1, r):\n                    dp[l][r] = max(dp[l][r], dp[l][k] + v[l] * v[k] * v[r] + dp[k][r])\n        return dp[0][n - 1]",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n³)",
+   "O(2ⁿ)",
+   "O(n²)",
+   "O(n · m)"
+  ],
+  "space": "O(n²)",
+  "why": "n² ranges, each trying up to n last balloons."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def maxCoins(self, nums: List[int]) -> int:",
+   "        v = [1] + nums + [1]",
+   "        n = len(v)",
+   "        dp = [[0] * n for _ in range(n)]",
+   "        for length in range(2, n):",
+   "            for l in range(0, n - length):",
+   "                r = l + length",
+   "                for k in range(l + 1, r):\n                    dp[l][r] = max(dp[l][r], dp[l][k] + v[l] * v[k] * v[r] + dp[k][r])",
+   "        return dp[0][n - 1]"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "burst-balloons",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "2-D dynamic programming",
+   "Two pointers",
+   "Graph BFS and DFS",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "dp-2d",
+  "patterns": [
+   "Interval DP"
+  ],
+  "problem": [
+   {
+    "text": "Balloons have numbers. Bursting balloon i earns `left × nums[i] × right`, where left and right are its current neighbours (a missing neighbour counts as 1). Then the neighbours become adjacent. Return the most coins you can collect by bursting them all.",
+    "type": "p"
+   },
+   {
+    "explain": "burst 1, 5, 3, 8: 15 + 120 + 24 + 8",
+    "input": "nums = [3, 1, 5, 8]",
+    "output": "167",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "coins = left × it × right",
+   "order of bursting"
+  ]
+ }
+}

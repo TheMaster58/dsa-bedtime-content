@@ -1,0 +1,607 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return True if `s3` can be formed by interleaving `s1` and `s2`: merging their letters while keeping each string's own order.",
+   "type": "p"
+  },
+  {
+   "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbcbcac\"",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbbaccc\"",
+   "output": "false",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Recursively take the next letter from s1 or s2 when it matches: exponential, because the same (i, j) is reached many ways.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Having used i letters of s1 and j of s2, you've built exactly the first i + j letters of s3. So `dp[i][j]` is True if the next letter of s3 could come from s1 (`dp[i−1][j]` and `s1[i−1] == s3[i+j−1]`) or from s2 (`dp[i][j−1]` and `s2[j−1] == s3[i+j−1]`).",
+   "title": "Only (i, j) matters",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "dp[i][j] = can the first i letters of s1 and the first j of s2 interleave into the first i + j letters of s3? dp[0][0] is True.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s3",
+       "values": [
+        "a",
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "colLabels": [
+        "-",
+        "c",
+        "a"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,0": "good"
+       },
+       "rowLabels": [
+        "-",
+        "a",
+        "b"
+       ],
+       "rows": [
+        [
+         "T",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[0][1], next letter of s3 is 'a': from the left: s2's 'c' ≠ s3's 'a' → False.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s3",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "a",
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "colLabels": [
+        "-",
+        "c",
+        "a"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,0": "compare",
+        "0,1": "bad"
+       },
+       "rowLabels": [
+        "-",
+        "a",
+        "b"
+       ],
+       "rows": [
+        [
+         "T",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[0][2], next letter of s3 is 'c': from the left: s2's 'a' ≠ s3's 'c' (but left is ·) → False.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s3",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "a",
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "colLabels": [
+        "-",
+        "c",
+        "a"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,1": "compare",
+        "0,2": "bad"
+       },
+       "rowLabels": [
+        "-",
+        "a",
+        "b"
+       ],
+       "rows": [
+        [
+         "T",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[1][0], next letter of s3 is 'a': from above: s1's 'a' = s3's 'a' → True.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s3",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "a",
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "colLabels": [
+        "-",
+        "c",
+        "a"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,0": "compare",
+        "1,0": "good"
+       },
+       "rowLabels": [
+        "-",
+        "a",
+        "b"
+       ],
+       "rows": [
+        [
+         "T",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[1][1], next letter of s3 is 'c': from above: s1's 'a' ≠ s3's 'c' (but above is ·); from the left: s2's 'c' = s3's 'c' → True.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s3",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "a",
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "colLabels": [
+        "-",
+        "c",
+        "a"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,1": "compare",
+        "1,0": "compare",
+        "1,1": "good"
+       },
+       "rowLabels": [
+        "-",
+        "a",
+        "b"
+       ],
+       "rows": [
+        [
+         "T",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "T",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[1][2], next letter of s3 is 'a': from above: s1's 'a' = s3's 'a' (but above is ·); from the left: s2's 'a' = s3's 'a' → True.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s3",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "a",
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "colLabels": [
+        "-",
+        "c",
+        "a"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,2": "compare",
+        "1,1": "compare",
+        "1,2": "good"
+       },
+       "rowLabels": [
+        "-",
+        "a",
+        "b"
+       ],
+       "rows": [
+        [
+         "T",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "T",
+         "T"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[2][0], next letter of s3 is 'c': from above: s1's 'b' ≠ s3's 'c' → False.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s3",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "a",
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "colLabels": [
+        "-",
+        "c",
+        "a"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "1,0": "compare",
+        "2,0": "bad"
+       },
+       "rowLabels": [
+        "-",
+        "a",
+        "b"
+       ],
+       "rows": [
+        [
+         "T",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "T",
+         "T"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[2][1], next letter of s3 is 'a': from above: s1's 'b' ≠ s3's 'a'; from the left: s2's 'c' ≠ s3's 'a' (but left is ·) → False.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s3",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "a",
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "colLabels": [
+        "-",
+        "c",
+        "a"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "1,1": "compare",
+        "2,0": "compare",
+        "2,1": "bad"
+       },
+       "rowLabels": [
+        "-",
+        "a",
+        "b"
+       ],
+       "rows": [
+        [
+         "T",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "T",
+         "T"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[2][2], next letter of s3 is 'b': from above: s1's 'b' = s3's 'b'; from the left: s2's 'a' ≠ s3's 'b' (but left is ·) → True.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s3",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "a",
+        "c",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "colLabels": [
+        "-",
+        "c",
+        "a"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "1,2": "compare",
+        "2,1": "compare",
+        "2,2": "good"
+       },
+       "rowLabels": [
+        "-",
+        "a",
+        "b"
+       ],
+       "rows": [
+        [
+         "T",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "T",
+         "T"
+        ],
+        [
+         "·",
+         "·",
+         "T"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[2][2] is True.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        m, n = len(s1), len(s2)\n        if m + n != len(s3):\n            return False\n        dp = [[False] * (n + 1) for _ in range(m + 1)]\n        dp[0][0] = True\n        for i in range(m + 1):\n            for j in range(n + 1):\n                k = i + j - 1\n                if i > 0 and dp[i - 1][j] and s1[i - 1] == s3[k]:\n                    dp[i][j] = True\n                if j > 0 and dp[i][j - 1] and s2[j - 1] == s3[k]:\n                    dp[i][j] = True\n        return dp[m][n]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Lengths must add up, or it's impossible."
+    },
+    {
+     "line": 10,
+     "text": "The index in s3 of the letter being placed."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(m · n)",
+   "time": "O(m · n)",
+   "type": "complexity",
+   "why": "One cell per (i, j); a single row is enough for O(n) space."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Two strings consumed in order → `dp[i][j]` over prefixes. LCS, Edit Distance, Distinct Subsequences and this all fill the same grid.",
+   "title": "Pattern: two-string grid DP",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "If m + n ≠ len(s3) no interleaving can match, and the indexes would go out of range.",
+   "question": "Why check the lengths first?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "2-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "interleave two strings",
+  "keep each string's order"
+ ],
+ "slug": "interleaving-string",
+ "tagline": "A grid of \"used i of s1 and j of s2\": step down with s1 or right with s2.",
+ "title": "Interleaving String"
+}

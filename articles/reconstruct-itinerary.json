@@ -1,0 +1,641 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given airline tickets `[from, to]`, rebuild the itinerary that uses every ticket exactly once, starting at `\"JFK\"`. If several itineraries work, return the one that is smallest in alphabetical order. At least one valid itinerary exists.",
+   "type": "p"
+  },
+  {
+   "input": "[[\"JFK\",\"KUL\"], [\"JFK\",\"NRT\"], [\"NRT\",\"JFK\"]]",
+   "output": "[\"JFK\", \"NRT\", \"JFK\", \"KUL\"]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Backtracking: try destinations in sorted order and undo when you get stuck before using every ticket. Correct, but it can be exponential.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Using every edge once is an Eulerian path. Walk greedily (smallest destination first) with a stack. When the airport on top has no tickets left, it can only be the end of the remaining trip, so pop it onto the route. The route comes out backwards; reverse it. Dead ends are pushed to the back automatically, no undoing needed.",
+   "title": "Stuck means \"this is the end\"",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Use every ticket exactly once, starting at JFK, choosing the alphabetically smallest airport when there's a choice. Greedy alone can get stuck: KUL comes first, but it's a dead end.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "JFK",
+         "KUL"
+        ],
+        [
+         "JFK",
+         "NRT"
+        ],
+        [
+         "NRT",
+         "JFK"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "tickets",
+       "marks": {
+        "JFK": "active"
+       },
+       "nodes": [
+        {
+         "id": "JFK",
+         "x": 0.15,
+         "y": 0.5
+        },
+        {
+         "id": "KUL",
+         "x": 0.85,
+         "y": 0.2
+        },
+        {
+         "id": "NRT",
+         "x": 0.85,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "entries": [
+        [
+         "JFK",
+         "KUL, NRT"
+        ],
+        [
+         "NRT",
+         "JFK"
+        ]
+       ],
+       "kind": "map",
+       "label": "destinations (sorted)"
+      }
+     ]
+    },
+    {
+     "caption": "At JFK: fly to the smallest destination left, KUL. Push it on the stack.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "JFK-KUL": "good"
+       },
+       "edges": [
+        [
+         "JFK",
+         "KUL"
+        ],
+        [
+         "JFK",
+         "NRT"
+        ],
+        [
+         "NRT",
+         "JFK"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "tickets",
+       "marks": {
+        "KUL": "active"
+       },
+       "nodes": [
+        {
+         "id": "JFK",
+         "x": 0.15,
+         "y": 0.5
+        },
+        {
+         "id": "KUL",
+         "x": 0.85,
+         "y": 0.2
+        },
+        {
+         "id": "NRT",
+         "x": 0.85,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "stack",
+       "values": [
+        "JFK",
+        "KUL"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "route (built backwards)",
+       "values": [
+        "empty"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "KUL has no tickets left: it must be the end of what's left of the trip. Pop it and add it to the route, which comes out backwards.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "JFK-KUL": "good"
+       },
+       "edges": [
+        [
+         "JFK",
+         "KUL"
+        ],
+        [
+         "JFK",
+         "NRT"
+        ],
+        [
+         "NRT",
+         "JFK"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "tickets",
+       "marks": {
+        "KUL": "compare"
+       },
+       "nodes": [
+        {
+         "id": "JFK",
+         "x": 0.15,
+         "y": 0.5
+        },
+        {
+         "id": "KUL",
+         "x": 0.85,
+         "y": 0.2
+        },
+        {
+         "id": "NRT",
+         "x": 0.85,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "stack",
+       "values": [
+        "JFK"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "route (built backwards)",
+       "values": [
+        "KUL"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At JFK: fly to the smallest destination left, NRT. Push it on the stack.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "JFK-KUL": "good",
+        "JFK-NRT": "good"
+       },
+       "edges": [
+        [
+         "JFK",
+         "KUL"
+        ],
+        [
+         "JFK",
+         "NRT"
+        ],
+        [
+         "NRT",
+         "JFK"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "tickets",
+       "marks": {
+        "NRT": "active"
+       },
+       "nodes": [
+        {
+         "id": "JFK",
+         "x": 0.15,
+         "y": 0.5
+        },
+        {
+         "id": "KUL",
+         "x": 0.85,
+         "y": 0.2
+        },
+        {
+         "id": "NRT",
+         "x": 0.85,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "stack",
+       "values": [
+        "JFK",
+        "NRT"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "route (built backwards)",
+       "values": [
+        "KUL"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At NRT: fly to the smallest destination left, JFK. Push it on the stack.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "JFK-KUL": "good",
+        "JFK-NRT": "good",
+        "NRT-JFK": "good"
+       },
+       "edges": [
+        [
+         "JFK",
+         "KUL"
+        ],
+        [
+         "JFK",
+         "NRT"
+        ],
+        [
+         "NRT",
+         "JFK"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "tickets",
+       "marks": {
+        "JFK": "active"
+       },
+       "nodes": [
+        {
+         "id": "JFK",
+         "x": 0.15,
+         "y": 0.5
+        },
+        {
+         "id": "KUL",
+         "x": 0.85,
+         "y": 0.2
+        },
+        {
+         "id": "NRT",
+         "x": 0.85,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "stack",
+       "values": [
+        "JFK",
+        "NRT",
+        "JFK"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "route (built backwards)",
+       "values": [
+        "KUL"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "JFK has no tickets left: it must be the end of what's left of the trip. Pop it and add it to the route, which comes out backwards.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "JFK-KUL": "good",
+        "JFK-NRT": "good",
+        "NRT-JFK": "good"
+       },
+       "edges": [
+        [
+         "JFK",
+         "KUL"
+        ],
+        [
+         "JFK",
+         "NRT"
+        ],
+        [
+         "NRT",
+         "JFK"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "tickets",
+       "marks": {
+        "JFK": "compare"
+       },
+       "nodes": [
+        {
+         "id": "JFK",
+         "x": 0.15,
+         "y": 0.5
+        },
+        {
+         "id": "KUL",
+         "x": 0.85,
+         "y": 0.2
+        },
+        {
+         "id": "NRT",
+         "x": 0.85,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "stack",
+       "values": [
+        "JFK",
+        "NRT"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "route (built backwards)",
+       "values": [
+        "KUL",
+        "JFK"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "NRT has no tickets left: it must be the end of what's left of the trip. Pop it and add it to the route, which comes out backwards.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "JFK-KUL": "good",
+        "JFK-NRT": "good",
+        "NRT-JFK": "good"
+       },
+       "edges": [
+        [
+         "JFK",
+         "KUL"
+        ],
+        [
+         "JFK",
+         "NRT"
+        ],
+        [
+         "NRT",
+         "JFK"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "tickets",
+       "marks": {
+        "NRT": "compare"
+       },
+       "nodes": [
+        {
+         "id": "JFK",
+         "x": 0.15,
+         "y": 0.5
+        },
+        {
+         "id": "KUL",
+         "x": 0.85,
+         "y": 0.2
+        },
+        {
+         "id": "NRT",
+         "x": 0.85,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "stack",
+       "values": [
+        "JFK"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "route (built backwards)",
+       "values": [
+        "KUL",
+        "JFK",
+        "NRT"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "JFK has no tickets left: it must be the end of what's left of the trip. Pop it and add it to the route, which comes out backwards.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "JFK-KUL": "good",
+        "JFK-NRT": "good",
+        "NRT-JFK": "good"
+       },
+       "edges": [
+        [
+         "JFK",
+         "KUL"
+        ],
+        [
+         "JFK",
+         "NRT"
+        ],
+        [
+         "NRT",
+         "JFK"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "tickets",
+       "marks": {
+        "JFK": "compare"
+       },
+       "nodes": [
+        {
+         "id": "JFK",
+         "x": 0.15,
+         "y": 0.5
+        },
+        {
+         "id": "KUL",
+         "x": 0.85,
+         "y": 0.2
+        },
+        {
+         "id": "NRT",
+         "x": 0.85,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "stack",
+       "values": [
+        "empty"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "route (built backwards)",
+       "values": [
+        "KUL",
+        "JFK",
+        "NRT",
+        "JFK"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reverse it: JFK → NRT → JFK → KUL. The dead end KUL ended up last, where it belongs.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "['JFK', 'NRT', 'JFK', 'KUL']",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import defaultdict\n\nclass Solution:\n    def findItinerary(self, tickets: List[List[str]]) -> List[str]:\n        adj = defaultdict(list)\n        for a, b in sorted(tickets, reverse=True):\n            adj[a].append(b)\n        stack, route = [\"JFK\"], []\n        while stack:\n            if adj[stack[-1]]:\n                stack.append(adj[stack[-1]].pop())\n            else:\n                route.append(stack.pop())\n        return route[::-1]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Reverse order, so pop() from the end gives the smallest destination."
+    },
+    {
+     "line": 11,
+     "text": "Use a ticket: it's removed, so it can't be used twice."
+    },
+    {
+     "line": 13,
+     "text": "No way out of here: this airport goes at the end of what's left."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(E)",
+   "time": "O(E log E)",
+   "type": "complexity",
+   "why": "Sorting the tickets; then each ticket is pushed and popped once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Use every edge exactly once\" → walk with a stack, and add a node to the answer when it has no unused edges left; reverse at the end.",
+   "title": "Pattern: Eulerian path (Hierholzer)",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "You can get stuck before using every ticket, as with KUL in the example.",
+   "question": "Why not just always take the smallest destination and stop?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph DFS",
+  "Eulerian path"
+ ],
+ "schema": 2,
+ "signals": [
+  "use every ticket once",
+  "smallest lexical order"
+ ],
+ "slug": "reconstruct-itinerary",
+ "tagline": "Hierholzer's algorithm: walk greedily, and add airports to the route as you get stuck.",
+ "title": "Reconstruct Itinerary"
+}

@@ -1,0 +1,103 @@
+{
+ "bugs": [
+  {
+   "buggy": "dp = [[False] * (n) for _ in range(m + 1)]",
+   "got": "raises IndexError",
+   "input": "s1 = '', s2 = '', s3 = ''",
+   "kind": "off-by-one",
+   "line": 6,
+   "want": "True",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "dp[0][0] = False",
+   "got": "False",
+   "input": "s1 = '', s2 = '', s3 = ''",
+   "kind": "flag",
+   "line": 7,
+   "want": "True",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "if i >= 0 and dp[i - 1][j] and s1[i - 1] == s3[k]:",
+   "got": "raises IndexError",
+   "input": "s1 = '', s2 = '', s3 = ''",
+   "kind": "comparison",
+   "line": 11,
+   "want": "True",
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        m, n = len(s1), len(s2)\n        if m + n != len(s3):\n            return False\n        dp = [[False] * (n + 1) for _ in range(m + 1)]\n        dp[0][0] = True\n        for i in range(m + 1):\n            for j in range(n + 1):\n                k = i + j - 1\n                if i > 0 and dp[i - 1][j] and s1[i - 1] == s3[k]:\n                    dp[i][j] = True\n                if j > 0 and dp[i][j - 1] and s2[j - 1] == s3[k]:\n                    dp[i][j] = True\n        return dp[m][n]",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(log n)",
+   "O(m · n)",
+   "O(n + m)",
+   "O(n log n)"
+  ],
+  "space": "O(m · n)",
+  "why": "One cell per (i, j); a single row is enough for O(n) space."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:",
+   "        m, n = len(s1), len(s2)",
+   "        if m + n != len(s3):\n            return False",
+   "        dp = [[False] * (n + 1) for _ in range(m + 1)]",
+   "        dp[0][0] = True",
+   "        for i in range(m + 1):",
+   "            for j in range(n + 1):",
+   "                k = i + j - 1",
+   "                if i > 0 and dp[i - 1][j] and s1[i - 1] == s3[k]:\n                    dp[i][j] = True",
+   "                if j > 0 and dp[i][j - 1] and s2[j - 1] == s3[k]:\n                    dp[i][j] = True",
+   "        return dp[m][n]"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "interleaving-string",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "2-D dynamic programming",
+   "Stack",
+   "Simulation and in-place tricks",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "dp-2d",
+  "patterns": [
+   "2-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Return True if `s3` can be formed by interleaving `s1` and `s2`: merging their letters while keeping each string's own order.",
+    "type": "p"
+   },
+   {
+    "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbcbcac\"",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "input": "s1 = \"aabcc\", s2 = \"dbbca\", s3 = \"aadbbbaccc\"",
+    "output": "false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "interleave two strings",
+   "keep each string's order"
+  ]
+ }
+}

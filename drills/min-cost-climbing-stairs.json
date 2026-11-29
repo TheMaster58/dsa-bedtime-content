@@ -1,0 +1,83 @@
+{
+ "bugs": [
+  {
+   "buggy": "a = b = 1",
+   "got": "16",
+   "input": "cost = [10, 15, 20]",
+   "kind": "start-value",
+   "line": 3,
+   "want": "15",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "for i in range(2, len(cost)):",
+   "got": "10",
+   "input": "cost = [10, 15, 20]",
+   "kind": "off-by-one",
+   "line": 4,
+   "want": "15",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "a, b = b, max(b + cost[i - 1], a + cost[i - 2])",
+   "got": "35",
+   "input": "cost = [10, 15, 20]",
+   "kind": "min-max",
+   "line": 5,
+   "want": "15",
+   "why": "`min` became `max`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:\n        a = b = 0\n        for i in range(2, len(cost) + 1):\n            a, b = b, min(b + cost[i - 1], a + cost[i - 2])\n        return b",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n · m)",
+   "O(k log n)",
+   "O(n³)"
+  ],
+  "space": "O(1)",
+  "why": "One pass, two variables."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:",
+   "        a = b = 0",
+   "        for i in range(2, len(cost) + 1):\n            a, b = b, min(b + cost[i - 1], a + cost[i - 2])",
+   "        return b"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "min-cost-climbing-stairs",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "1-D dynamic programming",
+   "Topological sort",
+   "Prefix and suffix",
+   "Backtracking"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "1-D DP"
+  ],
+  "problem": [
+   {
+    "text": "`cost[i]` is the price of stepping off stair `i`. After paying you climb 1 or 2 stairs. You may start on stair 0 or stair 1. Return the minimum cost to reach the top, just past the last stair.",
+    "type": "p"
+   },
+   {
+    "explain": "start on stair 1, pay 15, jump 2",
+    "input": "cost = [10, 15, 20]",
+    "output": "15",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "climb 1 or 2 steps",
+   "minimum cost to the top"
+  ]
+ }
+}

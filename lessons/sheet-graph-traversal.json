@@ -41,7 +41,9 @@
     "**Surrounded Regions** · O(rows · cols) time · O(rows · cols) space",
     "**Rotting Oranges** · O(rows · cols) time · O(rows · cols) space",
     "**Walls and Gates** · O(rows · cols) time · O(rows · cols) space",
-    "**Word Ladder** · O(n · L²) time · O(n · L²) space"
+    "**Word Ladder** · O(n · L²) time · O(n · L²) space",
+    "**Reconstruct Itinerary** · O(E log E) time · O(E) space",
+    "**Cheapest Flights Within K Stops** · O(k · E) time · O(n) space"
    ],
    "type": "bullets"
   },

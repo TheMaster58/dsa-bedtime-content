@@ -1,0 +1,97 @@
+{
+ "bugs": [
+  {
+   "buggy": "t = 1",
+   "got": "1",
+   "input": "grid = [[0]]",
+   "kind": "start-value",
+   "line": 7,
+   "want": "0",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "t = min(t, h)",
+   "got": "0",
+   "input": "grid = [[0, 2], [1, 3]]",
+   "kind": "min-max",
+   "line": 10,
+   "want": "3",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "if (r, c) != (n - 1, n - 1):",
+   "got": "0",
+   "input": "grid = [[0, 2], [1, 3]]",
+   "kind": "comparison",
+   "line": 11,
+   "want": "3",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "import heapq\nclass Solution:\n    def swimInWater(self, grid: List[List[int]]) -> int:\n        n = len(grid)\n        heap = [(grid[0][0], 0, 0)]\n        seen = {(0, 0)}\n        t = 0\n        while heap:\n            h, r, c = heapq.heappop(heap)\n            t = max(t, h)\n            if (r, c) == (n - 1, n - 1):\n                return t\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < n and 0 <= y < n and (x, y) not in seen:\n                    seen.add((x, y))\n                    heapq.heappush(heap, (grid[x][y], x, y))\n        return t",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(2ⁿ)",
+   "O(1)",
+   "O(n³)",
+   "O(n² log n)"
+  ],
+  "space": "O(n²)",
+  "why": "Each cell enters the heap once."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "class Solution:",
+   "    def swimInWater(self, grid: List[List[int]]) -> int:",
+   "        n = len(grid)\n        heap = [(grid[0][0], 0, 0)]",
+   "        seen = {(0, 0)}\n        t = 0\n        while heap:",
+   "            h, r, c = heapq.heappop(heap)\n            t = max(t, h)",
+   "            if (r, c) == (n - 1, n - 1):\n                return t",
+   "            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
+   "                if 0 <= x < n and 0 <= y < n and (x, y) not in seen:",
+   "                    seen.add((x, y))",
+   "                    heapq.heappush(heap, (grid[x][y], x, y))",
+   "        return t"
+  ],
+  "groups": [
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "swim-in-rising-water",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Heaps and top-k",
+   "Graph BFS and DFS",
+   "Topological sort",
+   "Sliding window"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Dijkstra",
+   "Heap"
+  ],
+  "problem": [
+   {
+    "text": "An `n × n` grid holds distinct heights. Rain raises the water to level `t` at time `t`; you can swim between adjacent cells only if both are at most `t` high, and swimming takes no time. Return the least time to get from the top-left to the bottom-right.",
+    "type": "p"
+   },
+   {
+    "explain": "the bottom-right itself is 3 high",
+    "input": "grid = [[0, 2], [1, 3]]",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "minimise the highest cell on a path",
+   "water level rises"
+  ]
+ }
+}

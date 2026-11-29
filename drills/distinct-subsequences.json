@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "dp = [[1] * (n + 1)] + [[0] * (n) for _ in range(m)]",
+   "got": "raises IndexError",
+   "input": "s = 'a', t = 'aa'",
+   "kind": "off-by-one",
+   "line": 4,
+   "want": "0",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "dp[i][j] = dp[i][j + 1]",
+   "got": "raises IndexError",
+   "input": "s = 'a', t = 'aa'",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "0",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "if t[i - 1] != s[j - 1]:",
+   "got": "6",
+   "input": "s = 'babgbag', t = 'bag'",
+   "kind": "comparison",
+   "line": 8,
+   "want": "5",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        m, n = len(t), len(s)\n        dp = [[1] * (n + 1)] + [[0] * (n + 1) for _ in range(m)]\n        for i in range(1, m + 1):\n            for j in range(1, n + 1):\n                dp[i][j] = dp[i][j - 1]\n                if t[i - 1] == s[j - 1]:\n                    dp[i][j] += dp[i - 1][j - 1]\n        return dp[m][n]",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n · m)",
+   "O(m · n)",
+   "O(2ⁿ)",
+   "O(n²)"
+  ],
+  "space": "O(m · n)",
+  "why": "One cell per pair of prefixes; one row suffices if you go right to left."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:",
+   "        m, n = len(t), len(s)",
+   "        dp = [[1] * (n + 1)] + [[0] * (n + 1) for _ in range(m)]",
+   "        for i in range(1, m + 1):",
+   "            for j in range(1, n + 1):",
+   "                dp[i][j] = dp[i][j - 1]",
+   "                if t[i - 1] == s[j - 1]:\n                    dp[i][j] += dp[i - 1][j - 1]",
+   "        return dp[m][n]"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "distinct-subsequences",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Sliding window",
+   "Prefix and suffix",
+   "Simulation and in-place tricks",
+   "2-D dynamic programming"
+  ],
+  "lesson": "dp-2d",
+  "patterns": [
+   "2-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Return the number of distinct ways to pick letters of `s`, in order, that spell `t` (the number of subsequences of s equal to t).",
+    "type": "p"
+   },
+   {
+    "explain": "any one of the three bs can be left out",
+    "input": "s = \"rabbbit\", t = \"rabbit\"",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "count subsequences equal to t"
+  ]
+ }
+}

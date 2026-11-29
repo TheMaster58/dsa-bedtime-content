@@ -183,7 +183,10 @@
      "k-closest-points-to-origin",
      "kth-largest-element-in-an-array",
      "task-scheduler",
-     "design-twitter"
+     "design-twitter",
+     "min-cost-to-connect-all-points",
+     "network-delay-time",
+     "swim-in-rising-water"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -209,7 +212,9 @@
      "surrounded-regions",
      "rotting-oranges",
      "walls-and-gates",
-     "word-ladder"
+     "word-ladder",
+     "reconstruct-itinerary",
+     "cheapest-flights-within-k-stops"
     ],
     "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
     "title": "Graph BFS and DFS"
@@ -264,7 +269,12 @@
      "word-break",
      "longest-increasing-subsequence",
      "maximum-product-subarray",
-     "counting-bits"
+     "counting-bits",
+     "min-cost-climbing-stairs",
+     "partition-equal-subset-sum",
+     "best-time-to-buy-and-sell-stock-with-cooldown",
+     "coin-change-ii",
+     "target-sum"
     ],
     "summary": "Define dp[i] in words, write it from smaller i, fill from small to large.",
     "title": "1-D dynamic programming"
@@ -273,7 +283,12 @@
     "id": "dp-2d",
     "problems": [
      "longest-common-subsequence",
-     "unique-paths"
+     "unique-paths",
+     "interleaving-string",
+     "longest-increasing-path-in-a-matrix",
+     "distinct-subsequences",
+     "edit-distance",
+     "burst-balloons"
     ],
     "summary": "Two indexes (two strings, a grid): dp[i][j] from its top, left and diagonal neighbours.",
     "title": "2-D dynamic programming"
@@ -451,7 +466,7 @@
     "id": "sheet-all",
     "problems": [],
     "summary": "Pattern and complexity for every problem, by category.",
-    "title": "All 120 problems at a glance"
+    "title": "All 135 problems at a glance"
    },
    {
     "id": "sheet-python",
@@ -639,7 +654,10 @@
      "k-closest-points-to-origin",
      "kth-largest-element-in-an-array",
      "task-scheduler",
-     "design-twitter"
+     "design-twitter",
+     "min-cost-to-connect-all-points",
+     "network-delay-time",
+     "swim-in-rising-water"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -665,7 +683,9 @@
      "surrounded-regions",
      "rotting-oranges",
      "walls-and-gates",
-     "word-ladder"
+     "word-ladder",
+     "reconstruct-itinerary",
+     "cheapest-flights-within-k-stops"
     ],
     "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
     "title": "Graph BFS and DFS"
@@ -720,7 +740,12 @@
      "word-break",
      "longest-increasing-subsequence",
      "maximum-product-subarray",
-     "counting-bits"
+     "counting-bits",
+     "min-cost-climbing-stairs",
+     "partition-equal-subset-sum",
+     "best-time-to-buy-and-sell-stock-with-cooldown",
+     "coin-change-ii",
+     "target-sum"
     ],
     "summary": "Define dp[i] in words, write it from smaller i, fill from small to large.",
     "title": "1-D dynamic programming"
@@ -729,7 +754,12 @@
     "id": "sheet-dp-2d",
     "problems": [
      "longest-common-subsequence",
-     "unique-paths"
+     "unique-paths",
+     "interleaving-string",
+     "longest-increasing-path-in-a-matrix",
+     "distinct-subsequences",
+     "edit-distance",
+     "burst-balloons"
     ],
     "summary": "Two indexes (two strings, a grid): dp[i][j] from its top, left and diagonal neighbours.",
     "title": "2-D dynamic programming"

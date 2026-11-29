@@ -1,0 +1,356 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Put a `+` or `−` in front of every number in `nums` and add them up. Return how many sign choices give exactly `target`.",
+   "type": "p"
+  },
+  {
+   "explain": "one of the five 1s gets a minus",
+   "input": "nums = [1, 1, 1, 1, 1], target = 3",
+   "output": "5",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Try all 2ⁿ sign patterns. Fine for tiny inputs.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "After the first i numbers, what matters is only the running total, not how you got there. Keep a map `total → number of ways`. Each number turns every total `s` into `s + x` and `s − x`, adding its count to both.",
+   "title": "Many patterns share a total",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Put + or − before every number. Track how many ways reach each running total. Target 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "total → ways"
+      }
+     ]
+    },
+    {
+     "caption": "Number 1: every total s splits into s + 1 and s − 1, carrying its count.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-1",
+         "1"
+        ],
+        [
+         "1",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "total → ways"
+      }
+     ]
+    },
+    {
+     "caption": "Number 1: every total s splits into s + 1 and s − 1, carrying its count.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-2",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "2",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "total → ways"
+      }
+     ]
+    },
+    {
+     "caption": "Number 1: every total s splits into s + 1 and s − 1, carrying its count.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-3",
+         "1"
+        ],
+        [
+         "-1",
+         "3"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "3",
+         "1"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "total → ways"
+      }
+     ]
+    },
+    {
+     "caption": "Number 1: every total s splits into s + 1 and s − 1, carrying its count.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-4",
+         "1"
+        ],
+        [
+         "-2",
+         "4"
+        ],
+        [
+         "0",
+         "6"
+        ],
+        [
+         "2",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "total → ways"
+      }
+     ]
+    },
+    {
+     "caption": "Number 1: every total s splits into s + 1 and s − 1, carrying its count.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-5",
+         "1"
+        ],
+        [
+         "-3",
+         "5"
+        ],
+        [
+         "-1",
+         "10"
+        ],
+        [
+         "1",
+         "10"
+        ],
+        [
+         "3",
+         "5"
+        ],
+        [
+         "5",
+         "1"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "total → ways"
+      }
+     ]
+    },
+    {
+     "caption": "5 ways reach 3.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import defaultdict\n\nclass Solution:\n    def findTargetSumWays(self, nums: List[int], target: int) -> int:\n        ways = {0: 1}\n        for x in nums:\n            new = defaultdict(int)\n            for total, count in ways.items():\n                new[total + x] += count\n                new[total - x] += count\n            ways = new\n        return ways.get(target, 0)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Before any number: one way to have total 0."
+    },
+    {
+     "line": 10,
+     "text": "Both signs inherit all the ways that led to total."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "If P is the sum of the plus numbers, P − (total − P) = target, so P = (total + target) / 2. Count subsets with that sum (0/1 knapsack). It must be a non-negative integer, or the answer is 0.",
+   "title": "The subset-sum trick",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(S)",
+   "time": "O(n · S)",
+   "type": "complexity",
+   "why": "S = sum of |nums|: the number of different totals."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When choices only affect a running number, memoise on (index, value) or keep a map of value → count.",
+   "title": "Pattern: DP over a running value",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: you can only make 1 or −1.",
+   "question": "nums = [1], target = 2?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "DP over sums"
+ ],
+ "schema": 2,
+ "signals": [
+  "+ or − before each number",
+  "number of ways to reach target"
+ ],
+ "slug": "target-sum",
+ "tagline": "Count ways per running total; each number splits every total into +x and −x.",
+ "title": "Target Sum"
+}

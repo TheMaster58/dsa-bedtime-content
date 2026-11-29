@@ -42,7 +42,10 @@
     "**K Closest Points to Origin** · O(n log k) time · O(k) space",
     "**Kth Largest Element in an Array** · O(n log k) time · O(k) space",
     "**Task Scheduler** · O(n) time · O(1) space",
-    "**Design Twitter** · O(f + 10 log f) per feed time · O(users + tweets + follows) space"
+    "**Design Twitter** · O(f + 10 log f) per feed time · O(users + tweets + follows) space",
+    "**Min Cost to Connect All Points** · O(n² log n) time · O(n²) space",
+    "**Network Delay Time** · O(E log E) time · O(V + E) space",
+    "**Swim in Rising Water** · O(n² log n) time · O(n²) space"
    ],
    "type": "bullets"
   },

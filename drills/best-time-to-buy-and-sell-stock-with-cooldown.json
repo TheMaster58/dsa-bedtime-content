@@ -1,0 +1,74 @@
+{
+ "bugs": [
+  {
+   "buggy": "hold, sold, rest = max(hold, rest + p), hold + p, max(rest, sold)",
+   "got": "5",
+   "input": "prices = [1, 2, 3, 0, 2]",
+   "kind": "arithmetic",
+   "line": 5,
+   "want": "3",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "return min(sold, rest)",
+   "got": "-inf",
+   "input": "prices = [1]",
+   "kind": "min-max",
+   "line": 6,
+   "want": "0",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        hold, sold, rest = -prices[0], float(\"-inf\"), 0\n        for p in prices[1:]:\n            hold, sold, rest = max(hold, rest - p), hold + p, max(rest, sold)\n        return max(sold, rest)",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n log n)",
+   "O(n³)",
+   "O(n)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(1)",
+  "why": "Three numbers updated per day."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:",
+   "        hold, sold, rest = -prices[0], float(\"-inf\"), 0",
+   "        for p in prices[1:]:\n            hold, sold, rest = max(hold, rest - p), hold + p, max(rest, sold)",
+   "        return max(sold, rest)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Simulation and in-place tricks",
+   "Graph BFS and DFS",
+   "1-D dynamic programming",
+   "Bit manipulation"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "State machine DP"
+  ],
+  "problem": [
+   {
+    "text": "`prices[i]` is a stock's price on day i. Buy and sell as many times as you like, holding at most one share, but after selling you must wait one day (cooldown) before buying again. Return the maximum profit.",
+    "type": "p"
+   },
+   {
+    "explain": "buy, sell, cooldown, buy, sell",
+    "input": "prices = [1, 2, 3, 0, 2]",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "cooldown after selling",
+   "maximum profit"
+  ]
+ }
+}

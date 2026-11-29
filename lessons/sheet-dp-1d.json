@@ -41,7 +41,12 @@
     "**Word Break Problem** · O(n² · k) time · O(n) space",
     "**Longest Increasing Subsequence** · O(n²) time · O(n) space",
     "**Maximum Product Subarray** · O(n) time · O(1) space",
-    "**Counting Bits** · O(n) time · O(1) extra space"
+    "**Counting Bits** · O(n) time · O(1) extra space",
+    "**Min Cost Climbing Stairs** · O(n) time · O(1) space",
+    "**Partition Equal Subset Sum** · O(n · target) time · O(target) space",
+    "**Best Time to Buy and Sell Stock with Cooldown** · O(n) time · O(1) space",
+    "**Coin Change II** · O(coins · amount) time · O(amount) space",
+    "**Target Sum** · O(n · S) time · O(S) space"
    ],
    "type": "bullets"
   },

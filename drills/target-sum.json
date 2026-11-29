@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "new[total - x] += count",
+   "got": "0",
+   "input": "nums = [1], target = 1",
+   "kind": "arithmetic",
+   "line": 8,
+   "want": "1",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "new[total + x] += count",
+   "got": "2",
+   "input": "nums = [1], target = 1",
+   "kind": "arithmetic",
+   "line": 9,
+   "want": "1",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "from collections import defaultdict\nclass Solution:\n    def findTargetSumWays(self, nums: List[int], target: int) -> int:\n        ways = {0: 1}\n        for x in nums:\n            new = defaultdict(int)\n            for total, count in ways.items():\n                new[total + x] += count\n                new[total - x] += count\n            ways = new\n        return ways.get(target, 0)",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n · m)",
+   "O(n³)",
+   "O(n · S)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(S)",
+  "why": "S = sum of |nums|: the number of different totals."
+ },
+ "order": {
+  "chunks": [
+   "from collections import defaultdict",
+   "class Solution:",
+   "    def findTargetSumWays(self, nums: List[int], target: int) -> int:",
+   "        ways = {0: 1}",
+   "        for x in nums:",
+   "            new = defaultdict(int)",
+   "            for total, count in ways.items():",
+   "                new[total + x] += count",
+   "                new[total - x] += count",
+   "            ways = new",
+   "        return ways.get(target, 0)"
+  ],
+  "groups": [
+   [
+    7,
+    8
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "target-sum",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Stack",
+   "1-D dynamic programming",
+   "Linked list techniques",
+   "Binary search"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "DP over sums"
+  ],
+  "problem": [
+   {
+    "text": "Put a `+` or `−` in front of every number in `nums` and add them up. Return how many sign choices give exactly `target`.",
+    "type": "p"
+   },
+   {
+    "explain": "one of the five 1s gets a minus",
+    "input": "nums = [1, 1, 1, 1, 1], target = 3",
+    "output": "5",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "+ or − before each number",
+   "number of ways to reach target"
+  ]
+ }
+}

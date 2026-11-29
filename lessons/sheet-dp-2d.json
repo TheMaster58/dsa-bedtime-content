@@ -34,7 +34,12 @@
   {
    "items": [
     "**Longest Common Subsequence** · O(m × n) time · O(m × n) space",
-    "**Unique Paths** · O(m × n) time · O(n) space"
+    "**Unique Paths** · O(m × n) time · O(n) space",
+    "**Interleaving String** · O(m · n) time · O(m · n) space",
+    "**Longest Increasing Path in a Matrix** · O(rows · cols) time · O(rows · cols) space",
+    "**Distinct Subsequences** · O(m · n) time · O(m · n) space",
+    "**Edit Distance** · O(m · n) time · O(m · n) space",
+    "**Burst Balloons** · O(n³) time · O(n²) space"
    ],
    "type": "bullets"
   },

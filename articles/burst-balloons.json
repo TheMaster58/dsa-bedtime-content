@@ -1,0 +1,422 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Balloons have numbers. Bursting balloon i earns `left × nums[i] × right`, where left and right are its current neighbours (a missing neighbour counts as 1). Then the neighbours become adjacent. Return the most coins you can collect by bursting them all.",
+   "type": "p"
+  },
+  {
+   "explain": "burst 1, 5, 3, 8: 15 + 120 + 24 + 8",
+   "input": "nums = [3, 1, 5, 8]",
+   "output": "167",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Try every order: n! sequences.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "If you pick the first balloon to burst, its neighbours change and the two sides interact. Pick the **last** one in a range instead: when it bursts, everything between is gone, so its neighbours are the range's fixed ends l and r. The two sides are then independent: `dp[l][r] = max over k of dp[l][k] + v[l]·v[k]·v[r] + dp[k][r]`.",
+   "title": "Think about the last balloon, not the first",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Pad with 1s on both ends. dp[l][r] = most coins from bursting every balloon strictly between l and r. Trick: choose which balloon k is burst LAST in that range; its neighbours then are l and r.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "padded",
+       "values": [
+        "1",
+        "3",
+        "1",
+        "5",
+        "8",
+        "1"
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "dp",
+       "rows": [
+        [
+         "·",
+         "·",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "0",
+         "0"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "0"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Ranges with one balloon inside: it is also the last, so it earns v[l] · v[k] · v[r].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "padded",
+       "values": [
+        "1",
+        "3",
+        "1",
+        "5",
+        "8",
+        "1"
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,2": "active",
+        "1,3": "active",
+        "2,4": "active",
+        "3,5": "active"
+       },
+       "rows": [
+        [
+         "·",
+         "·",
+         "3",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "15",
+         "0",
+         "0"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "40",
+         "0"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "40"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Ranges with two balloons inside: try each as the last one and keep the better.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "padded",
+       "values": [
+        "1",
+        "3",
+        "1",
+        "5",
+        "8",
+        "1"
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,3": "active",
+        "1,4": "active",
+        "2,5": "active"
+       },
+       "rows": [
+        [
+         "·",
+         "·",
+         "3",
+         "30",
+         "0",
+         "0"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "15",
+         "135",
+         "0"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "40",
+         "48"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "40"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The whole range: the best last balloon is 8 (index 4): dp[0][4] + 1·8·1 + dp[4][5] = 159 + 8 + 0 = 167.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "padded",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "1",
+        "3",
+        "1",
+        "5",
+        "8",
+        "1"
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,5": "active"
+       },
+       "rows": [
+        [
+         "·",
+         "·",
+         "3",
+         "30",
+         "159",
+         "167"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "15",
+         "135",
+         "159"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "40",
+         "48"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "40"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Answer dp[0][5] = 167.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "167",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def maxCoins(self, nums: List[int]) -> int:\n        v = [1] + nums + [1]\n        n = len(v)\n        dp = [[0] * n for _ in range(n)]\n        for length in range(2, n):\n            for l in range(0, n - length):\n                r = l + length\n                for k in range(l + 1, r):\n                    dp[l][r] = max(dp[l][r], dp[l][k] + v[l] * v[k] * v[r] + dp[k][r])\n        return dp[0][n - 1]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "The imaginary 1s at both ends."
+    },
+    {
+     "line": 6,
+     "text": "Short ranges first: longer ranges are built from them."
+    },
+    {
+     "line": 10,
+     "text": "k bursts last, between the ends l and r."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n²)",
+   "time": "O(n³)",
+   "type": "complexity",
+   "why": "n² ranges, each trying up to n last balloons."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When removing things changes the neighbours, define dp over a range and choose the element handled last (or first) to split it. Matrix chain multiplication is the same shape.",
+   "title": "Pattern: interval DP",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "5: 1 × 5 × 1.",
+   "question": "nums = [5]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "Interval DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "coins = left × it × right",
+  "order of bursting"
+ ],
+ "slug": "burst-balloons",
+ "tagline": "Interval DP: pick the balloon burst last, so its neighbours are the range's ends.",
+ "title": "Burst Balloons"
+}

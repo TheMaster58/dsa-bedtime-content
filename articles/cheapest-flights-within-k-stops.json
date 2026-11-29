@@ -1,0 +1,361 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "There are `n` cities and flights `[from, to, price]`. Return the cheapest price from `src` to `dst` with **at most `k` stops** (k + 1 flights), or −1 if there's no such route.",
+   "type": "p"
+  },
+  {
+   "explain": "0 → 1 → 3; the 400 route has two stops",
+   "input": "n = 4, flights = [[0,1,100], [1,2,100], [2,0,100], [1,3,600], [2,3,200]], src = 0, dst = 3, k = 1",
+   "output": "700",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Plain Dijkstra finds the cheapest route but ignores the stop limit. Bellman-Ford's rounds count edges: round i finds the cheapest price using at most i flights, *if* each round relaxes from a copy of the previous round's prices. So run exactly k + 1 rounds.",
+   "title": "Count flights, not just cost",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "At most 1 stop means at most 2 flights. Bellman-Ford with exactly 2 rounds: after round i, price[x] is the cheapest way to x using at most i flights.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1",
+         "100"
+        ],
+        [
+         "1",
+         "2",
+         "100"
+        ],
+        [
+         "2",
+         "0",
+         "100"
+        ],
+        [
+         "1",
+         "3",
+         "600"
+        ],
+        [
+         "2",
+         "3",
+         "200"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "flights",
+       "marks": {
+        "0": "active",
+        "3": "compare"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.12
+        },
+        {
+         "id": "2",
+         "x": 0.4,
+         "y": 0.88
+        },
+        {
+         "id": "3",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "price",
+       "values": [
+        "0",
+        "∞",
+        "∞",
+        "∞"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Round 1: relax every flight, reading prices from *before* this round. Improved: 1 via 0 = 100.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1",
+         "100"
+        ],
+        [
+         "1",
+         "2",
+         "100"
+        ],
+        [
+         "2",
+         "0",
+         "100"
+        ],
+        [
+         "1",
+         "3",
+         "600"
+        ],
+        [
+         "2",
+         "3",
+         "200"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "flights",
+       "marks": {
+        "1": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.12
+        },
+        {
+         "id": "2",
+         "x": 0.4,
+         "y": 0.88
+        },
+        {
+         "id": "3",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "price",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "0",
+        "100",
+        "∞",
+        "∞"
+       ]
+      },
+      {
+       "items": [
+        [
+         "flights used",
+         "≤ 1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Round 2: relax every flight, reading prices from *before* this round. Improved: 2 via 1 = 200; 3 via 1 = 700.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1",
+         "100"
+        ],
+        [
+         "1",
+         "2",
+         "100"
+        ],
+        [
+         "2",
+         "0",
+         "100"
+        ],
+        [
+         "1",
+         "3",
+         "600"
+        ],
+        [
+         "2",
+         "3",
+         "200"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "flights",
+       "marks": {
+        "2": "good",
+        "3": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.12
+        },
+        {
+         "id": "2",
+         "x": 0.4,
+         "y": 0.88
+        },
+        {
+         "id": "3",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "price",
+       "marks": {
+        "2": "good",
+        "3": "good"
+       },
+       "values": [
+        "0",
+        "100",
+        "200",
+        "700"
+       ]
+      },
+      {
+       "items": [
+        [
+         "flights used",
+         "≤ 2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After 2 rounds, price[3] = 700. The cheaper route 0 → 1 → 2 → 3 (400) needs 2 stops, so it isn't allowed.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "700",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def findCheapestPrice(self, n: int, flights: List[List[int]], src: int, dst: int, k: int) -> int:\n        INF = float(\"inf\")\n        price = [INF] * n\n        price[src] = 0\n        for _ in range(k + 1):\n            new = price[:]\n            for a, b, cost in flights:\n                if price[a] + cost < new[b]:\n                    new[b] = price[a] + cost\n            price = new\n        return price[dst] if price[dst] < INF else -1",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "k stops = k + 1 flights = k + 1 rounds."
+    },
+    {
+     "line": 7,
+     "text": "Read old prices, write new ones: no chaining two flights in one round."
+    },
+    {
+     "line": 9,
+     "text": "price[a], not new[a]: that's what keeps the flight count honest."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(k · E)",
+   "type": "complexity",
+   "why": "k + 1 passes over all flights."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"At most k edges\" → Bellman-Ford for k rounds with a copy, or BFS by levels carrying (node, cost).",
+   "title": "Pattern: shortest path with an edge limit",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "One round could use several flights in a row, breaking the stop limit.",
+   "question": "What goes wrong without the copy?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Bellman-Ford"
+ ],
+ "schema": 2,
+ "signals": [
+  "cheapest price",
+  "at most k stops"
+ ],
+ "slug": "cheapest-flights-within-k-stops",
+ "tagline": "Bellman-Ford with k + 1 rounds, each reading last round's prices.",
+ "title": "Cheapest Flights Within K Stops"
+}

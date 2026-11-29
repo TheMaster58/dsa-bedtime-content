@@ -1,0 +1,482 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the number of distinct ways to pick letters of `s`, in order, that spell `t` (the number of subsequences of s equal to t).",
+   "type": "p"
+  },
+  {
+   "explain": "any one of the three bs can be left out",
+   "input": "s = \"rabbbit\", t = \"rabbit\"",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Look at the last letter of the s-prefix. You can always skip it: `dp[i][j−1]` ways. If it equals the last letter of the t-prefix you can also use it for that letter: `+ dp[i−1][j−1]`. An empty t is formed in exactly one way, so row 0 is all 1s.",
+   "title": "Skip or use",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "dp[i][j] = ways to form the first i letters of t from the first j letters of s. Row 0 is all 1s: the empty string can be formed one way (pick nothing).",
+     "parts": [
+      {
+       "colLabels": [
+        "-",
+        "b",
+        "a",
+        "b",
+        "g",
+        "b",
+        "a",
+        "g"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "0,3": "good",
+        "0,4": "good",
+        "0,5": "good",
+        "0,6": "good",
+        "0,7": "good"
+       },
+       "rowLabels": [
+        "-",
+        "b",
+        "a",
+        "g"
+       ],
+       "rows": [
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Row 'b': dp[i][j] = dp[i][j−1] (don't use s[j−1]) + dp[i−1][j−1] when s[j−1] is 'b' (use it to match this letter).",
+     "parts": [
+      {
+       "colLabels": [
+        "-",
+        "b",
+        "a",
+        "b",
+        "g",
+        "b",
+        "a",
+        "g"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "1,1": "good",
+        "1,2": "active",
+        "1,3": "good",
+        "1,4": "active",
+        "1,5": "good",
+        "1,6": "active",
+        "1,7": "active"
+       },
+       "rowLabels": [
+        "-",
+        "b",
+        "a",
+        "g"
+       ],
+       "rows": [
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "1",
+         "2",
+         "2",
+         "3",
+         "3",
+         "3"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Row 'a': dp[i][j] = dp[i][j−1] (don't use s[j−1]) + dp[i−1][j−1] when s[j−1] is 'a' (use it to match this letter).",
+     "parts": [
+      {
+       "colLabels": [
+        "-",
+        "b",
+        "a",
+        "b",
+        "g",
+        "b",
+        "a",
+        "g"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "2,1": "active",
+        "2,2": "good",
+        "2,3": "active",
+        "2,4": "active",
+        "2,5": "active",
+        "2,6": "good",
+        "2,7": "active"
+       },
+       "rowLabels": [
+        "-",
+        "b",
+        "a",
+        "g"
+       ],
+       "rows": [
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "1",
+         "2",
+         "2",
+         "3",
+         "3",
+         "3"
+        ],
+        [
+         "0",
+         "0",
+         "1",
+         "1",
+         "1",
+         "1",
+         "4",
+         "4"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Row 'g': dp[i][j] = dp[i][j−1] (don't use s[j−1]) + dp[i−1][j−1] when s[j−1] is 'g' (use it to match this letter).",
+     "parts": [
+      {
+       "colLabels": [
+        "-",
+        "b",
+        "a",
+        "b",
+        "g",
+        "b",
+        "a",
+        "g"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "3,1": "active",
+        "3,2": "active",
+        "3,3": "active",
+        "3,4": "good",
+        "3,5": "active",
+        "3,6": "active",
+        "3,7": "good"
+       },
+       "rowLabels": [
+        "-",
+        "b",
+        "a",
+        "g"
+       ],
+       "rows": [
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "1",
+         "2",
+         "2",
+         "3",
+         "3",
+         "3"
+        ],
+        [
+         "0",
+         "0",
+         "1",
+         "1",
+         "1",
+         "1",
+         "4",
+         "4"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1",
+         "1",
+         "5"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[3][7] = 5 ways.",
+     "parts": [
+      {
+       "colLabels": [
+        "-",
+        "b",
+        "a",
+        "b",
+        "g",
+        "b",
+        "a",
+        "g"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "3,7": "good"
+       },
+       "rowLabels": [
+        "-",
+        "b",
+        "a",
+        "g"
+       ],
+       "rows": [
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "1",
+         "2",
+         "2",
+         "3",
+         "3",
+         "3"
+        ],
+        [
+         "0",
+         "0",
+         "1",
+         "1",
+         "1",
+         "1",
+         "4",
+         "4"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1",
+         "1",
+         "5"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:\n        m, n = len(t), len(s)\n        dp = [[1] * (n + 1)] + [[0] * (n + 1) for _ in range(m)]\n        for i in range(1, m + 1):\n            for j in range(1, n + 1):\n                dp[i][j] = dp[i][j - 1]\n                if t[i - 1] == s[j - 1]:\n                    dp[i][j] += dp[i - 1][j - 1]\n        return dp[m][n]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Row 0: one way to form the empty string from any prefix."
+    },
+    {
+     "line": 7,
+     "text": "Skip s[j−1]."
+    },
+    {
+     "line": 9,
+     "text": "Or use s[j−1] to match t[i−1]."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(m · n)",
+   "time": "O(m · n)",
+   "type": "complexity",
+   "why": "One cell per pair of prefixes; one row suffices if you go right to left."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Counting how many ways something appears as a subsequence → grid DP with \"skip this letter\" always, plus \"use it\" on a match.",
+   "title": "Pattern: counting subsequences",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: you can't pick more letters than s has.",
+   "question": "What if t is longer than s?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "2-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "count subsequences equal to t"
+ ],
+ "slug": "distinct-subsequences",
+ "tagline": "For each letter of s: skip it, or (if it matches) use it.",
+ "title": "Distinct Subsequences"
+}

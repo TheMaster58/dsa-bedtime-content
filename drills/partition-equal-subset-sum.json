@@ -1,0 +1,102 @@
+{
+ "bugs": [
+  {
+   "buggy": "return True",
+   "got": "True",
+   "input": "nums = [1, 2, 3, 5]",
+   "kind": "return",
+   "line": 5,
+   "want": "False",
+   "why": "The function returns the opposite answer here."
+  },
+  {
+   "buggy": "sums |= {s + x for s in sums if s + x < target}",
+   "got": "False",
+   "input": "nums = [1, 5, 11, 5]",
+   "kind": "comparison",
+   "line": 9,
+   "want": "True",
+   "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+  },
+  {
+   "buggy": "return False",
+   "got": "False",
+   "input": "nums = [1, 5, 11, 5]",
+   "kind": "flag",
+   "line": 11,
+   "want": "True",
+   "why": "A flag is set to the wrong value."
+  }
+ ],
+ "code": "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        total = sum(nums)\n        if total % 2:\n            return False\n        target = total // 2\n        sums = {0}\n        for x in nums:\n            sums |= {s + x for s in sums if s + x <= target}\n            if target in sums:\n                return True\n        return False",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n + m)",
+   "O(log n)",
+   "O(n · target)",
+   "O(1)"
+  ],
+  "space": "O(target)",
+  "why": "At most target + 1 distinct sums, updated once per number."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:",
+   "        total = sum(nums)",
+   "        if total % 2:\n            return False",
+   "        target = total // 2",
+   "        sums = {0}",
+   "        for x in nums:",
+   "            sums |= {s + x for s in sums if s + x <= target}",
+   "            if target in sums:\n                return True",
+   "        return False"
+  ],
+  "groups": [
+   [
+    2,
+    4
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "partition-equal-subset-sum",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Simulation and in-place tricks",
+   "1-D dynamic programming",
+   "Heaps and top-k"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "0/1 knapsack",
+   "1-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Given positive integers `nums`, return True if they can be split into two groups with equal sums.",
+    "type": "p"
+   },
+   {
+    "explain": "[1, 5, 5] and [11]",
+    "input": "nums = [1, 5, 11, 5]",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "input": "nums = [1, 2, 3, 5]",
+    "output": "false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "two subsets with equal sum"
+  ]
+ }
+}

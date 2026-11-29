@@ -1,0 +1,519 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given points `[x, y]`, connecting two costs their Manhattan distance `|x₁ − x₂| + |y₁ − y₂|`. Return the minimum total cost to connect every point (any two must be joined by some path).",
+   "type": "p"
+  },
+  {
+   "input": "points = [[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]",
+   "output": "20",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Connect everything as cheaply as possible = MST. Prim's grows one tree: start anywhere, and repeatedly add the cheapest edge from the tree to a point outside it. A min-heap of (cost, point) gives that edge; skip popped points that are already in the tree.",
+   "title": "It's a minimum spanning tree",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Points are nodes; the cost between two is their Manhattan distance |x₁ − x₂| + |y₁ − y₂|. We want a minimum spanning tree. Prim's grows one tree from point 0, always adding the cheapest edge out of it.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [],
+       "height": 170,
+       "kind": "graph",
+       "label": "points",
+       "marks": {
+        "0": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.9
+        },
+        {
+         "id": "1",
+         "x": 0.307,
+         "y": 0.74
+        },
+        {
+         "id": "2",
+         "x": 0.436,
+         "y": 0.1
+        },
+        {
+         "id": "3",
+         "x": 0.693,
+         "y": 0.74
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.9
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "points",
+       "values": [
+        "(0,0)",
+        "(2,2)",
+        "(3,10)",
+        "(5,2)",
+        "(7,0)"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The cheapest edge leaving the tree is 0 → 1, cost 4. Add point 1.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "0-1": "active"
+       },
+       "edges": [
+        [
+         "0",
+         "1",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "tree so far",
+       "marks": {
+        "0": "good",
+        "1": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.9
+        },
+        {
+         "id": "1",
+         "x": 0.307,
+         "y": 0.74
+        },
+        {
+         "id": "2",
+         "x": 0.436,
+         "y": 0.1
+        },
+        {
+         "id": "3",
+         "x": 0.693,
+         "y": 0.74
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.9
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The cheapest edge leaving the tree is 1 → 3, cost 3. Add point 3.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "1-3": "active"
+       },
+       "edges": [
+        [
+         "0",
+         "1",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "3"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "tree so far",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "3": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.9
+        },
+        {
+         "id": "1",
+         "x": 0.307,
+         "y": 0.74
+        },
+        {
+         "id": "2",
+         "x": 0.436,
+         "y": 0.1
+        },
+        {
+         "id": "3",
+         "x": 0.693,
+         "y": 0.74
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.9
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The cheapest edge leaving the tree is 3 → 4, cost 4. Add point 4.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "3-4": "active"
+       },
+       "edges": [
+        [
+         "0",
+         "1",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "3"
+        ],
+        [
+         "3",
+         "4",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "tree so far",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "3": "good",
+        "4": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.9
+        },
+        {
+         "id": "1",
+         "x": 0.307,
+         "y": 0.74
+        },
+        {
+         "id": "2",
+         "x": 0.436,
+         "y": 0.1
+        },
+        {
+         "id": "3",
+         "x": 0.693,
+         "y": 0.74
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.9
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "11",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The cheapest edge leaving the tree is 1 → 2, cost 9. Add point 2.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "1-2": "active"
+       },
+       "edges": [
+        [
+         "0",
+         "1",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "3"
+        ],
+        [
+         "3",
+         "4",
+         "4"
+        ],
+        [
+         "1",
+         "2",
+         "9"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "tree so far",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "active",
+        "3": "good",
+        "4": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.9
+        },
+        {
+         "id": "1",
+         "x": 0.307,
+         "y": 0.74
+        },
+        {
+         "id": "2",
+         "x": 0.436,
+         "y": 0.1
+        },
+        {
+         "id": "3",
+         "x": 0.693,
+         "y": 0.74
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.9
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "20",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "All 5 points are connected with 4 edges. Total cost 20.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "3"
+        ],
+        [
+         "3",
+         "4",
+         "4"
+        ],
+        [
+         "1",
+         "2",
+         "9"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "minimum spanning tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.9
+        },
+        {
+         "id": "1",
+         "x": 0.307,
+         "y": 0.74
+        },
+        {
+         "id": "2",
+         "x": 0.436,
+         "y": 0.1
+        },
+        {
+         "id": "3",
+         "x": 0.693,
+         "y": 0.74
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.9
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "20",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\n\nclass Solution:\n    def minCostConnectPoints(self, points: List[List[int]]) -> int:\n        n = len(points)\n        seen = set()\n        heap = [(0, 0)]  # (cost to join the tree, point)\n        total = 0\n        while len(seen) < n:\n            cost, i = heapq.heappop(heap)\n            if i in seen:\n                continue\n            seen.add(i)\n            total += cost\n            xi, yi = points[i]\n            for j in range(n):\n                if j not in seen:\n                    xj, yj = points[j]\n                    heapq.heappush(heap, (abs(xi - xj) + abs(yi - yj), j))\n        return total",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Start from point 0 at cost 0."
+    },
+    {
+     "line": 11,
+     "text": "An older, more expensive way to reach a point already in the tree."
+    },
+    {
+     "line": 19,
+     "text": "Every edge from the new point to the outside."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Sort all n² edges by cost and add them with union-find, skipping edges inside one group. Same answer, O(n² log n).",
+   "title": "Kruskal works too",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n²)",
+   "time": "O(n² log n)",
+   "type": "complexity",
+   "why": "The graph is complete: about n² edges go through the heap."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Connect everything at minimum total cost\" → MST. Prim's (heap, grow one tree) or Kruskal's (sorted edges + union-find).",
+   "title": "Pattern: minimum spanning tree",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "n − 1: a spanning tree.",
+   "question": "How many edges does the answer use for n points?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Minimum spanning tree",
+  "Heap"
+ ],
+ "schema": 2,
+ "signals": [
+  "connect all points",
+  "Manhattan distance",
+  "minimum cost"
+ ],
+ "slug": "min-cost-to-connect-all-points",
+ "tagline": "Minimum spanning tree: Prim's algorithm with a heap.",
+ "title": "Min Cost to Connect All Points"
+}

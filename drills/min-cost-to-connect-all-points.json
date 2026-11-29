@@ -1,0 +1,92 @@
+{
+ "bugs": [
+  {
+   "buggy": "total = 1",
+   "got": "1",
+   "input": "points = [[0, 0]]",
+   "kind": "start-value",
+   "line": 7,
+   "want": "0",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "while len(seen) <= n:",
+   "got": "raises IndexError",
+   "input": "points = [[0, 0]]",
+   "kind": "comparison",
+   "line": 8,
+   "want": "0",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "if j in seen:",
+   "got": "raises IndexError",
+   "input": "points = [[3, 12], [-2, 5], [-4, 1]]",
+   "kind": "logic",
+   "line": 16,
+   "want": "18",
+   "why": "A `not` went missing, so the test is inverted."
+  }
+ ],
+ "code": "import heapq\nclass Solution:\n    def minCostConnectPoints(self, points: List[List[int]]) -> int:\n        n = len(points)\n        seen = set()\n        heap = [(0, 0)]\n        total = 0\n        while len(seen) < n:\n            cost, i = heapq.heappop(heap)\n            if i in seen:\n                continue\n            seen.add(i)\n            total += cost\n            xi, yi = points[i]\n            for j in range(n):\n                if j not in seen:\n                    xj, yj = points[j]\n                    heapq.heappush(heap, (abs(xi - xj) + abs(yi - yj), j))\n        return total",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(1)",
+   "O(n² log n)",
+   "O(n + m)",
+   "O(k log n)"
+  ],
+  "space": "O(n²)",
+  "why": "The graph is complete: about n² edges go through the heap."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "class Solution:",
+   "    def minCostConnectPoints(self, points: List[List[int]]) -> int:",
+   "        n = len(points)\n        seen = set()",
+   "        heap = [(0, 0)]\n        total = 0\n        while len(seen) < n:",
+   "            cost, i = heapq.heappop(heap)",
+   "            if i in seen:\n                continue",
+   "            seen.add(i)\n            total += cost",
+   "            xi, yi = points[i]\n            for j in range(n):",
+   "                if j not in seen:\n                    xj, yj = points[j]",
+   "                    heapq.heappush(heap, (abs(xi - xj) + abs(yi - yj), j))",
+   "        return total"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "min-cost-to-connect-all-points",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "1-D dynamic programming",
+   "Sliding window",
+   "Heaps and top-k",
+   "Linked list techniques"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Minimum spanning tree",
+   "Heap"
+  ],
+  "problem": [
+   {
+    "text": "Given points `[x, y]`, connecting two costs their Manhattan distance `|x₁ − x₂| + |y₁ − y₂|`. Return the minimum total cost to connect every point (any two must be joined by some path).",
+    "type": "p"
+   },
+   {
+    "input": "points = [[0, 0], [2, 2], [3, 10], [5, 2], [7, 0]]",
+    "output": "20",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "connect all points",
+   "Manhattan distance",
+   "minimum cost"
+  ]
+ }
+}

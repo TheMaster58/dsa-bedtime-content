@@ -1,0 +1,651 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the length of the longest strictly increasing path in a matrix, moving up, down, left or right (no diagonals, no wrapping).",
+   "type": "p"
+  },
+  {
+   "explain": "1 → 2 → 6 → 9",
+   "input": "matrix = [[9, 9, 4], [6, 6, 8], [2, 1, 1]]",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "DFS from every cell, exploring every increasing path: exponential.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Because each step goes strictly up, you can never revisit a cell, so no visited set is needed and the graph has no cycles. The longest path from a cell depends only on the cell: `1 + max(longest from each bigger neighbour)`. Memoise it and every cell is solved once.",
+   "title": "Increasing paths can't loop",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "best[cell] = longest increasing path starting there = 1 + the best of its bigger neighbours. The DFS with memo computes it; here we fill cells from the highest value down, so bigger neighbours are always ready.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "rows": [
+        [
+         "9",
+         "9",
+         "4"
+        ],
+        [
+         "6",
+         "6",
+         "8"
+        ],
+        [
+         "2",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "best",
+       "rows": [
+        [
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Cell (0, 1) = 9: no bigger neighbour, a path of 1.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,1": "active"
+       },
+       "rows": [
+        [
+         "9",
+         "9",
+         "4"
+        ],
+        [
+         "6",
+         "6",
+         "8"
+        ],
+        [
+         "2",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "best",
+       "marks": {
+        "0,1": "good"
+       },
+       "rows": [
+        [
+         "·",
+         "1",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Cell (0, 0) = 9: no bigger neighbour, a path of 1.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,0": "active"
+       },
+       "rows": [
+        [
+         "9",
+         "9",
+         "4"
+        ],
+        [
+         "6",
+         "6",
+         "8"
+        ],
+        [
+         "2",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "best",
+       "marks": {
+        "0,0": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Cell (1, 2) = 8: no bigger neighbour, a path of 1.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "1,2": "active"
+       },
+       "rows": [
+        [
+         "9",
+         "9",
+         "4"
+        ],
+        [
+         "6",
+         "6",
+         "8"
+        ],
+        [
+         "2",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "best",
+       "marks": {
+        "1,2": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "1"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Cell (1, 1) = 6: bigger neighbours [9, 8] with best [1, 1], so 1 + 1 = 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,1": "compare",
+        "1,1": "active",
+        "1,2": "compare"
+       },
+       "rows": [
+        [
+         "9",
+         "9",
+         "4"
+        ],
+        [
+         "6",
+         "6",
+         "8"
+        ],
+        [
+         "2",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "best",
+       "marks": {
+        "1,1": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "·"
+        ],
+        [
+         "·",
+         "2",
+         "1"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Cell (1, 0) = 6: bigger neighbours [9] with best [1], so 1 + 1 = 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,0": "compare",
+        "1,0": "active"
+       },
+       "rows": [
+        [
+         "9",
+         "9",
+         "4"
+        ],
+        [
+         "6",
+         "6",
+         "8"
+        ],
+        [
+         "2",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "best",
+       "marks": {
+        "1,0": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "·"
+        ],
+        [
+         "2",
+         "2",
+         "1"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Cell (0, 2) = 4: bigger neighbours [8, 9] with best [1, 1], so 1 + 1 = 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,1": "compare",
+        "0,2": "active",
+        "1,2": "compare"
+       },
+       "rows": [
+        [
+         "9",
+         "9",
+         "4"
+        ],
+        [
+         "6",
+         "6",
+         "8"
+        ],
+        [
+         "2",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "best",
+       "marks": {
+        "0,2": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "2",
+         "1"
+        ],
+        [
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Cell (2, 0) = 2: bigger neighbours [6] with best [2], so 1 + 2 = 3.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "1,0": "compare",
+        "2,0": "active"
+       },
+       "rows": [
+        [
+         "9",
+         "9",
+         "4"
+        ],
+        [
+         "6",
+         "6",
+         "8"
+        ],
+        [
+         "2",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "best",
+       "marks": {
+        "2,0": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "2",
+         "1"
+        ],
+        [
+         "3",
+         "·",
+         "·"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Cell (2, 2) = 1: bigger neighbours [8] with best [1], so 1 + 1 = 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "1,2": "compare",
+        "2,2": "active"
+       },
+       "rows": [
+        [
+         "9",
+         "9",
+         "4"
+        ],
+        [
+         "6",
+         "6",
+         "8"
+        ],
+        [
+         "2",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "best",
+       "marks": {
+        "2,2": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "2",
+         "1"
+        ],
+        [
+         "3",
+         "·",
+         "2"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Cell (2, 1) = 1: bigger neighbours [6, 2] with best [2, 3], so 1 + 3 = 4.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "1,1": "compare",
+        "2,0": "compare",
+        "2,1": "active"
+       },
+       "rows": [
+        [
+         "9",
+         "9",
+         "4"
+        ],
+        [
+         "6",
+         "6",
+         "8"
+        ],
+        [
+         "2",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "best",
+       "marks": {
+        "2,1": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "2",
+         "1"
+        ],
+        [
+         "3",
+         "4",
+         "2"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The largest value in best is 4 (1 → 2 → 6 → 9).",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from functools import cache\n\nclass Solution:\n    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        rows, cols = len(matrix), len(matrix[0])\n\n        @cache\n        def longest(r, c):\n            best = 1\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < rows and 0 <= y < cols and matrix[x][y] > matrix[r][c]:\n                    best = max(best, 1 + longest(x, y))\n            return best\n\n        return max(longest(r, c) for r in range(rows) for c in range(cols))",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Each cell's answer is computed once and reused."
+    },
+    {
+     "line": 11,
+     "text": "Strictly bigger: this rules out cycles, so no visited set."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(rows · cols)",
+   "time": "O(rows · cols)",
+   "type": "complexity",
+   "why": "Each cell is solved once, looking at 4 neighbours."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When moves only go \"uphill\", the grid is a DAG: longest path = DFS + memo (or topological order by value).",
+   "title": "Pattern: memoised DFS on a DAG",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Values strictly increase along a path, so it can never come back to a cell.",
+   "question": "Why doesn't the DFS need a visited set?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "Memoised DFS",
+  "2-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "strictly increasing path",
+  "four directions"
+ ],
+ "slug": "longest-increasing-path-in-a-matrix",
+ "tagline": "DFS with memo: each cell's answer is 1 + its best bigger neighbour.",
+ "title": "Longest Increasing Path in a Matrix"
+}
