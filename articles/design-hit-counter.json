@@ -1,0 +1,278 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design `HitCounter` with `hit(timestamp)` and `getHits(timestamp)`, which returns the number of hits in the past 5 minutes (the last 300 seconds, including this one). Timestamps arrive in non-decreasing order.",
+   "type": "p"
+  },
+  {
+   "input": "hit(1), hit(2), hit(3), getHits(4), hit(300), getHits(300), getHits(301)",
+   "output": "3, 4, 3",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Because timestamps never go back, an old hit stays old forever. A queue keeps hits in order; before counting, pop every hit at or before `timestamp − 300`. Each hit is removed at most once.",
+   "title": "Time only moves forward",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Keep hit timestamps in a queue, oldest at the front. Hits older than 300 seconds fall off the front.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "hit(1): add 1 to the back.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "window",
+         "(-299, 1]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "hit(2): add 2 to the back.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "window",
+         "(-298, 2]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "hit(3): add 3 to the back.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "window",
+         "(-297, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "getHits(4): 3 hits in the window.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "window",
+         "(-296, 4]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "hit(300): add 300 to the back.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "300"
+       ]
+      },
+      {
+       "items": [
+        [
+         "window",
+         "(0, 300]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "getHits(300): 4 hits in the window.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "300"
+       ]
+      },
+      {
+       "items": [
+        [
+         "window",
+         "(0, 300]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "getHits(301): drop [1] (≤ 1); 3 hits in the window.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "2",
+        "3",
+        "300"
+       ]
+      },
+      {
+       "items": [
+        [
+         "window",
+         "(1, 301]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\nclass HitCounter:\n    def __init__(self):\n        self.hits = deque()\n\n    def hit(self, timestamp: int) -> None:\n        self.hits.append(timestamp)\n\n    def getHits(self, timestamp: int) -> int:\n        while self.hits and self.hits[0] <= timestamp - 300:\n            self.hits.popleft()\n        return len(self.hits)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "Older than 5 minutes: never counted again."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Use 300 buckets indexed by `timestamp % 300`, each storing (time, count). Memory stays fixed no matter how many hits arrive.",
+   "title": "If there are huge numbers of hits per second",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(hits in the window)",
+   "time": "O(1) amortised",
+   "type": "complexity",
+   "why": "Each hit is added and removed once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Rate limiters and \"in the last N seconds\" counters → a queue of events, trimmed from the front.",
+   "title": "Pattern: sliding time window",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "At 300 yes (window 1..300); at 301 no.",
+   "question": "Does a hit at 1 count at time 300? At 301?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Queue",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "hits in the past 5 minutes",
+  "timestamps in order"
+ ],
+ "slug": "design-hit-counter",
+ "tagline": "A queue of timestamps; drop the old ones from the front.",
+ "title": "Design Hit Counter"
+}

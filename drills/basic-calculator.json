@@ -1,0 +1,96 @@
+{
+ "bugs": [
+  {
+   "buggy": "num = num * 10 - int(c)",
+   "got": "-2",
+   "input": "s = '1 + 1'",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "2",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "num = 1",
+   "got": "12",
+   "input": "s = '1 + 1'",
+   "kind": "start-value",
+   "line": 10,
+   "want": "2",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "sign = 1 if c != \"+\" else -1",
+   "got": "0",
+   "input": "s = '1 + 1'",
+   "kind": "comparison",
+   "line": 11,
+   "want": "2",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def calculate(self, s: str) -> int:\n        stack = []\n        result, sign, num = 0, 1, 0\n        for c in s:\n            if c.isdigit():\n                num = num * 10 + int(c)\n            elif c in \"+-\":\n                result += sign * num\n                num = 0\n                sign = 1 if c == \"+\" else -1\n            elif c == \"(\":\n                stack.append((result, sign))\n                result, sign = 0, 1\n            elif c == \")\":\n                result += sign * num\n                num = 0\n                saved, saved_sign = stack.pop()\n                result = saved + saved_sign * result\n        return result + sign * num",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n²)",
+   "O(n + m)",
+   "O(n log n)"
+  ],
+  "space": "O(n)",
+  "why": "One pass; the stack is as deep as the nesting."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def calculate(self, s: str) -> int:",
+   "        stack = []\n        result, sign, num = 0, 1, 0\n        for c in s:",
+   "            if c.isdigit():\n                num = num * 10 + int(c)",
+   "            elif c in \"+-\":",
+   "                result += sign * num\n                num = 0",
+   "                sign = 1 if c == \"+\" else -1",
+   "            elif c == \"(\":\n                stack.append((result, sign))",
+   "                result, sign = 0, 1",
+   "            elif c == \")\":\n                result += sign * num\n                num = 0",
+   "                saved, saved_sign = stack.pop()",
+   "                result = saved + saved_sign * result",
+   "        return result + sign * num"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "basic-calculator",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Sliding window",
+   "Stack",
+   "Simulation and in-place tricks",
+   "Graph BFS and DFS"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Stack"
+  ],
+  "problem": [
+   {
+    "text": "Evaluate a string with non-negative integers, `+`, `−`, brackets and spaces. `−` can also be unary, as in `-(2 + 3)`. Don't use `eval`.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"1 + 1\"",
+    "output": "2",
+    "type": "example"
+   },
+   {
+    "input": "s = \"(1+(4+5+2)-3)+(6+8)\"",
+    "output": "23",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "+ − and parentheses",
+   "unary minus",
+   "no eval"
+  ]
+ }
+}

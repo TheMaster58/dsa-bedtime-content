@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "for cut in range(len(w)):",
+   "got": "[[0, 1]]",
+   "input": "words = ['a', '']",
+   "kind": "off-by-one",
+   "line": 6,
+   "want": "[[0, 1], [1, 0]]",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if pre != pre[::-1]:",
+   "got": "[[0, 1]]",
+   "input": "words = ['a', '']",
+   "kind": "comparison",
+   "line": 8,
+   "want": "[[0, 1], [1, 0]]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "if j is not None or j != i:",
+   "got": "[[0, 0], [0, 1], [1, 0], [1, 1]]",
+   "input": "words = ['a', '']",
+   "kind": "logic",
+   "line": 10,
+   "want": "[[0, 1], [1, 0]]",
+   "why": "`and` became `or`, so the condition is far too loose."
+  }
+ ],
+ "code": "class Solution:\n    def palindromePairs(self, words: List[str]) -> List[List[int]]:\n        index = {w: i for i, w in enumerate(words)}\n        res = []\n        for i, w in enumerate(words):\n            for cut in range(len(w) + 1):\n                pre, suf = w[:cut], w[cut:]\n                if pre == pre[::-1]:\n                    j = index.get(suf[::-1])\n                    if j is not None and j != i:\n                        res.append([j, i])\n                if cut < len(w) and suf == suf[::-1]:\n                    j = index.get(pre[::-1])\n                    if j is not None and j != i:\n                        res.append([i, j])\n        return res",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n)",
+   "O(log n)",
+   "O(n · k²)",
+   "O(1)"
+  ],
+  "space": "O(n · k)",
+  "why": "k + 1 splits per word, each checked and reversed in O(k)."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def palindromePairs(self, words: List[str]) -> List[List[int]]:",
+   "        index = {w: i for i, w in enumerate(words)}",
+   "        res = []\n        for i, w in enumerate(words):",
+   "            for cut in range(len(w) + 1):",
+   "                pre, suf = w[:cut], w[cut:]",
+   "                if pre == pre[::-1]:",
+   "                    j = index.get(suf[::-1])",
+   "                    if j is not None and j != i:\n                        res.append([j, i])",
+   "                if cut < len(w) and suf == suf[::-1]:",
+   "                    j = index.get(pre[::-1])",
+   "                    if j is not None and j != i:\n                        res.append([i, j])",
+   "        return res"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "palindrome-pairs",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "2-D dynamic programming",
+   "Intervals",
+   "Hash maps and sets",
+   "Sliding window"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map",
+   "String"
+  ],
+  "problem": [
+   {
+    "text": "Given a list of distinct words, return every pair of indexes `[i, j]` (i ≠ j) such that `words[i] + words[j]` is a palindrome.",
+    "type": "p"
+   },
+   {
+    "input": "words = [\"abcd\", \"dcba\", \"lls\", \"s\", \"sssll\"]",
+    "output": "[[0, 1], [1, 0], [3, 2], [2, 4]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "concatenation is a palindrome",
+   "all pairs"
+  ]
+ }
+}

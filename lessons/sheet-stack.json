@@ -44,7 +44,10 @@
     "**Backspace String Compare** · O(m + n) time · O(m + n) space",
     "**Decode String** · O(output length) time · O(output length) space",
     "**Asteroid Collision** · O(n) time · O(n) space",
-    "**Basic Calculator** · O(n) time · O(n) space"
+    "**Basic Calculator** · O(n) time · O(n) space",
+    "**Basic Calculator** · O(n) time · O(n) space",
+    "**Longest Valid Parentheses** · O(n) time · O(n) space",
+    "**Maximum Frequency Stack** · O(1) per operation time · O(n) space"
    ],
    "type": "bullets"
   },

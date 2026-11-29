@@ -45,7 +45,11 @@
     "**Reconstruct Itinerary** · O(E log E) time · O(E) space",
     "**Cheapest Flights Within K Stops** · O(k · E) time · O(n) space",
     "**Flood Fill** · O(rows · cols) time · O(rows · cols) space",
-    "**01 Matrix** · O(rows · cols) time · O(rows · cols) space"
+    "**01 Matrix** · O(rows · cols) time · O(rows · cols) space",
+    "**Shortest Path to Get Food** · O(rows · cols) time · O(rows · cols) space",
+    "**Minimum Knight Moves** · O(|x| · |y|) time · O(|x| · |y|) space",
+    "**All Nodes Distance K in Binary Tree** · O(n) time · O(n) space",
+    "**Bus Routes** · O(total stops on all routes) time · O(total stops) space"
    ],
    "type": "bullets"
   },

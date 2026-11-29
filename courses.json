@@ -19,7 +19,10 @@
      "detect-squares",
      "ransom-note",
      "longest-palindrome",
-     "majority-element"
+     "majority-element",
+     "insert-delete-getrandom-o1",
+     "palindrome-pairs",
+     "first-missing-positive"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -54,7 +57,8 @@
      "best-time-to-buy-and-sell-stock",
      "permutation-in-string",
      "sliding-window-maximum",
-     "find-all-anagrams-in-a-string"
+     "find-all-anagrams-in-a-string",
+     "design-hit-counter"
     ],
     "summary": "Grow a window on the right, shrink it on the left, and never move backwards.",
     "title": "Sliding window"
@@ -84,7 +88,8 @@
      "time-based-key-value-store",
      "median-of-two-sorted-arrays",
      "first-bad-version",
-     "find-k-closest-elements"
+     "find-k-closest-elements",
+     "random-pick-with-weight"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -103,7 +108,10 @@
      "backspace-string-compare",
      "decode-string",
      "asteroid-collision",
-     "basic-calculator-ii"
+     "basic-calculator-ii",
+     "basic-calculator",
+     "longest-valid-parentheses",
+     "maximum-frequency-stack"
     ],
     "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
     "title": "Stack"
@@ -140,7 +148,8 @@
      "non-overlapping-intervals",
      "meeting-rooms",
      "meeting-rooms-ii",
-     "minimum-interval-to-include-each-query"
+     "minimum-interval-to-include-each-query",
+     "employee-free-time"
     ],
     "summary": "Sort by start (or end), then compare each interval only with the last one kept.",
     "title": "Intervals"
@@ -196,7 +205,8 @@
      "count-good-nodes-in-binary-tree",
      "symmetric-tree",
      "convert-sorted-array-to-binary-search-tree",
-     "lowest-common-ancestor-of-a-binary-tree"
+     "lowest-common-ancestor-of-a-binary-tree",
+     "inorder-successor-in-bst"
     ],
     "summary": "Trust the recursive call for each subtree, then combine at the node.",
     "title": "Tree DFS (and BSTs)"
@@ -229,7 +239,8 @@
      "min-cost-to-connect-all-points",
      "network-delay-time",
      "swim-in-rising-water",
-     "top-k-frequent-words"
+     "top-k-frequent-words",
+     "smallest-range-covering-elements-from-k-lists"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -240,7 +251,8 @@
      "implement-trie-prefix-tree",
      "design-add-and-search-words-data-structure",
      "word-search-ii",
-     "longest-common-prefix"
+     "longest-common-prefix",
+     "design-in-memory-file-system"
     ],
     "summary": "A tree of letters where words sharing a prefix share a path.",
     "title": "Tries"
@@ -260,7 +272,11 @@
      "reconstruct-itinerary",
      "cheapest-flights-within-k-stops",
      "flood-fill",
-     "01-matrix"
+     "01-matrix",
+     "shortest-path-to-get-food",
+     "minimum-knight-moves",
+     "all-nodes-distance-k-in-binary-tree",
+     "bus-routes"
     ],
     "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
     "title": "Graph BFS and DFS"
@@ -302,7 +318,8 @@
      "palindrome-partitioning",
      "letter-combinations-of-a-phone-number",
      "n-queens",
-     "path-sum-ii"
+     "path-sum-ii",
+     "sudoku-solver"
     ],
     "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
     "title": "Backtracking"
@@ -324,7 +341,8 @@
      "best-time-to-buy-and-sell-stock-with-cooldown",
      "coin-change-ii",
      "target-sum",
-     "combination-sum-iv"
+     "combination-sum-iv",
+     "maximum-profit-in-job-scheduling"
     ],
     "summary": "Define dp[i] in words, write it from smaller i, fill from small to large.",
     "title": "1-D dynamic programming"
@@ -526,7 +544,7 @@
     "id": "sheet-all",
     "problems": [],
     "summary": "Pattern and complexity for every problem, by category.",
-    "title": "All 195 problems at a glance"
+    "title": "All 213 problems at a glance"
    },
    {
     "id": "sheet-python",
@@ -550,7 +568,10 @@
      "detect-squares",
      "ransom-note",
      "longest-palindrome",
-     "majority-element"
+     "majority-element",
+     "insert-delete-getrandom-o1",
+     "palindrome-pairs",
+     "first-missing-positive"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -585,7 +606,8 @@
      "best-time-to-buy-and-sell-stock",
      "permutation-in-string",
      "sliding-window-maximum",
-     "find-all-anagrams-in-a-string"
+     "find-all-anagrams-in-a-string",
+     "design-hit-counter"
     ],
     "summary": "Grow a window on the right, shrink it on the left, and never move backwards.",
     "title": "Sliding window"
@@ -615,7 +637,8 @@
      "time-based-key-value-store",
      "median-of-two-sorted-arrays",
      "first-bad-version",
-     "find-k-closest-elements"
+     "find-k-closest-elements",
+     "random-pick-with-weight"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -634,7 +657,10 @@
      "backspace-string-compare",
      "decode-string",
      "asteroid-collision",
-     "basic-calculator-ii"
+     "basic-calculator-ii",
+     "basic-calculator",
+     "longest-valid-parentheses",
+     "maximum-frequency-stack"
     ],
     "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
     "title": "Stack"
@@ -671,7 +697,8 @@
      "non-overlapping-intervals",
      "meeting-rooms",
      "meeting-rooms-ii",
-     "minimum-interval-to-include-each-query"
+     "minimum-interval-to-include-each-query",
+     "employee-free-time"
     ],
     "summary": "Sort by start (or end), then compare each interval only with the last one kept.",
     "title": "Intervals"
@@ -727,7 +754,8 @@
      "count-good-nodes-in-binary-tree",
      "symmetric-tree",
      "convert-sorted-array-to-binary-search-tree",
-     "lowest-common-ancestor-of-a-binary-tree"
+     "lowest-common-ancestor-of-a-binary-tree",
+     "inorder-successor-in-bst"
     ],
     "summary": "Trust the recursive call for each subtree, then combine at the node.",
     "title": "Tree DFS (and BSTs)"
@@ -760,7 +788,8 @@
      "min-cost-to-connect-all-points",
      "network-delay-time",
      "swim-in-rising-water",
-     "top-k-frequent-words"
+     "top-k-frequent-words",
+     "smallest-range-covering-elements-from-k-lists"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -771,7 +800,8 @@
      "implement-trie-prefix-tree",
      "design-add-and-search-words-data-structure",
      "word-search-ii",
-     "longest-common-prefix"
+     "longest-common-prefix",
+     "design-in-memory-file-system"
     ],
     "summary": "A tree of letters where words sharing a prefix share a path.",
     "title": "Tries"
@@ -791,7 +821,11 @@
      "reconstruct-itinerary",
      "cheapest-flights-within-k-stops",
      "flood-fill",
-     "01-matrix"
+     "01-matrix",
+     "shortest-path-to-get-food",
+     "minimum-knight-moves",
+     "all-nodes-distance-k-in-binary-tree",
+     "bus-routes"
     ],
     "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
     "title": "Graph BFS and DFS"
@@ -833,7 +867,8 @@
      "palindrome-partitioning",
      "letter-combinations-of-a-phone-number",
      "n-queens",
-     "path-sum-ii"
+     "path-sum-ii",
+     "sudoku-solver"
     ],
     "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
     "title": "Backtracking"
@@ -855,7 +890,8 @@
      "best-time-to-buy-and-sell-stock-with-cooldown",
      "coin-change-ii",
      "target-sum",
-     "combination-sum-iv"
+     "combination-sum-iv",
+     "maximum-profit-in-job-scheduling"
     ],
     "summary": "Define dp[i] in words, write it from smaller i, fill from small to large.",
     "title": "1-D dynamic programming"

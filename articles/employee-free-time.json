@@ -1,0 +1,210 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Each employee has a sorted list of non-overlapping working intervals. Return the finite intervals of positive length when **everyone** is free, sorted.",
+   "type": "p"
+  },
+  {
+   "input": "schedule = [[[1,3],[6,7]], [[2,4]], [[2,5],[9,12]]]",
+   "output": "[[5,6], [7,9]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Put all intervals together, sort by start and merge as in Merge Intervals. Whenever the next interval starts after the current block ends, the gap between them is shared free time. A heap that merges the employees' sorted lists avoids the full sort.",
+   "title": "Free for all = not busy for anyone",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Everyone's busy times, merged, cover the moments when someone is busy. The gaps between merged blocks are free for everyone.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "all busy intervals, by start",
+       "values": [
+        "[1,3]",
+        "[2,4]",
+        "[2,5]",
+        "[6,7]",
+        "[9,12]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[2,4] overlaps the block ending at 3: extend it to 4.",
+     "parts": [
+      {
+       "items": [
+        [
+         "busy until",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "[2,5] overlaps the block ending at 4: extend it to 5.",
+     "parts": [
+      {
+       "items": [
+        [
+         "busy until",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "[6,7] starts after the busy block ends at 5: free time [5,6].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "free",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "[5,6]"
+       ]
+      },
+      {
+       "items": [
+        [
+         "busy until",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "[9,12] starts after the busy block ends at 7: free time [7,9].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "free",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "[5,6]",
+        "[7,9]"
+       ]
+      },
+      {
+       "items": [
+        [
+         "busy until",
+         "12",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Free time for everyone: [(5, 6), (7, 9)].",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "[(5, 6), (7, 9)]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class Interval:\n#     def __init__(self, start=None, end=None):\n#         self.start = start\n#         self.end = end\n\nclass Solution:\n    def employeeFreeTime(self, schedule: '[[Interval]]') -> '[Interval]':\n        busy = sorted((iv.start, iv.end) for emp in schedule for iv in emp)\n        free = []\n        end = busy[0][1]\n        for s, e in busy[1:]:\n            if s > end:\n                free.append(Interval(end, s))\n            end = max(end, e)\n        return free",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 9,
+     "text": "Sort everything by start time."
+    },
+    {
+     "line": 13,
+     "text": "Strictly after: a gap of positive length."
+    },
+    {
+     "line": 15,
+     "text": "Extend the current busy block."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n log n)",
+   "type": "complexity",
+   "why": "n = total intervals; O(n log k) with a heap over k employees."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Common free time, meeting slots and uncovered ranges all come from merged intervals' gaps.",
+   "title": "Pattern: merge, then look at the gaps",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "No: it's infinite, and only finite intervals count.",
+   "question": "Is the time before the first interval included?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Interval",
+ "minutes": 5,
+ "patterns": [
+  "Intervals",
+  "Sorting"
+ ],
+ "schema": 2,
+ "signals": [
+  "common free time",
+  "everyone's schedules"
+ ],
+ "slug": "employee-free-time",
+ "tagline": "Merge everyone's busy intervals; the gaps are the shared free time.",
+ "title": "Employee Free Time"
+}

@@ -1,0 +1,367 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design `FreqStack`: `push(val)`, and `pop()`, which removes and returns the most frequent value; on a tie, the one pushed most recently.",
+   "type": "p"
+  },
+  {
+   "input": "push 5, 7, 5, 7, 4, 5; pop × 4",
+   "output": "5, 7, 5, 4",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "When a value reaches count c, push it onto stack number c. A value pushed three times appears in stacks 1, 2 and 3. The most frequent, most recent value is on top of the highest stack. Popping it lowers its count by one; if that stack empties, the max count drops by one.",
+   "title": "Copies live in different stacks",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "For each count c, keep a stack of the values that reached count c, in push order. pop() takes from the stack of the highest count.",
+     "parts": [
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "stacks by count"
+      }
+     ]
+    },
+    {
+     "caption": "push(5): its count is now 1; add it to stack 1.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "1",
+         "[5]"
+        ]
+       ],
+       "hot": "1",
+       "kind": "map",
+       "label": "stacks by count"
+      },
+      {
+       "items": [
+        [
+         "max count",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "push(7): its count is now 1; add it to stack 1.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "1",
+         "[5, 7]"
+        ]
+       ],
+       "hot": "1",
+       "kind": "map",
+       "label": "stacks by count"
+      },
+      {
+       "items": [
+        [
+         "max count",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "push(5): its count is now 2; add it to stack 2.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "1",
+         "[5, 7]"
+        ],
+        [
+         "2",
+         "[5]"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "stacks by count"
+      },
+      {
+       "items": [
+        [
+         "max count",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "push(7): its count is now 2; add it to stack 2.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "1",
+         "[5, 7]"
+        ],
+        [
+         "2",
+         "[5, 7]"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "stacks by count"
+      },
+      {
+       "items": [
+        [
+         "max count",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "push(4): its count is now 1; add it to stack 1.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "1",
+         "[5, 7, 4]"
+        ],
+        [
+         "2",
+         "[5, 7]"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "stacks by count"
+      },
+      {
+       "items": [
+        [
+         "max count",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "push(5): its count is now 3; add it to stack 3.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "1",
+         "[5, 7, 4]"
+        ],
+        [
+         "2",
+         "[5, 7]"
+        ],
+        [
+         "3",
+         "[5]"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "stacks by count"
+      },
+      {
+       "items": [
+        [
+         "max count",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "pop(): highest count 3, its newest value is 5. Remove it. Stack empty: highest count is now 2.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "1",
+         "[5, 7, 4]"
+        ],
+        [
+         "2",
+         "[5, 7]"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "stacks by count"
+      },
+      {
+       "items": [
+        [
+         "max count",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "pop(): highest count 2, its newest value is 7. Remove it.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "1",
+         "[5, 7, 4]"
+        ],
+        [
+         "2",
+         "[5]"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "stacks by count"
+      },
+      {
+       "items": [
+        [
+         "max count",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "pop(): highest count 2, its newest value is 5. Remove it. Stack empty: highest count is now 1.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "1",
+         "[5, 7, 4]"
+        ]
+       ],
+       "hot": "1",
+       "kind": "map",
+       "label": "stacks by count"
+      },
+      {
+       "items": [
+        [
+         "max count",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import Counter, defaultdict\n\nclass FreqStack:\n    def __init__(self):\n        self.freq = Counter()\n        self.group = defaultdict(list)\n        self.max = 0\n\n    def push(self, val: int) -> None:\n        self.freq[val] += 1\n        f = self.freq[val]\n        self.max = max(self.max, f)\n        self.group[f].append(val)\n\n    def pop(self) -> int:\n        val = self.group[self.max].pop()\n        self.freq[val] -= 1\n        if not self.group[self.max]:\n            self.max -= 1\n        return val",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 13,
+     "text": "The f-th copy goes on stack f."
+    },
+    {
+     "line": 19,
+     "text": "Counts only change by one, so the next highest stack is max − 1."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(1) per operation",
+   "type": "complexity",
+   "why": "Dict and list operations only."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Grouping by count (with stacks or lists) gives O(1) access to the most frequent item. LFU Cache uses frequency buckets too.",
+   "title": "Pattern: bucket by frequency",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "The popped value still has count max − 1, so stack max − 1 isn't empty.",
+   "question": "Why does max drop by exactly one?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "Stack",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "pop the most frequent",
+  "ties: most recent"
+ ],
+ "slug": "maximum-frequency-stack",
+ "tagline": "A stack per frequency; pop from the highest one.",
+ "title": "Maximum Frequency Stack"
+}

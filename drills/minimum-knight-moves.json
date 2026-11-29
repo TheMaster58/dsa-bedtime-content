@@ -1,0 +1,105 @@
+{
+ "bugs": [
+  {
+   "buggy": "if (a, b) != (x, y):",
+   "got": "0",
+   "input": "x = 2, y = 1",
+   "kind": "comparison",
+   "line": 10,
+   "want": "1",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "if (na, nb) in seen and na >= -2 and nb >= -2:",
+   "got": "None",
+   "input": "x = 2, y = 1",
+   "kind": "logic",
+   "line": 14,
+   "want": "1",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "q.append((na, nb, d))",
+   "got": "0",
+   "input": "x = 2, y = 1",
+   "kind": "off-by-one",
+   "line": 16,
+   "want": "1",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "from collections import deque\nclass Solution:\n    def minKnightMoves(self, x: int, y: int) -> int:\n        x, y = abs(x), abs(y)\n        jumps = [(1, 2), (2, 1), (-1, 2), (-2, 1), (1, -2), (2, -1), (-1, -2), (-2, -1)]\n        q = deque([(0, 0, 0)])\n        seen = {(0, 0)}\n        while q:\n            a, b, d = q.popleft()\n            if (a, b) == (x, y):\n                return d\n            for da, db in jumps:\n                na, nb = a + da, b + db\n                if (na, nb) not in seen and na >= -2 and nb >= -2:\n                    seen.add((na, nb))\n                    q.append((na, nb, d + 1))",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(log n)",
+   "O(|x| · |y|)",
+   "O(n)",
+   "O(n + m)"
+  ],
+  "space": "O(|x| · |y|)",
+  "why": "The BFS explores roughly the rectangle up to the target."
+ },
+ "order": {
+  "chunks": [
+   "from collections import deque",
+   "class Solution:\n    def minKnightMoves(self, x: int, y: int) -> int:",
+   "        x, y = abs(x), abs(y)",
+   "        jumps = [(1, 2), (2, 1), (-1, 2), (-2, 1), (1, -2), (2, -1), (-1, -2), (-2, -1)]",
+   "        q = deque([(0, 0, 0)])\n        seen = {(0, 0)}\n        while q:",
+   "            a, b, d = q.popleft()",
+   "            if (a, b) == (x, y):\n                return d",
+   "            for da, db in jumps:",
+   "                na, nb = a + da, b + db",
+   "                if (na, nb) not in seen and na >= -2 and nb >= -2:",
+   "                    seen.add((na, nb))",
+   "                    q.append((na, nb, d + 1))"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ],
+   [
+    10,
+    11
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "minimum-knight-moves",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Binary search",
+   "Tree DFS (and BSTs)",
+   "Graph BFS and DFS",
+   "Backtracking"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph BFS"
+  ],
+  "problem": [
+   {
+    "text": "On an infinite chessboard a knight starts at (0, 0). Return the fewest moves to reach `(x, y)`. A knight jumps two squares one way and one square sideways.",
+    "type": "p"
+   },
+   {
+    "input": "x = 2, y = 1",
+    "output": "1",
+    "type": "example"
+   },
+   {
+    "input": "x = 5, y = 5",
+    "output": "4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "knight",
+   "infinite board",
+   "minimum moves"
+  ]
+ }
+}

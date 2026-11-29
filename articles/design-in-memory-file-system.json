@@ -1,0 +1,264 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design `FileSystem` with `ls(path)` (a file's own name, or a directory's sorted entries), `mkdir(path)` (creating missing parents), `addContentToFile(filePath, content)` (create or append) and `readContentFromFile(filePath)`.",
+   "type": "p"
+  },
+  {
+   "input": "mkdir(\"/a/b/c\"), addContentToFile(\"/a/b/c/d\", \"hello\"), ls(\"/\"), readContentFromFile(\"/a/b/c/d\")",
+   "output": "[\"a\"], \"hello\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Each directory is a node whose children are keyed by name, exactly like a trie keyed by path segments. Walking `/a/b/c` visits a, b, c. A file is a node with content. `ls` on a directory sorts its children's names.",
+   "title": "Paths are words in a trie",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Store the file system as a tree of dicts: every directory maps names to children; a file node also holds its content. A path is walked one name at a time.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "/",
+         "{}"
+        ]
+       ],
+       "kind": "map",
+       "label": "tree"
+      }
+     ]
+    },
+    {
+     "caption": "mkdir(\"/a/b/c\"): walk the names, creating missing directories.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "/",
+         "dir"
+        ],
+        [
+         "/a",
+         "dir"
+        ],
+        [
+         "/a/b",
+         "dir"
+        ],
+        [
+         "/a/b/c",
+         "dir"
+        ]
+       ],
+       "kind": "map",
+       "label": "tree"
+      }
+     ]
+    },
+    {
+     "caption": "addContentToFile(\"/a/b/c/d\", \"hello\"): create the file node and append the text.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "/",
+         "dir"
+        ],
+        [
+         "/a",
+         "dir"
+        ],
+        [
+         "/a/b",
+         "dir"
+        ],
+        [
+         "/a/b/c",
+         "dir"
+        ],
+        [
+         "/a/b/c/d",
+         "file: \"hello\""
+        ]
+       ],
+       "kind": "map",
+       "label": "tree"
+      }
+     ]
+    },
+    {
+     "caption": "ls(\"/\") = ['a'] (sorted names).",
+     "parts": [
+      {
+       "entries": [
+        [
+         "/",
+         "dir"
+        ],
+        [
+         "/a",
+         "dir"
+        ],
+        [
+         "/a/b",
+         "dir"
+        ],
+        [
+         "/a/b/c",
+         "dir"
+        ],
+        [
+         "/a/b/c/d",
+         "file: \"hello\""
+        ]
+       ],
+       "kind": "map",
+       "label": "tree"
+      }
+     ]
+    },
+    {
+     "caption": "ls(\"/a/b/c/d\") = ['d'] (a file lists its own name).",
+     "parts": [
+      {
+       "entries": [
+        [
+         "/",
+         "dir"
+        ],
+        [
+         "/a",
+         "dir"
+        ],
+        [
+         "/a/b",
+         "dir"
+        ],
+        [
+         "/a/b/c",
+         "dir"
+        ],
+        [
+         "/a/b/c/d",
+         "file: \"hello\""
+        ]
+       ],
+       "kind": "map",
+       "label": "tree"
+      }
+     ]
+    },
+    {
+     "caption": "readContentFromFile(\"/a/b/c/d\") = \"hello\".",
+     "parts": [
+      {
+       "entries": [
+        [
+         "/",
+         "dir"
+        ],
+        [
+         "/a",
+         "dir"
+        ],
+        [
+         "/a/b",
+         "dir"
+        ],
+        [
+         "/a/b/c",
+         "dir"
+        ],
+        [
+         "/a/b/c/d",
+         "file: \"hello\""
+        ]
+       ],
+       "kind": "map",
+       "label": "tree"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Node:\n    def __init__(self):\n        self.children = {}\n        self.content = None  # None for a directory\n\nclass FileSystem:\n    def __init__(self):\n        self.root = Node()\n\n    def _walk(self, path):\n        node = self.root\n        for name in path.split(\"/\")[1:]:\n            if name:\n                node = node.children.setdefault(name, Node())\n        return node\n\n    def ls(self, path: str) -> List[str]:\n        node = self._walk(path)\n        if node.content is not None:\n            return [path.split(\"/\")[-1]]\n        return sorted(node.children)\n\n    def mkdir(self, path: str) -> None:\n        self._walk(path)\n\n    def addContentToFile(self, filePath: str, content: str) -> None:\n        node = self._walk(filePath)\n        node.content = (node.content or \"\") + content\n\n    def readContentFromFile(self, filePath: str) -> str:\n        return self._walk(filePath).content",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 14,
+     "text": "Create directories along the way if they're missing."
+    },
+    {
+     "line": 13,
+     "text": "Skips the empty piece for the root path \"/\"."
+    },
+    {
+     "line": 20,
+     "text": "ls on a file returns just its name."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(total names + content)",
+   "time": "O(path length) per call",
+   "type": "complexity",
+   "why": "ls also sorts the entries: O(k log k)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Hierarchical keys (paths, domains, dotted names) → a trie with one level per segment.",
+   "title": "Pattern: trie of segments",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[].",
+   "question": "What does ls(\"/\") return on an empty system?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Trie",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "ls, mkdir, add and read files",
+  "paths"
+ ],
+ "slug": "design-in-memory-file-system",
+ "tagline": "A trie of path names; file nodes carry their content.",
+ "title": "Design In-Memory File System"
+}

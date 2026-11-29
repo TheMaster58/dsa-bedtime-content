@@ -1,0 +1,339 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design `RandomizedSet` with `insert(val)` and `remove(val)` (each returning whether it changed the set) and `getRandom()` (each element equally likely), all in average O(1).",
+   "type": "p"
+  },
+  {
+   "input": "insert(1), remove(2), insert(2), getRandom(), remove(1), insert(2), getRandom()",
+   "output": "true, false, true, 1 or 2, true, false, 2",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A set can't pick a random element in O(1); a list can, but can't find or delete in O(1). Use both: the list holds values, a dict maps each value to its index. To delete, copy the last value into the deleted slot, update its index, and pop the end.",
+   "title": "Two structures, kept in sync",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A list gives O(1) random picks; a dict value → index gives O(1) lookups. To delete from the middle of the list in O(1), move the last element into the hole and pop the end.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list",
+       "values": []
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "index of"
+      }
+     ]
+    },
+    {
+     "caption": "insert(5): append it at index 0.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "5",
+         "0"
+        ]
+       ],
+       "hot": "5",
+       "kind": "map",
+       "label": "index of"
+      }
+     ]
+    },
+    {
+     "caption": "insert(8): append it at index 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "5",
+        "8"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "5",
+         "0"
+        ],
+        [
+         "8",
+         "1"
+        ]
+       ],
+       "hot": "8",
+       "kind": "map",
+       "label": "index of"
+      }
+     ]
+    },
+    {
+     "caption": "insert(2): append it at index 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "5",
+        "8",
+        "2"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "2",
+         "2"
+        ],
+        [
+         "5",
+         "0"
+        ],
+        [
+         "8",
+         "1"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "index of"
+      }
+     ]
+    },
+    {
+     "caption": "insert(9): append it at index 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list",
+       "marks": {
+        "3": "good"
+       },
+       "values": [
+        "5",
+        "8",
+        "2",
+        "9"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "2",
+         "2"
+        ],
+        [
+         "5",
+         "0"
+        ],
+        [
+         "8",
+         "1"
+        ],
+        [
+         "9",
+         "3"
+        ]
+       ],
+       "hot": "9",
+       "kind": "map",
+       "label": "index of"
+      }
+     ]
+    },
+    {
+     "caption": "remove(8): it's at index 1. Move the last element, 9, into index 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list",
+       "marks": {
+        "1": "bad",
+        "3": "active"
+       },
+       "values": [
+        "5",
+        "8",
+        "2",
+        "9"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "2",
+         "2"
+        ],
+        [
+         "5",
+         "0"
+        ],
+        [
+         "8",
+         "1"
+        ],
+        [
+         "9",
+         "3"
+        ]
+       ],
+       "hot": "8",
+       "kind": "map",
+       "label": "index of"
+      }
+     ]
+    },
+    {
+     "caption": "Pop the end and delete 8 from the dict. 9 now lives at 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "5",
+        "9",
+        "2"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "2",
+         "2"
+        ],
+        [
+         "5",
+         "0"
+        ],
+        [
+         "9",
+         "1"
+        ]
+       ],
+       "hot": "9",
+       "kind": "map",
+       "label": "index of"
+      }
+     ]
+    },
+    {
+     "caption": "getRandom(): random.choice(list), every element equally likely.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list",
+       "values": [
+        "5",
+        "9",
+        "2"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import random\n\nclass RandomizedSet:\n    def __init__(self):\n        self.vals = []\n        self.pos = {}\n\n    def insert(self, val: int) -> bool:\n        if val in self.pos:\n            return False\n        self.pos[val] = len(self.vals)\n        self.vals.append(val)\n        return True\n\n    def remove(self, val: int) -> bool:\n        if val not in self.pos:\n            return False\n        i, last = self.pos[val], self.vals[-1]\n        self.vals[i] = last\n        self.pos[last] = i\n        self.vals.pop()\n        del self.pos[val]\n        return True\n\n    def getRandom(self) -> int:\n        return random.choice(self.vals)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 19,
+     "text": "Fill the hole with the last element..."
+    },
+    {
+     "line": 20,
+     "text": "...and record where it moved. (If val is the last one, this is harmless.)"
+    },
+    {
+     "line": 22,
+     "text": "Delete after updating, in case val and last are the same."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(1) average",
+   "type": "complexity",
+   "why": "Dict operations and list appends/pops at the end."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When order doesn't matter, delete from an array in O(1) by moving the last element into the hole. LRU Cache is another two-structure design.",
+   "title": "Pattern: swap with last to delete",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "If val is the last element, updating first and deleting second leaves no stale entry.",
+   "question": "Why delete from the dict after updating pos[last]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "insert, remove, getRandom",
+  "average O(1)"
+ ],
+ "slug": "insert-delete-getrandom-o1",
+ "tagline": "List for random access + dict of indexes; delete by swapping with the last.",
+ "title": "Insert Delete GetRandom O(1)"
+}

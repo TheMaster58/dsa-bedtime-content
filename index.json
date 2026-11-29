@@ -3684,12 +3684,21 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 177,
   "leetcode": "https://leetcode.com/problems/shortest-path-to-get-food/",
+  "patterns": [
+   "Graph BFS"
+  ],
   "premium": true,
   "slug": "shortest-path-to-get-food",
-  "tagline": "",
+  "tagline": "BFS from your cell; the first food cell reached is the answer.",
   "title": "Shortest Path to Get Food"
  },
  {
@@ -3880,23 +3889,43 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 187,
   "leetcode": "https://leetcode.com/problems/inorder-successor-in-bst/",
+  "patterns": [
+   "BST",
+   "Tree DFS"
+  ],
   "premium": true,
   "slug": "inorder-successor-in-bst",
-  "tagline": "",
+  "tagline": "Walk from the root; every left turn at a bigger node records a candidate.",
   "title": "Inorder Successor in BST"
  },
  {
   "category": "Binary Search",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 188,
   "leetcode": "https://leetcode.com/problems/random-pick-with-weight/",
+  "patterns": [
+   "Prefix sums",
+   "Binary search"
+  ],
   "premium": false,
   "slug": "random-pick-with-weight",
-  "tagline": "",
+  "tagline": "Prefix sums + a random point + binary search.",
   "title": "Random Pick with Weight"
  },
  {
@@ -3943,12 +3972,21 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 191,
   "leetcode": "https://leetcode.com/problems/minimum-knight-moves/",
+  "patterns": [
+   "Graph BFS"
+  ],
   "premium": true,
   "slug": "minimum-knight-moves",
-  "tagline": "",
+  "tagline": "BFS over knight jumps, folded into one quadrant by symmetry.",
   "title": "Minimum Knight Moves"
  },
  {
@@ -4015,12 +4053,22 @@
  {
   "category": "Stack",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 195,
   "leetcode": "https://leetcode.com/problems/design-hit-counter/",
+  "patterns": [
+   "Queue",
+   "Design"
+  ],
   "premium": true,
   "slug": "design-hit-counter",
-  "tagline": "",
+  "tagline": "A queue of timestamps; drop the old ones from the front.",
   "title": "Design Hit Counter"
  },
  {
@@ -4108,12 +4156,22 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 200,
   "leetcode": "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/",
+  "patterns": [
+   "Graph BFS",
+   "Tree DFS"
+  ],
   "premium": false,
   "slug": "all-nodes-distance-k-in-binary-tree",
-  "tagline": "",
+  "tagline": "Add parent links, then BFS k steps from the target.",
   "title": "All Nodes Distance K in Binary Tree"
  },
  {
@@ -4139,133 +4197,248 @@
  {
   "category": "Arrays",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 202,
   "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
+  "patterns": [
+   "Hash map",
+   "Design"
+  ],
   "premium": false,
   "slug": "insert-delete-getrandom-o1",
-  "tagline": "",
+  "tagline": "List for random access + dict of indexes; delete by swapping with the last.",
   "title": "Insert Delete GetRandom O(1)"
  },
  {
   "category": "Stack",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 203,
   "leetcode": "https://leetcode.com/problems/basic-calculator/",
+  "patterns": [
+   "Stack"
+  ],
   "premium": false,
   "slug": "basic-calculator",
-  "tagline": "",
+  "tagline": "Running result and sign; brackets push and pop them.",
   "title": "Basic Calculator"
  },
  {
   "category": "Stack",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 204,
   "leetcode": "https://leetcode.com/problems/longest-valid-parentheses/",
+  "patterns": [
+   "Stack"
+  ],
   "premium": false,
   "slug": "longest-valid-parentheses",
-  "tagline": "",
+  "tagline": "Stack of indexes with a base marker: length = i − top after a match.",
   "title": "Longest Valid Parentheses"
  },
  {
   "category": "Stack",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 205,
   "leetcode": "https://leetcode.com/problems/maximum-frequency-stack/",
+  "patterns": [
+   "Hash map",
+   "Stack",
+   "Design"
+  ],
   "premium": false,
   "slug": "maximum-frequency-stack",
-  "tagline": "",
+  "tagline": "A stack per frequency; pop from the highest one.",
   "title": "Maximum Frequency Stack"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 206,
   "leetcode": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
+  "patterns": [
+   "1-D DP",
+   "Binary search"
+  ],
   "premium": false,
   "slug": "maximum-profit-in-job-scheduling",
-  "tagline": "",
+  "tagline": "Sort by end; dp with a binary search for the last compatible job.",
   "title": "Maximum Profit in Job Scheduling"
  },
  {
   "category": "String",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 207,
   "leetcode": "https://leetcode.com/problems/palindrome-pairs/",
+  "patterns": [
+   "Hash map",
+   "String"
+  ],
   "premium": false,
   "slug": "palindrome-pairs",
-  "tagline": "",
+  "tagline": "Split each word; a palindromic part plus a reversed word that exists makes a pair.",
   "title": "Palindrome Pairs"
  },
  {
   "category": "String",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 208,
   "leetcode": "https://leetcode.com/problems/design-in-memory-file-system/",
+  "patterns": [
+   "Trie",
+   "Design"
+  ],
   "premium": true,
   "slug": "design-in-memory-file-system",
-  "tagline": "",
+  "tagline": "A trie of path names; file nodes carry their content.",
   "title": "Design In-Memory File System"
  },
  {
   "category": "Interval",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 209,
   "leetcode": "https://leetcode.com/problems/employee-free-time/",
+  "patterns": [
+   "Intervals",
+   "Sorting"
+  ],
   "premium": true,
   "slug": "employee-free-time",
-  "tagline": "",
+  "tagline": "Merge everyone's busy intervals; the gaps are the shared free time.",
   "title": "Employee Free Time"
  },
  {
   "category": "Graph",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 210,
   "leetcode": "https://leetcode.com/problems/bus-routes/",
+  "patterns": [
+   "Graph BFS"
+  ],
   "premium": false,
   "slug": "bus-routes",
-  "tagline": "",
+  "tagline": "BFS over buses: each level is one more bus ride.",
   "title": "Bus Routes"
  },
  {
   "category": "Backtracking",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 211,
   "leetcode": "https://leetcode.com/problems/sudoku-solver/",
+  "patterns": [
+   "Backtracking"
+  ],
   "premium": false,
   "slug": "sudoku-solver",
-  "tagline": "",
+  "tagline": "Backtracking over empty cells with row, column and box sets.",
   "title": "Sudoku Solver"
  },
  {
   "category": "Arrays",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 212,
   "leetcode": "https://leetcode.com/problems/first-missing-positive/",
+  "patterns": [
+   "Cyclic sort"
+  ],
   "premium": false,
   "slug": "first-missing-positive",
-  "tagline": "",
+  "tagline": "Cyclic placement: put each v at index v − 1, then scan.",
   "title": "First Missing Positive"
  },
  {
   "category": "Heap",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 213,
   "leetcode": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",
+  "patterns": [
+   "Heap"
+  ],
   "premium": false,
   "slug": "smallest-range-covering-elements-from-k-lists",
-  "tagline": "",
+  "tagline": "A min-heap of one pointer per list; always advance the minimum.",
   "title": "Smallest Range Covering Elements from K Lists"
  }
 ]

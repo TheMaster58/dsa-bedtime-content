@@ -1,0 +1,435 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "On an infinite chessboard a knight starts at (0, 0). Return the fewest moves to reach `(x, y)`. A knight jumps two squares one way and one square sideways.",
+   "type": "p"
+  },
+  {
+   "input": "x = 2, y = 1",
+   "output": "1",
+   "type": "example"
+  },
+  {
+   "input": "x = 5, y = 5",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Fewest moves → BFS over squares. The board is symmetric, so aim for `(|x|, |y|)` in the first quadrant. Shortest paths there never need to go more than a couple of squares below 0, so prune squares with a coordinate < −2. That keeps the search small.",
+   "title": "BFS, with the board made finite",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "BFS from (0, 0) over the 8 knight jumps until (4, 4) is reached. By symmetry we can aim for (|x|, |y|) and never wander far into negative squares.",
+     "parts": [
+      {
+       "items": [
+        [
+         "target",
+         "(4, 4)"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1 jump: 8 new squares reachable.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "board (bottom-left is 0,0)",
+       "marks": {
+        "1,4": "compare",
+        "3,1": "active",
+        "4,2": "active"
+       },
+       "rows": [
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "T",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "•",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "•",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "K",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "moves",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "2 jumps: 19 new squares reachable.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "board (bottom-left is 0,0)",
+       "marks": {
+        "1,0": "active",
+        "1,2": "active",
+        "1,4": "compare",
+        "2,1": "active",
+        "2,3": "active",
+        "3,0": "active",
+        "3,4": "active",
+        "4,1": "active",
+        "4,3": "active",
+        "5,2": "active",
+        "5,4": "active"
+       },
+       "rows": [
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "•",
+         "·",
+         "•",
+         "·",
+         "T",
+         "·"
+        ],
+        [
+         "·",
+         "•",
+         "·",
+         "•",
+         "·",
+         "·"
+        ],
+        [
+         "•",
+         "•",
+         "·",
+         "·",
+         "•",
+         "·"
+        ],
+        [
+         "·",
+         "•",
+         "•",
+         "•",
+         "·",
+         "·"
+        ],
+        [
+         "K",
+         "·",
+         "•",
+         "·",
+         "•",
+         "·"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "moves",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "3 jumps: 24 new squares reachable.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "board (bottom-left is 0,0)",
+       "marks": {
+        "0,0": "active",
+        "0,2": "active",
+        "0,4": "active",
+        "1,1": "active",
+        "1,3": "active",
+        "1,4": "compare",
+        "1,5": "active",
+        "2,0": "active",
+        "2,2": "active",
+        "2,4": "active",
+        "3,3": "active",
+        "3,5": "active",
+        "4,0": "active",
+        "4,4": "active",
+        "5,1": "active",
+        "5,3": "active",
+        "5,5": "active"
+       },
+       "rows": [
+        [
+         "•",
+         "·",
+         "•",
+         "·",
+         "•",
+         "·"
+        ],
+        [
+         "•",
+         "•",
+         "•",
+         "•",
+         "T",
+         "•"
+        ],
+        [
+         "•",
+         "•",
+         "•",
+         "•",
+         "•",
+         "·"
+        ],
+        [
+         "•",
+         "•",
+         "·",
+         "•",
+         "•",
+         "•"
+        ],
+        [
+         "•",
+         "•",
+         "•",
+         "•",
+         "•",
+         "·"
+        ],
+        [
+         "K",
+         "•",
+         "•",
+         "•",
+         "•",
+         "•"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "moves",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "4 jumps: 12 new squares reachable. The target is among them: 4.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "board (bottom-left is 0,0)",
+       "marks": {
+        "0,1": "active",
+        "0,3": "active",
+        "0,5": "active",
+        "1,4": "good",
+        "2,5": "active",
+        "3,2": "active",
+        "4,5": "active"
+       },
+       "rows": [
+        [
+         "•",
+         "•",
+         "•",
+         "•",
+         "•",
+         "•"
+        ],
+        [
+         "•",
+         "•",
+         "•",
+         "•",
+         "T",
+         "•"
+        ],
+        [
+         "•",
+         "•",
+         "•",
+         "•",
+         "•",
+         "•"
+        ],
+        [
+         "•",
+         "•",
+         "•",
+         "•",
+         "•",
+         "•"
+        ],
+        [
+         "•",
+         "•",
+         "•",
+         "•",
+         "•",
+         "•"
+        ],
+        [
+         "K",
+         "•",
+         "•",
+         "•",
+         "•",
+         "•"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "moves",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\nclass Solution:\n    def minKnightMoves(self, x: int, y: int) -> int:\n        x, y = abs(x), abs(y)\n        jumps = [(1, 2), (2, 1), (-1, 2), (-2, 1), (1, -2), (2, -1), (-1, -2), (-2, -1)]\n        q = deque([(0, 0, 0)])\n        seen = {(0, 0)}\n        while q:\n            a, b, d = q.popleft()\n            if (a, b) == (x, y):\n                return d\n            for da, db in jumps:\n                na, nb = a + da, b + db\n                if (na, nb) not in seen and na >= -2 and nb >= -2:\n                    seen.add((na, nb))\n                    q.append((na, nb, d + 1))",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Symmetry: the answer is the same in every quadrant."
+    },
+    {
+     "line": 15,
+     "text": "Shortest paths need at most a small step back past the axes."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(|x| · |y|)",
+   "time": "O(|x| · |y|)",
+   "type": "complexity",
+   "why": "The BFS explores roughly the rectangle up to the target."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Bound the search with symmetry and a margin, or search from both ends (bidirectional BFS).",
+   "title": "Pattern: BFS on an infinite grid",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "2: e.g. (2, −1) then (1, 1).",
+   "question": "Minimum moves to (1, 1)?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "knight",
+  "infinite board",
+  "minimum moves"
+ ],
+ "slug": "minimum-knight-moves",
+ "tagline": "BFS over knight jumps, folded into one quadrant by symmetry.",
+ "title": "Minimum Knight Moves"
+}

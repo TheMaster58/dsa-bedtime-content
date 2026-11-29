@@ -1,0 +1,78 @@
+{
+ "bugs": [
+  {
+   "buggy": "while self.hits or self.hits[0] <= timestamp - 300:",
+   "detail": "raises IndexError",
+   "kind": "logic",
+   "line": 8,
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "self.hits.pop()",
+   "detail": "getHits(310) wrong",
+   "kind": "order",
+   "line": 9,
+   "why": "`popleft()` became `pop()`, so the queue behaves like a stack."
+  }
+ ],
+ "code": "from collections import deque\nclass HitCounter:\n    def __init__(self):\n        self.hits = deque()\n    def hit(self, timestamp: int) -> None:\n        self.hits.append(timestamp)\n    def getHits(self, timestamp: int) -> int:\n        while self.hits and self.hits[0] <= timestamp - 300:\n            self.hits.popleft()\n        return len(self.hits)",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(log n)",
+   "O(1) amortised",
+   "O(n)",
+   "O(n · m)"
+  ],
+  "space": "O(hits in the window)",
+  "why": "Each hit is added and removed once."
+ },
+ "order": {
+  "chunks": [
+   "from collections import deque",
+   "class HitCounter:",
+   "    def __init__(self):\n        self.hits = deque()",
+   "    def hit(self, timestamp: int) -> None:\n        self.hits.append(timestamp)",
+   "    def getHits(self, timestamp: int) -> int:",
+   "        while self.hits and self.hits[0] <= timestamp - 300:\n            self.hits.popleft()",
+   "        return len(self.hits)"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "design-hit-counter",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Sliding window",
+   "Stack",
+   "Binary search",
+   "Bit manipulation"
+  ],
+  "lesson": "sliding-window",
+  "patterns": [
+   "Queue",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design `HitCounter` with `hit(timestamp)` and `getHits(timestamp)`, which returns the number of hits in the past 5 minutes (the last 300 seconds, including this one). Timestamps arrive in non-decreasing order.",
+    "type": "p"
+   },
+   {
+    "input": "hit(1), hit(2), hit(3), getHits(4), hit(300), getHits(300), getHits(301)",
+    "output": "3, 4, 3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "hits in the past 5 minutes",
+   "timestamps in order"
+  ]
+ }
+}

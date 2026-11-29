@@ -1,0 +1,85 @@
+{
+ "bugs": [
+  {
+   "buggy": "return True",
+   "detail": "insert(3) returned the wrong value",
+   "kind": "return",
+   "line": 8,
+   "why": "The function returns the opposite answer here."
+  },
+  {
+   "buggy": "return False",
+   "detail": "insert(4) returned the wrong value",
+   "kind": "flag",
+   "line": 11,
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "if val in self.pos:",
+   "detail": "raises KeyError",
+   "kind": "logic",
+   "line": 13,
+   "why": "A `not` went missing, so the test is inverted."
+  }
+ ],
+ "code": "import random\nclass RandomizedSet:\n    def __init__(self):\n        self.vals = []\n        self.pos = {}\n    def insert(self, val: int) -> bool:\n        if val in self.pos:\n            return False\n        self.pos[val] = len(self.vals)\n        self.vals.append(val)\n        return True\n    def remove(self, val: int) -> bool:\n        if val not in self.pos:\n            return False\n        i, last = self.pos[val], self.vals[-1]\n        self.vals[i] = last\n        self.pos[last] = i\n        self.vals.pop()\n        del self.pos[val]\n        return True\n    def getRandom(self) -> int:\n        return random.choice(self.vals)",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(1) average",
+   "O(n)",
+   "O(n³)",
+   "O(log n)"
+  ],
+  "space": "O(n)",
+  "why": "Dict operations and list appends/pops at the end."
+ },
+ "order": {
+  "chunks": [
+   "import random",
+   "class RandomizedSet:\n    def __init__(self):\n        self.vals = []\n        self.pos = {}",
+   "    def insert(self, val: int) -> bool:",
+   "        if val in self.pos:\n            return False",
+   "        self.pos[val] = len(self.vals)",
+   "        self.vals.append(val)\n        return True",
+   "    def remove(self, val: int) -> bool:",
+   "        if val not in self.pos:\n            return False",
+   "        i, last = self.pos[val], self.vals[-1]\n        self.vals[i] = last",
+   "        self.pos[last] = i\n        self.vals.pop()",
+   "        del self.pos[val]\n        return True",
+   "    def getRandom(self) -> int:\n        return random.choice(self.vals)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "insert-delete-getrandom-o1",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Graph BFS and DFS",
+   "Hash maps and sets",
+   "Tree BFS",
+   "Heaps and top-k"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design `RandomizedSet` with `insert(val)` and `remove(val)` (each returning whether it changed the set) and `getRandom()` (each element equally likely), all in average O(1).",
+    "type": "p"
+   },
+   {
+    "input": "insert(1), remove(2), insert(2), getRandom(), remove(1), insert(2), getRandom()",
+    "output": "true, false, true, 1 or 2, true, false, 2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "insert, remove, getRandom",
+   "average O(1)"
+  ]
+ }
+}

@@ -47,7 +47,10 @@
     "**Detect Squares** · O(n) per count time · O(n) space",
     "**Ransom Note** · O(m + n) time · O(1) space",
     "**Longest Palindrome** · O(n) time · O(1) space",
-    "**Majority Element** · O(n) time · O(1) space"
+    "**Majority Element** · O(n) time · O(1) space",
+    "**Insert Delete GetRandom O(1)** · O(1) average time · O(n) space",
+    "**Palindrome Pairs** · O(n · k²) time · O(n · k) space",
+    "**First Missing Positive** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

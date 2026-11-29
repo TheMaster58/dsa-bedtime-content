@@ -38,7 +38,8 @@
     "**Non-overlapping Intervals** · O(n log n) time · O(1) extra space",
     "**Meeting Rooms** · O(n log n) time · O(1) extra space",
     "**Meeting Rooms II** · O(n log n) time · O(n) space",
-    "**Minimum Interval to Include Each Query** · O(n log n + q log q) time · O(n + q) space"
+    "**Minimum Interval to Include Each Query** · O(n log n + q log q) time · O(n + q) space",
+    "**Employee Free Time** · O(n log n) time · O(n) space"
    ],
    "type": "bullets"
   },

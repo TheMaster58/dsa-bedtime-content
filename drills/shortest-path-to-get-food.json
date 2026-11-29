@@ -1,0 +1,95 @@
+{
+ "bugs": [
+  {
+   "buggy": "if grid[r][c] != \"#\":",
+   "got": "0",
+   "input": "grid = [['X', 'X', 'X', 'X', 'X'], ['X', '*', 'X', '#', 'X'], ['X', 'X', 'X', 'X', 'X']]",
+   "kind": "comparison",
+   "line": 10,
+   "want": "-1",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c)):",
+   "got": "-1",
+   "input": "grid = [['#', '*']]",
+   "kind": "off-by-one",
+   "line": 12,
+   "want": "1",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if 0 <= x < rows or 0 <= y < cols and grid[x][y] != \"X\" and (x, y) not in seen:",
+   "got": "raises IndexError",
+   "input": "grid = [['X', 'X', 'X', 'X', 'X'], ['X', '*', 'X', '#', 'X'], ['X', 'X', 'X', 'X', 'X']]",
+   "kind": "logic",
+   "line": 13,
+   "want": "-1",
+   "why": "`and` became `or`, so the condition is far too loose."
+  }
+ ],
+ "code": "from collections import deque\nclass Solution:\n    def getFood(self, grid: List[List[str]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n        start = next((r, c) for r in range(rows) for c in range(cols) if grid[r][c] == \"*\")\n        q = deque([(start[0], start[1], 0)])\n        seen = {start}\n        while q:\n            r, c, d = q.popleft()\n            if grid[r][c] == \"#\":\n                return d\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < rows and 0 <= y < cols and grid[x][y] != \"X\" and (x, y) not in seen:\n                    seen.add((x, y))\n                    q.append((x, y, d + 1))\n        return -1",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n)",
+   "O(n · m)",
+   "O(1)",
+   "O(rows · cols)"
+  ],
+  "space": "O(rows · cols)",
+  "why": "Each cell is queued at most once."
+ },
+ "order": {
+  "chunks": [
+   "from collections import deque",
+   "class Solution:\n    def getFood(self, grid: List[List[str]]) -> int:",
+   "        rows, cols = len(grid), len(grid[0])",
+   "        start = next((r, c) for r in range(rows) for c in range(cols) if grid[r][c] == \"*\")",
+   "        q = deque([(start[0], start[1], 0)])",
+   "        seen = {start}\n        while q:\n            r, c, d = q.popleft()",
+   "            if grid[r][c] == \"#\":\n                return d",
+   "            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
+   "                if 0 <= x < rows and 0 <= y < cols and grid[x][y] != \"X\" and (x, y) not in seen:",
+   "                    seen.add((x, y))",
+   "                    q.append((x, y, d + 1))",
+   "        return -1"
+  ],
+  "groups": [
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "shortest-path-to-get-food",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Graph BFS and DFS",
+   "Intervals",
+   "Greedy",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph BFS"
+  ],
+  "problem": [
+   {
+    "text": "A grid holds `'*'` (you, exactly one), `'#'` (food, maybe several), `'O'` (free) and `'X'` (blocked). Moving up, down, left or right, return the fewest steps to reach any food, or −1 if you can't.",
+    "type": "p"
+   },
+   {
+    "input": "[[X,X,X,X,X,X], [X,*,O,O,O,X], [X,O,O,#,O,X], [X,X,X,X,X,X]]",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "shortest path to any food cell",
+   "grid with obstacles"
+  ]
+ }
+}

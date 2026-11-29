@@ -1,0 +1,96 @@
+{
+ "bugs": [
+  {
+   "buggy": "if source != target:",
+   "got": "1",
+   "input": "routes = [[1, 2]], source = 1, target = 1",
+   "kind": "comparison",
+   "line": 4,
+   "want": "0",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "rides = 1",
+   "got": "3",
+   "input": "routes = [[1, 2, 7], [3, 6, 7]], source = 1, target = 6",
+   "kind": "start-value",
+   "line": 13,
+   "want": "2",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "rides += 2",
+   "got": "4",
+   "input": "routes = [[1, 2, 7], [3, 6, 7]], source = 1, target = 6",
+   "kind": "step",
+   "line": 15,
+   "want": "2",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  }
+ ],
+ "code": "from collections import defaultdict\nclass Solution:\n    def numBusesToDestination(self, routes: List[List[int]], source: int, target: int) -> int:\n        if source == target:\n            return 0\n        by_stop = defaultdict(list)\n        for bus, route in enumerate(routes):\n            for stop in route:\n                by_stop[stop].append(bus)\n        used = set()\n        seen = {source}\n        stops = [source]\n        rides = 0\n        while stops:\n            rides += 1\n            nxt = []\n            for stop in stops:\n                for bus in by_stop[stop]:\n                    if bus in used:\n                        continue\n                    used.add(bus)\n                    for s in routes[bus]:\n                        if s == target:\n                            return rides\n                        if s not in seen:\n                            seen.add(s)\n                            nxt.append(s)\n            stops = nxt\n        return -1",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n + m)",
+   "O(log n)",
+   "O(total stops on all routes)",
+   "O(n · m)"
+  ],
+  "space": "O(total stops)",
+  "why": "Each route is scanned once."
+ },
+ "order": {
+  "chunks": [
+   "from collections import defaultdict",
+   "class Solution:\n    def numBusesToDestination(self, routes: List[List[int]], source: int, target: int) -> int:",
+   "        if source == target:\n            return 0\n        by_stop = defaultdict(list)\n        for bus, route in enumerate(routes):",
+   "            for stop in route:\n                by_stop[stop].append(bus)",
+   "        used = set()\n        seen = {source}",
+   "        stops = [source]\n        rides = 0\n        while stops:\n            rides += 1\n            nxt = []",
+   "            for stop in stops:\n                for bus in by_stop[stop]:\n                    if bus in used:\n                        continue",
+   "                    used.add(bus)\n                    for s in routes[bus]:",
+   "                        if s == target:\n                            return rides",
+   "                        if s not in seen:\n                            seen.add(s)\n                            nxt.append(s)",
+   "            stops = nxt",
+   "        return -1"
+  ],
+  "groups": [
+   [
+    8,
+    9
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "bus-routes",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Bit manipulation",
+   "Tree BFS",
+   "Graph BFS and DFS",
+   "Two pointers"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph BFS"
+  ],
+  "problem": [
+   {
+    "text": "`routes[i]` lists the stops bus i loops through forever. Starting at stop `source` (not on a bus), return the fewest buses you must take to reach `target`, or −1 if impossible.",
+    "type": "p"
+   },
+   {
+    "explain": "bus 0 to 7, then bus 1 to 6",
+    "input": "routes = [[1, 2, 7], [3, 6, 7]], source = 1, target = 6",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "fewest buses",
+   "routes repeat forever"
+  ]
+ }
+}

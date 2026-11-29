@@ -1,0 +1,627 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a string of `(` and `)`, return the length of the longest substring that is a well-formed sequence of brackets.",
+   "type": "p"
+  },
+  {
+   "explain": "\"()()\"",
+   "input": "s = \")()())\"",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "input": "s = \"(()\"",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Check every substring with a counter: O(n³), or O(n²) with care.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Push indexes of `(`. The stack's bottom holds the index just before the current valid stretch (−1 at first). On `)`, pop: if the stack is empty, this `)` is unmatched and becomes the new base; otherwise the valid run ending here has length `i − stack[-1]`.",
+   "title": "Remember where the run started",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A stack of indexes. Its bottom is the index just before the current valid run (start with −1). '(' pushes its index; ')' pops, and then the run length is i − new top.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "-1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "')' at 0 has no partner: it becomes the new base.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'(' at 1: push 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "')' at 2 matches. Valid run from 1 to 2: length 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'(' at 3: push 3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "0",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "')' at 4 matches. Valid run from 1 to 4: length 4.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "')' at 5 has no partner: it becomes the new base.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'(' at 6: push 6.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "6": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "')' at 7 matches. Valid run from 6 to 7: length 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "7": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'(' at 8: push 8.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "8": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "5",
+        "8"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'(' at 9: push 9.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "9": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "5",
+        "8",
+        "9"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "')' at 10 matches. Valid run from 9 to 10: length 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "10": "active"
+       },
+       "values": [
+        ")",
+        "(",
+        ")",
+        "(",
+        ")",
+        ")",
+        "(",
+        ")",
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "indexes",
+       "values": [
+        "5",
+        "8"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def longestValidParentheses(self, s: str) -> int:\n        stack = [-1]\n        best = 0\n        for i, c in enumerate(s):\n            if c == \"(\":\n                stack.append(i)\n            else:\n                stack.pop()\n                if not stack:\n                    stack.append(i)\n                else:\n                    best = max(best, i - stack[-1])\n        return best",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "A base just before the string."
+    },
+    {
+     "line": 11,
+     "text": "An unmatched ')' becomes the new base: no run can cross it."
+    },
+    {
+     "line": 13,
+     "text": "Everything after the top is valid."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Scan left to right counting ( and ): when equal, record 2 × count; when ) exceeds (, reset. Then scan right to left with the roles swapped. O(1) space.",
+   "title": "Without a stack",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Storing indexes instead of characters lets you measure lengths (Daily Temperatures, Largest Rectangle, this).",
+   "title": "Pattern: stack of indexes",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "6: the whole string.",
+   "question": "s = \"()(())\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "longest well-formed substring",
+  "( and ) only"
+ ],
+ "slug": "longest-valid-parentheses",
+ "tagline": "Stack of indexes with a base marker: length = i − top after a match.",
+ "title": "Longest Valid Parentheses"
+}

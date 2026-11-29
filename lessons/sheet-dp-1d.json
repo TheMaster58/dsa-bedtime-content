@@ -47,7 +47,8 @@
     "**Best Time to Buy and Sell Stock with Cooldown** · O(n) time · O(1) space",
     "**Coin Change II** · O(coins · amount) time · O(amount) space",
     "**Target Sum** · O(n · S) time · O(S) space",
-    "**Combination Sum IV** · O(target · n) time · O(target) space"
+    "**Combination Sum IV** · O(target · n) time · O(target) space",
+    "**Maximum Profit in Job Scheduling** · O(n log n) time · O(n) space"
    ],
    "type": "bullets"
   },

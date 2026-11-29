@@ -1,0 +1,92 @@
+{
+ "bugs": [
+  {
+   "buggy": "self.max = min(self.max, f)",
+   "detail": "raises IndexError",
+   "kind": "min-max",
+   "line": 10,
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "if self.group[self.max]:",
+   "detail": "raises IndexError",
+   "kind": "logic",
+   "line": 15,
+   "why": "A `not` went missing, so the test is inverted."
+  }
+ ],
+ "code": "from collections import Counter, defaultdict\nclass FreqStack:\n    def __init__(self):\n        self.freq = Counter()\n        self.group = defaultdict(list)\n        self.max = 0\n    def push(self, val: int) -> None:\n        self.freq[val] += 1\n        f = self.freq[val]\n        self.max = max(self.max, f)\n        self.group[f].append(val)\n    def pop(self) -> int:\n        val = self.group[self.max].pop()\n        self.freq[val] -= 1\n        if not self.group[self.max]:\n            self.max -= 1\n        return val",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n · m)",
+   "O(k log n)",
+   "O(1) per operation",
+   "O(n)"
+  ],
+  "space": "O(n)",
+  "why": "Dict and list operations only."
+ },
+ "order": {
+  "chunks": [
+   "from collections import Counter, defaultdict",
+   "class FreqStack:\n    def __init__(self):",
+   "        self.freq = Counter()",
+   "        self.group = defaultdict(list)\n        self.max = 0",
+   "    def push(self, val: int) -> None:",
+   "        self.freq[val] += 1\n        f = self.freq[val]",
+   "        self.max = max(self.max, f)",
+   "        self.group[f].append(val)",
+   "    def pop(self) -> int:\n        val = self.group[self.max].pop()",
+   "        self.freq[val] -= 1",
+   "        if not self.group[self.max]:\n            self.max -= 1",
+   "        return val"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "maximum-frequency-stack",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Topological sort",
+   "Union-find",
+   "Stack",
+   "Hash maps and sets"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Hash map",
+   "Stack",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design `FreqStack`: `push(val)`, and `pop()`, which removes and returns the most frequent value; on a tie, the one pushed most recently.",
+    "type": "p"
+   },
+   {
+    "input": "push 5, 7, 5, 7, 4, 5; pop × 4",
+    "output": "5, 7, 5, 4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "pop the most frequent",
+   "ties: most recent"
+  ]
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "bugs": [
+  {
+   "buggy": "if node.content is None:",
+   "detail": "ls(/) wrong",
+   "kind": "logic",
+   "line": 16,
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "return [path.split(\"/\")[0]]",
+   "detail": "ls(/a) wrong",
+   "kind": "index",
+   "line": 17,
+   "why": "`[-1]` (the last item) became `[0]` (the first)."
+  },
+  {
+   "buggy": "node.content = (node.content and \"\") + content",
+   "detail": "raises TypeError",
+   "kind": "logic",
+   "line": 23,
+   "why": "`or` became `and`, so the condition is far too strict."
+  }
+ ],
+ "code": "class Node:\n    def __init__(self):\n        self.children = {}\n        self.content = None\nclass FileSystem:\n    def __init__(self):\n        self.root = Node()\n    def _walk(self, path):\n        node = self.root\n        for name in path.split(\"/\")[1:]:\n            if name:\n                node = node.children.setdefault(name, Node())\n        return node\n    def ls(self, path: str) -> List[str]:\n        node = self._walk(path)\n        if node.content is not None:\n            return [path.split(\"/\")[-1]]\n        return sorted(node.children)\n    def mkdir(self, path: str) -> None:\n        self._walk(path)\n    def addContentToFile(self, filePath: str, content: str) -> None:\n        node = self._walk(filePath)\n        node.content = (node.content or \"\") + content\n    def readContentFromFile(self, filePath: str) -> str:\n        return self._walk(filePath).content",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(1)",
+   "O(path length) per call",
+   "O(n + m)",
+   "O(n · m)"
+  ],
+  "space": "O(total names + content)",
+  "why": "ls also sorts the entries: O(k log k)."
+ },
+ "order": {
+  "chunks": [
+   "class Node:\n    def __init__(self):",
+   "        self.children = {}\n        self.content = None",
+   "class FileSystem:\n    def __init__(self):\n        self.root = Node()",
+   "    def _walk(self, path):\n        node = self.root\n        for name in path.split(\"/\")[1:]:",
+   "            if name:\n                node = node.children.setdefault(name, Node())",
+   "        return node",
+   "    def ls(self, path: str) -> List[str]:\n        node = self._walk(path)",
+   "        if node.content is not None:\n            return [path.split(\"/\")[-1]]\n        return sorted(node.children)",
+   "    def mkdir(self, path: str) -> None:\n        self._walk(path)",
+   "    def addContentToFile(self, filePath: str, content: str) -> None:",
+   "        node = self._walk(filePath)\n        node.content = (node.content or \"\") + content",
+   "    def readContentFromFile(self, filePath: str) -> str:\n        return self._walk(filePath).content"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "design-in-memory-file-system",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Two pointers",
+   "Tries",
+   "Stack",
+   "Backtracking"
+  ],
+  "lesson": "trie",
+  "patterns": [
+   "Trie",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design `FileSystem` with `ls(path)` (a file's own name, or a directory's sorted entries), `mkdir(path)` (creating missing parents), `addContentToFile(filePath, content)` (create or append) and `readContentFromFile(filePath)`.",
+    "type": "p"
+   },
+   {
+    "input": "mkdir(\"/a/b/c\"), addContentToFile(\"/a/b/c/d\", \"hello\"), ls(\"/\"), readContentFromFile(\"/a/b/c/d\")",
+    "output": "[\"a\"], \"hello\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "ls, mkdir, add and read files",
+   "paths"
+  ]
+ }
+}

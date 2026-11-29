@@ -1,0 +1,272 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a binary search tree and one of its nodes `p`, return the node that comes right after `p` in in-order (the smallest value greater than `p.val`), or null if `p` is the largest.",
+   "type": "p"
+  },
+  {
+   "input": "root = [2, 1, 3], p = 1",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "input": "root = [5, 3, 6, 2, 4, null, null, 1], p = 6",
+   "output": "null",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "No need to traverse everything. From the root: if `node.val > p.val`, this node is bigger, so it's a candidate, but a smaller bigger one might be in its left subtree: remember it and go left. Otherwise go right. The last candidate is the answer.",
+   "title": "Use the BST order",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "The successor of 14 is the smallest value bigger than 14. Walk down from the root: going left past a bigger node makes it a candidate.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "10": "compare"
+       },
+       "values": [
+        "20",
+        "8",
+        "22",
+        "4",
+        "12",
+        null,
+        null,
+        null,
+        null,
+        "10",
+        "14"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "20 > 14: a candidate (the best so far). Something smaller but still > 14 could be to its left: go left.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "0": "good",
+        "10": "compare"
+       },
+       "values": [
+        "20",
+        "8",
+        "22",
+        "4",
+        "12",
+        null,
+        null,
+        null,
+        null,
+        "10",
+        "14"
+       ]
+      },
+      {
+       "items": [
+        [
+         "candidate",
+         "20",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "8 ≤ 14: not bigger, so the answer is to the right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "1": "dim",
+        "10": "compare"
+       },
+       "values": [
+        "20",
+        "8",
+        "22",
+        "4",
+        "12",
+        null,
+        null,
+        null,
+        null,
+        "10",
+        "14"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "12 ≤ 14: not bigger, so the answer is to the right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "10": "compare",
+        "4": "dim"
+       },
+       "values": [
+        "20",
+        "8",
+        "22",
+        "4",
+        "12",
+        null,
+        null,
+        null,
+        null,
+        "10",
+        "14"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "14 ≤ 14: not bigger, so the answer is to the right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "10": "compare"
+       },
+       "values": [
+        "20",
+        "8",
+        "22",
+        "4",
+        "12",
+        null,
+        null,
+        null,
+        null,
+        "10",
+        "14"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Fell off the tree. The last candidate, 20, is the successor.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "20",
+        "8",
+        "22",
+        "4",
+        "12",
+        null,
+        null,
+        null,
+        null,
+        "10",
+        "14"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "20",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def inorderSuccessor(self, root: TreeNode, p: TreeNode) -> Optional[TreeNode]:\n        succ = None\n        node = root\n        while node:\n            if p.val < node.val:\n                succ = node\n                node = node.left\n            else:\n                node = node.right\n        return succ",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 14,
+     "text": "Bigger than p: the best candidate so far, since we only move to smaller ones from here."
+    },
+    {
+     "line": 17,
+     "text": "Not bigger: the successor must be to the right."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(h)",
+   "type": "complexity",
+   "why": "One root-to-leaf walk."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Floor, ceiling, successor and predecessor in a BST are one walk that remembers the best node on the way.",
+   "title": "Pattern: BST search with a candidate",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "The leftmost node of p's right subtree; the walk finds it too.",
+   "question": "If p has a right child, where is its successor?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "BST",
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "next node in in-order",
+  "binary search tree"
+ ],
+ "slug": "inorder-successor-in-bst",
+ "tagline": "Walk from the root; every left turn at a bigger node records a candidate.",
+ "title": "Inorder Successor in BST"
+}

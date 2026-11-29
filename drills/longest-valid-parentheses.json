@@ -1,0 +1,99 @@
+{
+ "bugs": [
+  {
+   "buggy": "best = 1",
+   "got": "1",
+   "input": "s = ''",
+   "kind": "start-value",
+   "line": 4,
+   "want": "0",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "if c != \"(\":",
+   "got": "0",
+   "input": "s = '(()'",
+   "kind": "comparison",
+   "line": 6,
+   "want": "2",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "if stack:",
+   "got": "0",
+   "input": "s = '(()'",
+   "kind": "logic",
+   "line": 10,
+   "want": "2",
+   "why": "A `not` went missing, so the test is inverted."
+  }
+ ],
+ "code": "class Solution:\n    def longestValidParentheses(self, s: str) -> int:\n        stack = [-1]\n        best = 0\n        for i, c in enumerate(s):\n            if c == \"(\":\n                stack.append(i)\n            else:\n                stack.pop()\n                if not stack:\n                    stack.append(i)\n                else:\n                    best = max(best, i - stack[-1])\n        return best",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(k log n)",
+   "O(n · m)",
+   "O(n)",
+   "O(1)"
+  ],
+  "space": "O(n)",
+  "why": "One pass."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def longestValidParentheses(self, s: str) -> int:",
+   "        stack = [-1]",
+   "        best = 0",
+   "        for i, c in enumerate(s):",
+   "            if c == \"(\":\n                stack.append(i)",
+   "            else:",
+   "                stack.pop()",
+   "                if not stack:\n                    stack.append(i)",
+   "                else:\n                    best = max(best, i - stack[-1])",
+   "        return best"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "longest-valid-parentheses",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Sliding window",
+   "Tree DFS (and BSTs)",
+   "Stack",
+   "Hash maps and sets"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Stack"
+  ],
+  "problem": [
+   {
+    "text": "Given a string of `(` and `)`, return the length of the longest substring that is a well-formed sequence of brackets.",
+    "type": "p"
+   },
+   {
+    "explain": "\"()()\"",
+    "input": "s = \")()())\"",
+    "output": "4",
+    "type": "example"
+   },
+   {
+    "input": "s = \"(()\"",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "longest well-formed substring",
+   "( and ) only"
+  ]
+ }
+}

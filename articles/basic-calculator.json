@@ -1,0 +1,655 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Evaluate a string with non-negative integers, `+`, `−`, brackets and spaces. `−` can also be unary, as in `-(2 + 3)`. Don't use `eval`.",
+   "type": "p"
+  },
+  {
+   "input": "s = \"1 + 1\"",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "input": "s = \"(1+(4+5+2)-3)+(6+8)\"",
+   "output": "23",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Without brackets, keep `result` and the `sign` of the next number. A bracket's value is added with the sign in front of it. So on `(`, push `(result, sign)` and start a fresh result for the inside; on `)`, pop them: `result = saved + saved_sign * inside`. A leading or unary `−` just sets the sign.",
+   "title": "A bracket is just a number",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Only + and −, with brackets. Keep a running result and the sign of the next number. On '(' push the result and the sign in front of the bracket, and start fresh; on ')' finish and combine.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "result",
+         "0"
+        ],
+        [
+         "sign",
+         "+"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Number 1 with sign +: result 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "result",
+         "1",
+         "hot"
+        ],
+        [
+         "sign",
+         "+"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'-': the next number is subtracted.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "result",
+         "1",
+         "hot"
+        ],
+        [
+         "sign",
+         "−"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'(': save (result 1, sign −); start a new result.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": [
+        "(1, −)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "0",
+         "hot"
+        ],
+        [
+         "sign",
+         "+"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Number 4 with sign +: result 4.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": [
+        "(1, −)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "4",
+         "hot"
+        ],
+        [
+         "sign",
+         "+"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'+': the next number is added.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": [
+        "(1, −)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "4",
+         "hot"
+        ],
+        [
+         "sign",
+         "+"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Number 5 with sign +: result 9.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": [
+        "(1, −)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "9",
+         "hot"
+        ],
+        [
+         "sign",
+         "+"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'-': the next number is subtracted.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "6": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": [
+        "(1, −)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "9",
+         "hot"
+        ],
+        [
+         "sign",
+         "−"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Number 2 with sign −: result 7.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "7": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": [
+        "(1, −)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "7",
+         "hot"
+        ],
+        [
+         "sign",
+         "−"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "')': the bracket is worth 7. Result = 1 − 7 = -6.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "8": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "result",
+         "-6",
+         "hot"
+        ],
+        [
+         "sign",
+         "−"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'+': the next number is added.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "9": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "result",
+         "-6",
+         "hot"
+        ],
+        [
+         "sign",
+         "+"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Number 3 with sign +: result -3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "10": "active"
+       },
+       "values": [
+        "1",
+        "-",
+        "(",
+        "4",
+        "+",
+        "5",
+        "-",
+        "2",
+        ")",
+        "+",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "saved",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "result",
+         "-3",
+         "hot"
+        ],
+        [
+         "sign",
+         "+"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def calculate(self, s: str) -> int:\n        stack = []\n        result, sign, num = 0, 1, 0\n        for c in s:\n            if c.isdigit():\n                num = num * 10 + int(c)\n            elif c in \"+-\":\n                result += sign * num\n                num = 0\n                sign = 1 if c == \"+\" else -1\n            elif c == \"(\":\n                stack.append((result, sign))\n                result, sign = 0, 1\n            elif c == \")\":\n                result += sign * num\n                num = 0\n                saved, saved_sign = stack.pop()\n                result = saved + saved_sign * result\n        return result + sign * num",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 9,
+     "text": "A number ends when an operator or bracket arrives."
+    },
+    {
+     "line": 13,
+     "text": "Save what's outside and the sign in front of the bracket."
+    },
+    {
+     "line": 19,
+     "text": "The bracket's value joins the outer result."
+    },
+    {
+     "line": 20,
+     "text": "The last number has nothing after it."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass; the stack is as deep as the nesting."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Nested brackets → push the outer state on '(', restore and combine on ')'. Basic Calculator III adds × and ÷ with the term stack from II.",
+   "title": "Pattern: stack of contexts",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "-5: the sign − applies to the whole bracket.",
+   "question": "\"-(2+3)\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "+ − and parentheses",
+  "unary minus",
+  "no eval"
+ ],
+ "slug": "basic-calculator",
+ "tagline": "Running result and sign; brackets push and pop them.",
+ "title": "Basic Calculator"
+}

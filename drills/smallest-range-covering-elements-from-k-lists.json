@@ -1,0 +1,95 @@
+{
+ "bugs": [
+  {
+   "buggy": "while False:",
+   "got": "None",
+   "input": "nums = [[1, 2, 3], [1, 2, 3], [1, 2, 3]]",
+   "kind": "flag",
+   "line": 8,
+   "want": "[1, 1]",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "if hi - lo <= best[1] - best[0]:",
+   "got": "[3, 3]",
+   "input": "nums = [[1, 2, 3], [1, 2, 3], [1, 2, 3]]",
+   "kind": "comparison",
+   "line": 10,
+   "want": "[1, 1]",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "if j == len(nums[i]):",
+   "got": "raises IndexError",
+   "input": "nums = [[1, 2, 3], [1, 2, 3], [1, 2, 3]]",
+   "kind": "off-by-one",
+   "line": 12,
+   "want": "[1, 1]",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "import heapq\nclass Solution:\n    def smallestRange(self, nums: List[List[int]]) -> List[int]:\n        heap = [(row[0], i, 0) for i, row in enumerate(nums)]\n        heapq.heapify(heap)\n        hi = max(row[0] for row in nums)\n        best = [heap[0][0], hi]\n        while True:\n            lo, i, j = heap[0]\n            if hi - lo < best[1] - best[0]:\n                best = [lo, hi]\n            if j + 1 == len(nums[i]):\n                return best\n            nxt = nums[i][j + 1]\n            heapq.heapreplace(heap, (nxt, i, j + 1))\n            hi = max(hi, nxt)",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n + m)",
+   "O(1)",
+   "O(log n)",
+   "O(N log k)"
+  ],
+  "space": "O(k)",
+  "why": "N = total numbers; each enters the heap once."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "class Solution:",
+   "    def smallestRange(self, nums: List[List[int]]) -> List[int]:",
+   "        heap = [(row[0], i, 0) for i, row in enumerate(nums)]",
+   "        heapq.heapify(heap)\n        hi = max(row[0] for row in nums)",
+   "        best = [heap[0][0], hi]",
+   "        while True:\n            lo, i, j = heap[0]",
+   "            if hi - lo < best[1] - best[0]:\n                best = [lo, hi]",
+   "            if j + 1 == len(nums[i]):\n                return best",
+   "            nxt = nums[i][j + 1]",
+   "            heapq.heapreplace(heap, (nxt, i, j + 1))",
+   "            hi = max(hi, nxt)"
+  ],
+  "groups": [
+   [
+    10,
+    11
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "smallest-range-covering-elements-from-k-lists",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Heaps and top-k",
+   "Prefix and suffix",
+   "Binary search",
+   "Sliding window"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Heap"
+  ],
+  "problem": [
+   {
+    "text": "Given k sorted lists, find the smallest range `[a, b]` containing at least one number from each list. Smaller means narrower; on a tie, the one with the smaller start.",
+    "type": "p"
+   },
+   {
+    "input": "[[4,10,15,24,26], [0,9,12,20], [5,18,22,30]]",
+    "output": "[20, 24]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "k sorted lists",
+   "smallest range with one from each"
+  ]
+ }
+}

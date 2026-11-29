@@ -1,0 +1,1145 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A grid holds `'*'` (you, exactly one), `'#'` (food, maybe several), `'O'` (free) and `'X'` (blocked). Moving up, down, left or right, return the fewest steps to reach any food, or −1 if you can't.",
+   "type": "p"
+  },
+  {
+   "input": "[[X,X,X,X,X,X], [X,*,O,O,O,X], [X,O,O,#,O,X], [X,X,X,X,X,X]]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Every step costs the same, so BFS from the start explores cells in order of distance. The first time you pop a food cell, its distance is the shortest. Mark cells visited when you queue them.",
+   "title": "Unweighted shortest path = BFS",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "* is you, # is food, X is blocked, O is free. Fewest steps = BFS from you, one ring of cells per step, until a # is reached.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "dim",
+        "1,1": "active",
+        "1,3": "dim",
+        "1,7": "dim",
+        "2,0": "dim",
+        "2,3": "dim",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "dim",
+        "3,7": "dim",
+        "4,0": "dim",
+        "4,1": "dim",
+        "4,2": "dim",
+        "4,3": "dim",
+        "4,4": "dim",
+        "4,5": "dim",
+        "4,6": "dim",
+        "4,7": "dim"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "*",
+         "O",
+         "X",
+         "O",
+         "O",
+         "#",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X",
+         "O",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 1: 2 new cells reached.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "dim",
+        "1,1": "window",
+        "1,2": "active",
+        "1,3": "dim",
+        "1,7": "dim",
+        "2,0": "dim",
+        "2,1": "active",
+        "2,3": "dim",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "dim",
+        "3,7": "dim",
+        "4,0": "dim",
+        "4,1": "dim",
+        "4,2": "dim",
+        "4,3": "dim",
+        "4,4": "dim",
+        "4,5": "dim",
+        "4,6": "dim",
+        "4,7": "dim"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "*",
+         "O",
+         "X",
+         "O",
+         "O",
+         "#",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X",
+         "O",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "steps",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Step 2: 2 new cells reached.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "dim",
+        "1,1": "window",
+        "1,2": "window",
+        "1,3": "dim",
+        "1,7": "dim",
+        "2,0": "dim",
+        "2,1": "window",
+        "2,2": "active",
+        "2,3": "dim",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "dim",
+        "3,1": "active",
+        "3,7": "dim",
+        "4,0": "dim",
+        "4,1": "dim",
+        "4,2": "dim",
+        "4,3": "dim",
+        "4,4": "dim",
+        "4,5": "dim",
+        "4,6": "dim",
+        "4,7": "dim"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "*",
+         "O",
+         "X",
+         "O",
+         "O",
+         "#",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X",
+         "O",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "steps",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Step 3: 1 new cell reached.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "dim",
+        "1,1": "window",
+        "1,2": "window",
+        "1,3": "dim",
+        "1,7": "dim",
+        "2,0": "dim",
+        "2,1": "window",
+        "2,2": "window",
+        "2,3": "dim",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "dim",
+        "3,1": "window",
+        "3,2": "active",
+        "3,7": "dim",
+        "4,0": "dim",
+        "4,1": "dim",
+        "4,2": "dim",
+        "4,3": "dim",
+        "4,4": "dim",
+        "4,5": "dim",
+        "4,6": "dim",
+        "4,7": "dim"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "*",
+         "O",
+         "X",
+         "O",
+         "O",
+         "#",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X",
+         "O",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "steps",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Step 4: 1 new cell reached.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "dim",
+        "1,1": "window",
+        "1,2": "window",
+        "1,3": "dim",
+        "1,7": "dim",
+        "2,0": "dim",
+        "2,1": "window",
+        "2,2": "window",
+        "2,3": "dim",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "dim",
+        "3,1": "window",
+        "3,2": "window",
+        "3,3": "active",
+        "3,7": "dim",
+        "4,0": "dim",
+        "4,1": "dim",
+        "4,2": "dim",
+        "4,3": "dim",
+        "4,4": "dim",
+        "4,5": "dim",
+        "4,6": "dim",
+        "4,7": "dim"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "*",
+         "O",
+         "X",
+         "O",
+         "O",
+         "#",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X",
+         "O",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "steps",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Step 5: 1 new cell reached.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "dim",
+        "1,1": "window",
+        "1,2": "window",
+        "1,3": "dim",
+        "1,7": "dim",
+        "2,0": "dim",
+        "2,1": "window",
+        "2,2": "window",
+        "2,3": "dim",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "dim",
+        "3,1": "window",
+        "3,2": "window",
+        "3,3": "window",
+        "3,4": "active",
+        "3,7": "dim",
+        "4,0": "dim",
+        "4,1": "dim",
+        "4,2": "dim",
+        "4,3": "dim",
+        "4,4": "dim",
+        "4,5": "dim",
+        "4,6": "dim",
+        "4,7": "dim"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "*",
+         "O",
+         "X",
+         "O",
+         "O",
+         "#",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X",
+         "O",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "steps",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Step 6: 2 new cells reached.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "dim",
+        "1,1": "window",
+        "1,2": "window",
+        "1,3": "dim",
+        "1,7": "dim",
+        "2,0": "dim",
+        "2,1": "window",
+        "2,2": "window",
+        "2,3": "dim",
+        "2,4": "active",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "dim",
+        "3,1": "window",
+        "3,2": "window",
+        "3,3": "window",
+        "3,4": "window",
+        "3,5": "active",
+        "3,7": "dim",
+        "4,0": "dim",
+        "4,1": "dim",
+        "4,2": "dim",
+        "4,3": "dim",
+        "4,4": "dim",
+        "4,5": "dim",
+        "4,6": "dim",
+        "4,7": "dim"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "*",
+         "O",
+         "X",
+         "O",
+         "O",
+         "#",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X",
+         "O",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "steps",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Step 7: 3 new cells reached.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "dim",
+        "1,1": "window",
+        "1,2": "window",
+        "1,3": "dim",
+        "1,4": "active",
+        "1,7": "dim",
+        "2,0": "dim",
+        "2,1": "window",
+        "2,2": "window",
+        "2,3": "dim",
+        "2,4": "window",
+        "2,5": "active",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "dim",
+        "3,1": "window",
+        "3,2": "window",
+        "3,3": "window",
+        "3,4": "window",
+        "3,5": "window",
+        "3,6": "active",
+        "3,7": "dim",
+        "4,0": "dim",
+        "4,1": "dim",
+        "4,2": "dim",
+        "4,3": "dim",
+        "4,4": "dim",
+        "4,5": "dim",
+        "4,6": "dim",
+        "4,7": "dim"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "*",
+         "O",
+         "X",
+         "O",
+         "O",
+         "#",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X",
+         "O",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "steps",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Step 8: 1 new cell reached.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "dim",
+        "1,1": "window",
+        "1,2": "window",
+        "1,3": "dim",
+        "1,4": "window",
+        "1,5": "active",
+        "1,7": "dim",
+        "2,0": "dim",
+        "2,1": "window",
+        "2,2": "window",
+        "2,3": "dim",
+        "2,4": "window",
+        "2,5": "window",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "dim",
+        "3,1": "window",
+        "3,2": "window",
+        "3,3": "window",
+        "3,4": "window",
+        "3,5": "window",
+        "3,6": "window",
+        "3,7": "dim",
+        "4,0": "dim",
+        "4,1": "dim",
+        "4,2": "dim",
+        "4,3": "dim",
+        "4,4": "dim",
+        "4,5": "dim",
+        "4,6": "dim",
+        "4,7": "dim"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "*",
+         "O",
+         "X",
+         "O",
+         "O",
+         "#",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X",
+         "O",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "steps",
+         "8",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Step 9: 1 new cell reached. Food at (1, 6)!",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim",
+        "0,6": "dim",
+        "0,7": "dim",
+        "1,0": "dim",
+        "1,1": "window",
+        "1,2": "window",
+        "1,3": "dim",
+        "1,4": "window",
+        "1,5": "window",
+        "1,6": "good",
+        "1,7": "dim",
+        "2,0": "dim",
+        "2,1": "window",
+        "2,2": "window",
+        "2,3": "dim",
+        "2,4": "window",
+        "2,5": "window",
+        "2,6": "dim",
+        "2,7": "dim",
+        "3,0": "dim",
+        "3,1": "window",
+        "3,2": "window",
+        "3,3": "window",
+        "3,4": "window",
+        "3,5": "window",
+        "3,6": "window",
+        "3,7": "dim",
+        "4,0": "dim",
+        "4,1": "dim",
+        "4,2": "dim",
+        "4,3": "dim",
+        "4,4": "dim",
+        "4,5": "dim",
+        "4,6": "dim",
+        "4,7": "dim"
+       },
+       "rows": [
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "*",
+         "O",
+         "X",
+         "O",
+         "O",
+         "#",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "X",
+         "O",
+         "O",
+         "X",
+         "X"
+        ],
+        [
+         "X",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "O",
+         "X"
+        ],
+        [
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X",
+         "X"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "steps",
+         "9",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\nclass Solution:\n    def getFood(self, grid: List[List[str]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n        start = next((r, c) for r in range(rows) for c in range(cols) if grid[r][c] == \"*\")\n        q = deque([(start[0], start[1], 0)])\n        seen = {start}\n        while q:\n            r, c, d = q.popleft()\n            if grid[r][c] == \"#\":\n                return d\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < rows and 0 <= y < cols and grid[x][y] != \"X\" and (x, y) not in seen:\n                    seen.add((x, y))\n                    q.append((x, y, d + 1))\n        return -1",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "The first food popped is the nearest."
+    },
+    {
+     "line": 15,
+     "text": "Mark when queued, so nothing is queued twice."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(rows · cols)",
+   "time": "O(rows · cols)",
+   "type": "complexity",
+   "why": "Each cell is queued at most once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Fewest steps in a grid with equal step costs → BFS with the distance stored in the queue. Several targets? Stop at the first one.",
+   "title": "Pattern: BFS on a grid",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "DFS finds some path, not necessarily the shortest.",
+   "question": "Why not DFS?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "shortest path to any food cell",
+  "grid with obstacles"
+ ],
+ "slug": "shortest-path-to-get-food",
+ "tagline": "BFS from your cell; the first food cell reached is the answer.",
+ "title": "Shortest Path to Get Food"
+}

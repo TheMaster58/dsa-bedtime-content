@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "for child in (node.right, node.right):",
+   "got": "raises KeyError",
+   "input": "root = [3, 5, 1, 6, 2, 0, 8, None, None, 7, 4], target = 5, k = 2",
+   "kind": "left-right",
+   "line": 7,
+   "want": "[1, 4, 7]",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  },
+  {
+   "buggy": "for nb in (node.right, node.right, parent[node]):",
+   "got": "[4, 1]",
+   "input": "root = [3, 5, 1, 6, 2, 0, 8, None, None, 7, 4], target = 5, k = 2",
+   "kind": "left-right",
+   "line": 16,
+   "want": "[1, 4, 7]",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  },
+  {
+   "buggy": "if nb or nb not in seen:",
+   "got": "raises AttributeError",
+   "input": "root = [1], target = 1, k = 3",
+   "kind": "logic",
+   "line": 17,
+   "want": "[]",
+   "why": "`and` became `or`, so the condition is far too loose."
+  }
+ ],
+ "code": "class Solution:\n    def distanceK(self, root: TreeNode, target: TreeNode, k: int) -> List[int]:\n        parent = {root: None}\n        stack = [root]\n        while stack:\n            node = stack.pop()\n            for child in (node.left, node.right):\n                if child:\n                    parent[child] = node\n                    stack.append(child)\n        ring = [target]\n        seen = {target}\n        for _ in range(k):\n            nxt = []\n            for node in ring:\n                for nb in (node.left, node.right, parent[node]):\n                    if nb and nb not in seen:\n                        seen.add(nb)\n                        nxt.append(nb)\n            ring = nxt\n        return [node.val for node in ring]",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n²)",
+   "O(1)",
+   "O(k log n)",
+   "O(n)"
+  ],
+  "space": "O(n)",
+  "why": "One pass for parents, one BFS."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def distanceK(self, root: TreeNode, target: TreeNode, k: int) -> List[int]:",
+   "        parent = {root: None}\n        stack = [root]\n        while stack:",
+   "            node = stack.pop()\n            for child in (node.left, node.right):",
+   "                if child:\n                    parent[child] = node",
+   "                    stack.append(child)",
+   "        ring = [target]\n        seen = {target}",
+   "        for _ in range(k):\n            nxt = []\n            for node in ring:",
+   "                for nb in (node.left, node.right, parent[node]):",
+   "                    if nb and nb not in seen:",
+   "                        seen.add(nb)\n                        nxt.append(nb)",
+   "            ring = nxt",
+   "        return [node.val for node in ring]"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "all-nodes-distance-k-in-binary-tree",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Graph BFS and DFS",
+   "Backtracking",
+   "Linked list techniques",
+   "Intervals"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph BFS",
+   "Tree DFS"
+  ],
+  "problem": [
+   {
+    "text": "Given a binary tree, a `target` node in it and an integer `k`, return the values of all nodes exactly `k` edges away from the target, in any order.",
+    "type": "p"
+   },
+   {
+    "input": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target = 5, k = 2",
+    "output": "[7, 4, 1]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "distance k from target",
+   "any direction"
+  ]
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "`routes[i]` lists the stops bus i loops through forever. Starting at stop `source` (not on a bus), return the fewest buses you must take to reach `target`, or −1 if impossible.",
+   "type": "p"
+  },
+  {
+   "explain": "bus 0 to 7, then bus 1 to 6",
+   "input": "routes = [[1, 2, 7], [3, 6, 7]], source = 1, target = 6",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Riding along a route is free; only boarding costs. Build a map stop → buses through it. BFS from the source: each level boards every unseen bus through the current stops and adds all its stops. Mark buses as used, so a long route is scanned only once.",
+   "title": "The cost is buses, so BFS over buses",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Count buses, not stops. BFS where each step boards a new bus: from the stops you can reach, take any bus through them, which reaches all of that bus's stops.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "buses",
+       "values": [
+        "[1, 2, 7]",
+        "[3, 6, 7]",
+        "[6, 10]",
+        "[10, 12]"
+       ]
+      },
+      {
+       "items": [
+        [
+         "from",
+         "1"
+        ],
+        [
+         "to",
+         "12"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Bus number 1: board bus 0; new stops [2, 7].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "buses",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "[1, 2, 7]",
+        "[3, 6, 7]",
+        "[6, 10]",
+        "[10, 12]"
+       ]
+      },
+      {
+       "items": [
+        [
+         "buses",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Bus number 2: board bus 1; new stops [3, 6].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "buses",
+       "marks": {
+        "0": "dim",
+        "1": "active"
+       },
+       "values": [
+        "[1, 2, 7]",
+        "[3, 6, 7]",
+        "[6, 10]",
+        "[10, 12]"
+       ]
+      },
+      {
+       "items": [
+        [
+         "buses",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Bus number 3: board bus 2; new stops [10].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "buses",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "active"
+       },
+       "values": [
+        "[1, 2, 7]",
+        "[3, 6, 7]",
+        "[6, 10]",
+        "[10, 12]"
+       ]
+      },
+      {
+       "items": [
+        [
+         "buses",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Bus number 4: board bus 3; new stops [12]. 12 is reached with 4 buses.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "buses",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "active"
+       },
+       "values": [
+        "[1, 2, 7]",
+        "[3, 6, 7]",
+        "[6, 10]",
+        "[10, 12]"
+       ]
+      },
+      {
+       "items": [
+        [
+         "buses",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import defaultdict\n\nclass Solution:\n    def numBusesToDestination(self, routes: List[List[int]], source: int, target: int) -> int:\n        if source == target:\n            return 0\n        by_stop = defaultdict(list)\n        for bus, route in enumerate(routes):\n            for stop in route:\n                by_stop[stop].append(bus)\n        used = set()\n        seen = {source}\n        stops = [source]\n        rides = 0\n        while stops:\n            rides += 1\n            nxt = []\n            for stop in stops:\n                for bus in by_stop[stop]:\n                    if bus in used:\n                        continue\n                    used.add(bus)\n                    for s in routes[bus]:\n                        if s == target:\n                            return rides\n                        if s not in seen:\n                            seen.add(s)\n                            nxt.append(s)\n            stops = nxt\n        return -1",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Already there: no bus needed."
+    },
+    {
+     "line": 22,
+     "text": "Each bus is boarded at most once in the whole search."
+    },
+    {
+     "line": 25,
+     "text": "The first time the target appears is with the fewest buses."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(total stops)",
+   "time": "O(total stops on all routes)",
+   "type": "complexity",
+   "why": "Each route is scanned once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Make the nodes whatever the cost counts (buses here, not stops). Word Ladder's pattern buckets are the same trick.",
+   "title": "Pattern: choose the right nodes for BFS",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Otherwise the same long route is rescanned from each of its stops.",
+   "question": "Why mark buses and not just stops?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "fewest buses",
+  "routes repeat forever"
+ ],
+ "slug": "bus-routes",
+ "tagline": "BFS over buses: each level is one more bus ride.",
+ "title": "Bus Routes"
+}

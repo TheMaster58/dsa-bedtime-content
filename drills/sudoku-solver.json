@@ -1,0 +1,61 @@
+{
+ "code": "class Solution:\n    def solveSudoku(self, board: List[List[str]]) -> None:\n        rows = [set() for _ in range(9)]\n        cols = [set() for _ in range(9)]\n        boxes = [set() for _ in range(9)]\n        empty = []\n        for r in range(9):\n            for c in range(9):\n                d = board[r][c]\n                if d == \".\":\n                    empty.append((r, c))\n                else:\n                    rows[r].add(d)\n                    cols[c].add(d)\n                    boxes[r // 3 * 3 + c // 3].add(d)\n        def solve(k):\n            if k == len(empty):\n                return True\n            r, c = empty[k]\n            b = r // 3 * 3 + c // 3\n            for d in \"123456789\":\n                if d in rows[r] or d in cols[c] or d in boxes[b]:\n                    continue\n                board[r][c] = d\n                rows[r].add(d)\n                cols[c].add(d)\n                boxes[b].add(d)\n                if solve(k + 1):\n                    return True\n                rows[r].remove(d)\n                cols[c].remove(d)\n                boxes[b].remove(d)\n            board[r][c] = \".\"\n            return False\n        solve(0)",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n + m)",
+   "O(n)",
+   "O(n log n)",
+   "O(9^m) worst case"
+  ],
+  "space": "O(m)",
+  "why": "m = empty cells; real puzzles are pruned far below the bound."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def solveSudoku(self, board: List[List[str]]) -> None:",
+   "        rows = [set() for _ in range(9)]\n        cols = [set() for _ in range(9)]",
+   "        boxes = [set() for _ in range(9)]\n        empty = []\n        for r in range(9):\n            for c in range(9):\n                d = board[r][c]",
+   "                if d == \".\":\n                    empty.append((r, c))\n                else:\n                    rows[r].add(d)",
+   "                    cols[c].add(d)\n                    boxes[r // 3 * 3 + c // 3].add(d)",
+   "        def solve(k):\n            if k == len(empty):\n                return True\n            r, c = empty[k]\n            b = r // 3 * 3 + c // 3\n            for d in \"123456789\":",
+   "                if d in rows[r] or d in cols[c] or d in boxes[b]:\n                    continue",
+   "                board[r][c] = d\n                rows[r].add(d)\n                cols[c].add(d)",
+   "                boxes[b].add(d)\n                if solve(k + 1):\n                    return True",
+   "                rows[r].remove(d)\n                cols[c].remove(d)\n                boxes[b].remove(d)",
+   "            board[r][c] = \".\"\n            return False",
+   "        solve(0)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "sudoku-solver",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Hash maps and sets",
+   "Prefix and suffix",
+   "Backtracking",
+   "Stack"
+  ],
+  "lesson": "backtracking",
+  "patterns": [
+   "Backtracking"
+  ],
+  "problem": [
+   {
+    "text": "Fill a 9 × 9 Sudoku in place: each row, column and 3 × 3 box must contain 1–9 exactly once. Empty cells are `'.'`; the puzzle has one solution.",
+    "type": "p"
+   },
+   {
+    "input": "a standard puzzle",
+    "output": "the completed grid",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "fill the sudoku",
+   "rows, columns and boxes"
+  ]
+ }
+}

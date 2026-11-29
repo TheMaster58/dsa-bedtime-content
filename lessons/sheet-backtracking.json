@@ -44,7 +44,8 @@
     "**Palindrome Partitioning** · O(n · 2ⁿ) time · O(n) space",
     "**Letter Combinations of a Phone Number** · O(n · 4ⁿ) time · O(n · 4ⁿ) space",
     "**N-Queens** · O(n!) time · O(n) space",
-    "**Path Sum II** · O(n²) time · O(n) space"
+    "**Path Sum II** · O(n²) time · O(n) space",
+    "**Sudoku Solver** · O(9^m) worst case time · O(m) space"
    ],
    "type": "bullets"
   },

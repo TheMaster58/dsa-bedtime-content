@@ -1,0 +1,274 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Job i runs from `startTime[i]` to `endTime[i]` and pays `profit[i]`. Choose jobs that don't overlap (one may start exactly when another ends) to maximise the total profit.",
+   "type": "p"
+  },
+  {
+   "explain": "jobs 1-3 and 3-6",
+   "input": "start = [1, 2, 3, 3], end = [3, 4, 5, 6], profit = [50, 10, 40, 70]",
+   "output": "120",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Sort by end time. For the i-th job, the best plan either skips it (`dp[i−1]`) or takes it, which leaves room only for jobs ending by its start: `dp[k] + profit`, where k counts the jobs with end ≤ start. Ends are sorted, so `bisect_right` finds k in O(log n).",
+   "title": "Weighted interval scheduling",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Sort jobs by end time. dp[i] = best profit using the first i jobs. For job i, either skip it (dp[i − 1]) or take it plus the best of the jobs that end by its start (found by binary search).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "jobs (start-end:profit)",
+       "values": [
+        "1-3:20",
+        "2-5:20",
+        "4-6:70",
+        "6-9:60",
+        "3-10:100"
+       ]
+      },
+      {
+       "items": [
+        [
+         "dp",
+         "[0]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Job 1-3 (20): jobs ending by 1 give 0; take = 0 + 20 = 20, skip = 0. dp = 20.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "jobs",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1-3:20",
+        "2-5:20",
+        "4-6:70",
+        "6-9:60",
+        "3-10:100"
+       ]
+      },
+      {
+       "items": [
+        [
+         "dp",
+         "[0, 20]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Job 2-5 (20): jobs ending by 2 give 0; take = 0 + 20 = 20, skip = 20. dp = 20.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "jobs",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1-3:20",
+        "2-5:20",
+        "4-6:70",
+        "6-9:60",
+        "3-10:100"
+       ]
+      },
+      {
+       "items": [
+        [
+         "dp",
+         "[0, 20, 20]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Job 4-6 (70): jobs ending by 4 give 20; take = 20 + 70 = 90, skip = 20. dp = 90.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "jobs",
+       "marks": {
+        "0": "compare",
+        "2": "active"
+       },
+       "values": [
+        "1-3:20",
+        "2-5:20",
+        "4-6:70",
+        "6-9:60",
+        "3-10:100"
+       ]
+      },
+      {
+       "items": [
+        [
+         "dp",
+         "[0, 20, 20, 90]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Job 6-9 (60): jobs ending by 6 give 90; take = 90 + 60 = 150, skip = 90. dp = 150.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "jobs",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "compare",
+        "3": "active"
+       },
+       "values": [
+        "1-3:20",
+        "2-5:20",
+        "4-6:70",
+        "6-9:60",
+        "3-10:100"
+       ]
+      },
+      {
+       "items": [
+        [
+         "dp",
+         "[0, 20, 20, 90, 150]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Job 3-10 (100): jobs ending by 3 give 20; take = 20 + 100 = 120, skip = 150. dp = 150.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "jobs",
+       "marks": {
+        "0": "compare",
+        "4": "active"
+       },
+       "values": [
+        "1-3:20",
+        "2-5:20",
+        "4-6:70",
+        "6-9:60",
+        "3-10:100"
+       ]
+      },
+      {
+       "items": [
+        [
+         "dp",
+         "[0, 20, 20, 90, 150, 150]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import bisect\n\nclass Solution:\n    def jobScheduling(self, startTime: List[int], endTime: List[int], profit: List[int]) -> int:\n        jobs = sorted(zip(endTime, startTime, profit))\n        ends = [e for e, _, _ in jobs]\n        dp = [0]\n        for i, (e, s, p) in enumerate(jobs):\n            k = bisect.bisect_right(ends, s, 0, i)\n            dp.append(max(dp[-1], dp[k] + p))\n        return dp[-1]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Sort by end time."
+    },
+    {
+     "line": 9,
+     "text": "How many earlier jobs end at or before this start."
+    },
+    {
+     "line": 10,
+     "text": "Skip it, or take it after the best compatible plan."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n log n)",
+   "type": "complexity",
+   "why": "Sorting plus one binary search per job."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Choosing non-overlapping weighted intervals → sort by end, dp over prefixes, binary search the last compatible one.",
+   "title": "Pattern: DP + binary search on sorted ends",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "A job ending exactly at the start is allowed, so ends equal to s must count.",
+   "question": "Why bisect_right and not bisect_left?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "1-D DP",
+  "Binary search"
+ ],
+ "schema": 2,
+ "signals": [
+  "non-overlapping jobs",
+  "maximum profit"
+ ],
+ "slug": "maximum-profit-in-job-scheduling",
+ "tagline": "Sort by end; dp with a binary search for the last compatible job.",
+ "title": "Maximum Profit in Job Scheduling"
+}

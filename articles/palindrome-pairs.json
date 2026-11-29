@@ -1,0 +1,279 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a list of distinct words, return every pair of indexes `[i, j]` (i ≠ j) such that `words[i] + words[j]` is a palindrome.",
+   "type": "p"
+  },
+  {
+   "input": "words = [\"abcd\", \"dcba\", \"lls\", \"s\", \"sssll\"]",
+   "output": "[[0, 1], [1, 0], [3, 2], [2, 4]]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Check every ordered pair: O(n² · k) for words of length k. Too slow for thousands of words.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Split a word w into `prefix + suffix`. If the prefix is a palindrome and `reverse(suffix)` is another word x, then `x + w` is a palindrome. If the suffix is a palindrome and `reverse(prefix)` is a word y, then `w + y` is. Try every split with a dictionary of words: O(n · k²).",
+   "title": "Look up the missing mirror",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "words[i] + words[j] is a palindrome when one word's piece mirrors the other word entirely. Store every word's index; for each word, split it at every point and look up reversed pieces.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "values": [
+        "abcd",
+        "dcba",
+        "lls",
+        "s",
+        "sssll"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "abcd",
+         "0"
+        ],
+        [
+         "dcba",
+         "1"
+        ],
+        [
+         "lls",
+         "2"
+        ],
+        [
+         "s",
+         "3"
+        ],
+        [
+         "sssll",
+         "4"
+        ]
+       ],
+       "kind": "map",
+       "label": "index"
+      }
+     ]
+    },
+    {
+     "caption": "\"abcd\" = \"\" + \"abcd\": the front \"\" is a palindrome and \"dcba\" (reversed back) is a word. So \"dcba\" + \"abcd\" = \"dcbaabcd\" works: [1, 0].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "0": "active",
+        "1": "good"
+       },
+       "values": [
+        "abcd",
+        "dcba",
+        "lls",
+        "s",
+        "sssll"
+       ]
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "\"dcba\" = \"\" + \"dcba\": the front \"\" is a palindrome and \"abcd\" (reversed back) is a word. So \"abcd\" + \"dcba\" = \"abcddcba\" works: [0, 1].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "0": "good",
+        "1": "active"
+       },
+       "values": [
+        "abcd",
+        "dcba",
+        "lls",
+        "s",
+        "sssll"
+       ]
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "\"lls\" = \"ll\" + \"s\": the front \"ll\" is a palindrome and \"s\" (reversed back) is a word. So \"s\" + \"lls\" = \"slls\" works: [3, 2].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "2": "active",
+        "3": "good"
+       },
+       "values": [
+        "abcd",
+        "dcba",
+        "lls",
+        "s",
+        "sssll"
+       ]
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "\"sssll\" = \"ss\" + \"sll\": the front \"ss\" is a palindrome and \"lls\" (reversed back) is a word. So \"lls\" + \"sssll\" = \"llssssll\" works: [2, 4].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "2": "good",
+        "4": "active"
+       },
+       "values": [
+        "abcd",
+        "dcba",
+        "lls",
+        "s",
+        "sssll"
+       ]
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "All pairs: [[0, 1], [1, 0], [2, 4], [3, 2]].",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "[[0, 1], [1, 0], [2, 4], [3, 2]]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def palindromePairs(self, words: List[str]) -> List[List[int]]:\n        index = {w: i for i, w in enumerate(words)}\n        res = []\n        for i, w in enumerate(words):\n            for cut in range(len(w) + 1):\n                pre, suf = w[:cut], w[cut:]\n                if pre == pre[::-1]:\n                    j = index.get(suf[::-1])\n                    if j is not None and j != i:\n                        res.append([j, i])\n                if cut < len(w) and suf == suf[::-1]:\n                    j = index.get(pre[::-1])\n                    if j is not None and j != i:\n                        res.append([i, j])\n        return res",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 8,
+     "text": "reverse(suffix) + w reads as a palindrome around w's front."
+    },
+    {
+     "line": 12,
+     "text": "cut < len(w) avoids counting the whole-word split twice."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n · k)",
+   "time": "O(n · k²)",
+   "type": "complexity",
+   "why": "k + 1 splits per word, each checked and reversed in O(k)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Pair problems over strings → enumerate the split points of one word and look the complement up in a hash map (or trie).",
+   "title": "Pattern: split and look up",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "With every palindromic word, in both orders.",
+   "question": "How does \"\" pair?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "String"
+ ],
+ "schema": 2,
+ "signals": [
+  "concatenation is a palindrome",
+  "all pairs"
+ ],
+ "slug": "palindrome-pairs",
+ "tagline": "Split each word; a palindromic part plus a reversed word that exists makes a pair.",
+ "title": "Palindrome Pairs"
+}

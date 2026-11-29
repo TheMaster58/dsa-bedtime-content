@@ -1,0 +1,527 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given k sorted lists, find the smallest range `[a, b]` containing at least one number from each list. Smaller means narrower; on a tie, the one with the smaller start.",
+   "type": "p"
+  },
+  {
+   "input": "[[4,10,15,24,26], [0,9,12,20], [5,18,22,30]]",
+   "output": "[20, 24]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Pick the first number of each list: the range from their min to their max covers all lists. The only way to possibly narrow it is to raise the minimum, so replace it with the next number from the same list (a min-heap finds it; keep the max in a variable). When the list holding the minimum runs out, stop.",
+   "title": "Merge k lists, watching the window",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Keep one number from each list in a min-heap and track the current max. The range [heap min, max] covers every list. To try to shrink it, advance the list that holds the minimum.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list 0",
+       "values": [
+        "4",
+        "10",
+        "15",
+        "24",
+        "26"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 1",
+       "values": [
+        "0",
+        "9",
+        "12",
+        "20"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 2",
+       "values": [
+        "5",
+        "18",
+        "22",
+        "30"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "[0, 5]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Range [0, 5], width 5. Advance list 1 from 0 to 9.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list 0",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "4",
+        "10",
+        "15",
+        "24",
+        "26"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 1",
+       "marks": {
+        "0": "compare"
+       },
+       "values": [
+        "0",
+        "9",
+        "12",
+        "20"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 2",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "5",
+        "18",
+        "22",
+        "30"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "[0, 5]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Range [4, 9], width 5. Advance list 0 from 4 to 10.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list 0",
+       "marks": {
+        "0": "compare"
+       },
+       "values": [
+        "4",
+        "10",
+        "15",
+        "24",
+        "26"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 1",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "0",
+        "9",
+        "12",
+        "20"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 2",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "5",
+        "18",
+        "22",
+        "30"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "[0, 5]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Range [5, 10], width 5. Advance list 2 from 5 to 18.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list 0",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "4",
+        "10",
+        "15",
+        "24",
+        "26"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 1",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "0",
+        "9",
+        "12",
+        "20"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 2",
+       "marks": {
+        "0": "compare"
+       },
+       "values": [
+        "5",
+        "18",
+        "22",
+        "30"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "[0, 5]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Range [9, 18], width 9. Advance list 1 from 9 to 12.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list 0",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "4",
+        "10",
+        "15",
+        "24",
+        "26"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 1",
+       "marks": {
+        "1": "compare"
+       },
+       "values": [
+        "0",
+        "9",
+        "12",
+        "20"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 2",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "5",
+        "18",
+        "22",
+        "30"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "[0, 5]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Range [10, 18], width 8. Advance list 0 from 10 to 15.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list 0",
+       "marks": {
+        "1": "compare"
+       },
+       "values": [
+        "4",
+        "10",
+        "15",
+        "24",
+        "26"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 1",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "0",
+        "9",
+        "12",
+        "20"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 2",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "5",
+        "18",
+        "22",
+        "30"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "[0, 5]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Range [12, 18], width 6. Advance list 1 from 12 to 20.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list 0",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "4",
+        "10",
+        "15",
+        "24",
+        "26"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 1",
+       "marks": {
+        "2": "compare"
+       },
+       "values": [
+        "0",
+        "9",
+        "12",
+        "20"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 2",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "5",
+        "18",
+        "22",
+        "30"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "[0, 5]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Range [20, 24], width 4. List 1 has no more numbers: stop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "list 0",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "4",
+        "10",
+        "15",
+        "24",
+        "26"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 1",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "9",
+        "12",
+        "20"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "list 2",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "5",
+        "18",
+        "22",
+        "30"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "[20, 24]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\n\nclass Solution:\n    def smallestRange(self, nums: List[List[int]]) -> List[int]:\n        heap = [(row[0], i, 0) for i, row in enumerate(nums)]\n        heapq.heapify(heap)\n        hi = max(row[0] for row in nums)\n        best = [heap[0][0], hi]\n        while True:\n            lo, i, j = heap[0]\n            if hi - lo < best[1] - best[0]:\n                best = [lo, hi]\n            if j + 1 == len(nums[i]):\n                return best\n            nxt = nums[i][j + 1]\n            heapq.heapreplace(heap, (nxt, i, j + 1))\n            hi = max(hi, nxt)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "The heap gives the min; track the max separately."
+    },
+    {
+     "line": 11,
+     "text": "Strictly smaller, so on a tie the earlier (smaller start) range stays."
+    },
+    {
+     "line": 13,
+     "text": "Can't raise the minimum any more."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(k)",
+   "time": "O(N log k)",
+   "type": "complexity",
+   "why": "N = total numbers; each enters the heap once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "One pointer per sorted list in a heap (Merge k Sorted Lists); tracking min and max of the pointers gives a covering window.",
+   "title": "Pattern: k-way merge with a window",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Raising the max can only widen the range; raising the min may narrow it.",
+   "question": "Why advance the minimum and not the maximum?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Heap",
+ "minutes": 5,
+ "patterns": [
+  "Heap"
+ ],
+ "schema": 2,
+ "signals": [
+  "k sorted lists",
+  "smallest range with one from each"
+ ],
+ "slug": "smallest-range-covering-elements-from-k-lists",
+ "tagline": "A min-heap of one pointer per list; always advance the minimum.",
+ "title": "Smallest Range Covering Elements from K Lists"
+}

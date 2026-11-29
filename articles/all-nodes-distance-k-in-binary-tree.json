@@ -1,0 +1,193 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a binary tree, a `target` node in it and an integer `k`, return the values of all nodes exactly `k` edges away from the target, in any order.",
+   "type": "p"
+  },
+  {
+   "input": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target = 5, k = 2",
+   "output": "[7, 4, 1]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Some answers are reached by going up through parents. Record each node's parent with one DFS; now every node has up to three neighbours (left, right, parent). A BFS from the target, with a visited set, reaches the distance-k ring after k levels.",
+   "title": "Make it a graph",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A tree only points downward, but distance goes up too. Add parent links, then BFS from the target as if the tree were an undirected graph, 2 rings out.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "0",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Distance 1: [6, 2, 3] (children and parents of the last ring).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "compare",
+        "1": "active",
+        "3": "compare",
+        "4": "compare"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "0",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Distance 2: [7, 4, 1] (children and parents of the last ring).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "dim",
+        "1": "active",
+        "10": "good",
+        "2": "good",
+        "3": "dim",
+        "4": "dim",
+        "9": "good"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "0",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Answer: [1, 4, 7].",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "[1, 4, 7]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def distanceK(self, root: TreeNode, target: TreeNode, k: int) -> List[int]:\n        parent = {root: None}\n        stack = [root]\n        while stack:\n            node = stack.pop()\n            for child in (node.left, node.right):\n                if child:\n                    parent[child] = node\n                    stack.append(child)\n        ring = [target]\n        seen = {target}\n        for _ in range(k):\n            nxt = []\n            for node in ring:\n                for nb in (node.left, node.right, parent[node]):\n                    if nb and nb not in seen:\n                        seen.add(nb)\n                        nxt.append(nb)\n            ring = nxt\n        return [node.val for node in ring]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "Nodes hash by identity, so they can be dict keys."
+    },
+    {
+     "line": 23,
+     "text": "Up to three neighbours, like an undirected graph."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass for parents, one BFS."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When paths can go up, add parent pointers and treat the tree as an undirected graph (burning tree, nodes at distance k).",
+   "title": "Pattern: tree → graph",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[target.val].",
+   "question": "k = 0?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS",
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "distance k from target",
+  "any direction"
+ ],
+ "slug": "all-nodes-distance-k-in-binary-tree",
+ "tagline": "Add parent links, then BFS k steps from the target.",
+ "title": "All Nodes Distance K in Binary Tree"
+}

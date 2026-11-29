@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "dp.append(min(dp[-1], dp[k] + p))",
+   "got": "0",
+   "input": "startTime = [1, 1, 1], endTime = [2, 3, 4], profit = [5, 6, 4]",
+   "kind": "min-max",
+   "line": 9,
+   "want": "6",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "return dp[0]",
+   "got": "0",
+   "input": "startTime = [1, 1, 1], endTime = [2, 3, 4], profit = [5, 6, 4]",
+   "kind": "index",
+   "line": 10,
+   "want": "6",
+   "why": "`[-1]` (the last item) became `[0]` (the first)."
+  }
+ ],
+ "code": "import bisect\nclass Solution:\n    def jobScheduling(self, startTime: List[int], endTime: List[int], profit: List[int]) -> int:\n        jobs = sorted(zip(endTime, startTime, profit))\n        ends = [e for e, _, _ in jobs]\n        dp = [0]\n        for i, (e, s, p) in enumerate(jobs):\n            k = bisect.bisect_right(ends, s, 0, i)\n            dp.append(max(dp[-1], dp[k] + p))\n        return dp[-1]",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n log n)",
+   "O(n³)",
+   "O(k log n)",
+   "O(1)"
+  ],
+  "space": "O(n)",
+  "why": "Sorting plus one binary search per job."
+ },
+ "order": {
+  "chunks": [
+   "import bisect",
+   "class Solution:",
+   "    def jobScheduling(self, startTime: List[int], endTime: List[int], profit: List[int]) -> int:",
+   "        jobs = sorted(zip(endTime, startTime, profit))",
+   "        ends = [e for e, _, _ in jobs]",
+   "        dp = [0]",
+   "        for i, (e, s, p) in enumerate(jobs):",
+   "            k = bisect.bisect_right(ends, s, 0, i)",
+   "            dp.append(max(dp[-1], dp[k] + p))",
+   "        return dp[-1]"
+  ],
+  "groups": [
+   [
+    4,
+    5
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "maximum-profit-in-job-scheduling",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Backtracking",
+   "Stack",
+   "1-D dynamic programming",
+   "Bit manipulation"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "1-D DP",
+   "Binary search"
+  ],
+  "problem": [
+   {
+    "text": "Job i runs from `startTime[i]` to `endTime[i]` and pays `profit[i]`. Choose jobs that don't overlap (one may start exactly when another ends) to maximise the total profit.",
+    "type": "p"
+   },
+   {
+    "explain": "jobs 1-3 and 3-6",
+    "input": "start = [1, 2, 3, 3], end = [3, 4, 5, 6], profit = [50, 10, 40, 70]",
+    "output": "120",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "non-overlapping jobs",
+   "maximum profit"
+  ]
+ }
+}

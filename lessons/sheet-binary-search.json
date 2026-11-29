@@ -42,7 +42,8 @@
     "**Time Based Key-Value Store** · O(1) set, O(log n) get time · O(n) space",
     "**Median of Two Sorted Arrays** · O(log(min(m, n))) time · O(1) space",
     "**First Bad Version** · O(log n) time · O(1) space",
-    "**Find K Closest Elements** · O(log(n − k) + k) time · O(1) extra space"
+    "**Find K Closest Elements** · O(log(n − k) + k) time · O(1) extra space",
+    "**Random Pick with Weight** · O(n) setup, O(log n) per pick time · O(n) space"
    ],
    "type": "bullets"
   },

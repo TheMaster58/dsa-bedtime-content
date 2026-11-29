@@ -39,7 +39,8 @@
     "**Best Time to Buy and Sell Stock** · O(n) time · O(1) space",
     "**Permutation in String** · O(n) time · O(1) space",
     "**Sliding Window Maximum** · O(n) time · O(k) space",
-    "**Find All Anagrams in a String** · O(n) time · O(1) space"
+    "**Find All Anagrams in a String** · O(n) time · O(1) space",
+    "**Design Hit Counter** · O(1) amortised time · O(hits in the window) space"
    ],
    "type": "bullets"
   },

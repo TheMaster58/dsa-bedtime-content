@@ -46,7 +46,8 @@
     "**Min Cost to Connect All Points** · O(n² log n) time · O(n²) space",
     "**Network Delay Time** · O(E log E) time · O(V + E) space",
     "**Swim in Rising Water** · O(n² log n) time · O(n²) space",
-    "**Top K Frequent Words** · O(n log k) time · O(n) space"
+    "**Top K Frequent Words** · O(n log k) time · O(n) space",
+    "**Smallest Range Covering Elements from K Lists** · O(N log k) time · O(k) space"
    ],
    "type": "bullets"
   },
