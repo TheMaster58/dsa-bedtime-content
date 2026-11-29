@@ -733,8 +733,11 @@
   "slug": "longest-substring-without-repeating-characters",
   "id": 50,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Slide a window that never holds a repeat: grow on the right, shrink from the left on a clash.",
+  "patterns": [
+   "Sliding window"
+  ]
  },
  {
   "video": "https://youtu.be/gqXU1UyA8pk",
@@ -745,8 +748,11 @@
   "slug": "longest-repeating-character-replacement",
   "id": 51,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "A window is fixable if its length minus its most common letter's count is at most k.",
+  "patterns": [
+   "Sliding window"
+  ]
  },
  {
   "video": "https://youtu.be/jSto0O4AJbM",
@@ -757,8 +763,11 @@
   "slug": "minimum-window-substring",
   "id": 52,
   "difficulty": "Hard",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Grow until every needed letter is covered, then shrink while it stays covered, recording the shortest.",
+  "patterns": [
+   "Sliding window"
+  ]
  },
  {
   "video": "https://youtu.be/9UtInBqnCgA",
@@ -769,8 +778,12 @@
   "slug": "valid-anagram",
   "id": 53,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Anagrams have identical letter counts.",
+  "patterns": [
+   "Hash map",
+   "Counting"
+  ]
  },
  {
   "video": "https://youtu.be/vzdNOK2oB2E",
@@ -781,8 +794,12 @@
   "slug": "group-anagrams",
   "id": 54,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Give every word a key that ignores letter order, then group by key.",
+  "patterns": [
+   "Hash map",
+   "Canonical key"
+  ]
  },
  {
   "video": "https://youtu.be/WTzjTskDFMg",
@@ -793,8 +810,11 @@
   "slug": "valid-parentheses",
   "id": 55,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Push openers; every closer must match the opener on top of the stack.",
+  "patterns": [
+   "Stack"
+  ]
  },
  {
   "video": "https://youtu.be/jJXJ16kPFWg",
@@ -805,8 +825,11 @@
   "slug": "valid-palindrome",
   "id": 56,
   "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Two pointers from both ends, skipping anything that isn't a letter or digit.",
+  "patterns": [
+   "Two pointers"
+  ]
  },
  {
   "video": "https://youtu.be/XYQecbcd6_c",
@@ -817,8 +840,11 @@
   "slug": "longest-palindromic-substring",
   "id": 57,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Every palindrome grows out from a centre: try all 2n - 1 centres and expand.",
+  "patterns": [
+   "Expand around centre"
+  ]
  },
  {
   "video": "https://youtu.be/4RACzI5-du8",
@@ -829,8 +855,11 @@
   "slug": "palindromic-substrings",
   "id": 58,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Each step outward from a centre that still matches is one more palindrome.",
+  "patterns": [
+   "Expand around centre"
+  ]
  },
  {
   "video": "https://youtu.be/B1k_sxOSgv8",
@@ -841,8 +870,11 @@
   "slug": "encode-and-decode-strings",
   "id": 59,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Prefix every string with its length and a '#'; the decoder trusts the length, never the text.",
+  "patterns": [
+   "String design"
+  ]
  },
  {
   "video": "https://youtu.be/hTM3phVI6YQ",
@@ -1021,8 +1053,12 @@
   "slug": "top-k-frequent-elements",
   "id": 74,
   "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Count, then put each number in a bucket indexed by its frequency, and read the buckets from the top.",
+  "patterns": [
+   "Heap",
+   "Bucket sort"
+  ]
  },
  {
   "video": "https://youtu.be/itmhHWaHupI",
@@ -1033,7 +1069,10 @@
   "slug": "find-median-from-data-stream",
   "id": 75,
   "difficulty": "Hard",
-  "hasArticle": false,
-  "tagline": ""
+  "hasArticle": true,
+  "tagline": "Split the numbers into a max-heap of the lower half and a min-heap of the upper half; the median is at their tops.",
+  "patterns": [
+   "Two heaps"
+  ]
  }
 ]

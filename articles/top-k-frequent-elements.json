@@ -1,0 +1,440 @@
+{
+ "schema": 2,
+ "slug": "top-k-frequent-elements",
+ "title": "Top K Frequent Elements",
+ "category": "Heap",
+ "tagline": "Count, then put each number in a bucket indexed by its frequency, and read the buckets from the top.",
+ "patterns": [
+  "Heap",
+  "Bucket sort"
+ ],
+ "signals": [
+  "k most frequent elements",
+  "better than O(n log n)"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Return the `k` most frequent numbers in `nums`, in any order. The answer is guaranteed to be unique. The follow-up asks for better than O(n log n)."
+  },
+  {
+   "type": "example",
+   "input": "nums = [1,1,1,2,2,3], k = 2",
+   "output": "[1, 2]"
+  },
+  {
+   "type": "heading",
+   "text": "Three ways"
+  },
+  {
+   "type": "p",
+   "text": "**Sort by count**: count with a dict, sort the distinct numbers by count: O(n log n). **Heap of size k**: keep the k most frequent in a min-heap: O(n log k); `heapq.nlargest(k, count, key=count.get)` does this in one line. **Bucket sort**: O(n), shown below."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Frequencies are small numbers",
+   "text": "A number can appear at most n times. So make n + 1 buckets where bucket c holds the numbers that appear exactly c times. Reading buckets from n down to 1 visits numbers from most to least frequent, without any sorting."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "Step 1: count how often each number appears.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "4",
+        "4",
+        "4",
+        "4"
+       ],
+       "label": "nums"
+      },
+      {
+       "kind": "map",
+       "label": "count",
+       "entries": [
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "2"
+        ],
+        [
+         "3",
+         "1"
+        ],
+        [
+         "4",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Step 2: 1 appears 3 times, so drop it in bucket 3. A bucket's index is a frequency.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "1",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "buckets (index = how often)",
+       "marks": {
+        "3": "active"
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "count",
+       "entries": [
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "2"
+        ],
+        [
+         "3",
+         "1"
+        ],
+        [
+         "4",
+         "4"
+        ]
+       ],
+       "hot": "1"
+      }
+     ]
+    },
+    {
+     "caption": "Step 2: 2 appears 2 times, so drop it in bucket 2. A bucket's index is a frequency.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "·",
+        "·",
+        "2",
+        "1",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "buckets (index = how often)",
+       "marks": {
+        "2": "active"
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "count",
+       "entries": [
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "2"
+        ],
+        [
+         "3",
+         "1"
+        ],
+        [
+         "4",
+         "4"
+        ]
+       ],
+       "hot": "2"
+      }
+     ]
+    },
+    {
+     "caption": "Step 2: 3 appears 1 time, so drop it in bucket 1. A bucket's index is a frequency.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "·",
+        "3",
+        "2",
+        "1",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "buckets (index = how often)",
+       "marks": {
+        "1": "active"
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "count",
+       "entries": [
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "2"
+        ],
+        [
+         "3",
+         "1"
+        ],
+        [
+         "4",
+         "4"
+        ]
+       ],
+       "hot": "3"
+      }
+     ]
+    },
+    {
+     "caption": "Step 2: 4 appears 4 times, so drop it in bucket 4. A bucket's index is a frequency.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "·",
+        "3",
+        "2",
+        "1",
+        "4",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "buckets (index = how often)",
+       "marks": {
+        "4": "active"
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "count",
+       "entries": [
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "2"
+        ],
+        [
+         "3",
+         "1"
+        ],
+        [
+         "4",
+         "4"
+        ]
+       ],
+       "hot": "4"
+      }
+     ]
+    },
+    {
+     "caption": "Step 3: walk the buckets from the highest frequency down. Bucket 4 gives [4]. Result so far: [4].",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "·",
+        "3",
+        "2",
+        "1",
+        "4",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "buckets (index = how often)",
+       "marks": {
+        "4": "good"
+       },
+       "pointers": {
+        "c": 4
+       },
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "4"
+       ],
+       "label": "result"
+      }
+     ]
+    },
+    {
+     "caption": "Step 3: walk the buckets from the highest frequency down. Bucket 3 gives [1]. Result so far: [4, 1].",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "·",
+        "3",
+        "2",
+        "1",
+        "4",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ],
+       "label": "buckets (index = how often)",
+       "marks": {
+        "3": "good"
+       },
+       "pointers": {
+        "c": 3
+       },
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "1"
+       ],
+       "label": "result"
+      }
+     ]
+    },
+    {
+     "caption": "We have k = 2 numbers: **[4, 1]**. No sorting was needed.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "4",
+        "1"
+       ],
+       "label": "result",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "from collections import Counter\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = Counter(nums)\n        buckets = [[] for _ in range(len(nums) + 1)]\n        for num, c in count.items():\n            buckets[c].append(num)\n        res = []\n        for c in range(len(buckets) - 1, 0, -1):   # most frequent first\n            for num in buckets[c]:\n                res.append(num)\n                if len(res) == k:\n                    return res\n        return res",
+   "notes": [
+    {
+     "line": 6,
+     "text": "One empty list per possible frequency, 0..n. (Not [[]] * n: that shares one list.)"
+    },
+    {
+     "line": 8,
+     "text": "Several numbers can share a frequency."
+    },
+    {
+     "line": 10,
+     "text": "From the highest possible frequency down to 1."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(n)",
+   "why": "Counting, filling buckets and reading them are each O(n)."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "\"Top k\" → heap; bounded values → buckets",
+   "text": "Top-k questions usually mean a heap of size k. When the values you'd sort by are small integers (counts, ages, scores), bucket sort beats any comparison sort."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "nums = [1], k = 1?",
+   "answer": "[1]."
+  },
+  {
+   "type": "quiz",
+   "question": "Why a min-heap of size k for the heap version, not a max-heap?",
+   "answer": "The min-heap's top is the weakest of the current top k, so it's the one to evict when something more frequent arrives. That keeps the heap at size k."
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "schema": 2,
- "version": 8,
- "hash": "dab712f85855838e",
+ "version": 10,
+ "hash": "f721a78f67bdfdd8",
  "minApp": 2,
  "flags": {},
  "files": {
@@ -41,9 +41,21 @@
    "sha256": "1be4906ddca46bde8fb46a325e883b895cd6de88d9837db2827e434bba8191c7",
    "bytes": 6998
   },
+  "articles/encode-and-decode-strings.json": {
+   "sha256": "7b9a050afa309700725fc208b4ea27dff401c9efb626da8709d8cb0eb4d6858f",
+   "bytes": 8060
+  },
+  "articles/find-median-from-data-stream.json": {
+   "sha256": "545688755c3f8211217660d0e10d18258dced7fd3e3f9db738f745a4de36975b",
+   "bytes": 8939
+  },
   "articles/find-minimum-in-rotated-sorted-array.json": {
    "sha256": "5d5388dc82a45a87e0dd0e03b10ca5b22f9b4c4be266b13280a3939a872137fe",
    "bytes": 7685
+  },
+  "articles/group-anagrams.json": {
+   "sha256": "302ef6883d1e621c768984659fc93665592989139a6e48c2e0cc71394648dc1f",
+   "bytes": 7690
   },
   "articles/house-robber-ii.json": {
    "sha256": "b260884fb9c85ddb581c0442e043ef75829799d766b8c859ed5c4a2a5826625b",
@@ -73,6 +85,18 @@
    "sha256": "2f092b7c3690e4e97a48626d6aeae97f5490c8906c0a75fbf5fa27b875703fb2",
    "bytes": 11178
   },
+  "articles/longest-palindromic-substring.json": {
+   "sha256": "d71fcd041ff6ef24b087b3bb79d83b18b9c4818f321671028440be8a0e7512bd",
+   "bytes": 6929
+  },
+  "articles/longest-repeating-character-replacement.json": {
+   "sha256": "32af4eb0654491e53a1aa5993ab1d9cb4fb91aa8ca379d441e37a8884210d7bb",
+   "bytes": 13135
+  },
+  "articles/longest-substring-without-repeating-characters.json": {
+   "sha256": "1bf077bd94a45eb7e3dbc8db12cc4cfdd34a3baa283febbfe8ddd06dd50be99f",
+   "bytes": 10837
+  },
   "articles/maximum-product-subarray.json": {
    "sha256": "4c42baa618d1f72d8ef5f18f04de1f385c0923e3532db0727a043020bd9fcf53",
    "bytes": 8517
@@ -101,6 +125,10 @@
    "sha256": "05ed8c10b0fa392399e4402417e031532908dd5ec8130c4e87eb8f9e3de3a9d5",
    "bytes": 14403
   },
+  "articles/minimum-window-substring.json": {
+   "sha256": "8276d8f214ce39f8f74a5b9d7b55c86b6106a5e3521b12e28a74d5226a2293d4",
+   "bytes": 13885
+  },
   "articles/missing-number.json": {
    "sha256": "73573180014b4862bc79d617dd7f73affda86c828299107a86502d45ea511263",
    "bytes": 6906
@@ -112,6 +140,10 @@
   "articles/number-of-1-bits.json": {
    "sha256": "ac4c910c4e70be1522533ea4a8fdf69f4fbba13d5685d8d72615990218427564",
    "bytes": 9410
+  },
+  "articles/palindromic-substrings.json": {
+   "sha256": "964c1ad4dcb1ae44f79506b00a40813acb42cf7279237a3b75ece693a5769f17",
+   "bytes": 5932
   },
   "articles/product-of-array-except-self.json": {
    "sha256": "16d1b944f6cf3542e994011c0fcdd82e003a61549aa9e1ffd548a9c205bfd4a9",
@@ -153,6 +185,10 @@
    "sha256": "cc74a9548b9f6530a30fea1b5c9fdcf55d5f311af5ea2707c05941cd35a4948b",
    "bytes": 14471
   },
+  "articles/top-k-frequent-elements.json": {
+   "sha256": "c832b76f551d99414f62e8e996b7c9c465b3149ab64970c71946a925a4565663",
+   "bytes": 8763
+  },
   "articles/two-sum.json": {
    "sha256": "67ee1b28dc9ce0c410400bb2f233985b9c127ab1aa3d6642889d8badeea0befa",
    "bytes": 10685
@@ -160,6 +196,18 @@
   "articles/unique-paths.json": {
    "sha256": "29b8c6b6b1a1d7a8102960f0ce85ecc780c72fdafca1fcf3c8184e484f6d7b14",
    "bytes": 8544
+  },
+  "articles/valid-anagram.json": {
+   "sha256": "618a7b460ac490f5f48d0ae800e7cb2eab7cd8256966dc82357da2221a66a1c5",
+   "bytes": 11249
+  },
+  "articles/valid-palindrome.json": {
+   "sha256": "401da54ab50b1e2e03aba58d9c67209fd4d64eacf710afa7633d11a948b5cd3f",
+   "bytes": 8871
+  },
+  "articles/valid-parentheses.json": {
+   "sha256": "f7e272aa33b10d592102bdf107dec0ded90f7705f04c6ea85f89e71c629a8b7c",
+   "bytes": 6890
   },
   "articles/word-break.json": {
    "sha256": "c048bed970a475abdcd57d8845c0f4cde84cc885751347ac85a446c262ce34f2",
@@ -174,8 +222,8 @@
    "bytes": 56025
   },
   "index.json": {
-   "sha256": "1a4ac0236d777a7b8eade05d20bb0a94db949edd150e5626f710e642fab71a48",
-   "bytes": 28584
+   "sha256": "be96b7e267828538880b93003978226077de746cfeebbb53af78534320d1526d",
+   "bytes": 30076
   }
  }
 }

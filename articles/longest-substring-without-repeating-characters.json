@@ -1,0 +1,579 @@
+{
+ "schema": 2,
+ "slug": "longest-substring-without-repeating-characters",
+ "title": "Longest Substring Without Repeating Characters",
+ "category": "String",
+ "tagline": "Slide a window that never holds a repeat: grow on the right, shrink from the left on a clash.",
+ "patterns": [
+  "Sliding window"
+ ],
+ "signals": [
+  "longest substring",
+  "without repeating characters"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Return the length of the longest **substring** of `s` (a contiguous piece) with no repeated characters."
+  },
+  {
+   "type": "example",
+   "input": "s = \"pwwkew\"",
+   "output": "3",
+   "explain": "\"wke\". Note \"pwke\" is a subsequence, not a substring."
+  },
+  {
+   "type": "heading",
+   "text": "The obvious way"
+  },
+  {
+   "type": "p",
+   "text": "Check every substring for repeats: O(n²) substrings, each checked in O(n), so O(n³). Even with a set per start it's O(n²)."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "A window that only moves forward",
+   "text": "If s[left..right] has no repeats and s[right + 1] is new, the window just grows. If it's a repeat, any window that keeps both copies is invalid, so move `left` past the earlier copy. Neither pointer ever moves back."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "The window s[left..right] must never contain a repeated letter. Grow it on the right; shrink it on the left when needed.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ],
+       "label": "s",
+       "pointers": {
+        "L": 0,
+        "R": 0
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "in window",
+       "entries": []
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "best",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 0: window **p** (length 1). Best so far: 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ],
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 0
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "in window",
+       "entries": [
+        [
+         "p"
+        ]
+       ],
+       "hot": "p"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 1: window **pw** (length 2). Best so far: 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ],
+       "label": "s",
+       "marks": {
+        "0": "window",
+        "1": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 1
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "in window",
+       "entries": [
+        [
+         "p"
+        ],
+        [
+         "w"
+        ]
+       ],
+       "hot": "w"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 2: **w** is already in the window. Drop letters from the left until it isn't.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ],
+       "label": "s",
+       "marks": {
+        "0": "window",
+        "1": "bad",
+        "2": "bad"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 2
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "in window",
+       "entries": [
+        [
+         "p"
+        ],
+        [
+         "w"
+        ]
+       ],
+       "hot": "w"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "best",
+         "2"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 2: window **w** (length 1). Best so far: 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ],
+       "label": "s",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 2
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "in window",
+       "entries": [
+        [
+         "w"
+        ]
+       ],
+       "hot": "w"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 3: window **wk** (length 2). Best so far: 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ],
+       "label": "s",
+       "marks": {
+        "2": "window",
+        "3": "active"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 3
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "in window",
+       "entries": [
+        [
+         "w"
+        ],
+        [
+         "k"
+        ]
+       ],
+       "hot": "k"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 4: window **wke** (length 3). Best so far: 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ],
+       "label": "s",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 4
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "in window",
+       "entries": [
+        [
+         "w"
+        ],
+        [
+         "k"
+        ],
+        [
+         "e"
+        ]
+       ],
+       "hot": "e"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 5: **w** is already in the window. Drop letters from the left until it isn't.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ],
+       "label": "s",
+       "marks": {
+        "2": "bad",
+        "3": "window",
+        "4": "active",
+        "5": "bad"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 5
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "in window",
+       "entries": [
+        [
+         "w"
+        ],
+        [
+         "k"
+        ],
+        [
+         "e"
+        ]
+       ],
+       "hot": "w"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "best",
+         "3"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 5: window **kew** (length 3). Best so far: 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ],
+       "label": "s",
+       "marks": {
+        "3": "window",
+        "4": "window",
+        "5": "active"
+       },
+       "pointers": {
+        "L": 3,
+        "R": 5
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "in window",
+       "entries": [
+        [
+         "k"
+        ],
+        [
+         "e"
+        ],
+        [
+         "w"
+        ]
+       ],
+       "hot": "w"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Answer: **3** (\"wke\").",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ],
+       "label": "s",
+       "compact": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "The sliding-window template",
+   "text": "Grow the window by moving `right` one step at a time. Whenever the window breaks the rule, shrink it from `left` until it's valid again. Record the answer while it's valid. Each pointer only moves forward, so the whole thing is O(n)."
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        seen = set()\n        left = best = 0\n        for right, ch in enumerate(s):\n            while ch in seen:          # shrink until ch is unique\n                seen.remove(s[left])\n                left += 1\n            seen.add(ch)\n            best = max(best, right - left + 1)\n        return best",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Removing from the left until the old copy of ch is gone."
+    },
+    {
+     "line": 10,
+     "text": "The window is valid here, so measure it."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "Jump instead of crawl",
+   "text": "Store each character's last index in a dict. On a repeat, jump `left = max(left, last[ch] + 1)` in one step. Same O(n), fewer moves."
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(k)",
+   "why": "Each character enters and leaves the set at most once. k is the alphabet size (the set never holds more distinct letters than that)."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "\"Longest substring with …\" → sliding window",
+   "text": "Contiguous + longest/shortest + a condition you can update as characters enter and leave = sliding window. The next two articles use the same template."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "\"bbbbb\"?",
+   "answer": "1. Every window of length 2 has a repeat."
+  },
+  {
+   "type": "quiz",
+   "question": "Why is it O(n) when there's a loop inside a loop?",
+   "answer": "`left` only moves forward and can move at most n times in total, across the whole run, not per character."
+  }
+ ]
+}

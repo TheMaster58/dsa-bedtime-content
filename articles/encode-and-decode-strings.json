@@ -1,0 +1,375 @@
+{
+ "schema": 2,
+ "slug": "encode-and-decode-strings",
+ "title": "Encode and Decode Strings",
+ "category": "String",
+ "tagline": "Prefix every string with its length and a '#'; the decoder trusts the length, never the text.",
+ "patterns": [
+  "String design"
+ ],
+ "signals": [
+  "encode a list of strings",
+  "decode back"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Design `encode`, which turns a list of strings into one string, and `decode`, which turns it back. The strings may contain **any** characters, including whatever separator you'd like to use."
+  },
+  {
+   "type": "example",
+   "input": "[\"hi\", \"a#b\", \"\"]",
+   "output": "\"2#hi3#a#b0#\" and back"
+  },
+  {
+   "type": "heading",
+   "text": "Why a separator alone fails"
+  },
+  {
+   "type": "p",
+   "text": "Joining with \",\" breaks as soon as a string contains a comma: \"a,b\" decodes as two strings. Escaping works but is fiddly. Whatever separator you pick can appear inside the data."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Length-prefix each string",
+   "text": "Write `len + '#' + text` for each string. The decoder reads digits up to the first '#', which can't be part of the length, then takes exactly that many characters, *whatever they are*. A '#' inside the text is never mistaken for a separator because the decoder skips over it by count."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "Encode: write each string's **length**, then '#', then the string. The text itself may contain '#', so the length is what tells the decoder where each string ends.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "'hi'",
+        "'a#b'",
+        "''"
+       ],
+       "label": "strs"
+      }
+     ]
+    },
+    {
+     "caption": "Add 2#hi.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "'hi'",
+        "'a#b'",
+        "''"
+       ],
+       "label": "strs",
+       "marks": {
+        "0": "active"
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "#",
+        "h",
+        "i"
+       ],
+       "label": "encoded",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "window"
+       },
+       "compact": true
+      }
+     ]
+    },
+    {
+     "caption": "Add 3#a#b.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "'hi'",
+        "'a#b'",
+        "''"
+       ],
+       "label": "strs",
+       "marks": {
+        "1": "active"
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "#",
+        "h",
+        "i",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b"
+       ],
+       "label": "encoded",
+       "marks": {
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "window"
+       },
+       "compact": true
+      }
+     ]
+    },
+    {
+     "caption": "Add 0# (an empty string is just \"0#\").",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "'hi'",
+        "'a#b'",
+        "''"
+       ],
+       "label": "strs",
+       "marks": {
+        "2": "active"
+       }
+      },
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "#",
+        "h",
+        "i",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b",
+        "0",
+        "#"
+       ],
+       "label": "encoded",
+       "marks": {
+        "9": "window",
+        "10": "window"
+       },
+       "compact": true
+      }
+     ]
+    },
+    {
+     "caption": "Decode: read digits up to the first '#' from i = 0: length **2**. Take the next 2 characters as-is: 'hi', even if they contain '#'.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "#",
+        "h",
+        "i",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b",
+        "0",
+        "#"
+       ],
+       "label": "encoded",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "good",
+        "3": "good"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "'hi'"
+       ],
+       "label": "decoded"
+      }
+     ]
+    },
+    {
+     "caption": "Decode: read digits up to the first '#' from i = 4: length **3**. Take the next 3 characters as-is: 'a#b', even if they contain '#'.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "#",
+        "h",
+        "i",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b",
+        "0",
+        "#"
+       ],
+       "label": "encoded",
+       "marks": {
+        "4": "compare",
+        "5": "compare",
+        "6": "good",
+        "7": "good",
+        "8": "good"
+       },
+       "pointers": {
+        "i": 4
+       },
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "'hi'",
+        "'a#b'"
+       ],
+       "label": "decoded"
+      }
+     ]
+    },
+    {
+     "caption": "Decode: read digits up to the first '#' from i = 9: length **0**. Take the next 0 characters as-is: '', even if they contain '#'.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "2",
+        "#",
+        "h",
+        "i",
+        "3",
+        "#",
+        "a",
+        "#",
+        "b",
+        "0",
+        "#"
+       ],
+       "label": "encoded",
+       "marks": {
+        "9": "compare",
+        "10": "compare"
+       },
+       "pointers": {
+        "i": 9
+       },
+       "compact": true
+      },
+      {
+       "kind": "array",
+       "values": [
+        "'hi'",
+        "'a#b'",
+        "''"
+       ],
+       "label": "decoded"
+      }
+     ]
+    },
+    {
+     "caption": "Back to the original list: **['hi', 'a#b', '']**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "'hi'",
+        "'a#b'",
+        "''"
+       ],
+       "label": "decoded",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Codec:\n    def encode(self, strs: List[str]) -> str:\n        return \"\".join(f\"{len(s)}#{s}\" for s in strs)\n\n    def decode(self, s: str) -> List[str]:\n        res, i = [], 0\n        while i < len(s):\n            j = s.index('#', i)            # end of the length digits\n            length = int(s[i:j])\n            res.append(s[j + 1:j + 1 + length])\n            i = j + 1 + length             # jump past this string\n        return res",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Length first, then a '#', then the raw text."
+    },
+    {
+     "line": 8,
+     "text": "The first '#' after i must end the length, because digits come first."
+    },
+    {
+     "line": 11,
+     "text": "Skip the whole string by count, never by searching inside it."
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(n)",
+   "why": "n = total characters. Each is written and read once."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Length-prefixed framing",
+   "text": "This is how real network protocols and file formats separate records: say how long the next piece is, then send it raw. It works for any content."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "How is [] encoded, and does it decode correctly?",
+   "answer": "As \"\". The decode loop never runs and returns []."
+  },
+  {
+   "type": "quiz",
+   "question": "Could the length \"12\" be confused with text starting \"2\"?",
+   "answer": "No. The decoder always reads a complete length up to '#' before reading any text."
+  }
+ ]
+}

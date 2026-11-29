@@ -1,0 +1,734 @@
+{
+ "schema": 2,
+ "slug": "longest-repeating-character-replacement",
+ "title": "Longest Repeating Character Replacement",
+ "category": "String",
+ "tagline": "A window is fixable if its length minus its most common letter's count is at most k.",
+ "patterns": [
+  "Sliding window"
+ ],
+ "signals": [
+  "replace at most k characters",
+  "longest substring",
+  "same letter"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "You may replace up to `k` characters of the uppercase string `s`. Return the length of the longest substring that can be made of one repeated letter."
+  },
+  {
+   "type": "example",
+   "input": "s = \"AABABBA\", k = 1",
+   "output": "4",
+   "explain": "Change the B in \"AABA\" to A → \"AAAA\"."
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "Keep the majority, change the rest",
+   "text": "In any window, the cheapest fix is to keep its most frequent letter and change everything else. That costs `length - max_freq` changes. The window is valid when that's ≤ k. Slide a window and keep letter counts as it moves."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "You may change up to **k = 1** letters. A window works if its length minus its most common letter's count is ≤ k: everything else gets changed.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "pointers": {
+        "L": 0,
+        "R": 0
+       },
+       "compact": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "k",
+         "1"
+        ],
+        [
+         "best",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 0: window **A** needs 0 changes. Best: 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 0
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "counts",
+       "entries": [
+        [
+         "A",
+         "1"
+        ]
+       ],
+       "hot": "A"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "max_freq",
+         "1"
+        ],
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 1: window **AA** needs 0 changes. Best: 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "marks": {
+        "0": "window",
+        "1": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 1
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "counts",
+       "entries": [
+        [
+         "A",
+         "2"
+        ]
+       ],
+       "hot": "A"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "max_freq",
+         "2"
+        ],
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 2: window **AAB** needs 1 change. Best: 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 2
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "counts",
+       "entries": [
+        [
+         "A",
+         "2"
+        ],
+        [
+         "B",
+         "1"
+        ]
+       ],
+       "hot": "B"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "max_freq",
+         "2"
+        ],
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 3: window **AABA** needs 1 change. Best: 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 3
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "counts",
+       "entries": [
+        [
+         "A",
+         "3"
+        ],
+        [
+         "B",
+         "1"
+        ]
+       ],
+       "hot": "A"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "max_freq",
+         "3"
+        ],
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 4: window AABAB has 5 letters, the most common appears 3 times, so 2 would need changing > k. Move left.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "marks": {
+        "0": "bad",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 4
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "counts",
+       "entries": [
+        [
+         "A",
+         "3"
+        ],
+        [
+         "B",
+         "2"
+        ]
+       ]
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "max_freq",
+         "3"
+        ],
+        [
+         "best",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 4: window **ABAB** needs 1 change. Best: 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "marks": {
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 4
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "counts",
+       "entries": [
+        [
+         "A",
+         "2"
+        ],
+        [
+         "B",
+         "2"
+        ]
+       ],
+       "hot": "B"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "max_freq",
+         "3"
+        ],
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 5: window ABABB has 5 letters, the most common appears 3 times, so 2 would need changing > k. Move left.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "marks": {
+        "1": "bad",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 5
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "counts",
+       "entries": [
+        [
+         "A",
+         "2"
+        ],
+        [
+         "B",
+         "3"
+        ]
+       ]
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "max_freq",
+         "3"
+        ],
+        [
+         "best",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 5: window **BABB** needs 1 change. Best: 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "active"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 5
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "counts",
+       "entries": [
+        [
+         "A",
+         "1"
+        ],
+        [
+         "B",
+         "3"
+        ]
+       ],
+       "hot": "B"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "max_freq",
+         "3"
+        ],
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 6: window BABBA has 5 letters, the most common appears 3 times, so 2 would need changing > k. Move left.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "marks": {
+        "2": "bad",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "active"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 6
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "counts",
+       "entries": [
+        [
+         "A",
+         "2"
+        ],
+        [
+         "B",
+         "3"
+        ]
+       ]
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "max_freq",
+         "3"
+        ],
+        [
+         "best",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "R = 6: window **ABBA** needs 1 change. Best: 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "marks": {
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "active"
+       },
+       "pointers": {
+        "L": 3,
+        "R": 6
+       },
+       "compact": true
+      },
+      {
+       "kind": "map",
+       "label": "counts",
+       "entries": [
+        [
+         "A",
+         "2"
+        ],
+        [
+         "B",
+         "2"
+        ]
+       ],
+       "hot": "A"
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "max_freq",
+         "3"
+        ],
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Answer: **4** (e.g. \"ABAB\" → change one letter → \"AAAA\").",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "A",
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A"
+       ],
+       "label": "s",
+       "compact": true
+      },
+      {
+       "kind": "vars",
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        count = {}\n        left = best = max_freq = 0\n        for right, ch in enumerate(s):\n            count[ch] = count.get(ch, 0) + 1\n            max_freq = max(max_freq, count[ch])\n            while (right - left + 1) - max_freq > k:\n                count[s[left]] -= 1\n                left += 1\n            best = max(best, right - left + 1)\n        return best",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Only ever goes up, even when the window shrinks. See the tip below."
+    },
+    {
+     "line": 8,
+     "text": "Too many letters to change: shrink from the left."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "Why max_freq never has to go down",
+   "text": "When the window shrinks, the true maximum count might drop, but we don't recompute it. That's safe: a stale (too high) max_freq can only keep a window the same size, never make `best` grow. `best` only improves when a real, higher max_freq appears."
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n)",
+   "space": "O(26)",
+   "why": "Both pointers only move forward; counts for at most 26 letters."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Window validity as a formula",
+   "text": "Turn the rule into a number you can update in O(1) as letters enter and leave (here, length - max_freq ≤ k). Then the sliding-window template does the rest."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "\"ABAB\", k = 2?",
+   "answer": "4. Change both Bs (or both As)."
+  },
+  {
+   "type": "quiz",
+   "question": "What would recomputing max_freq on every shrink cost?",
+   "answer": "Scanning 26 counts each time: still O(26n) = O(n), just slower. The trick avoids it entirely."
+  }
+ ]
+}

@@ -1,0 +1,389 @@
+{
+ "schema": 2,
+ "slug": "group-anagrams",
+ "title": "Group Anagrams",
+ "category": "String",
+ "tagline": "Give every word a key that ignores letter order, then group by key.",
+ "patterns": [
+  "Hash map",
+  "Canonical key"
+ ],
+ "signals": [
+  "group the anagrams together"
+ ],
+ "minutes": 5,
+ "blocks": [
+  {
+   "type": "heading",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "text": "Group a list of words so that anagrams end up together. Return the groups in any order."
+  },
+  {
+   "type": "example",
+   "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+   "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
+  },
+  {
+   "type": "heading",
+   "text": "The key insight"
+  },
+  {
+   "type": "callout",
+   "style": "insight",
+   "title": "A key that ignores order",
+   "text": "Anagrams differ only in letter order, so build a key that forgets order: the sorted letters (\"aet\"), or better, the 26 letter counts as a tuple. Words with equal keys are anagrams. A dictionary from key to list does the grouping in one pass."
+  },
+  {
+   "type": "viz",
+   "frames": [
+    {
+     "caption": "Give each word a key that's the same for all its anagrams: its letter counts (shown here as sorted letters). Group by key.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "eat",
+        "tea",
+        "tan",
+        "ate",
+        "nat",
+        "bat"
+       ],
+       "label": "strs"
+      },
+      {
+       "kind": "map",
+       "label": "groups",
+       "entries": []
+      }
+     ]
+    },
+    {
+     "caption": "\"eat\" → key **aet**. Starts a new group.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "eat",
+        "tea",
+        "tan",
+        "ate",
+        "nat",
+        "bat"
+       ],
+       "label": "strs",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       }
+      },
+      {
+       "kind": "map",
+       "label": "groups",
+       "entries": [
+        [
+         "aet",
+         "eat"
+        ]
+       ],
+       "hot": "aet"
+      }
+     ]
+    },
+    {
+     "caption": "\"tea\" → key **aet**. Joins ['eat'].",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "eat",
+        "tea",
+        "tan",
+        "ate",
+        "nat",
+        "bat"
+       ],
+       "label": "strs",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       }
+      },
+      {
+       "kind": "map",
+       "label": "groups",
+       "entries": [
+        [
+         "aet",
+         "eat tea"
+        ]
+       ],
+       "hot": "aet"
+      }
+     ]
+    },
+    {
+     "caption": "\"tan\" → key **ant**. Starts a new group.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "eat",
+        "tea",
+        "tan",
+        "ate",
+        "nat",
+        "bat"
+       ],
+       "label": "strs",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       }
+      },
+      {
+       "kind": "map",
+       "label": "groups",
+       "entries": [
+        [
+         "aet",
+         "eat tea"
+        ],
+        [
+         "ant",
+         "tan"
+        ]
+       ],
+       "hot": "ant"
+      }
+     ]
+    },
+    {
+     "caption": "\"ate\" → key **aet**. Joins ['eat', 'tea'].",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "eat",
+        "tea",
+        "tan",
+        "ate",
+        "nat",
+        "bat"
+       ],
+       "label": "strs",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       }
+      },
+      {
+       "kind": "map",
+       "label": "groups",
+       "entries": [
+        [
+         "aet",
+         "eat tea ate"
+        ],
+        [
+         "ant",
+         "tan"
+        ]
+       ],
+       "hot": "aet"
+      }
+     ]
+    },
+    {
+     "caption": "\"nat\" → key **ant**. Joins ['tan'].",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "eat",
+        "tea",
+        "tan",
+        "ate",
+        "nat",
+        "bat"
+       ],
+       "label": "strs",
+       "marks": {
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       }
+      },
+      {
+       "kind": "map",
+       "label": "groups",
+       "entries": [
+        [
+         "aet",
+         "eat tea ate"
+        ],
+        [
+         "ant",
+         "tan nat"
+        ]
+       ],
+       "hot": "ant"
+      }
+     ]
+    },
+    {
+     "caption": "\"bat\" → key **abt**. Starts a new group.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "eat",
+        "tea",
+        "tan",
+        "ate",
+        "nat",
+        "bat"
+       ],
+       "label": "strs",
+       "marks": {
+        "5": "active"
+       },
+       "pointers": {
+        "i": 5
+       }
+      },
+      {
+       "kind": "map",
+       "label": "groups",
+       "entries": [
+        [
+         "aet",
+         "eat tea ate"
+        ],
+        [
+         "ant",
+         "tan nat"
+        ],
+        [
+         "abt",
+         "bat"
+        ]
+       ],
+       "hot": "abt"
+      }
+     ]
+    },
+    {
+     "caption": "The groups are the dictionary's values: **[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]**.",
+     "parts": [
+      {
+       "kind": "array",
+       "values": [
+        "eat",
+        "tea",
+        "tan",
+        "ate",
+        "nat",
+        "bat"
+       ],
+       "label": "strs"
+      },
+      {
+       "kind": "map",
+       "label": "groups",
+       "entries": [
+        [
+         "aet",
+         "eat tea ate"
+        ],
+        [
+         "ant",
+         "tan nat"
+        ],
+        [
+         "abt",
+         "bat"
+        ]
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "heading",
+   "text": "Python code"
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "code": "from collections import defaultdict\n\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        groups = defaultdict(list)\n        for word in strs:\n            count = [0] * 26\n            for ch in word:\n                count[ord(ch) - ord('a')] += 1\n            groups[tuple(count)].append(word)\n        return list(groups.values())",
+   "notes": [
+    {
+     "line": 5,
+     "text": "A missing key starts as an empty list, so we can append straight away."
+    },
+    {
+     "line": 9,
+     "text": "Maps 'a'..'z' to 0..25."
+    },
+    {
+     "line": 10,
+     "text": "Lists can't be dict keys (they can change); tuples can."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "style": "tip",
+   "title": "Sorted-letters key",
+   "text": "`groups[''.join(sorted(word))].append(word)` is shorter and costs O(k log k) per word instead of O(k). Both are accepted; mention the trade-off."
+  },
+  {
+   "type": "heading",
+   "text": "Complexity"
+  },
+  {
+   "type": "complexity",
+   "time": "O(n · k)",
+   "space": "O(n · k)",
+   "why": "n words of length up to k: counting letters is O(k) per word. Storing all words is O(n · k)."
+  },
+  {
+   "type": "heading",
+   "text": "Remember this"
+  },
+  {
+   "type": "callout",
+   "style": "remember",
+   "title": "Canonical keys",
+   "text": "To group things that are \"the same up to X\", map each to a canonical form that erases X, and use it as a dict key. Group Shifted Strings and Find Duplicate Subtrees work the same way."
+  },
+  {
+   "type": "heading",
+   "text": "Check yourself"
+  },
+  {
+   "type": "quiz",
+   "question": "[\"\"]?",
+   "answer": "[[\"\"]]. The empty word has a key of 26 zeros."
+  },
+  {
+   "type": "quiz",
+   "question": "Why not use the count list itself as the key?",
+   "answer": "Dictionary keys must be hashable. Lists aren't, because they can change."
+  }
+ ]
+}
