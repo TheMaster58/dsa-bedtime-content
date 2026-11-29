@@ -1,1078 +1,1127 @@
 [
  {
-  "video": "https://youtu.be/KLlXCFG5TnA",
   "category": "Arrays",
-  "title": "Two Sum",
-  "leetcode": "https://leetcode.com/problems/two-sum/",
-  "premium": false,
-  "slug": "two-sum",
-  "id": 1,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "Don't hunt for the partner. Remember everyone you've already met.",
+  "id": 1,
+  "leetcode": "https://leetcode.com/problems/two-sum/",
   "patterns": [
    "Hash map"
-  ]
+  ],
+  "premium": false,
+  "slug": "two-sum",
+  "tagline": "Don't hunt for the partner. Remember everyone you've already met.",
+  "title": "Two Sum",
+  "video": "https://youtu.be/KLlXCFG5TnA"
  },
  {
-  "video": "https://youtu.be/1pkOgXD63yU",
   "category": "Arrays",
-  "title": "Best Time to Buy and Sell Stock",
-  "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
-  "premium": false,
-  "slug": "best-time-to-buy-and-sell-stock",
-  "id": 2,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "For every day you might sell, the only buy day that matters is the cheapest one before it.",
+  "id": 2,
+  "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
   "patterns": [
    "Running minimum",
    "Greedy"
-  ]
+  ],
+  "premium": false,
+  "slug": "best-time-to-buy-and-sell-stock",
+  "tagline": "For every day you might sell, the only buy day that matters is the cheapest one before it.",
+  "title": "Best Time to Buy and Sell Stock",
+  "video": "https://youtu.be/1pkOgXD63yU"
  },
  {
-  "video": "https://youtu.be/3OamzN90kPg",
   "category": "Arrays",
-  "title": "Contains Duplicate",
-  "leetcode": "https://leetcode.com/problems/contains-duplicate/",
-  "premium": false,
-  "slug": "contains-duplicate",
-  "id": 3,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "A set remembers everything you've seen and answers \"seen it?\" instantly.",
+  "id": 3,
+  "leetcode": "https://leetcode.com/problems/contains-duplicate/",
   "patterns": [
    "Hash set"
-  ]
+  ],
+  "premium": false,
+  "slug": "contains-duplicate",
+  "tagline": "A set remembers everything you've seen and answers \"seen it?\" instantly.",
+  "title": "Contains Duplicate",
+  "video": "https://youtu.be/3OamzN90kPg"
  },
  {
-  "video": "https://youtu.be/bNvIQI2wAjk",
   "category": "Arrays",
-  "title": "Product of Array Except Self",
-  "leetcode": "https://leetcode.com/problems/product-of-array-except-self/",
-  "premium": false,
-  "slug": "product-of-array-except-self",
-  "id": 4,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Everything except me = everything on my left × everything on my right.",
+  "id": 4,
+  "leetcode": "https://leetcode.com/problems/product-of-array-except-self/",
   "patterns": [
    "Prefix & suffix"
-  ]
+  ],
+  "premium": false,
+  "slug": "product-of-array-except-self",
+  "tagline": "Everything except me = everything on my left × everything on my right.",
+  "title": "Product of Array Except Self",
+  "video": "https://youtu.be/bNvIQI2wAjk"
  },
  {
-  "video": "https://youtu.be/5WZl3MMT0Eg",
   "category": "Arrays",
-  "title": "Maximum Subarray",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 5,
   "leetcode": "https://leetcode.com/problems/maximum-subarray/",
+  "patterns": [
+   "Kadane / 1-D DP"
+  ],
   "premium": false,
   "slug": "maximum-subarray",
-  "id": 5,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "A negative running total is dead weight. Drop it and start fresh.",
-  "patterns": [
-   "Kadane / 1-D DP"
-  ]
+  "title": "Maximum Subarray",
+  "video": "https://youtu.be/5WZl3MMT0Eg"
  },
  {
-  "video": "https://youtu.be/lXVy6YWFcRM",
   "category": "Arrays",
-  "title": "Maximum Product Subarray",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 6,
   "leetcode": "https://leetcode.com/problems/maximum-product-subarray/",
+  "patterns": [
+   "Kadane / 1-D DP"
+  ],
   "premium": false,
   "slug": "maximum-product-subarray",
-  "id": 6,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "Negatives flip the biggest into the smallest, so keep track of both.",
-  "patterns": [
-   "Kadane / 1-D DP"
-  ]
+  "title": "Maximum Product Subarray",
+  "video": "https://youtu.be/lXVy6YWFcRM"
  },
  {
-  "video": "https://youtu.be/nIVW4P8b1VA",
   "category": "Arrays",
-  "title": "Find Minimum in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 7,
   "leetcode": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+  "patterns": [
+   "Binary search"
+  ],
   "premium": false,
   "slug": "find-minimum-in-rotated-sorted-array",
-  "id": 7,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "Compare the middle with the right end: that tells you which side the drop is on.",
-  "patterns": [
-   "Binary search"
-  ]
+  "title": "Find Minimum in Rotated Sorted Array",
+  "video": "https://youtu.be/nIVW4P8b1VA"
  },
  {
-  "video": "https://youtu.be/U8XENwh8Oy8",
   "category": "Arrays",
-  "title": "Search in Rotated Sorted Array",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 8,
   "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+  "patterns": [
+   "Binary search"
+  ],
   "premium": false,
   "slug": "search-in-rotated-sorted-array",
-  "id": 8,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "One half is always sorted. Check whether the target lives there, and drop the other half.",
-  "patterns": [
-   "Binary search"
-  ]
+  "title": "Search in Rotated Sorted Array",
+  "video": "https://youtu.be/U8XENwh8Oy8"
  },
  {
-  "video": "https://youtu.be/jzZsG8n2R9A",
   "category": "Arrays",
-  "title": "3Sum",
-  "leetcode": "https://leetcode.com/problems/3sum/",
-  "premium": false,
-  "slug": "3sum",
-  "id": 9,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Sort, fix one number, then it's Two Sum with two pointers.",
+  "id": 9,
+  "leetcode": "https://leetcode.com/problems/3sum/",
   "patterns": [
    "Sort + two pointers"
-  ]
+  ],
+  "premium": false,
+  "slug": "3sum",
+  "tagline": "Sort, fix one number, then it's Two Sum with two pointers.",
+  "title": "3Sum",
+  "video": "https://youtu.be/jzZsG8n2R9A"
  },
  {
-  "video": "https://youtu.be/UuiTKBwPgAo",
   "category": "Arrays",
-  "title": "Container With Most Water",
-  "leetcode": "https://leetcode.com/problems/container-with-most-water/",
-  "premium": false,
-  "slug": "container-with-most-water",
-  "id": 10,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "The shorter wall sets the limit, so it's the only wall worth moving.",
+  "id": 10,
+  "leetcode": "https://leetcode.com/problems/container-with-most-water/",
   "patterns": [
    "Two pointers"
-  ]
+  ],
+  "premium": false,
+  "slug": "container-with-most-water",
+  "tagline": "The shorter wall sets the limit, so it's the only wall worth moving.",
+  "title": "Container With Most Water",
+  "video": "https://youtu.be/UuiTKBwPgAo"
  },
  {
-  "video": "https://youtu.be/gVUrDV4tZfY",
   "category": "Binary",
-  "title": "Sum of Two Integers",
-  "leetcode": "https://leetcode.com/problems/sum-of-two-integers/",
-  "premium": false,
-  "slug": "sum-of-two-integers",
-  "id": 11,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "XOR adds without carrying; AND, shifted left, is the carry. Repeat until the carry is gone.",
+  "id": 11,
+  "leetcode": "https://leetcode.com/problems/sum-of-two-integers/",
   "patterns": [
    "Bit manipulation"
-  ]
+  ],
+  "premium": false,
+  "slug": "sum-of-two-integers",
+  "tagline": "XOR adds without carrying; AND, shifted left, is the carry. Repeat until the carry is gone.",
+  "title": "Sum of Two Integers",
+  "video": "https://youtu.be/gVUrDV4tZfY"
  },
  {
-  "video": "https://youtu.be/5Km3utixwZs",
   "category": "Binary",
-  "title": "Number of 1 Bits",
+  "difficulty": "Easy",
+  "hasArticle": true,
+  "id": 12,
   "leetcode": "https://leetcode.com/problems/number-of-1-bits/",
+  "patterns": [
+   "Bit manipulation"
+  ],
   "premium": false,
   "slug": "number-of-1-bits",
-  "id": 12,
-  "difficulty": "Easy",
-  "hasArticle": true,
   "tagline": "n & (n - 1) deletes the lowest 1 bit, so count how many times you can do it.",
-  "patterns": [
-   "Bit manipulation"
-  ]
+  "title": "Number of 1 Bits",
+  "video": "https://youtu.be/5Km3utixwZs"
  },
  {
-  "video": "https://youtu.be/RyBM56RIWrM",
   "category": "Binary",
-  "title": "Counting Bits",
-  "leetcode": "https://leetcode.com/problems/counting-bits/",
-  "premium": false,
-  "slug": "counting-bits",
-  "id": 13,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "i has the same 1 bits as i >> 1, plus its own last bit.",
+  "id": 13,
+  "leetcode": "https://leetcode.com/problems/counting-bits/",
   "patterns": [
    "Bit manipulation",
    "1-D DP"
-  ]
+  ],
+  "premium": false,
+  "slug": "counting-bits",
+  "tagline": "i has the same 1 bits as i >> 1, plus its own last bit.",
+  "title": "Counting Bits",
+  "video": "https://youtu.be/RyBM56RIWrM"
  },
  {
-  "video": "https://youtu.be/WnPLSRLSANE",
   "category": "Binary",
-  "title": "Missing Number",
-  "leetcode": "https://leetcode.com/problems/missing-number/",
-  "premium": false,
-  "slug": "missing-number",
-  "id": 14,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "You know what 0..n should add up to. The shortfall is the missing number.",
+  "id": 14,
+  "leetcode": "https://leetcode.com/problems/missing-number/",
   "patterns": [
    "Math / XOR"
-  ]
+  ],
+  "premium": false,
+  "slug": "missing-number",
+  "tagline": "You know what 0..n should add up to. The shortfall is the missing number.",
+  "title": "Missing Number",
+  "video": "https://youtu.be/WnPLSRLSANE"
  },
  {
-  "video": "https://youtu.be/UcoN6UjAI64",
   "category": "Binary",
-  "title": "Reverse Bits",
-  "leetcode": "https://leetcode.com/problems/reverse-bits/",
-  "premium": false,
-  "slug": "reverse-bits",
-  "id": 15,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "Pop bits off the right of n and push them onto the right of the result.",
+  "id": 15,
+  "leetcode": "https://leetcode.com/problems/reverse-bits/",
   "patterns": [
    "Bit manipulation"
-  ]
+  ],
+  "premium": false,
+  "slug": "reverse-bits",
+  "tagline": "Pop bits off the right of n and push them onto the right of the result.",
+  "title": "Reverse Bits",
+  "video": "https://youtu.be/UcoN6UjAI64"
  },
  {
-  "video": "https://youtu.be/Y0lT9Fck7qI",
   "category": "Dynamic Programming",
-  "title": "Climbing Stairs",
-  "leetcode": "https://leetcode.com/problems/climbing-stairs/",
-  "premium": false,
-  "slug": "climbing-stairs",
-  "id": 16,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "The ways to reach step n = ways to reach n - 1 plus ways to reach n - 2.",
+  "id": 16,
+  "leetcode": "https://leetcode.com/problems/climbing-stairs/",
   "patterns": [
    "1-D DP"
-  ]
+  ],
+  "premium": false,
+  "slug": "climbing-stairs",
+  "tagline": "The ways to reach step n = ways to reach n - 1 plus ways to reach n - 2.",
+  "title": "Climbing Stairs",
+  "video": "https://youtu.be/Y0lT9Fck7qI"
  },
  {
-  "video": "https://youtu.be/H9bfqozjoqs",
   "category": "Dynamic Programming",
-  "title": "Coin Change",
-  "leetcode": "https://leetcode.com/problems/coin-change/",
-  "premium": false,
-  "slug": "coin-change",
-  "id": 17,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "The fewest coins for amount a = 1 + the fewest for a minus the last coin.",
+  "id": 17,
+  "leetcode": "https://leetcode.com/problems/coin-change/",
   "patterns": [
    "1-D DP",
    "Unbounded knapsack"
-  ]
+  ],
+  "premium": false,
+  "slug": "coin-change",
+  "tagline": "The fewest coins for amount a = 1 + the fewest for a minus the last coin.",
+  "title": "Coin Change",
+  "video": "https://youtu.be/H9bfqozjoqs"
  },
  {
-  "video": "https://youtu.be/cjWnW0hdF1Y",
   "category": "Dynamic Programming",
-  "title": "Longest Increasing Subsequence",
-  "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/",
-  "premium": false,
-  "slug": "longest-increasing-subsequence",
-  "id": 18,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "For each number, the best run ending there is 1 + the best run ending at any smaller number before it.",
+  "id": 18,
+  "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/",
   "patterns": [
    "1-D DP",
    "Binary search"
-  ]
+  ],
+  "premium": false,
+  "slug": "longest-increasing-subsequence",
+  "tagline": "For each number, the best run ending there is 1 + the best run ending at any smaller number before it.",
+  "title": "Longest Increasing Subsequence",
+  "video": "https://youtu.be/cjWnW0hdF1Y"
  },
  {
-  "video": "https://youtu.be/Ua0GhsJSlWM",
   "category": "Dynamic Programming",
-  "title": "Longest Common Subsequence",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 19,
   "leetcode": "https://leetcode.com/problems/longest-common-subsequence/",
+  "patterns": [
+   "2-D DP"
+  ],
   "premium": false,
   "slug": "longest-common-subsequence",
-  "id": 19,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "Compare the last letters: a match extends the diagonal, a mismatch drops one letter.",
-  "patterns": [
-   "2-D DP"
-  ]
+  "title": "Longest Common Subsequence",
+  "video": "https://youtu.be/Ua0GhsJSlWM"
  },
  {
-  "video": "https://youtu.be/Sx9NNgInc3A",
   "category": "Dynamic Programming",
-  "title": "Word Break Problem",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 20,
   "leetcode": "https://leetcode.com/problems/word-break/",
+  "patterns": [
+   "1-D DP"
+  ],
   "premium": false,
   "slug": "word-break",
-  "id": 20,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "A prefix can be split if a shorter splittable prefix is followed by a dictionary word.",
-  "patterns": [
-   "1-D DP"
-  ]
+  "title": "Word Break Problem",
+  "video": "https://youtu.be/Sx9NNgInc3A"
  },
  {
-  "video": "https://youtu.be/GBKI9VSKdGg",
   "category": "Dynamic Programming",
-  "title": "Combination Sum",
-  "leetcode": "https://leetcode.com/problems/combination-sum/",
-  "premium": false,
-  "slug": "combination-sum",
-  "id": 21,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Choose numbers one at a time, only from your current position onwards, and back up when you overshoot.",
+  "id": 21,
+  "leetcode": "https://leetcode.com/problems/combination-sum/",
   "patterns": [
    "Backtracking"
-  ]
+  ],
+  "premium": false,
+  "slug": "combination-sum",
+  "tagline": "Choose numbers one at a time, only from your current position onwards, and back up when you overshoot.",
+  "title": "Combination Sum",
+  "video": "https://youtu.be/GBKI9VSKdGg"
  },
  {
-  "video": "https://youtu.be/73r3KWiEvyk",
   "category": "Dynamic Programming",
-  "title": "House Robber",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 22,
   "leetcode": "https://leetcode.com/problems/house-robber/",
+  "patterns": [
+   "1-D DP"
+  ],
   "premium": false,
   "slug": "house-robber",
-  "id": 22,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "At each house: skip it, or rob it plus the best from two houses back.",
-  "patterns": [
-   "1-D DP"
-  ]
+  "title": "House Robber",
+  "video": "https://youtu.be/73r3KWiEvyk"
  },
  {
-  "video": "https://youtu.be/rWAJCfYYOvM",
   "category": "Dynamic Programming",
-  "title": "House Robber II",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 23,
   "leetcode": "https://leetcode.com/problems/house-robber-ii/",
+  "patterns": [
+   "1-D DP"
+  ],
   "premium": false,
   "slug": "house-robber-ii",
-  "id": 23,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "In a circle, the first and last house can't both be robbed: solve the row twice, once without each.",
-  "patterns": [
-   "1-D DP"
-  ]
+  "title": "House Robber II",
+  "video": "https://youtu.be/rWAJCfYYOvM"
  },
  {
-  "video": "https://youtu.be/6aEyTjOwlJU",
   "category": "Dynamic Programming",
-  "title": "Decode Ways",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 24,
   "leetcode": "https://leetcode.com/problems/decode-ways/",
+  "patterns": [
+   "1-D DP"
+  ],
   "premium": false,
   "slug": "decode-ways",
-  "id": 24,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "The last letter used one digit or two: add the ways for both, if they're valid letters.",
-  "patterns": [
-   "1-D DP"
-  ]
+  "title": "Decode Ways",
+  "video": "https://youtu.be/6aEyTjOwlJU"
  },
  {
-  "video": "https://youtu.be/IlEsdxuD4lY",
   "category": "Dynamic Programming",
-  "title": "Unique Paths",
-  "leetcode": "https://leetcode.com/problems/unique-paths/",
-  "premium": false,
-  "slug": "unique-paths",
-  "id": 25,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Paths into a cell = paths into the cell above + paths into the cell on the left.",
+  "id": 25,
+  "leetcode": "https://leetcode.com/problems/unique-paths/",
   "patterns": [
    "2-D DP"
-  ]
+  ],
+  "premium": false,
+  "slug": "unique-paths",
+  "tagline": "Paths into a cell = paths into the cell above + paths into the cell on the left.",
+  "title": "Unique Paths",
+  "video": "https://youtu.be/IlEsdxuD4lY"
  },
  {
-  "video": "https://youtu.be/Yan0cv2cLy8",
   "category": "Dynamic Programming",
-  "title": "Jump Game",
-  "leetcode": "https://leetcode.com/problems/jump-game/",
-  "premium": false,
-  "slug": "jump-game",
-  "id": 26,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Walk backwards, moving the goal to any index that can reach it.",
+  "id": 26,
+  "leetcode": "https://leetcode.com/problems/jump-game/",
   "patterns": [
    "Greedy"
-  ]
+  ],
+  "premium": false,
+  "slug": "jump-game",
+  "tagline": "Walk backwards, moving the goal to any index that can reach it.",
+  "title": "Jump Game",
+  "video": "https://youtu.be/Yan0cv2cLy8"
  },
  {
-  "video": "https://youtu.be/mQeF6bN8hMk",
   "category": "Graph",
-  "title": "Clone Graph",
+  "difficulty": "Medium",
+  "hasArticle": false,
+  "id": 27,
   "leetcode": "https://leetcode.com/problems/clone-graph/",
   "premium": false,
   "slug": "clone-graph",
-  "id": 27,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "",
+  "title": "Clone Graph",
+  "video": "https://youtu.be/mQeF6bN8hMk"
  },
  {
-  "video": "https://youtu.be/EgI5nU9etnU",
   "category": "Graph",
-  "title": "Course Schedule",
+  "difficulty": "Medium",
+  "hasArticle": false,
+  "id": 28,
   "leetcode": "https://leetcode.com/problems/course-schedule/",
   "premium": false,
   "slug": "course-schedule",
-  "id": 28,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "",
+  "title": "Course Schedule",
+  "video": "https://youtu.be/EgI5nU9etnU"
  },
  {
-  "video": "https://youtu.be/s-VkcjHqkGI",
   "category": "Graph",
-  "title": "Pacific Atlantic Water Flow",
+  "difficulty": "Medium",
+  "hasArticle": false,
+  "id": 29,
   "leetcode": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
   "premium": false,
   "slug": "pacific-atlantic-water-flow",
-  "id": 29,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "",
+  "title": "Pacific Atlantic Water Flow",
+  "video": "https://youtu.be/s-VkcjHqkGI"
  },
  {
-  "video": "https://youtu.be/pV2kpPD66nE",
   "category": "Graph",
-  "title": "Number of Islands",
+  "difficulty": "Medium",
+  "hasArticle": false,
+  "id": 30,
   "leetcode": "https://leetcode.com/problems/number-of-islands/",
   "premium": false,
   "slug": "number-of-islands",
-  "id": 30,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "",
+  "title": "Number of Islands",
+  "video": "https://youtu.be/pV2kpPD66nE"
  },
  {
-  "video": "https://youtu.be/P6RZZMu_maU",
   "category": "Graph",
-  "title": "Longest Consecutive Sequence",
+  "difficulty": "Medium",
+  "hasArticle": false,
+  "id": 31,
   "leetcode": "https://leetcode.com/problems/longest-consecutive-sequence/",
   "premium": false,
   "slug": "longest-consecutive-sequence",
-  "id": 31,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "",
+  "title": "Longest Consecutive Sequence",
+  "video": "https://youtu.be/P6RZZMu_maU"
  },
  {
-  "video": "https://youtu.be/6kTZYvNNyps",
   "category": "Graph",
-  "title": "Alien Dictionary",
+  "difficulty": "Hard",
+  "hasArticle": false,
+  "id": 32,
   "leetcode": "https://leetcode.com/problems/alien-dictionary/",
   "premium": true,
   "slug": "alien-dictionary",
-  "id": 32,
-  "difficulty": "Hard",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "",
+  "title": "Alien Dictionary",
+  "video": "https://youtu.be/6kTZYvNNyps"
  },
  {
-  "video": "https://youtu.be/bXsUuownnoQ",
   "category": "Graph",
-  "title": "Graph Valid Tree",
+  "difficulty": "Medium",
+  "hasArticle": false,
+  "id": 33,
   "leetcode": "https://leetcode.com/problems/graph-valid-tree/",
   "premium": true,
   "slug": "graph-valid-tree",
-  "id": 33,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "",
+  "title": "Graph Valid Tree",
+  "video": "https://youtu.be/bXsUuownnoQ"
  },
  {
-  "video": "https://youtu.be/8f1XPm4WOUc",
   "category": "Graph",
-  "title": "Number of Connected Components in an Undirected Graph",
+  "difficulty": "Medium",
+  "hasArticle": false,
+  "id": 34,
   "leetcode": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
   "premium": true,
   "slug": "number-of-connected-components-in-an-undirected-graph",
-  "id": 34,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "",
+  "title": "Number of Connected Components in an Undirected Graph",
+  "video": "https://youtu.be/8f1XPm4WOUc"
  },
  {
-  "video": "https://youtu.be/A8NUOmlwOlM",
   "category": "Interval",
-  "title": "Insert Interval",
-  "leetcode": "https://leetcode.com/problems/insert-interval/",
-  "premium": false,
-  "slug": "insert-interval",
-  "id": 35,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Copy what ends before it, swallow what overlaps it, copy what starts after it.",
+  "id": 35,
+  "leetcode": "https://leetcode.com/problems/insert-interval/",
   "patterns": [
    "Intervals"
-  ]
+  ],
+  "premium": false,
+  "slug": "insert-interval",
+  "tagline": "Copy what ends before it, swallow what overlaps it, copy what starts after it.",
+  "title": "Insert Interval",
+  "video": "https://youtu.be/A8NUOmlwOlM"
  },
  {
-  "video": "https://youtu.be/44H3cEC2fFM",
   "category": "Interval",
-  "title": "Merge Intervals",
-  "leetcode": "https://leetcode.com/problems/merge-intervals/",
-  "premium": false,
-  "slug": "merge-intervals",
-  "id": 36,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Sort by start; each interval either extends the last merged one or starts a new one.",
+  "id": 36,
+  "leetcode": "https://leetcode.com/problems/merge-intervals/",
   "patterns": [
    "Intervals",
    "Sorting"
-  ]
+  ],
+  "premium": false,
+  "slug": "merge-intervals",
+  "tagline": "Sort by start; each interval either extends the last merged one or starts a new one.",
+  "title": "Merge Intervals",
+  "video": "https://youtu.be/44H3cEC2fFM"
  },
  {
-  "video": "https://youtu.be/nONCGxWoUfM",
   "category": "Interval",
-  "title": "Non-overlapping Intervals",
-  "leetcode": "https://leetcode.com/problems/non-overlapping-intervals/",
-  "premium": false,
-  "slug": "non-overlapping-intervals",
-  "id": 37,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Sort by end and keep whatever finishes first; everything that clashes with it is removed.",
+  "id": 37,
+  "leetcode": "https://leetcode.com/problems/non-overlapping-intervals/",
   "patterns": [
    "Intervals",
    "Greedy"
-  ]
+  ],
+  "premium": false,
+  "slug": "non-overlapping-intervals",
+  "tagline": "Sort by end and keep whatever finishes first; everything that clashes with it is removed.",
+  "title": "Non-overlapping Intervals",
+  "video": "https://youtu.be/nONCGxWoUfM"
  },
  {
-  "video": "https://youtu.be/PaJxqZVPhbg",
   "category": "Interval",
-  "title": "Meeting Rooms",
-  "leetcode": "https://leetcode.com/problems/meeting-rooms/",
-  "premium": true,
-  "slug": "meeting-rooms",
-  "id": 38,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "Sort by start time; a person can attend everything unless some meeting starts before the previous one ends.",
+  "id": 38,
+  "leetcode": "https://leetcode.com/problems/meeting-rooms/",
   "patterns": [
    "Intervals",
    "Sorting"
-  ]
+  ],
+  "premium": true,
+  "slug": "meeting-rooms",
+  "tagline": "Sort by start time; a person can attend everything unless some meeting starts before the previous one ends.",
+  "title": "Meeting Rooms",
+  "video": "https://youtu.be/PaJxqZVPhbg"
  },
  {
-  "video": "https://youtu.be/FdzJmTCVyJU",
   "category": "Interval",
-  "title": "Meeting Rooms II",
-  "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/",
-  "premium": true,
-  "slug": "meeting-rooms-ii",
-  "id": 39,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Sort by start; reuse the room that frees up earliest (a min-heap of end times), or open a new one.",
+  "id": 39,
+  "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/",
   "patterns": [
    "Intervals",
    "Heap"
-  ]
+  ],
+  "premium": true,
+  "slug": "meeting-rooms-ii",
+  "tagline": "Sort by start; reuse the room that frees up earliest (a min-heap of end times), or open a new one.",
+  "title": "Meeting Rooms II",
+  "video": "https://youtu.be/FdzJmTCVyJU"
  },
  {
-  "video": "https://youtu.be/G0_I-ZF0S38",
   "category": "Linked List",
-  "title": "Reverse a Linked List",
-  "leetcode": "https://leetcode.com/problems/reverse-linked-list/",
-  "premium": false,
-  "slug": "reverse-linked-list",
-  "id": 40,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "Walk the list once, turning each arrow around; remember the next node before you lose it.",
+  "id": 40,
+  "leetcode": "https://leetcode.com/problems/reverse-linked-list/",
   "patterns": [
    "Linked list"
-  ]
+  ],
+  "premium": false,
+  "slug": "reverse-linked-list",
+  "tagline": "Walk the list once, turning each arrow around; remember the next node before you lose it.",
+  "title": "Reverse a Linked List",
+  "video": "https://youtu.be/G0_I-ZF0S38"
  },
  {
-  "video": "https://youtu.be/gBTe7lFR3vc",
   "category": "Linked List",
-  "title": "Detect Cycle in a Linked List",
-  "leetcode": "https://leetcode.com/problems/linked-list-cycle/",
-  "premium": false,
-  "slug": "linked-list-cycle",
-  "id": 41,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "A fast runner on a circular track always laps the slow one.",
+  "id": 41,
+  "leetcode": "https://leetcode.com/problems/linked-list-cycle/",
   "patterns": [
    "Fast & slow pointers"
-  ]
+  ],
+  "premium": false,
+  "slug": "linked-list-cycle",
+  "tagline": "A fast runner on a circular track always laps the slow one.",
+  "title": "Detect Cycle in a Linked List",
+  "video": "https://youtu.be/gBTe7lFR3vc"
  },
  {
-  "video": "https://youtu.be/XIdigk956u0",
   "category": "Linked List",
-  "title": "Merge Two Sorted Lists",
-  "leetcode": "https://leetcode.com/problems/merge-two-sorted-lists/",
-  "premium": false,
-  "slug": "merge-two-sorted-lists",
-  "id": 42,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "Keep taking the smaller head; when one list runs out, attach the rest of the other.",
+  "id": 42,
+  "leetcode": "https://leetcode.com/problems/merge-two-sorted-lists/",
   "patterns": [
    "Linked list",
    "Merge"
-  ]
+  ],
+  "premium": false,
+  "slug": "merge-two-sorted-lists",
+  "tagline": "Keep taking the smaller head; when one list runs out, attach the rest of the other.",
+  "title": "Merge Two Sorted Lists",
+  "video": "https://youtu.be/XIdigk956u0"
  },
  {
-  "video": "https://youtu.be/q5a5OiGbT6Q",
   "category": "Linked List",
-  "title": "Merge K Sorted Lists",
-  "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/",
-  "premium": false,
-  "slug": "merge-k-sorted-lists",
-  "id": 43,
   "difficulty": "Hard",
   "hasArticle": true,
-  "tagline": "A min-heap of the k current heads hands you the next smallest node every time.",
+  "id": 43,
+  "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/",
   "patterns": [
    "Heap",
    "K-way merge"
-  ]
+  ],
+  "premium": false,
+  "slug": "merge-k-sorted-lists",
+  "tagline": "A min-heap of the k current heads hands you the next smallest node every time.",
+  "title": "Merge K Sorted Lists",
+  "video": "https://youtu.be/q5a5OiGbT6Q"
  },
  {
-  "video": "https://youtu.be/XVuQxVej6y8",
   "category": "Linked List",
-  "title": "Remove Nth Node From End Of List",
-  "leetcode": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
-  "premium": false,
-  "slug": "remove-nth-node-from-end-of-list",
-  "id": 44,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Give one pointer an n-node head start; when it hits the end, the other is right before the target.",
+  "id": 44,
+  "leetcode": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
   "patterns": [
    "Two pointers"
-  ]
+  ],
+  "premium": false,
+  "slug": "remove-nth-node-from-end-of-list",
+  "tagline": "Give one pointer an n-node head start; when it hits the end, the other is right before the target.",
+  "title": "Remove Nth Node From End Of List",
+  "video": "https://youtu.be/XVuQxVej6y8"
  },
  {
-  "video": "https://youtu.be/S5bfdUTrKLM",
   "category": "Linked List",
-  "title": "Reorder List",
-  "leetcode": "https://leetcode.com/problems/reorder-list/",
-  "premium": false,
-  "slug": "reorder-list",
-  "id": 45,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Find the middle, reverse the second half, then weave the two halves together.",
+  "id": 45,
+  "leetcode": "https://leetcode.com/problems/reorder-list/",
   "patterns": [
    "Fast & slow pointers",
    "Linked list"
-  ]
+  ],
+  "premium": false,
+  "slug": "reorder-list",
+  "tagline": "Find the middle, reverse the second half, then weave the two halves together.",
+  "title": "Reorder List",
+  "video": "https://youtu.be/S5bfdUTrKLM"
  },
  {
-  "video": "https://youtu.be/T41rL0L3Pnw",
   "category": "Matrix",
-  "title": "Set Matrix Zeroes",
-  "leetcode": "https://leetcode.com/problems/set-matrix-zeroes/",
-  "premium": false,
-  "slug": "set-matrix-zeroes",
-  "id": 46,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Use the first row and column as notepads for which rows and columns must be cleared.",
+  "id": 46,
+  "leetcode": "https://leetcode.com/problems/set-matrix-zeroes/",
   "patterns": [
    "Matrix",
    "In-place markers"
-  ]
+  ],
+  "premium": false,
+  "slug": "set-matrix-zeroes",
+  "tagline": "Use the first row and column as notepads for which rows and columns must be cleared.",
+  "title": "Set Matrix Zeroes",
+  "video": "https://youtu.be/T41rL0L3Pnw"
  },
  {
-  "video": "https://youtu.be/BJnMZNwUk1M",
   "category": "Matrix",
-  "title": "Spiral Matrix",
-  "leetcode": "https://leetcode.com/problems/spiral-matrix/",
-  "premium": false,
-  "slug": "spiral-matrix",
-  "id": 47,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Four walls: walk along each one, then move it inward, until they cross.",
+  "id": 47,
+  "leetcode": "https://leetcode.com/problems/spiral-matrix/",
   "patterns": [
    "Matrix",
    "Simulation"
-  ]
+  ],
+  "premium": false,
+  "slug": "spiral-matrix",
+  "tagline": "Four walls: walk along each one, then move it inward, until they cross.",
+  "title": "Spiral Matrix",
+  "video": "https://youtu.be/BJnMZNwUk1M"
  },
  {
-  "video": "https://youtu.be/fMSJSS7eO1w",
   "category": "Matrix",
-  "title": "Rotate Image",
-  "leetcode": "https://leetcode.com/problems/rotate-image/",
-  "premium": false,
-  "slug": "rotate-image",
-  "id": 48,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "A clockwise turn is a transpose followed by reversing each row.",
+  "id": 48,
+  "leetcode": "https://leetcode.com/problems/rotate-image/",
   "patterns": [
    "Matrix"
-  ]
+  ],
+  "premium": false,
+  "slug": "rotate-image",
+  "tagline": "A clockwise turn is a transpose followed by reversing each row.",
+  "title": "Rotate Image",
+  "video": "https://youtu.be/fMSJSS7eO1w"
  },
  {
-  "video": "https://youtu.be/pfiQ_PS1g8E",
   "category": "Matrix",
-  "title": "Word Search",
-  "leetcode": "https://leetcode.com/problems/word-search/",
-  "premium": false,
-  "slug": "word-search",
-  "id": 49,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Depth-first search from every cell, marking cells used on the current path and un-marking on the way back.",
+  "id": 49,
+  "leetcode": "https://leetcode.com/problems/word-search/",
   "patterns": [
    "Backtracking",
    "Grid DFS"
-  ]
+  ],
+  "premium": false,
+  "slug": "word-search",
+  "tagline": "Depth-first search from every cell, marking cells used on the current path and un-marking on the way back.",
+  "title": "Word Search",
+  "video": "https://youtu.be/pfiQ_PS1g8E"
  },
  {
-  "video": "https://youtu.be/wiGpQwVHdE0",
   "category": "String",
-  "title": "Longest Substring Without Repeating Characters",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 50,
   "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+  "patterns": [
+   "Sliding window"
+  ],
   "premium": false,
   "slug": "longest-substring-without-repeating-characters",
-  "id": 50,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "Slide a window that never holds a repeat: grow on the right, shrink from the left on a clash.",
-  "patterns": [
-   "Sliding window"
-  ]
+  "title": "Longest Substring Without Repeating Characters",
+  "video": "https://youtu.be/wiGpQwVHdE0"
  },
  {
-  "video": "https://youtu.be/gqXU1UyA8pk",
   "category": "String",
-  "title": "Longest Repeating Character Replacement",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 51,
   "leetcode": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+  "patterns": [
+   "Sliding window"
+  ],
   "premium": false,
   "slug": "longest-repeating-character-replacement",
-  "id": 51,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "A window is fixable if its length minus its most common letter's count is at most k.",
-  "patterns": [
-   "Sliding window"
-  ]
+  "title": "Longest Repeating Character Replacement",
+  "video": "https://youtu.be/gqXU1UyA8pk"
  },
  {
-  "video": "https://youtu.be/jSto0O4AJbM",
   "category": "String",
-  "title": "Minimum Window Substring",
-  "leetcode": "https://leetcode.com/problems/minimum-window-substring/",
-  "premium": false,
-  "slug": "minimum-window-substring",
-  "id": 52,
   "difficulty": "Hard",
   "hasArticle": true,
-  "tagline": "Grow until every needed letter is covered, then shrink while it stays covered, recording the shortest.",
+  "id": 52,
+  "leetcode": "https://leetcode.com/problems/minimum-window-substring/",
   "patterns": [
    "Sliding window"
-  ]
+  ],
+  "premium": false,
+  "slug": "minimum-window-substring",
+  "tagline": "Grow until every needed letter is covered, then shrink while it stays covered, recording the shortest.",
+  "title": "Minimum Window Substring",
+  "video": "https://youtu.be/jSto0O4AJbM"
  },
  {
-  "video": "https://youtu.be/9UtInBqnCgA",
   "category": "String",
-  "title": "Valid Anagram",
-  "leetcode": "https://leetcode.com/problems/valid-anagram/",
-  "premium": false,
-  "slug": "valid-anagram",
-  "id": 53,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "Anagrams have identical letter counts.",
+  "id": 53,
+  "leetcode": "https://leetcode.com/problems/valid-anagram/",
   "patterns": [
    "Hash map",
    "Counting"
-  ]
+  ],
+  "premium": false,
+  "slug": "valid-anagram",
+  "tagline": "Anagrams have identical letter counts.",
+  "title": "Valid Anagram",
+  "video": "https://youtu.be/9UtInBqnCgA"
  },
  {
-  "video": "https://youtu.be/vzdNOK2oB2E",
   "category": "String",
-  "title": "Group Anagrams",
-  "leetcode": "https://leetcode.com/problems/group-anagrams/",
-  "premium": false,
-  "slug": "group-anagrams",
-  "id": 54,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Give every word a key that ignores letter order, then group by key.",
+  "id": 54,
+  "leetcode": "https://leetcode.com/problems/group-anagrams/",
   "patterns": [
    "Hash map",
    "Canonical key"
-  ]
+  ],
+  "premium": false,
+  "slug": "group-anagrams",
+  "tagline": "Give every word a key that ignores letter order, then group by key.",
+  "title": "Group Anagrams",
+  "video": "https://youtu.be/vzdNOK2oB2E"
  },
  {
-  "video": "https://youtu.be/WTzjTskDFMg",
   "category": "String",
-  "title": "Valid Parentheses",
-  "leetcode": "https://leetcode.com/problems/valid-parentheses/",
-  "premium": false,
-  "slug": "valid-parentheses",
-  "id": 55,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "Push openers; every closer must match the opener on top of the stack.",
+  "id": 55,
+  "leetcode": "https://leetcode.com/problems/valid-parentheses/",
   "patterns": [
    "Stack"
-  ]
+  ],
+  "premium": false,
+  "slug": "valid-parentheses",
+  "tagline": "Push openers; every closer must match the opener on top of the stack.",
+  "title": "Valid Parentheses",
+  "video": "https://youtu.be/WTzjTskDFMg"
  },
  {
-  "video": "https://youtu.be/jJXJ16kPFWg",
   "category": "String",
-  "title": "Valid Palindrome",
-  "leetcode": "https://leetcode.com/problems/valid-palindrome/",
-  "premium": false,
-  "slug": "valid-palindrome",
-  "id": 56,
   "difficulty": "Easy",
   "hasArticle": true,
-  "tagline": "Two pointers from both ends, skipping anything that isn't a letter or digit.",
+  "id": 56,
+  "leetcode": "https://leetcode.com/problems/valid-palindrome/",
   "patterns": [
    "Two pointers"
-  ]
+  ],
+  "premium": false,
+  "slug": "valid-palindrome",
+  "tagline": "Two pointers from both ends, skipping anything that isn't a letter or digit.",
+  "title": "Valid Palindrome",
+  "video": "https://youtu.be/jJXJ16kPFWg"
  },
  {
-  "video": "https://youtu.be/XYQecbcd6_c",
   "category": "String",
-  "title": "Longest Palindromic Substring",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 57,
   "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/",
+  "patterns": [
+   "Expand around centre"
+  ],
   "premium": false,
   "slug": "longest-palindromic-substring",
-  "id": 57,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "Every palindrome grows out from a centre: try all 2n - 1 centres and expand.",
-  "patterns": [
-   "Expand around centre"
-  ]
+  "title": "Longest Palindromic Substring",
+  "video": "https://youtu.be/XYQecbcd6_c"
  },
  {
-  "video": "https://youtu.be/4RACzI5-du8",
   "category": "String",
-  "title": "Palindromic Substrings",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 58,
   "leetcode": "https://leetcode.com/problems/palindromic-substrings/",
+  "patterns": [
+   "Expand around centre"
+  ],
   "premium": false,
   "slug": "palindromic-substrings",
-  "id": 58,
-  "difficulty": "Medium",
-  "hasArticle": true,
   "tagline": "Each step outward from a centre that still matches is one more palindrome.",
-  "patterns": [
-   "Expand around centre"
-  ]
+  "title": "Palindromic Substrings",
+  "video": "https://youtu.be/4RACzI5-du8"
  },
  {
-  "video": "https://youtu.be/B1k_sxOSgv8",
   "category": "String",
-  "title": "Encode and Decode Strings",
-  "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/",
-  "premium": true,
-  "slug": "encode-and-decode-strings",
-  "id": 59,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Prefix every string with its length and a '#'; the decoder trusts the length, never the text.",
+  "id": 59,
+  "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/",
   "patterns": [
    "String design"
-  ]
+  ],
+  "premium": true,
+  "slug": "encode-and-decode-strings",
+  "tagline": "Prefix every string with its length and a '#'; the decoder trusts the length, never the text.",
+  "title": "Encode and Decode Strings",
+  "video": "https://youtu.be/B1k_sxOSgv8"
  },
  {
-  "video": "https://youtu.be/hTM3phVI6YQ",
   "category": "Tree",
-  "title": "Maximum Depth of Binary Tree",
+  "difficulty": "Easy",
+  "hasArticle": true,
+  "id": 60,
   "leetcode": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+  "patterns": [
+   "Tree DFS"
+  ],
   "premium": false,
   "slug": "maximum-depth-of-binary-tree",
-  "id": 60,
-  "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "A tree is one level deeper than its deepest child.",
+  "title": "Maximum Depth of Binary Tree",
+  "video": "https://youtu.be/hTM3phVI6YQ"
  },
  {
-  "video": "https://youtu.be/vRbbcKXCxOw",
   "category": "Tree",
-  "title": "Same Tree",
+  "difficulty": "Easy",
+  "hasArticle": true,
+  "id": 61,
   "leetcode": "https://leetcode.com/problems/same-tree/",
+  "patterns": [
+   "Tree DFS"
+  ],
   "premium": false,
   "slug": "same-tree",
-  "id": 61,
-  "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "Two trees are the same if their roots match and both pairs of subtrees are the same.",
+  "title": "Same Tree",
+  "video": "https://youtu.be/vRbbcKXCxOw"
  },
  {
-  "video": "https://youtu.be/OnSn2XEQ4MY",
   "category": "Tree",
-  "title": "Invert/Flip Binary Tree",
+  "difficulty": "Easy",
+  "hasArticle": true,
+  "id": 62,
   "leetcode": "https://leetcode.com/problems/invert-binary-tree/",
+  "patterns": [
+   "Tree DFS"
+  ],
   "premium": false,
   "slug": "invert-binary-tree",
-  "id": 62,
-  "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "Mirror each subtree, then swap them.",
+  "title": "Invert/Flip Binary Tree",
+  "video": "https://youtu.be/OnSn2XEQ4MY"
  },
  {
-  "video": "https://youtu.be/Hr5cWUld4vU",
   "category": "Tree",
-  "title": "Binary Tree Maximum Path Sum",
+  "difficulty": "Hard",
+  "hasArticle": true,
+  "id": 63,
   "leetcode": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+  "patterns": [
+   "Tree DFS",
+   "Post-order"
+  ],
   "premium": false,
   "slug": "binary-tree-maximum-path-sum",
-  "id": 63,
-  "difficulty": "Hard",
-  "hasArticle": false,
-  "tagline": ""
+  "tagline": "Each node returns its best straight-down gain, and checks the best path that bends through it.",
+  "title": "Binary Tree Maximum Path Sum",
+  "video": "https://youtu.be/Hr5cWUld4vU"
  },
  {
-  "video": "https://youtu.be/6ZnyEApgFYg",
   "category": "Tree",
-  "title": "Binary Tree Level Order Traversal",
-  "leetcode": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
-  "premium": false,
-  "slug": "binary-tree-level-order-traversal",
-  "id": 64,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
- },
- {
-  "video": "https://youtu.be/u4JAi2JJhI8",
-  "category": "Tree",
-  "title": "Serialize and Deserialize Binary Tree",
-  "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
-  "premium": false,
-  "slug": "serialize-and-deserialize-binary-tree",
-  "id": 65,
-  "difficulty": "Hard",
-  "hasArticle": false,
-  "tagline": ""
- },
- {
-  "video": "https://youtu.be/E36O5SWp-LE",
-  "category": "Tree",
-  "title": "Subtree of Another Tree",
-  "leetcode": "https://leetcode.com/problems/subtree-of-another-tree/",
-  "premium": false,
-  "slug": "subtree-of-another-tree",
-  "id": 66,
-  "difficulty": "Easy",
-  "hasArticle": false,
-  "tagline": ""
- },
- {
-  "video": "https://youtu.be/ihj4IQGZ2zc",
-  "category": "Tree",
-  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
-  "leetcode": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
-  "premium": false,
-  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
-  "id": 67,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
- },
- {
-  "video": "https://youtu.be/s6ATEkipzow",
-  "category": "Tree",
-  "title": "Validate Binary Search Tree",
-  "leetcode": "https://leetcode.com/problems/validate-binary-search-tree/",
-  "premium": false,
-  "slug": "validate-binary-search-tree",
-  "id": 68,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
- },
- {
-  "video": "https://youtu.be/5LUXSvjmGCw",
-  "category": "Tree",
-  "title": "Kth Smallest Element in a BST",
-  "leetcode": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
-  "premium": false,
-  "slug": "kth-smallest-element-in-a-bst",
-  "id": 69,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
- },
- {
-  "video": "https://youtu.be/gs2LMfuOR9k",
-  "category": "Tree",
-  "title": "Lowest Common Ancestor of BST",
-  "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
-  "premium": false,
-  "slug": "lowest-common-ancestor-of-a-binary-search-tree",
-  "id": 70,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
- },
- {
-  "video": "https://youtu.be/oobqoCJlHA0",
-  "category": "Tree",
-  "title": "Implement Trie (Prefix Tree)",
-  "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/",
-  "premium": false,
-  "slug": "implement-trie-prefix-tree",
-  "id": 71,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
- },
- {
-  "video": "https://youtu.be/BTf05gs_8iU",
-  "category": "Tree",
-  "title": "Add and Search Word",
-  "leetcode": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
-  "premium": false,
-  "slug": "design-add-and-search-words-data-structure",
-  "id": 72,
-  "difficulty": "Medium",
-  "hasArticle": false,
-  "tagline": ""
- },
- {
-  "video": "https://youtu.be/asbcE9mZz_U",
-  "category": "Tree",
-  "title": "Word Search II",
-  "leetcode": "https://leetcode.com/problems/word-search-ii/",
-  "premium": false,
-  "slug": "word-search-ii",
-  "id": 73,
-  "difficulty": "Hard",
-  "hasArticle": false,
-  "tagline": ""
- },
- {
-  "video": "https://youtu.be/YPTqKIgVk-k",
-  "category": "Heap",
-  "title": "Top K Frequent Elements",
-  "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/",
-  "premium": false,
-  "slug": "top-k-frequent-elements",
-  "id": 74,
   "difficulty": "Medium",
   "hasArticle": true,
-  "tagline": "Count, then put each number in a bucket indexed by its frequency, and read the buckets from the top.",
+  "id": 64,
+  "leetcode": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+  "patterns": [
+   "Tree BFS"
+  ],
+  "premium": false,
+  "slug": "binary-tree-level-order-traversal",
+  "tagline": "BFS, taking the whole queue as one level each round.",
+  "title": "Binary Tree Level Order Traversal",
+  "video": "https://youtu.be/6ZnyEApgFYg"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Hard",
+  "hasArticle": true,
+  "id": 65,
+  "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+  "patterns": [
+   "Tree DFS",
+   "Design"
+  ],
+  "premium": false,
+  "slug": "serialize-and-deserialize-binary-tree",
+  "tagline": "Pre-order with markers for empty children records the shape exactly, so it can be rebuilt in the same order.",
+  "title": "Serialize and Deserialize Binary Tree",
+  "video": "https://youtu.be/u4JAi2JJhI8"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Easy",
+  "hasArticle": true,
+  "id": 66,
+  "leetcode": "https://leetcode.com/problems/subtree-of-another-tree/",
+  "patterns": [
+   "Tree DFS"
+  ],
+  "premium": false,
+  "slug": "subtree-of-another-tree",
+  "tagline": "At every node of the big tree, ask Same Tree.",
+  "title": "Subtree of Another Tree",
+  "video": "https://youtu.be/E36O5SWp-LE"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 67,
+  "leetcode": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+  "patterns": [
+   "Tree DFS",
+   "Hash map"
+  ],
+  "premium": false,
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "tagline": "Pre-order tells you the root; in-order tells you which values go left and right of it.",
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "video": "https://youtu.be/ihj4IQGZ2zc"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 68,
+  "leetcode": "https://leetcode.com/problems/validate-binary-search-tree/",
+  "patterns": [
+   "Tree DFS",
+   "BST"
+  ],
+  "premium": false,
+  "slug": "validate-binary-search-tree",
+  "tagline": "Pass down a (low, high) range; every node must fit inside the range set by all its ancestors.",
+  "title": "Validate Binary Search Tree",
+  "video": "https://youtu.be/s6ATEkipzow"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 69,
+  "leetcode": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+  "patterns": [
+   "BST",
+   "In-order traversal"
+  ],
+  "premium": false,
+  "slug": "kth-smallest-element-in-a-bst",
+  "tagline": "In-order traversal of a BST is sorted: count k steps of it.",
+  "title": "Kth Smallest Element in a BST",
+  "video": "https://youtu.be/5LUXSvjmGCw"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 70,
+  "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+  "patterns": [
+   "BST"
+  ],
+  "premium": false,
+  "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+  "tagline": "Walk down from the root until p and q fall on different sides.",
+  "title": "Lowest Common Ancestor of BST",
+  "video": "https://youtu.be/gs2LMfuOR9k"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 71,
+  "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+  "patterns": [
+   "Trie"
+  ],
+  "premium": false,
+  "slug": "implement-trie-prefix-tree",
+  "tagline": "A tree of letters where shared prefixes share nodes, plus a flag for where words end.",
+  "title": "Implement Trie (Prefix Tree)",
+  "video": "https://youtu.be/oobqoCJlHA0"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 72,
+  "leetcode": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+  "patterns": [
+   "Trie",
+   "DFS"
+  ],
+  "premium": false,
+  "slug": "design-add-and-search-words-data-structure",
+  "tagline": "A trie, plus depth-first search that tries every child whenever it meets a '.'.",
+  "title": "Add and Search Word",
+  "video": "https://youtu.be/BTf05gs_8iU"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Hard",
+  "hasArticle": true,
+  "id": 73,
+  "leetcode": "https://leetcode.com/problems/word-search-ii/",
+  "patterns": [
+   "Trie",
+   "Backtracking"
+  ],
+  "premium": false,
+  "slug": "word-search-ii",
+  "tagline": "Search the grid once for all words at the same time by walking a trie of the words.",
+  "title": "Word Search II",
+  "video": "https://youtu.be/asbcE9mZz_U"
+ },
+ {
+  "category": "Heap",
+  "difficulty": "Medium",
+  "hasArticle": true,
+  "id": 74,
+  "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/",
   "patterns": [
    "Heap",
    "Bucket sort"
-  ]
+  ],
+  "premium": false,
+  "slug": "top-k-frequent-elements",
+  "tagline": "Count, then put each number in a bucket indexed by its frequency, and read the buckets from the top.",
+  "title": "Top K Frequent Elements",
+  "video": "https://youtu.be/YPTqKIgVk-k"
  },
  {
-  "video": "https://youtu.be/itmhHWaHupI",
   "category": "Heap",
-  "title": "Find Median from Data Stream",
-  "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/",
-  "premium": false,
-  "slug": "find-median-from-data-stream",
-  "id": 75,
   "difficulty": "Hard",
   "hasArticle": true,
-  "tagline": "Split the numbers into a max-heap of the lower half and a min-heap of the upper half; the median is at their tops.",
+  "id": 75,
+  "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/",
   "patterns": [
    "Two heaps"
-  ]
+  ],
+  "premium": false,
+  "slug": "find-median-from-data-stream",
+  "tagline": "Split the numbers into a max-heap of the lower half and a min-heap of the upper half; the median is at their tops.",
+  "title": "Find Median from Data Stream",
+  "video": "https://youtu.be/itmhHWaHupI"
  }
 ]

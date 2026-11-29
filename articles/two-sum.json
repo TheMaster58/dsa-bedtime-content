@@ -1,85 +1,70 @@
 {
- "schema": 2,
- "slug": "two-sum",
- "title": "Two Sum",
- "category": "Arrays",
- "tagline": "Don't hunt for the partner. Remember everyone you've already met.",
- "patterns": [
-  "Hash map"
- ],
- "signals": [
-  "return the indices of two numbers",
-  "add up to target",
-  "exactly one solution"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "You get a list of numbers `nums` and a number `target`. Return the **positions of the two numbers** that add up to `target`. There is always exactly one answer, and you can't use the same element twice."
+   "text": "You get a list of numbers `nums` and a number `target`. Return the **positions of the two numbers** that add up to `target`. There is always exactly one answer, and you can't use the same element twice.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "nums[2] + nums[4] = 4 + 6 = 10",
    "input": "nums = [3, 8, 4, 11, 6], target = 10",
    "output": "[2, 4]",
-   "explain": "nums[2] + nums[4] = 4 + 6 = 10"
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Try every pair: take each number and check it against every number after it. With n numbers that's about n²/2 pairs. For 10,000 numbers that is 50 million checks, which is too slow. Most of that work is repeated: we keep rescanning numbers we've already looked at."
+   "text": "Try every pair: take each number and check it against every number after it. With n numbers that's about n²/2 pairs. For 10,000 numbers that is 50 million checks, which is too slow. Most of that work is repeated: we keep rescanning numbers we've already looked at.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "When you're standing on a number `x`, you already know exactly which partner you need: `target - x`. So the real question is not *which pair works?* but *have I already seen `target - x`?* A hash map answers that in O(1).",
    "title": "Flip the question",
-   "text": "When you're standing on a number `x`, you already know exactly which partner you need: `target - x`. So the real question is not *which pair works?* but *have I already seen `target - x`?* A hash map answers that in O(1)."
+   "type": "callout"
   },
   {
-   "type": "p",
-   "text": "So we walk through the list once. At each number we first ask the map: *have I seen my partner?* If yes, we're done. If not, we write ourselves into the map (value → index), so a number later in the list can find us."
+   "text": "So we walk through the list once. At each number we first ask the map: *have I seen my partner?* If yes, we're done. If not, we write ourselves into the map (value → index), so a number later in the list can find us.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "We want two numbers that add up to **10**. We'll walk left to right, remembering every number we pass in `seen`.",
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
        "values": [
         "3",
         "8",
         "4",
         "11",
         "6"
-       ],
-       "label": "nums"
+       ]
       },
       {
+       "entries": [],
        "kind": "map",
-       "label": "seen  (value → index)",
-       "entries": []
+       "label": "seen  (value → index)"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "target",
          "10"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -88,34 +73,33 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "3",
-        "8",
-        "4",
-        "11",
-        "6"
-       ],
        "label": "nums",
        "marks": {
         "0": "active"
        },
        "pointers": {
         "i": 0
-       }
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (value → index)",
        "entries": [
         [
          "3",
          "0"
         ]
        ],
-       "hot": "3"
+       "hot": "3",
+       "kind": "map",
+       "label": "seen  (value → index)"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "target",
@@ -129,7 +113,8 @@
          "need",
          "7"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -138,13 +123,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "3",
-        "8",
-        "4",
-        "11",
-        "6"
-       ],
        "label": "nums",
        "marks": {
         "0": "dim",
@@ -152,11 +130,16 @@
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (value → index)",
        "entries": [
         [
          "3",
@@ -167,10 +150,11 @@
          "1"
         ]
        ],
-       "hot": "8"
+       "hot": "8",
+       "kind": "map",
+       "label": "seen  (value → index)"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "target",
@@ -184,7 +168,8 @@
          "need",
          "2"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -193,13 +178,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "3",
-        "8",
-        "4",
-        "11",
-        "6"
-       ],
        "label": "nums",
        "marks": {
         "0": "dim",
@@ -208,11 +186,16 @@
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (value → index)",
        "entries": [
         [
          "3",
@@ -227,10 +210,11 @@
          "2"
         ]
        ],
-       "hot": "4"
+       "hot": "4",
+       "kind": "map",
+       "label": "seen  (value → index)"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "target",
@@ -244,7 +228,8 @@
          "need",
          "6"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -253,13 +238,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "3",
-        "8",
-        "4",
-        "11",
-        "6"
-       ],
        "label": "nums",
        "marks": {
         "0": "dim",
@@ -269,11 +247,16 @@
        },
        "pointers": {
         "i": 3
-       }
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (value → index)",
        "entries": [
         [
          "3",
@@ -292,10 +275,11 @@
          "3"
         ]
        ],
-       "hot": "11"
+       "hot": "11",
+       "kind": "map",
+       "label": "seen  (value → index)"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "target",
@@ -309,7 +293,8 @@
          "need",
          "-1"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -318,13 +303,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "3",
-        "8",
-        "4",
-        "11",
-        "6"
-       ],
        "label": "nums",
        "marks": {
         "0": "dim",
@@ -335,11 +313,16 @@
        },
        "pointers": {
         "i": 4
-       }
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (value → index)",
        "entries": [
         [
          "3",
@@ -358,10 +341,11 @@
          "3"
         ]
        ],
-       "hot": "4"
+       "hot": "4",
+       "kind": "map",
+       "label": "seen  (value → index)"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "target",
@@ -376,7 +360,8 @@
          "4",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -385,22 +370,20 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "good",
+        "4": "good"
+       },
        "values": [
         "3",
         "8",
         "4",
         "11",
         "6"
-       ],
-       "label": "nums",
-       "marks": {
-        "2": "good",
-        "4": "good"
-       }
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (value → index)",
        "entries": [
         [
          "3",
@@ -419,50 +402,52 @@
          "3"
         ]
        ],
-       "hot": "4"
+       "hot": "4",
+       "kind": "map",
+       "label": "seen  (value → index)"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "[2, 4]",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "The approach"
+   "text": "The approach",
+   "type": "heading"
   },
   {
-   "type": "steps",
    "items": [
     "Create an empty dict `seen` that maps value → index.",
     "Loop over the list, getting index `i` and value `x`.",
     "Work out `need = target - x`.",
     "If `need` is already in `seen`, return `[seen[need], i]`.",
     "Otherwise store `seen[x] = i` and keep going."
-   ]
+   ],
+   "type": "steps"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "If you stored first, a number could pair with itself. With `nums = [5, 1]` and `target = 10`, storing 5 first and then looking up 10 - 5 = 5 would wrongly match 5 with itself. Checking first guarantees the partner is a different, earlier element.",
    "title": "Why check before storing?",
-   "text": "If you stored first, a number could pair with itself. With `nums = [5, 1]` and `target = 10`, storing 5 first and then looking up 10 - 5 = 5 would wrongly match 5 with itself. Checking first guarantees the partner is a different, earlier element."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        seen = {}  # value -> index\n        for i, x in enumerate(nums):\n            need = target - x\n            if need in seen:\n                return [seen[need], i]\n            seen[x] = i\n        return []",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -480,41 +465,56 @@
      "line": 8,
      "text": "Store *after* checking, so a number never pairs with itself."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "One pass through the list, and each dict lookup and insert is O(1) on average. The dict can hold up to n entries. We traded memory for speed, which is the classic hash-map trade."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "When a problem asks for **two things that combine to a target**, store what you've seen in a hash map and look up the *complement*. You'll meet this idea again and again.",
    "title": "Pattern: complement lookup",
-   "text": "When a problem asks for **two things that combine to a target**, store what you've seen in a hash map and look up the *complement*. You'll meet this idea again and again."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "A set tells you *whether* the partner exists, but the answer needs its **index**. The dict stores value → index.",
    "question": "Why can't we use a set instead of a dict?",
-   "answer": "A set tells you *whether* the partner exists, but the answer needs its **index**. The dict stores value → index."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "Use **two pointers**, one at each end. If the sum is too small, move the left pointer right; if it's too big, move the right pointer left. That's O(n) time and O(1) extra space, and it's exactly the trick 3Sum (problem #9) uses.",
    "question": "What if the array were already sorted?",
-   "answer": "Use **two pointers**, one at each end. If the sum is too small, move the left pointer right; if it's too big, move the right pointer left. That's O(n) time and O(1) extra space, and it's exactly the trick 3Sum (problem #9) uses."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Hash map"
+ ],
+ "schema": 2,
+ "signals": [
+  "return the indices of two numbers",
+  "add up to target",
+  "exactly one solution"
+ ],
+ "slug": "two-sum",
+ "tagline": "Don't hunt for the partner. Remember everyone you've already met.",
+ "title": "Two Sum"
 }

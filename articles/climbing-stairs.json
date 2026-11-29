@@ -1,58 +1,49 @@
 {
- "schema": 2,
- "slug": "climbing-stairs",
- "title": "Climbing Stairs",
- "category": "Dynamic Programming",
- "tagline": "The ways to reach step n = ways to reach n - 1 plus ways to reach n - 2.",
- "patterns": [
-  "1-D DP"
- ],
- "signals": [
-  "how many distinct ways",
-  "1 or 2 steps"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "A staircase has `n` steps. Each move climbs **1 or 2** steps. In how many different ways can you reach the top?"
+   "text": "A staircase has `n` steps. Each move climbs **1 or 2** steps. In how many different ways can you reach the top?",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2.",
    "input": "n = 4",
    "output": "5",
-   "explain": "1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Try every sequence of moves recursively: from step i, try 1 and try 2. The calls form a tree that doubles at every level, about 2ⁿ calls, and most of them recompute the same steps again and again."
+   "text": "Try every sequence of moves recursively: from step i, try 1 and try 2. The calls form a tree that doubles at every level, about 2ⁿ calls, and most of them recompute the same steps again and again.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Every way of reaching step n ends with either a 1-step move (from n - 1) or a 2-step move (from n - 2). Those two groups don't overlap and cover everything. So ways(n) = ways(n - 1) + ways(n - 2). Compute each value once, from the bottom up.",
    "title": "Look at the last move",
-   "text": "Every way of reaching step n ends with either a 1-step move (from n - 1) or a 2-step move (from n - 2). Those two groups don't overlap and cover everything. So ways(n) = ways(n - 1) + ways(n - 2). Compute each value once, from the bottom up."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "dp[i] = number of ways to reach step i. There's 1 way to stand at the bottom (dp[0]) and 1 way to reach step 1 (dp[1]).",
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
        "values": [
         "1",
         "1",
@@ -60,12 +51,7 @@
         "·",
         "·",
         "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "0": "good",
-        "1": "good"
-       }
+       ]
       }
      ]
     },
@@ -74,6 +60,15 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
        "values": [
         "1",
         "1",
@@ -81,16 +76,7 @@
         "·",
         "·",
         "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "1": "compare",
-        "0": "compare",
-        "2": "active"
-       },
-       "pointers": {
-        "i": 2
-       }
+       ]
       }
      ]
     },
@@ -99,6 +85,15 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "1": "compare",
+        "2": "compare",
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
        "values": [
         "1",
         "1",
@@ -106,16 +101,7 @@
         "3",
         "·",
         "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "2": "compare",
-        "1": "compare",
-        "3": "active"
-       },
-       "pointers": {
-        "i": 3
-       }
+       ]
       }
      ]
     },
@@ -124,6 +110,15 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "2": "compare",
+        "3": "compare",
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       },
        "values": [
         "1",
         "1",
@@ -131,16 +126,7 @@
         "3",
         "5",
         "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "3": "compare",
-        "2": "compare",
-        "4": "active"
-       },
-       "pointers": {
-        "i": 4
-       }
+       ]
       }
      ]
     },
@@ -149,6 +135,15 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "3": "compare",
+        "4": "compare",
+        "5": "active"
+       },
+       "pointers": {
+        "i": 5
+       },
        "values": [
         "1",
         "1",
@@ -156,16 +151,7 @@
         "3",
         "5",
         "8"
-       ],
-       "label": "dp",
-       "marks": {
-        "4": "compare",
-        "3": "compare",
-        "5": "active"
-       },
-       "pointers": {
-        "i": 5
-       }
+       ]
       }
      ]
     },
@@ -174,6 +160,10 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "5": "good"
+       },
        "values": [
         "1",
         "1",
@@ -181,30 +171,26 @@
         "3",
         "5",
         "8"
-       ],
-       "label": "dp",
-       "marks": {
-        "5": "good"
-       }
+       ]
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "1) Define the state in words (\"dp[i] = …\"). 2) Write how dp[i] comes from smaller states. 3) Fill the base cases. 4) Fill the table in an order where the smaller states are always ready. 5) Read the answer.",
    "title": "The DP recipe",
-   "text": "1) Define the state in words (\"dp[i] = …\"). 2) Write how dp[i] comes from smaller states. 3) Fill the base cases. 4) Fill the table in an order where the smaller states are always ready. 5) Read the answer."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        one, two = 1, 1  # ways to reach i-1 and i-2\n        for _ in range(n - 1):\n            one, two = one + two, one\n        return one",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -214,41 +200,55 @@
      "line": 5,
      "text": "New 'one' is the sum; the old 'one' becomes 'two'. Tuple assignment uses the old values."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "n - 1 additions and two variables."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Most counting DPs start by asking: *what was the last move?* Each possible last move gives a smaller problem; add them up. Decode Ways and Coin Change use the same idea.",
    "title": "Split by the last choice",
-   "text": "Most counting DPs start by asking: *what was the last move?* Each possible last move gives a smaller problem; add them up. Decode Ways and Coin Change use the same idea."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "ways(n) = ways(n - 1) + ways(n - 2) + ways(n - 3), with three running variables.",
    "question": "What if each move could climb 1, 2 or 3 steps?",
-   "answer": "ways(n) = ways(n - 1) + ways(n - 2) + ways(n - 3), with three running variables."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "ways(n - 2) is computed inside ways(n - 1) and again directly, and this repeats at every level, giving about 2ⁿ calls. Remembering each answer (memoising) or filling bottom-up makes it O(n).",
    "question": "Why is plain recursion so slow here?",
-   "answer": "ways(n - 2) is computed inside ways(n - 1) and again directly, and this repeats at every level, giving about 2ⁿ calls. Remembering each answer (memoising) or filling bottom-up makes it O(n)."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "1-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "how many distinct ways",
+  "1 or 2 steps"
+ ],
+ "slug": "climbing-stairs",
+ "tagline": "The ways to reach step n = ways to reach n - 1 plus ways to reach n - 2.",
+ "title": "Climbing Stairs"
 }

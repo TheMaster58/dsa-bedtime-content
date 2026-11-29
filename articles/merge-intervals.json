@@ -1,57 +1,43 @@
 {
- "schema": 2,
- "slug": "merge-intervals",
- "title": "Merge Intervals",
- "category": "Interval",
- "tagline": "Sort by start; each interval either extends the last merged one or starts a new one.",
- "patterns": [
-  "Intervals",
-  "Sorting"
- ],
- "signals": [
-  "merge all overlapping intervals"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given a list of intervals, merge all overlapping ones and return the non-overlapping intervals that cover the same ranges."
+   "text": "Given a list of intervals, merge all overlapping ones and return the non-overlapping intervals that cover the same ranges.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "intervals = [[1,3],[2,6],[8,10],[15,18]]",
-   "output": "[[1,6],[8,10],[15,18]]"
+   "output": "[[1,6],[8,10],[15,18]]",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Compare every pair and merge until nothing changes: O(n²) or worse, and fiddly."
+   "text": "Compare every pair and merge until nothing changes: O(n²) or worse, and fiddly.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "After sorting by start, an interval can only overlap the *last* merged interval, never an earlier one (those all end before it). So sweep once: if it starts before the last merged one ends, stretch that one; otherwise start a new one.",
    "title": "Sort, then one sweep",
-   "text": "After sorting by start, an interval can only overlap the *last* merged interval, never an earlier one (those all end before it). So sweep once: if it starts before the last merged one ends, stretch that one; otherwise start a new one."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "The intervals arrive in any order.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          8,
@@ -70,9 +56,9 @@
          6
         ]
        ],
-       "lo": 0,
-       "hi": 18,
-       "label": "input"
+       "kind": "intervals",
+       "label": "input",
+       "lo": 0
       }
      ]
     },
@@ -80,7 +66,7 @@
      "caption": "Sort them by start. Now any interval can only overlap the one merged just before it.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -99,16 +85,16 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
-       "label": "sorted"
+       "kind": "intervals",
+       "label": "sorted",
+       "lo": 0
       },
       {
-       "kind": "intervals",
-       "items": [],
-       "lo": 0,
        "hi": 18,
-       "label": "merged"
+       "items": [],
+       "kind": "intervals",
+       "label": "merged",
+       "lo": 0
       }
      ]
     },
@@ -116,7 +102,7 @@
      "caption": "Nothing merged yet: start with [1, 3].",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -135,24 +121,24 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "sorted",
+       "lo": 0,
        "marks": {
         "0": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
          3
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "merged",
+       "lo": 0,
        "marks": {
         "0": "good"
        }
@@ -163,7 +149,7 @@
      "caption": "[2, 6] starts before [1, 3] ends: extend it to **[1, 6]**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -182,24 +168,24 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "sorted",
+       "lo": 0,
        "marks": {
         "1": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
          6
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "merged",
+       "lo": 0,
        "marks": {
         "0": "active"
        }
@@ -210,7 +196,7 @@
      "caption": "[8, 10] doesn't overlap the last merged interval: start a new one.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -229,15 +215,15 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "sorted",
+       "lo": 0,
        "marks": {
         "2": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -248,9 +234,9 @@
          10
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "merged",
+       "lo": 0,
        "marks": {
         "1": "good"
        }
@@ -261,7 +247,7 @@
      "caption": "[15, 18] doesn't overlap the last merged interval: start a new one.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -280,15 +266,15 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "sorted",
+       "lo": 0,
        "marks": {
         "3": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -303,9 +289,9 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "merged",
+       "lo": 0,
        "marks": {
         "2": "good"
        }
@@ -316,7 +302,7 @@
      "caption": "Result: **[1, 6], [8, 10], [15, 18]**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -331,9 +317,9 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "merged",
+       "lo": 0,
        "marks": {
         "0": "good",
         "1": "good",
@@ -342,22 +328,22 @@
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "Sorted by start, [a, b] and [c, d] (with a ≤ c) overlap exactly when c ≤ b: the second starts before the first ends. In these problems touching ends like [1, 4] and [4, 5] count as overlapping, except in Meeting Rooms and Non-overlapping Intervals, where a meeting may start the moment another ends. Always check which rule the problem uses.",
    "title": "When do two intervals overlap?",
-   "text": "Sorted by start, [a, b] and [c, d] (with a ≤ c) overlap exactly when c ≤ b: the second starts before the first ends. In these problems touching ends like [1, 4] and [4, 5] count as overlapping, except in Meeting Rooms and Non-overlapping Intervals, where a meeting may start the moment another ends. Always check which rule the problem uses."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        intervals.sort(key=lambda iv: iv[0])\n        merged = []\n        for start, end in intervals:\n            if merged and start <= merged[-1][1]:\n                merged[-1][1] = max(merged[-1][1], end)\n            else:\n                merged.append([start, end])\n        return merged",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -371,41 +357,55 @@
      "line": 7,
      "text": "max, not end: [1, 10] absorbing [2, 3] must stay [1, 10]."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n log n)",
    "space": "O(n)",
+   "time": "O(n log n)",
+   "type": "complexity",
    "why": "The sort dominates; the sweep is O(n)."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Almost every interval problem starts by sorting, by start or by end. Then compare each interval only with its neighbour or with the last one kept.",
    "title": "Sort intervals first",
-   "text": "Almost every interval problem starts by sorting, by start or by end. Then compare each interval only with its neighbour or with the last one kept."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "[[1,5]]. Touching intervals merge in this problem.",
    "question": "[[1,4],[4,5]]?",
-   "answer": "[[1,5]]. Touching intervals merge in this problem."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "The new interval might sit entirely inside the last one, e.g. [2, 3] inside [1, 10]. Taking its end would shrink the merge.",
    "question": "Why `max` when extending?",
-   "answer": "The new interval might sit entirely inside the last one, e.g. [2, 3] inside [1, 10]. Taking its end would shrink the merge."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Interval",
+ "minutes": 5,
+ "patterns": [
+  "Intervals",
+  "Sorting"
+ ],
+ "schema": 2,
+ "signals": [
+  "merge all overlapping intervals"
+ ],
+ "slug": "merge-intervals",
+ "tagline": "Sort by start; each interval either extends the last merged one or starts a new one.",
+ "title": "Merge Intervals"
 }

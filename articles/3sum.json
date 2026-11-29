@@ -1,62 +1,49 @@
 {
- "schema": 2,
- "slug": "3sum",
- "title": "3Sum",
- "category": "Arrays",
- "tagline": "Sort, fix one number, then it's Two Sum with two pointers.",
- "patterns": [
-  "Sort + two pointers"
- ],
- "signals": [
-  "triplets that sum to zero",
-  "no duplicate triplets"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Return every **unique** triple `[a, b, c]` from `nums` (at three different positions) where `a + b + c == 0`. The output must not contain the same triple twice."
+   "text": "Return every **unique** triple `[a, b, c]` from `nums` (at three different positions) where `a + b + c == 0`. The output must not contain the same triple twice.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "[-1, 0, 1] can be built two ways (with either -1), but it's listed once.",
    "input": "nums = [-1, 0, 1, 2, -1, -4]",
    "output": "[[-1, -1, 2], [-1, 0, 1]]",
-   "explain": "[-1, 0, 1] can be built two ways (with either -1), but it's listed once."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Three nested loops check every triple: O(n³). On top of that you need a set of sorted tuples to remove duplicates. It works, but it's slow and messy."
+   "text": "Three nested loops check every triple: O(n³). On top of that you need a set of sorted tuples to remove duplicates. It works, but it's slow and messy.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "If we fix the first number `a`, we need two numbers that sum to `-a`. That's Two Sum! And on a **sorted** list, Two Sum is two pointers: if the sum is too small move the left pointer up, if it's too big move the right pointer down.",
    "title": "Fix one, Two Sum the rest",
-   "text": "If we fix the first number `a`, we need two numbers that sum to `-a`. That's Two Sum! And on a **sorted** list, Two Sum is two pointers: if the sum is too small move the left pointer up, if it's too big move the right pointer down."
+   "type": "callout"
   },
   {
-   "type": "p",
-   "text": "Sorting also solves duplicates neatly: equal numbers sit side by side, so we can just skip a number that equals the one before it."
+   "text": "Sorting also solves duplicates neatly: equal numbers sit side by side, so we can just skip a number that equals the one before it.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "First, **sort**: [-1, 0, 1, 2, -1, -4] → [-4, -1, -1, 0, 1, 2]. Sorting lets us use two pointers and makes duplicates sit next to each other.",
      "parts": [
       {
        "kind": "array",
+       "label": "sorted nums",
        "values": [
         "-4",
         "-1",
@@ -64,17 +51,16 @@
         "0",
         "1",
         "2"
-       ],
-       "label": "sorted nums"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "found",
          "[]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -83,6 +69,15 @@
      "parts": [
       {
        "kind": "array",
+       "label": "sorted nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 5,
+        "i": 0
+       },
        "values": [
         "-4",
         "-1",
@@ -90,25 +85,16 @@
         "0",
         "1",
         "2"
-       ],
-       "label": "sorted nums",
-       "marks": {
-        "0": "active"
-       },
-       "pointers": {
-        "i": 0,
-        "L": 1,
-        "R": 5
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -117,14 +103,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "-4",
-        "-1",
-        "-1",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "sorted nums",
        "marks": {
         "0": "active",
@@ -132,13 +110,20 @@
         "5": "compare"
        },
        "pointers": {
-        "i": 0,
         "L": 1,
-        "R": 5
-       }
+        "R": 5,
+        "i": 0
+       },
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "sum",
@@ -149,7 +134,8 @@
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -158,14 +144,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "-4",
-        "-1",
-        "-1",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "sorted nums",
        "marks": {
         "0": "active",
@@ -173,13 +151,20 @@
         "5": "compare"
        },
        "pointers": {
-        "i": 0,
         "L": 2,
-        "R": 5
-       }
+        "R": 5,
+        "i": 0
+       },
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "sum",
@@ -190,7 +175,8 @@
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -199,14 +185,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "-4",
-        "-1",
-        "-1",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "sorted nums",
        "marks": {
         "0": "active",
@@ -214,13 +192,20 @@
         "5": "compare"
        },
        "pointers": {
-        "i": 0,
         "L": 3,
-        "R": 5
-       }
+        "R": 5,
+        "i": 0
+       },
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "sum",
@@ -231,7 +216,8 @@
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -240,14 +226,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "-4",
-        "-1",
-        "-1",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "sorted nums",
        "marks": {
         "0": "active",
@@ -255,13 +233,20 @@
         "5": "compare"
        },
        "pointers": {
-        "i": 0,
         "L": 4,
-        "R": 5
-       }
+        "R": 5,
+        "i": 0
+       },
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "sum",
@@ -272,7 +257,8 @@
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -281,6 +267,15 @@
      "parts": [
       {
        "kind": "array",
+       "label": "sorted nums",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 5,
+        "i": 1
+       },
        "values": [
         "-4",
         "-1",
@@ -288,25 +283,16 @@
         "0",
         "1",
         "2"
-       ],
-       "label": "sorted nums",
-       "marks": {
-        "1": "active"
-       },
-       "pointers": {
-        "i": 1,
-        "L": 2,
-        "R": 5
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -315,14 +301,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "-4",
-        "-1",
-        "-1",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "sorted nums",
        "marks": {
         "0": "dim",
@@ -331,13 +309,20 @@
         "5": "good"
        },
        "pointers": {
-        "i": 1,
         "L": 2,
-        "R": 5
-       }
+        "R": 5,
+        "i": 1
+       },
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "sum",
@@ -349,7 +334,8 @@
          "[-1, -1, 2]",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -358,14 +344,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "-4",
-        "-1",
-        "-1",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "sorted nums",
        "marks": {
         "0": "dim",
@@ -374,13 +352,20 @@
         "4": "good"
        },
        "pointers": {
-        "i": 1,
         "L": 3,
-        "R": 4
-       }
+        "R": 4,
+        "i": 1
+       },
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "sum",
@@ -392,7 +377,8 @@
          "[-1, -1, 2], [-1, 0, 1]",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -401,6 +387,14 @@
      "parts": [
       {
        "kind": "array",
+       "label": "sorted nums",
+       "marks": {
+        "1": "compare",
+        "2": "dim"
+       },
+       "pointers": {
+        "i": 2
+       },
        "values": [
         "-4",
         "-1",
@@ -408,24 +402,16 @@
         "0",
         "1",
         "2"
-       ],
-       "label": "sorted nums",
-       "marks": {
-        "2": "dim",
-        "1": "compare"
-       },
-       "pointers": {
-        "i": 2
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "found",
          "[-1, -1, 2], [-1, 0, 1]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -434,6 +420,15 @@
      "parts": [
       {
        "kind": "array",
+       "label": "sorted nums",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "L": 4,
+        "R": 5,
+        "i": 3
+       },
        "values": [
         "-4",
         "-1",
@@ -441,25 +436,16 @@
         "0",
         "1",
         "2"
-       ],
-       "label": "sorted nums",
-       "marks": {
-        "3": "active"
-       },
-       "pointers": {
-        "i": 3,
-        "L": 4,
-        "R": 5
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "found",
          "[-1, -1, 2], [-1, 0, 1]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -468,14 +454,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "-4",
-        "-1",
-        "-1",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "sorted nums",
        "marks": {
         "0": "dim",
@@ -486,13 +464,20 @@
         "5": "compare"
        },
        "pointers": {
-        "i": 3,
         "L": 4,
-        "R": 5
-       }
+        "R": 5,
+        "i": 3
+       },
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "sum",
@@ -503,7 +488,8 @@
          "found",
          "[-1, -1, 2], [-1, 0, 1]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -512,14 +498,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "-4",
-        "-1",
-        "-1",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "sorted nums",
        "marks": {
         "4": "dim",
@@ -527,17 +505,25 @@
        },
        "pointers": {
         "i": 4
-       }
+       },
+       "values": [
+        "-4",
+        "-1",
+        "-1",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "found",
          "[-1, -1, 2], [-1, 0, 1]",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -546,6 +532,7 @@
      "parts": [
       {
        "kind": "array",
+       "label": "sorted nums",
        "values": [
         "-4",
         "-1",
@@ -553,45 +540,44 @@
         "0",
         "1",
         "2"
-       ],
-       "label": "sorted nums"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "[-1, -1, 2], [-1, 0, 1]",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "The approach"
+   "text": "The approach",
+   "type": "heading"
   },
   {
-   "type": "steps",
    "items": [
     "Sort `nums`.",
     "For each index `i`: if `nums[i] > 0`, stop. Three positives can't make 0.",
     "If `nums[i]` equals `nums[i - 1]`, skip it, because it would repeat triples.",
     "Set `l = i + 1`, `r = len(nums) - 1` and run two pointers on the sum.",
     "On a hit, save the triple, move both pointers, and skip repeated values of `nums[l]`."
-   ]
+   ],
+   "type": "steps"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        res = []\n        for i in range(len(nums)):\n            if nums[i] > 0:\n                break\n            if i > 0 and nums[i] == nums[i - 1]:\n                continue\n            l, r = i + 1, len(nums) - 1\n            while l < r:\n                s = nums[i] + nums[l] + nums[r]\n                if s < 0:\n                    l += 1\n                elif s > 0:\n                    r -= 1\n                else:\n                    res.append([nums[i], nums[l], nums[r]])\n                    l += 1\n                    r -= 1\n                    while l < r and nums[l] == nums[l - 1]:\n                        l += 1\n        return res",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -613,41 +599,55 @@
      "line": 21,
      "text": "Skip duplicate *second* numbers so the same triple isn't added again."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n²)",
    "space": "O(1) extra",
+   "time": "O(n²)",
+   "type": "complexity",
    "why": "For each of n fixed numbers, the two pointers sweep the rest once. Sorting adds O(n log n), which is smaller. (Python's sort uses some memory internally, but we add nothing big ourselves.)"
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Sort, fix one element, and solve the smaller problem with two pointers. 4Sum is the same with one more loop. And sorting is often the easiest way to handle *unique* results.",
    "title": "Pattern: reduce k-Sum to Two Sum",
-   "text": "Sort, fix one element, and solve the smaller problem with two pointers. 4Sum is the same with one more loop. And sorting is often the easiest way to handle *unique* results."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "Checking the *next* element would skip the first -1 in `[-1, -1, 2]`, and we'd lose the triple that uses both -1s. Checking the previous one means we always process the first copy, with all its partners still available.",
    "question": "Why skip using `nums[i] == nums[i - 1]` rather than `nums[i] == nums[i + 1]`?",
-   "answer": "Checking the *next* element would skip the first -1 in `[-1, -1, 2]`, and we'd lose the triple that uses both -1s. Checking the previous one means we always process the first copy, with all its partners still available."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "After moving `l` past duplicates, the sum changes, so the pointers naturally move off repeated `r` values. Adding the skip is harmless, but it isn't needed.",
    "question": "Why don't we also skip duplicates for `r`?",
-   "answer": "After moving `l` past duplicates, the sum changes, so the pointers naturally move off repeated `r` values. Adding the skip is harmless, but it isn't needed."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Sort + two pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "triplets that sum to zero",
+  "no duplicate triplets"
+ ],
+ "slug": "3sum",
+ "tagline": "Sort, fix one number, then it's Two Sum with two pointers.",
+ "title": "3Sum"
 }

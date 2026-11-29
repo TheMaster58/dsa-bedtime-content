@@ -1,0 +1,273 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return `True` if a binary tree is a valid **binary search tree**: every node's left subtree holds only smaller values, its right subtree only larger values, and both subtrees are BSTs too.",
+   "type": "p"
+  },
+  {
+   "explain": "4 is in 5's right subtree but is smaller than 5.",
+   "input": "root = [5,1,4,null,null,3,6]",
+   "output": "False",
+   "type": "example"
+  },
+  {
+   "text": "The classic mistake",
+   "type": "heading"
+  },
+  {
+   "text": "Checking only `left.val < node.val < right.val` at each node isn't enough. In the animation, 6 is a fine right child of 3, but it sits in the left subtree of 5, so it must also be less than 5.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Start with (-∞, ∞). Going left, the node's value becomes the new upper bound; going right, it becomes the new lower bound. Every node must sit strictly inside its range.",
+   "title": "Carry the allowed range down",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Each node must fit between a lower and an upper bound inherited from **all** its ancestors, not just its parent.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "5",
+        "3",
+        "8",
+        "1",
+        "6",
+        "7",
+        "9"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "-∞ < **5** < ∞: fits. Its left child must be below 5; its right child above.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "5",
+        "3",
+        "8",
+        "1",
+        "6",
+        "7",
+        "9"
+       ]
+      },
+      {
+       "items": [
+        [
+         "low",
+         "-∞"
+        ],
+        [
+         "high",
+         "∞"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "-∞ < **3** < 5: fits. Its left child must be below 3; its right child above.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "active"
+       },
+       "values": [
+        "5",
+        "3",
+        "8",
+        "1",
+        "6",
+        "7",
+        "9"
+       ]
+      },
+      {
+       "items": [
+        [
+         "low",
+         "-∞"
+        ],
+        [
+         "high",
+         "5"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "-∞ < **1** < 3: fits. Its left child must be below 1; its right child above.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "3": "active"
+       },
+       "values": [
+        "5",
+        "3",
+        "8",
+        "1",
+        "6",
+        "7",
+        "9"
+       ]
+      },
+      {
+       "items": [
+        [
+         "low",
+         "-∞"
+        ],
+        [
+         "high",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Node 6 must be between 3 and 5. It isn't: **False**. It's fine next to its parent, but breaks the rule for an ancestor higher up.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "3": "good",
+        "4": "bad"
+       },
+       "values": [
+        "5",
+        "3",
+        "8",
+        "1",
+        "6",
+        "7",
+        "9"
+       ]
+      },
+      {
+       "items": [
+        [
+         "low",
+         "3"
+        ],
+        [
+         "high",
+         "5"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isValidBST(self, root: Optional[TreeNode]) -> bool:\n        def ok(node, low, high):\n            if not node:\n                return True\n            if not (low < node.val < high):\n                return False\n            return ok(node.left, low, node.val) and ok(node.right, node.val, high)\n\n        return ok(root, float('-inf'), float('inf'))",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 13,
+     "text": "Strict: duplicates aren't allowed in this problem."
+    },
+    {
+     "line": 15,
+     "text": "Left subtree: same lower bound, upper bound tightens to this node."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "An in-order traversal of a BST visits values in strictly increasing order. Walk in-order and check each value is bigger than the previous one.",
+   "title": "The in-order way",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each node checked once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When a node's validity depends on ancestors, pass the constraint down as parameters instead of looking back up.",
+   "title": "Pass constraints down",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "False. Duplicates break the strict inequality.",
+   "question": "[2,2,2]?",
+   "type": "quiz"
+  },
+  {
+   "answer": "Node values can be any int, including the extremes; infinity is always strictly larger.",
+   "question": "Why use float('inf') rather than the largest int?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS",
+  "BST"
+ ],
+ "schema": 2,
+ "signals": [
+  "valid binary search tree"
+ ],
+ "slug": "validate-binary-search-tree",
+ "tagline": "Pass down a (low, high) range; every node must fit inside the range set by all its ancestors.",
+ "title": "Validate Binary Search Tree"
+}

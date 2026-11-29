@@ -1,89 +1,74 @@
 {
- "schema": 2,
- "slug": "product-of-array-except-self",
- "title": "Product of Array Except Self",
- "category": "Arrays",
- "tagline": "Everything except me = everything on my left × everything on my right.",
- "patterns": [
-  "Prefix & suffix"
- ],
- "signals": [
-  "product of all elements except self",
-  "without division",
-  "O(n) time"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given `nums`, return a list `answer` where `answer[i]` is the product of **every number except `nums[i]`**. The catch: you must run in O(n) time and you're **not allowed to use division**."
+   "text": "Given `nums`, return a list `answer` where `answer[i]` is the product of **every number except `nums[i]`**. The catch: you must run in O(n) time and you're **not allowed to use division**.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "answer[0] = 2×3×4 = 24, answer[1] = 1×3×4 = 12, and so on.",
    "input": "nums = [1, 2, 3, 4]",
    "output": "[24, 12, 8, 6]",
-   "explain": "answer[0] = 2×3×4 = 24, answer[1] = 1×3×4 = 12, and so on."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "Why not just divide?"
+   "text": "Why not just divide?",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "You could multiply everything (24) and divide by each number. But division is banned, and it also breaks with zeros: if `nums` contains a 0, the total is 0 and dividing by 0 is an error."
+   "text": "You could multiply everything (24) and divide by each number. But division is banned, and it also breaks with zeros: if `nums` contains a 0, the total is 0 and dividing by 0 is an error.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "The numbers that aren't at index `i` are exactly the ones **left of i** and the ones **right of i**. So answer[i] = (product of the left side) × (product of the right side). Both sides can be built up with one running product each.",
    "title": "Split \"everything except me\" in two",
-   "text": "The numbers that aren't at index `i` are exactly the ones **left of i** and the ones **right of i**. So answer[i] = (product of the left side) × (product of the right side). Both sides can be built up with one running product each."
+   "type": "callout"
   },
   {
-   "type": "p",
-   "text": "Picture standing at index 2 in `[1, 2, 3, 4]`. To your left: 1 × 2 = 2. To your right: 4. Answer: 2 × 4 = 8. No division needed."
+   "text": "Picture standing at index 2 in `[1, 2, 3, 4]`. To your left: 1 × 2 = 2. To your right: 4. Answer: 2 × 4 = 8. No division needed.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "**Pass 1, left to right.** `prefix` is the product of everything *left* of the current index. Nothing is left of index 0, so it starts at 1.",
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
        "values": [
         "1",
         "2",
         "3",
         "4"
-       ],
-       "label": "nums"
+       ]
       },
       {
        "kind": "array",
+       "label": "answer",
        "values": [
         "·",
         "·",
         "·",
         "·"
-       ],
-       "label": "answer"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prefix",
          "1"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -92,42 +77,42 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "2",
-        "3",
-        "4"
-       ],
        "label": "nums",
        "marks": {
         "0": "active"
        },
        "pointers": {
         "i": 0
-       }
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
+       "label": "answer",
+       "marks": {
+        "0": "good"
+       },
        "values": [
         "1",
         "·",
         "·",
         "·"
-       ],
-       "label": "answer",
-       "marks": {
-        "0": "good"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prefix",
          "1 → 1",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -136,12 +121,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "2",
-        "3",
-        "4"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -149,30 +128,36 @@
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
+       "label": "answer",
+       "marks": {
+        "1": "good"
+       },
        "values": [
         "1",
         "1",
         "·",
         "·"
-       ],
-       "label": "answer",
-       "marks": {
-        "1": "good"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prefix",
          "1 → 2",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -181,12 +166,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "2",
-        "3",
-        "4"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -195,30 +174,36 @@
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
+       "label": "answer",
+       "marks": {
+        "2": "good"
+       },
        "values": [
         "1",
         "1",
         "2",
         "·"
-       ],
-       "label": "answer",
-       "marks": {
-        "2": "good"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prefix",
          "2 → 6",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -227,12 +212,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "2",
-        "3",
-        "4"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -242,30 +221,36 @@
        },
        "pointers": {
         "i": 3
-       }
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
+       "label": "answer",
+       "marks": {
+        "3": "good"
+       },
        "values": [
         "1",
         "1",
         "2",
         "6"
-       ],
-       "label": "answer",
-       "marks": {
-        "3": "good"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prefix",
          "6 → 24",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -274,32 +259,32 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
        "values": [
         "1",
         "2",
         "3",
         "4"
-       ],
-       "label": "nums"
+       ]
       },
       {
        "kind": "array",
+       "label": "answer",
        "values": [
         "1",
         "1",
         "2",
         "6"
-       ],
-       "label": "answer"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "suffix",
          "1"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -308,42 +293,42 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "2",
-        "3",
-        "4"
-       ],
        "label": "nums",
        "marks": {
         "3": "active"
        },
        "pointers": {
         "i": 3
-       }
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
+       "label": "answer",
+       "marks": {
+        "3": "good"
+       },
        "values": [
         "1",
         "1",
         "2",
         "6"
-       ],
-       "label": "answer",
-       "marks": {
-        "3": "good"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "suffix",
          "1 → 4",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -352,43 +337,43 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active",
+        "3": "window"
+       },
+       "pointers": {
+        "i": 2
+       },
        "values": [
         "1",
         "2",
         "3",
         "4"
-       ],
-       "label": "nums",
-       "marks": {
-        "3": "window",
-        "2": "active"
-       },
-       "pointers": {
-        "i": 2
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "answer",
+       "marks": {
+        "2": "good"
+       },
        "values": [
         "1",
         "1",
         "8",
         "6"
-       ],
-       "label": "answer",
-       "marks": {
-        "2": "good"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "suffix",
          "4 → 12",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -397,44 +382,44 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active",
+        "2": "window",
+        "3": "window"
+       },
+       "pointers": {
+        "i": 1
+       },
        "values": [
         "1",
         "2",
         "3",
         "4"
-       ],
-       "label": "nums",
-       "marks": {
-        "2": "window",
-        "3": "window",
-        "1": "active"
-       },
-       "pointers": {
-        "i": 1
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "answer",
+       "marks": {
+        "1": "good"
+       },
        "values": [
         "1",
         "12",
         "8",
         "6"
-       ],
-       "label": "answer",
-       "marks": {
-        "1": "good"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "suffix",
          "12 → 24",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -443,45 +428,45 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active",
+        "1": "window",
+        "2": "window",
+        "3": "window"
+       },
+       "pointers": {
+        "i": 0
+       },
        "values": [
         "1",
         "2",
         "3",
         "4"
-       ],
-       "label": "nums",
-       "marks": {
-        "1": "window",
-        "2": "window",
-        "3": "window",
-        "0": "active"
-       },
-       "pointers": {
-        "i": 0
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "answer",
+       "marks": {
+        "0": "good"
+       },
        "values": [
         "24",
         "12",
         "8",
         "6"
-       ],
-       "label": "answer",
-       "marks": {
-        "0": "good"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "suffix",
          "24 → 24",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -490,61 +475,61 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
        "values": [
         "1",
         "2",
         "3",
         "4"
-       ],
-       "label": "nums"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "24",
-        "12",
-        "8",
-        "6"
-       ],
        "label": "answer",
        "marks": {
         "0": "good",
         "1": "good",
         "2": "good",
         "3": "good"
-       }
+       },
+       "values": [
+        "24",
+        "12",
+        "8",
+        "6"
+       ]
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "The approach"
+   "text": "The approach",
+   "type": "heading"
   },
   {
-   "type": "steps",
    "items": [
     "Make `answer = [1] * n`.",
     "Left-to-right pass: keep a running `prefix`. Write it into `answer[i]`, *then* multiply `nums[i]` into it.",
     "Right-to-left pass: keep a running `suffix`. Multiply it into `answer[i]`, *then* multiply `nums[i]` into it.",
     "Return `answer`."
-   ]
+   ],
+   "type": "steps"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "`answer[i]` must exclude `nums[i]` itself. Writing the running product before folding in `nums[i]` keeps the current number out of its own answer.",
    "title": "Why write first, multiply after?",
-   "text": "`answer[i]` must exclude `nums[i]` itself. Writing the running product before folding in `nums[i]` keeps the current number out of its own answer."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        answer = [1] * n\n        prefix = 1\n        for i in range(n):\n            answer[i] = prefix\n            prefix *= nums[i]\n        suffix = 1\n        for i in range(n - 1, -1, -1):\n            answer[i] *= suffix\n            suffix *= nums[i]\n        return answer",
+   "lang": "python",
    "notes": [
     {
      "line": 7,
@@ -562,41 +547,56 @@
      "line": 11,
      "text": "`*=` combines the left product already stored with the right product."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(1) extra",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "Two passes over the list. Apart from the output list (which doesn't count, by the problem's rules) we only keep two numbers."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "When each answer depends on *everything before* and *everything after*, precompute both directions in two passes. The same trick powers prefix sums, Trapping Rain Water, and more.",
    "title": "Pattern: prefix + suffix",
-   "text": "When each answer depends on *everything before* and *everything after*, precompute both directions in two passes. The same trick powers prefix sums, Trapping Rain Water, and more."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "`[0, 6, 0]`. Index 1 excludes the zero (2 × 3 = 6). Every other index includes the zero, so it's 0. Division would have crashed here.",
    "question": "What is the answer for `[2, 0, 3]`?",
-   "answer": "`[0, 6, 0]`. Index 1 excludes the zero (2 × 3 = 6). Every other index includes the zero, so it's 0. Division would have crashed here."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "Yes. That's O(n) extra space and easier to picture at first. Reusing `answer` for the left products is just the memory-saving version.",
    "question": "Could you do it with two separate lists, `left` and `right`?",
-   "answer": "Yes. That's O(n) extra space and easier to picture at first. Reusing `answer` for the left products is just the memory-saving version."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Prefix & suffix"
+ ],
+ "schema": 2,
+ "signals": [
+  "product of all elements except self",
+  "without division",
+  "O(n) time"
+ ],
+ "slug": "product-of-array-except-self",
+ "tagline": "Everything except me = everything on my left × everything on my right.",
+ "title": "Product of Array Except Self"
 }

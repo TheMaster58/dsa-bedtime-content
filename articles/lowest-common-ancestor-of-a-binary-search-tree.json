@@ -1,0 +1,214 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a BST and two of its nodes `p` and `q`, return their **lowest common ancestor**: the deepest node that has both as descendants (a node counts as its own descendant).",
+   "type": "p"
+  },
+  {
+   "input": "root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8",
+   "output": "6",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "If both values are smaller than the current node, both nodes are in the left subtree, so the LCA is there too. Both larger: go right. Otherwise they split here (or one *is* this node), and this node is the lowest one above both.",
+   "title": "Follow the values",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Find the lowest common ancestor of 3 and 5. In a BST the values tell you which way they are.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "10": "compare",
+        "9": "compare"
+       },
+       "values": [
+        "6",
+        "2",
+        "8",
+        "0",
+        "4",
+        "7",
+        "9",
+        null,
+        null,
+        "3",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 and 5 are both smaller than 6: both are in its left subtree. Go left.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "active",
+        "10": "compare",
+        "9": "compare"
+       },
+       "values": [
+        "6",
+        "2",
+        "8",
+        "0",
+        "4",
+        "7",
+        "9",
+        null,
+        null,
+        "3",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Both are larger than 2. Go right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "dim",
+        "1": "active",
+        "10": "compare",
+        "9": "compare"
+       },
+       "values": [
+        "6",
+        "2",
+        "8",
+        "0",
+        "4",
+        "7",
+        "9",
+        null,
+        null,
+        "3",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 ≤ 4 ≤ 5: they split here (or one of them is this node). The LCA is **4**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "10": "compare",
+        "4": "good",
+        "9": "compare"
+       },
+       "values": [
+        "6",
+        "2",
+        "8",
+        "0",
+        "4",
+        "7",
+        "9",
+        null,
+        null,
+        "3",
+        "5"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode',\n                             q: 'TreeNode') -> 'TreeNode':\n        node = root\n        while node:\n            if p.val < node.val and q.val < node.val:\n                node = node.left\n            elif p.val > node.val and q.val > node.val:\n                node = node.right\n            else:\n                return node",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 13,
+     "text": "Both on the left."
+    },
+    {
+     "line": 18,
+     "text": "They split here, or one of them is this node."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Without BST ordering (LeetCode 236), recurse into both children: if p and q are found in different subtrees, the current node is the LCA; otherwise pass up whichever side found something.",
+   "title": "For a plain binary tree",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(h)",
+   "type": "complexity",
+   "why": "One path from the root downwards, no recursion."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "In a BST, each comparison throws away a whole subtree, just like binary search throws away half an array.",
+   "title": "BST = binary search",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "2. A node is its own ancestor, and 4 is below 2.",
+   "question": "Same tree, p = 2, q = 4?",
+   "type": "quiz"
+  },
+  {
+   "answer": "It's a loop with one pointer, not recursion.",
+   "question": "Why is the walk O(1) space?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "BST"
+ ],
+ "schema": 2,
+ "signals": [
+  "lowest common ancestor",
+  "BST"
+ ],
+ "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+ "tagline": "Walk down from the root until p and q fall on different sides.",
+ "title": "Lowest Common Ancestor of BST"
+}

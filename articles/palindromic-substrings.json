@@ -1,66 +1,53 @@
 {
- "schema": 2,
- "slug": "palindromic-substrings",
- "title": "Palindromic Substrings",
- "category": "String",
- "tagline": "Each step outward from a centre that still matches is one more palindrome.",
- "patterns": [
-  "Expand around centre"
- ],
- "signals": [
-  "number of palindromic substrings"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Count the **palindromic substrings** of `s`. Substrings at different positions count separately, even if they're equal."
+   "text": "Count the **palindromic substrings** of `s`. Substrings at different positions count separately, even if they're equal.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "\"a\", \"a\", \"a\", \"aa\", \"aa\", \"aaa\".",
    "input": "s = \"aaa\"",
    "output": "6",
-   "explain": "\"a\", \"a\", \"a\", \"aa\", \"aa\", \"aaa\"."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Same centres as the previous article. Every time the expansion takes one more step with matching ends, that's a new palindrome, so add 1. Stop at the first mismatch: anything wider around that centre can't be a palindrome either.",
    "title": "Count while expanding",
-   "text": "Same centres as the previous article. Every time the expansion takes one more step with matching ends, that's a new palindrome, so add 1. Stop at the first mismatch: anything wider around that centre can't be a palindrome either."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Expand around every centre, and count **every** palindrome seen on the way out, not just the longest.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
        "values": [
         "a",
         "b",
         "b",
         "a"
-       ],
-       "label": "s",
-       "compact": true
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "0"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -68,28 +55,28 @@
      "caption": "Centre at letter 0: found 'a'. count = **1**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "window"
+       },
        "values": [
         "a",
         "b",
         "b",
         "a"
-       ],
-       "label": "s",
-       "marks": {
-        "0": "window"
-       },
-       "compact": true
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "1",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -97,28 +84,28 @@
      "caption": "Centre at letter 1: found 'b'. count = **2**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "window"
+       },
        "values": [
         "a",
         "b",
         "b",
         "a"
-       ],
-       "label": "s",
-       "marks": {
-        "1": "window"
-       },
-       "compact": true
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "2",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -126,13 +113,8 @@
      "caption": "Centre at gap 1: found 'bb', 'abba'. count = **4**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "b",
-        "a"
-       ],
        "label": "s",
        "marks": {
         "0": "window",
@@ -140,17 +122,22 @@
         "2": "window",
         "3": "window"
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "b",
+        "a"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "4",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -158,28 +145,28 @@
      "caption": "Centre at letter 2: found 'b'. count = **5**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "window"
+       },
        "values": [
         "a",
         "b",
         "b",
         "a"
-       ],
-       "label": "s",
-       "marks": {
-        "2": "window"
-       },
-       "compact": true
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "5",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -187,28 +174,28 @@
      "caption": "Centre at letter 3: found 'a'. count = **6**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "window"
+       },
        "values": [
         "a",
         "b",
         "b",
         "a"
-       ],
-       "label": "s",
-       "marks": {
-        "3": "window"
-       },
-       "compact": true
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "6",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -216,84 +203,97 @@
      "caption": "Total: **6** palindromic substrings.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
        "values": [
         "a",
         "b",
         "b",
         "a"
-       ],
-       "label": "s",
-       "compact": true
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "6",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        count = 0\n        for i in range(len(s)):\n            for l, r in ((i, i), (i, i + 1)):   # odd, even centres\n                while l >= 0 and r < len(s) and s[l] == s[r]:\n                    count += 1\n                    l, r = l - 1, r + 1\n        return count",
+   "lang": "python",
    "notes": [
     {
      "line": 7,
      "text": "Each successful step outward is exactly one palindromic substring."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "dp[i][j] = s[i] == s[j] and (j - i < 2 or dp[i+1][j-1]). It's also O(n²) time but uses O(n²) memory, so centres are better here.",
    "title": "The DP alternative",
-   "text": "dp[i][j] = s[i] == s[j] and (j - i < 2 or dp[i+1][j-1]). It's also O(n²) time but uses O(n²) memory, so centres are better here."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n²)",
    "space": "O(1)",
+   "time": "O(n²)",
+   "type": "complexity",
    "why": "2n - 1 centres, each expanding up to n/2 times."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Longest Palindromic Substring keeps the best expansion; this problem counts every step. Same loop, different bookkeeping.",
    "title": "One expansion, many answers",
-   "text": "Longest Palindromic Substring keeps the best expansion; this problem counts every step. Same loop, different bookkeeping."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "3. Only the single letters.",
    "question": "\"abc\"?",
-   "answer": "3. Only the single letters."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "A wider substring around the same centre contains the mismatched pair, so it can't be a palindrome.",
    "question": "Why stop expanding at the first mismatch?",
-   "answer": "A wider substring around the same centre contains the mismatched pair, so it can't be a palindrome."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Expand around centre"
+ ],
+ "schema": 2,
+ "signals": [
+  "number of palindromic substrings"
+ ],
+ "slug": "palindromic-substrings",
+ "tagline": "Each step outward from a centre that still matches is one more palindrome.",
+ "title": "Palindromic Substrings"
 }

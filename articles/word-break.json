@@ -1,58 +1,46 @@
 {
- "schema": 2,
- "slug": "word-break",
- "title": "Word Break Problem",
- "category": "Dynamic Programming",
- "tagline": "A prefix can be split if a shorter splittable prefix is followed by a dictionary word.",
- "patterns": [
-  "1-D DP"
- ],
- "signals": [
-  "segmented into dictionary words",
-  "words may be reused"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given a string `s` and a list of words `wordDict`, return `True` if `s` can be cut into a sequence of dictionary words (each word may be used many times)."
+   "text": "Given a string `s` and a list of words `wordDict`, return `True` if `s` can be cut into a sequence of dictionary words (each word may be used many times).",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "\"apple\" + \"pen\" + \"apple\".",
    "input": "s = \"applepenapple\", wordDict = [\"apple\", \"pen\"]",
    "output": "True",
-   "explain": "\"apple\" + \"pen\" + \"apple\"."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Try every first word that matches, then recursively split the rest. Without memory this explodes on strings like \"aaaaaaaaab\" with words \"a\", \"aa\", \"aaa\": the same suffix is tried again and again."
+   "text": "Try every first word that matches, then recursively split the rest. Without memory this explodes on strings like \"aaaaaaaaab\" with words \"a\", \"aa\", \"aaa\": the same suffix is tried again and again.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Let dp[i] mean the first i letters can be split. The first i letters work if, for some j < i, the first j letters work *and* s[j:i] is a word. Check prefixes in order of length, so every dp[j] is ready when needed.",
    "title": "Remember which prefixes work",
-   "text": "Let dp[i] mean the first i letters can be split. The first i letters work if, for some j < i, the first j letters work *and* s[j:i] is a word. Check prefixes in order of length, so every dp[j] is ready when needed."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "dp[i] = can the first i letters be split into dictionary words? dp[0] = True (the empty prefix). Dictionary: ['apple', 'pen'].",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
        "values": [
         "a",
         "p",
@@ -67,12 +55,15 @@
         "p",
         "l",
         "e"
-       ],
-       "label": "s",
-       "compact": true
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "good"
+       },
        "values": [
         "T",
         "F",
@@ -88,12 +79,7 @@
         "F",
         "F",
         "F"
-       ],
-       "label": "dp",
-       "marks": {
-        "0": "good"
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -101,7 +87,12 @@
      "caption": "dp[1]: no word ends here after a valid split, so dp[1] stays False.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "window"
+       },
        "values": [
         "a",
         "p",
@@ -116,31 +107,11 @@
         "p",
         "l",
         "e"
-       ],
-       "label": "s",
-       "marks": {
-        "0": "window"
-       },
-       "compact": true
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "T",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F"
-       ],
        "label": "dp",
        "marks": {
         "1": "bad"
@@ -148,41 +119,6 @@
        "pointers": {
         "i": 1
        },
-       "compact": true
-      }
-     ]
-    },
-    {
-     "caption": "dp[4]: no word ends here after a valid split, so dp[4] stays False.",
-     "parts": [
-      {
-       "kind": "array",
-       "values": [
-        "a",
-        "p",
-        "p",
-        "l",
-        "e",
-        "p",
-        "e",
-        "n",
-        "a",
-        "p",
-        "p",
-        "l",
-        "e"
-       ],
-       "label": "s",
-       "marks": {
-        "0": "window",
-        "1": "window",
-        "2": "window",
-        "3": "window"
-       },
-       "compact": true
-      },
-      {
-       "kind": "array",
        "values": [
         "T",
         "F",
@@ -198,23 +134,23 @@
         "F",
         "F",
         "F"
-       ],
-       "label": "dp",
-       "marks": {
-        "4": "bad"
-       },
-       "pointers": {
-        "i": 4
-       },
-       "compact": true
+       ]
       }
      ]
     },
     {
-     "caption": "dp[5]: dp[0] is True and \"apple\" is a word, so the first 5 letters split cleanly. dp[5] = **True**.",
+     "caption": "dp[4]: no word ends here after a valid split, so dp[4] stays False.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "window"
+       },
        "values": [
         "a",
         "p",
@@ -229,7 +165,43 @@
         "p",
         "l",
         "e"
-       ],
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "4": "bad"
+       },
+       "pointers": {
+        "i": 4
+       },
+       "values": [
+        "T",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[5]: dp[0] is True and \"apple\" is a word, so the first 5 letters split cleanly. dp[5] = **True**.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
        "label": "s",
        "marks": {
         "0": "good",
@@ -238,26 +210,25 @@
         "3": "good",
         "4": "good"
        },
-       "compact": true
+       "values": [
+        "a",
+        "p",
+        "p",
+        "l",
+        "e",
+        "p",
+        "e",
+        "n",
+        "a",
+        "p",
+        "p",
+        "l",
+        "e"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "T",
-        "F",
-        "F",
-        "F",
-        "F",
-        "T",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F",
-        "F"
-       ],
        "label": "dp",
        "marks": {
         "0": "compare",
@@ -266,7 +237,22 @@
        "pointers": {
         "i": 5
        },
-       "compact": true
+       "values": [
+        "T",
+        "F",
+        "F",
+        "F",
+        "F",
+        "T",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F",
+        "F"
+       ]
       }
      ]
     },
@@ -274,7 +260,14 @@
      "caption": "dp[8]: dp[5] is True and \"pen\" is a word, so the first 8 letters split cleanly. dp[8] = **True**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "5": "good",
+        "6": "good",
+        "7": "good"
+       },
        "values": [
         "a",
         "p",
@@ -289,17 +282,19 @@
         "p",
         "l",
         "e"
-       ],
-       "label": "s",
-       "marks": {
-        "5": "good",
-        "6": "good",
-        "7": "good"
-       },
-       "compact": true
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "5": "compare",
+        "8": "good"
+       },
+       "pointers": {
+        "i": 8
+       },
        "values": [
         "T",
         "F",
@@ -315,16 +310,7 @@
         "F",
         "F",
         "F"
-       ],
-       "label": "dp",
-       "marks": {
-        "5": "compare",
-        "8": "good"
-       },
-       "pointers": {
-        "i": 8
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -332,22 +318,8 @@
      "caption": "dp[9]: no word ends here after a valid split, so dp[9] stays False.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "p",
-        "p",
-        "l",
-        "e",
-        "p",
-        "e",
-        "n",
-        "a",
-        "p",
-        "p",
-        "l",
-        "e"
-       ],
        "label": "s",
        "marks": {
         "0": "window",
@@ -360,10 +332,32 @@
         "7": "window",
         "8": "window"
        },
-       "compact": true
+       "values": [
+        "a",
+        "p",
+        "p",
+        "l",
+        "e",
+        "p",
+        "e",
+        "n",
+        "a",
+        "p",
+        "p",
+        "l",
+        "e"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "9": "bad"
+       },
+       "pointers": {
+        "i": 9
+       },
        "values": [
         "T",
         "F",
@@ -379,15 +373,7 @@
         "F",
         "F",
         "F"
-       ],
-       "label": "dp",
-       "marks": {
-        "9": "bad"
-       },
-       "pointers": {
-        "i": 9
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -395,7 +381,16 @@
      "caption": "dp[13]: dp[8] is True and \"apple\" is a word, so the first 13 letters split cleanly. dp[13] = **True**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "10": "good",
+        "11": "good",
+        "12": "good",
+        "8": "good",
+        "9": "good"
+       },
        "values": [
         "a",
         "p",
@@ -410,19 +405,19 @@
         "p",
         "l",
         "e"
-       ],
-       "label": "s",
-       "marks": {
-        "8": "good",
-        "9": "good",
-        "10": "good",
-        "11": "good",
-        "12": "good"
-       },
-       "compact": true
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "13": "good",
+        "8": "compare"
+       },
+       "pointers": {
+        "i": 13
+       },
        "values": [
         "T",
         "F",
@@ -438,16 +433,7 @@
         "F",
         "F",
         "T"
-       ],
-       "label": "dp",
-       "marks": {
-        "8": "compare",
-        "13": "good"
-       },
-       "pointers": {
-        "i": 13
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -455,7 +441,9 @@
      "caption": "dp[13] = **True**: \"apple pen apple\".",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
        "values": [
         "a",
         "p",
@@ -470,12 +458,15 @@
         "p",
         "l",
         "e"
-       ],
-       "label": "s",
-       "compact": true
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "13": "good"
+       },
        "values": [
         "T",
         "F",
@@ -491,25 +482,20 @@
         "F",
         "F",
         "T"
-       ],
-       "label": "dp",
-       "marks": {
-        "13": "good"
-       },
-       "compact": true
+       ]
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        words = set(wordDict)\n        dp = [True] + [False] * len(s)\n        for i in range(1, len(s) + 1):\n            for j in range(i):\n                if dp[j] and s[j:i] in words:\n                    dp[i] = True\n                    break\n        return dp[len(s)]",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -523,41 +509,55 @@
      "line": 8,
      "text": "One working split is enough; stop looking."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n² · k)",
    "space": "O(n)",
+   "time": "O(n² · k)",
+   "type": "complexity",
    "why": "n² pairs (j, i), and each slice/lookup costs up to k, the slice length. A common speed-up: only try j where i - j ≤ the longest word's length."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "\"Can this string be cut into valid pieces?\" → dp over prefix lengths, trying each possible last piece. Decode Ways and Palindrome Partitioning have the same shape.",
    "title": "Segmentation DP",
-   "text": "\"Can this string be cut into valid pieces?\" → dp over prefix lengths, trying each possible last piece. Decode Ways and Palindrome Partitioning have the same shape."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "False. \"cat sand\" and \"cats and\" both reach index 7, but \"og\" isn't a word, so dp[9] never becomes True.",
    "question": "\"catsandog\" with [\"cats\", \"dog\", \"sand\", \"and\", \"cat\"]?",
-   "answer": "False. \"cat sand\" and \"cats and\" both reach index 7, but \"og\" isn't a word, so dp[9] never becomes True."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "The empty prefix needs no words, so it's trivially splittable. It lets the first word (j = 0) count.",
    "question": "Why is dp[0] True?",
-   "answer": "The empty prefix needs no words, so it's trivially splittable. It lets the first word (j = 0) count."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "1-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "segmented into dictionary words",
+  "words may be reused"
+ ],
+ "slug": "word-break",
+ "tagline": "A prefix can be split if a shorter splittable prefix is followed by a dictionary word.",
+ "title": "Word Break Problem"
 }

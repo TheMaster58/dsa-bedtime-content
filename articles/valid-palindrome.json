@@ -1,58 +1,56 @@
 {
- "schema": 2,
- "slug": "valid-palindrome",
- "title": "Valid Palindrome",
- "category": "String",
- "tagline": "Two pointers from both ends, skipping anything that isn't a letter or digit.",
- "patterns": [
-  "Two pointers"
- ],
- "signals": [
-  "alphanumeric characters",
-  "reads the same forward and backward"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "A phrase is a palindrome if, after **lower-casing** it and **removing everything except letters and digits**, it reads the same forwards and backwards. Return `True` if `s` is one."
+   "text": "A phrase is a palindrome if, after **lower-casing** it and **removing everything except letters and digits**, it reads the same forwards and backwards. Return `True` if `s` is one.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "\"amanaplanacanalpanama\".",
    "input": "s = \"A man, a plan, a canal: Panama\"",
    "output": "True",
-   "explain": "\"amanaplanacanalpanama\"."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The easy way"
+   "text": "The easy way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Build the cleaned string and compare it with its reverse: `t = [c.lower() for c in s if c.isalnum()]; return t == t[::-1]`. O(n) time and O(n) extra space. Perfectly fine; interviewers often then ask for O(1) space."
+   "text": "Build the cleaned string and compare it with its reverse: `t = [c.lower() for c in s if c.isalnum()]; return t == t[::-1]`. O(n) time and O(n) extra space. Perfectly fine; interviewers often then ask for O(1) space.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Put one pointer at each end. Skip characters that don't count, compare the two that do (ignoring case), and move inward. No cleaned copy needed.",
    "title": "Clean as you go",
-   "text": "Put one pointer at each end. Skip characters that don't count, compare the two that do (ignoring case), and move inward. No cleaned copy needed."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Ignore anything that isn't a letter or digit, and ignore case. Compare from both ends inward.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "10": "dim",
+        "15": "dim",
+        "4": "dim",
+        "7": "dim"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 15
+       },
        "values": [
         "S",
         "t",
@@ -70,19 +68,7 @@
         "t",
         "s",
         "!"
-       ],
-       "label": "s",
-       "marks": {
-        "4": "dim",
-        "7": "dim",
-        "10": "dim",
-        "15": "dim"
-       },
-       "pointers": {
-        "L": 0,
-        "R": 15
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -90,7 +76,21 @@
      "caption": "'S' vs 's': same, move both inward.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "10": "dim",
+        "14": "good",
+        "15": "dim",
+        "4": "dim",
+        "7": "dim"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 14
+       },
        "values": [
         "S",
         "t",
@@ -108,21 +108,7 @@
         "t",
         "s",
         "!"
-       ],
-       "label": "s",
-       "marks": {
-        "4": "dim",
-        "7": "dim",
-        "10": "dim",
-        "15": "dim",
-        "0": "good",
-        "14": "good"
-       },
-       "pointers": {
-        "L": 0,
-        "R": 14
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -130,7 +116,23 @@
      "caption": "'t' vs 't': same, move both inward.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "10": "dim",
+        "13": "good",
+        "14": "good",
+        "15": "dim",
+        "4": "dim",
+        "7": "dim"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 13
+       },
        "values": [
         "S",
         "t",
@@ -148,23 +150,7 @@
         "t",
         "s",
         "!"
-       ],
-       "label": "s",
-       "marks": {
-        "4": "dim",
-        "7": "dim",
-        "10": "dim",
-        "15": "dim",
-        "0": "good",
-        "14": "good",
-        "1": "good",
-        "13": "good"
-       },
-       "pointers": {
-        "L": 1,
-        "R": 13
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -172,7 +158,25 @@
      "caption": "'e' vs 'e': same, move both inward.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "10": "dim",
+        "12": "good",
+        "13": "good",
+        "14": "good",
+        "15": "dim",
+        "2": "good",
+        "4": "dim",
+        "7": "dim"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 12
+       },
        "values": [
         "S",
         "t",
@@ -190,25 +194,7 @@
         "t",
         "s",
         "!"
-       ],
-       "label": "s",
-       "marks": {
-        "4": "dim",
-        "7": "dim",
-        "10": "dim",
-        "15": "dim",
-        "0": "good",
-        "14": "good",
-        "1": "good",
-        "13": "good",
-        "2": "good",
-        "12": "good"
-       },
-       "pointers": {
-        "L": 2,
-        "R": 12
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -216,7 +202,27 @@
      "caption": "'p' vs 'p': same, move both inward.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "10": "dim",
+        "11": "good",
+        "12": "good",
+        "13": "good",
+        "14": "good",
+        "15": "dim",
+        "2": "good",
+        "3": "good",
+        "4": "dim",
+        "7": "dim"
+       },
+       "pointers": {
+        "L": 3,
+        "R": 11
+       },
        "values": [
         "S",
         "t",
@@ -234,27 +240,7 @@
         "t",
         "s",
         "!"
-       ],
-       "label": "s",
-       "marks": {
-        "4": "dim",
-        "7": "dim",
-        "10": "dim",
-        "15": "dim",
-        "0": "good",
-        "14": "good",
-        "1": "good",
-        "13": "good",
-        "2": "good",
-        "12": "good",
-        "3": "good",
-        "11": "good"
-       },
-       "pointers": {
-        "L": 3,
-        "R": 11
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -262,7 +248,29 @@
      "caption": "'o' vs 'o': same, move both inward.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "10": "dim",
+        "11": "good",
+        "12": "good",
+        "13": "good",
+        "14": "good",
+        "15": "dim",
+        "2": "good",
+        "3": "good",
+        "4": "dim",
+        "5": "good",
+        "7": "dim",
+        "9": "good"
+       },
+       "pointers": {
+        "L": 5,
+        "R": 9
+       },
        "values": [
         "S",
         "t",
@@ -280,29 +288,7 @@
         "t",
         "s",
         "!"
-       ],
-       "label": "s",
-       "marks": {
-        "4": "dim",
-        "7": "dim",
-        "10": "dim",
-        "15": "dim",
-        "0": "good",
-        "14": "good",
-        "1": "good",
-        "13": "good",
-        "2": "good",
-        "12": "good",
-        "3": "good",
-        "11": "good",
-        "5": "good",
-        "9": "good"
-       },
-       "pointers": {
-        "L": 5,
-        "R": 9
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -310,7 +296,31 @@
      "caption": "'n' vs 'n': same, move both inward.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "10": "dim",
+        "11": "good",
+        "12": "good",
+        "13": "good",
+        "14": "good",
+        "15": "dim",
+        "2": "good",
+        "3": "good",
+        "4": "dim",
+        "5": "good",
+        "6": "good",
+        "7": "dim",
+        "8": "good",
+        "9": "good"
+       },
+       "pointers": {
+        "L": 6,
+        "R": 8
+       },
        "values": [
         "S",
         "t",
@@ -328,31 +338,7 @@
         "t",
         "s",
         "!"
-       ],
-       "label": "s",
-       "marks": {
-        "4": "dim",
-        "7": "dim",
-        "10": "dim",
-        "15": "dim",
-        "0": "good",
-        "14": "good",
-        "1": "good",
-        "13": "good",
-        "2": "good",
-        "12": "good",
-        "3": "good",
-        "11": "good",
-        "5": "good",
-        "9": "good",
-        "6": "good",
-        "8": "good"
-       },
-       "pointers": {
-        "L": 6,
-        "R": 8
-       },
-       "compact": true
+       ]
       }
      ]
     },
@@ -360,7 +346,27 @@
      "caption": "The pointers met without a mismatch: **True**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "10": "dim",
+        "11": "good",
+        "12": "good",
+        "13": "good",
+        "14": "good",
+        "15": "dim",
+        "2": "good",
+        "3": "good",
+        "4": "dim",
+        "5": "good",
+        "6": "good",
+        "7": "dim",
+        "8": "good",
+        "9": "good"
+       },
        "values": [
         "S",
         "t",
@@ -378,40 +384,20 @@
         "t",
         "s",
         "!"
-       ],
-       "label": "s",
-       "marks": {
-        "4": "dim",
-        "7": "dim",
-        "10": "dim",
-        "15": "dim",
-        "0": "good",
-        "14": "good",
-        "1": "good",
-        "13": "good",
-        "2": "good",
-        "12": "good",
-        "3": "good",
-        "11": "good",
-        "5": "good",
-        "9": "good",
-        "6": "good",
-        "8": "good"
-       },
-       "compact": true
+       ]
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        l, r = 0, len(s) - 1\n        while l < r:\n            while l < r and not s[l].isalnum():\n                l += 1\n            while l < r and not s[r].isalnum():\n                r -= 1\n            if s[l].lower() != s[r].lower():\n                return False\n            l, r = l + 1, r - 1\n        return True",
+   "lang": "python",
    "notes": [
     {
      "line": 5,
@@ -425,41 +411,55 @@
      "line": 9,
      "text": "Case doesn't matter."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "Each character is visited at most once by one of the pointers."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Symmetry checks (palindromes, reversing, pair sums on sorted data) are natural with one pointer at each end moving inward.",
    "title": "Two pointers from both ends",
-   "text": "Symmetry checks (palindromes, reversing, pair sums on sorted data) are natural with one pointer at each end moving inward."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "False. \"raceacar\" fails at e vs c.",
    "question": "\"race a car\"?",
-   "answer": "False. \"raceacar\" fails at e vs c."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "True. Nothing is left after cleaning, and an empty string is a palindrome.",
    "question": "\" \" (just a space)?",
-   "answer": "True. Nothing is left after cleaning, and an empty string is a palindrome."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "alphanumeric characters",
+  "reads the same forward and backward"
+ ],
+ "slug": "valid-palindrome",
+ "tagline": "Two pointers from both ends, skipping anything that isn't a letter or digit.",
+ "title": "Valid Palindrome"
 }

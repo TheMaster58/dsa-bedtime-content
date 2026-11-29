@@ -1,58 +1,48 @@
 {
- "schema": 2,
- "slug": "find-minimum-in-rotated-sorted-array",
- "title": "Find Minimum in Rotated Sorted Array",
- "category": "Arrays",
- "tagline": "Compare the middle with the right end: that tells you which side the drop is on.",
- "patterns": [
-  "Binary search"
- ],
- "signals": [
-  "sorted then rotated",
-  "O(log n) time",
-  "minimum"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "A sorted list of distinct numbers was **rotated**: some prefix was moved to the end. `[0, 1, 2, 4, 5, 6, 7]` might become `[4, 5, 6, 7, 0, 1, 2]`. Find the minimum in **O(log n)** time."
+   "text": "A sorted list of distinct numbers was **rotated**: some prefix was moved to the end. `[0, 1, 2, 4, 5, 6, 7]` might become `[4, 5, 6, 7, 0, 1, 2]`. Find the minimum in **O(log n)** time.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "nums = [4, 5, 6, 7, 0, 1, 2]",
-   "output": "0"
+   "output": "0",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "Why not just scan?"
+   "text": "Why not just scan?",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "`min(nums)` is O(n) and gives the right answer, but the problem demands O(log n). O(log n) on a sorted-ish array almost always means **binary search**: throw away half the list every step."
+   "text": "`min(nums)` is O(n) and gives the right answer, but the problem demands O(log n). O(log n) on a sorted-ish array almost always means **binary search**: throw away half the list every step.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Picture the numbers as a staircase that goes up, **drops** once, then goes up again. The minimum is right after the drop. Compare the middle with the **right end**: if `nums[m] > nums[r]`, the drop is between m and r. Otherwise m..r climbs smoothly, and the drop (or the start) is at m or to its left.",
    "title": "A rotated array is two sorted runs",
-   "text": "Picture the numbers as a staircase that goes up, **drops** once, then goes up again. The minimum is right after the drop. Compare the middle with the **right end**: if `nums[m] > nums[r]`, the drop is between m and r. Otherwise m..r climbs smoothly, and the drop (or the start) is at m or to its left."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "A sorted list was rotated, so somewhere there's a **drop**. The number right after the drop is the minimum. We binary search for it.",
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "pointers": {
+        "l": 0,
+        "r": 6
+       },
        "values": [
         "4",
         "5",
@@ -61,15 +51,9 @@
         "0",
         "1",
         "2"
-       ],
-       "label": "nums",
-       "pointers": {
-        "l": 0,
-        "r": 6
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "l",
@@ -79,7 +63,8 @@
          "r",
          "6"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -88,15 +73,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "4",
-        "5",
-        "6",
-        "7",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "nums",
        "marks": {
         "3": "active",
@@ -106,10 +82,18 @@
         "l": 0,
         "m": 3,
         "r": 6
-       }
+       },
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "l",
@@ -123,7 +107,8 @@
          "r",
          "6"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -132,15 +117,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "4",
-        "5",
-        "6",
-        "7",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "nums",
        "marks": {
         "0": "dim",
@@ -154,10 +130,18 @@
         "l": 4,
         "m": 5,
         "r": 6
-       }
+       },
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "l",
@@ -171,7 +155,8 @@
          "r",
          "6"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -180,6 +165,21 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "active",
+        "5": "compare",
+        "6": "dim"
+       },
+       "pointers": {
+        "l": 4,
+        "m": 4,
+        "r": 5
+       },
        "values": [
         "4",
         "5",
@@ -188,25 +188,9 @@
         "0",
         "1",
         "2"
-       ],
-       "label": "nums",
-       "marks": {
-        "0": "dim",
-        "1": "dim",
-        "2": "dim",
-        "3": "dim",
-        "6": "dim",
-        "4": "active",
-        "5": "compare"
-       },
-       "pointers": {
-        "l": 4,
-        "m": 4,
-        "r": 5
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "l",
@@ -220,7 +204,8 @@
          "r",
          "5"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -229,6 +214,20 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "good",
+        "5": "dim",
+        "6": "dim"
+       },
+       "pointers": {
+        "l": 4,
+        "r": 4
+       },
        "values": [
         "4",
         "5",
@@ -237,58 +236,44 @@
         "0",
         "1",
         "2"
-       ],
-       "label": "nums",
-       "marks": {
-        "0": "dim",
-        "1": "dim",
-        "2": "dim",
-        "3": "dim",
-        "5": "dim",
-        "6": "dim",
-        "4": "good"
-       },
-       "pointers": {
-        "l": 4,
-        "r": 4
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "0",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "The approach"
+   "text": "The approach",
+   "type": "heading"
   },
   {
-   "type": "steps",
    "items": [
     "`l = 0`, `r = len(nums) - 1`.",
     "While `l < r`: `m = (l + r) // 2`.",
     "If `nums[m] > nums[r]`, the min is right of m: `l = m + 1`.",
     "Otherwise the min is at m or left of it: `r = m` (keep m, it might be the min).",
     "When `l == r`, that's the minimum."
-   ]
+   ],
+   "type": "steps"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        l, r = 0, len(nums) - 1\n        while l < r:\n            m = (l + r) // 2\n            if nums[m] > nums[r]:\n                l = m + 1\n            else:\n                r = m\n        return nums[l]",
+   "lang": "python",
    "notes": [
     {
      "line": 4,
@@ -306,47 +291,62 @@
      "line": 9,
      "text": "m might be the min, so keep it in range: `r = m`, not `m - 1`."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "If the array isn't rotated at all, e.g. `[1, 2, 3]`, comparing with the left end can't tell you which way to go. Comparing with the right end works in every case.",
    "title": "Why the right end and not the left?",
-   "text": "If the array isn't rotated at all, e.g. `[1, 2, 3]`, comparing with the left end can't tell you which way to go. Comparing with the right end works in every case."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(log n)",
    "space": "O(1)",
+   "time": "O(log n)",
+   "type": "complexity",
    "why": "The search range halves every loop."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Binary search doesn't need a fully sorted list. It needs a yes/no question that splits the range cleanly: here, *is nums[m] bigger than nums[r]?* Look for that question in any O(log n) problem.",
    "title": "Pattern: binary search on a property",
-   "text": "Binary search doesn't need a fully sorted list. It needs a yes/no question that splits the range cleanly: here, *is nums[m] bigger than nums[r]?* Look for that question in any O(log n) problem."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "nums[m] is always ≤ nums[r], so r keeps moving left until it reaches 0. The answer is 1.",
    "question": "What happens with a list that wasn't rotated, `[1, 2, 3, 4]`?",
-   "answer": "nums[m] is always ≤ nums[r], so r keeps moving left until it reaches 0. The answer is 1."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "When nums[m] ≤ nums[r], m itself might be the minimum. `m - 1` could skip right over it.",
    "question": "Why `r = m` instead of `r = m - 1`?",
-   "answer": "When nums[m] ≤ nums[r], m itself might be the minimum. `m - 1` could skip right over it."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Binary search"
+ ],
+ "schema": 2,
+ "signals": [
+  "sorted then rotated",
+  "O(log n) time",
+  "minimum"
+ ],
+ "slug": "find-minimum-in-rotated-sorted-array",
+ "tagline": "Compare the middle with the right end: that tells you which side the drop is on.",
+ "title": "Find Minimum in Rotated Sorted Array"
 }

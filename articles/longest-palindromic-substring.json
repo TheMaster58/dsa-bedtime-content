@@ -1,57 +1,46 @@
 {
- "schema": 2,
- "slug": "longest-palindromic-substring",
- "title": "Longest Palindromic Substring",
- "category": "String",
- "tagline": "Every palindrome grows out from a centre: try all 2n - 1 centres and expand.",
- "patterns": [
-  "Expand around centre"
- ],
- "signals": [
-  "longest palindromic substring"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Return the longest **palindromic substring** of `s`."
+   "text": "Return the longest **palindromic substring** of `s`.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "\"aba\" is also a correct answer.",
    "input": "s = \"babad\"",
    "output": "\"bab\"",
-   "explain": "\"aba\" is also a correct answer."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Check every substring: O(n²) substrings × O(n) each = O(n³)."
+   "text": "Check every substring: O(n²) substrings × O(n) each = O(n³).",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "A palindrome mirrors around its middle. So instead of guessing both ends, pick a middle and grow outwards while the two ends match. There are n single-letter centres (odd lengths) and n - 1 gaps (even lengths). Each expansion is O(n), so O(n²) total with O(1) memory.",
    "title": "Expand around centres",
-   "text": "A palindrome mirrors around its middle. So instead of guessing both ends, pick a middle and grow outwards while the two ends match. There are n single-letter centres (odd lengths) and n - 1 gaps (even lengths). Each expansion is O(n), so O(n²) total with O(1) memory."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Every palindrome has a centre: one letter (odd length) or the gap between two (even length). Expand outwards from each centre.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
        "values": [
         "a",
         "b",
@@ -63,18 +52,16 @@
         "y",
         "x",
         "f"
-       ],
-       "label": "s",
-       "compact": true
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "a"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -82,19 +69,8 @@
      "caption": "Expand around centre 0 ('a') and the gap after it. Longest found: **a**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "a",
-        "x",
-        "y",
-        "z",
-        "z",
-        "y",
-        "x",
-        "f"
-       ],
        "label": "s",
        "marks": {
         "0": "active"
@@ -102,24 +78,6 @@
        "pointers": {
         "i": 0
        },
-       "compact": true
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "best",
-         "a"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "Expand around centre 1 ('b') and the gap after it. Longest found: **aba**. New best!",
-     "parts": [
-      {
-       "kind": "array",
        "values": [
         "a",
         "b",
@@ -131,7 +89,25 @@
         "y",
         "x",
         "f"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "a"
+        ]
        ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Expand around centre 1 ('b') and the gap after it. Longest found: **aba**. New best!",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
        "label": "s",
        "marks": {
         "0": "window",
@@ -141,17 +117,28 @@
        "pointers": {
         "i": 1
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "a",
+        "x",
+        "y",
+        "z",
+        "z",
+        "y",
+        "x",
+        "f"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "aba",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -159,19 +146,8 @@
      "caption": "Expand around centre 2 ('a') and the gap after it. Longest found: **a**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "a",
-        "x",
-        "y",
-        "z",
-        "z",
-        "y",
-        "x",
-        "f"
-       ],
        "label": "s",
        "marks": {
         "2": "active"
@@ -179,24 +155,6 @@
        "pointers": {
         "i": 2
        },
-       "compact": true
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "best",
-         "aba"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "Expand around centre 5 ('z') and the gap after it. Longest found: **xyzzyx**. New best!",
-     "parts": [
-      {
-       "kind": "array",
        "values": [
         "a",
         "b",
@@ -208,7 +166,25 @@
         "y",
         "x",
         "f"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "aba"
+        ]
        ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Expand around centre 5 ('z') and the gap after it. Longest found: **xyzzyx**. New best!",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
        "label": "s",
        "marks": {
         "3": "window",
@@ -221,25 +197,6 @@
        "pointers": {
         "i": 5
        },
-       "compact": true
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "best",
-         "xyzzyx",
-         "hot"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "Every centre tried. Longest palindrome: **xyzzyx**.",
-     "parts": [
-      {
-       "kind": "array",
        "values": [
         "a",
         "b",
@@ -251,7 +208,26 @@
         "y",
         "x",
         "f"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "xyzzyx",
+         "hot"
+        ]
        ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Every centre tried. Longest palindrome: **xyzzyx**.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
        "label": "s",
        "marks": {
         "3": "good",
@@ -261,30 +237,41 @@
         "7": "good",
         "8": "good"
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "a",
+        "x",
+        "y",
+        "z",
+        "z",
+        "y",
+        "x",
+        "f"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "xyzzyx",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        def expand(l, r):\n            while l >= 0 and r < len(s) and s[l] == s[r]:\n                l, r = l - 1, r + 1\n            return l + 1, r - 1      # the last matching ends\n\n        best_l, best_r = 0, 0\n        for i in range(len(s)):\n            for l, r in (expand(i, i), expand(i, i + 1)):\n                if r - l > best_r - best_l:\n                    best_l, best_r = l, r\n        return s[best_l:best_r + 1]",
+   "lang": "python",
    "notes": [
     {
      "line": 6,
@@ -294,47 +281,60 @@
      "line": 10,
      "text": "Odd-length centre at i, even-length centre between i and i + 1."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "Manacher's algorithm does it in O(n), but it's rarely expected in interviews. Expand-around-centre is the standard answer.",
    "title": "Faster exists",
-   "text": "Manacher's algorithm does it in O(n), but it's rarely expected in interviews. Expand-around-centre is the standard answer."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n²)",
    "space": "O(1)",
+   "time": "O(n²)",
+   "type": "complexity",
    "why": "2n - 1 centres, each expanding at most n/2 steps."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "For palindromic substrings, iterate over centres rather than over start/end pairs. The next article counts palindromes the same way.",
    "title": "Palindromes → centres",
-   "text": "For palindromic substrings, iterate over centres rather than over start/end pairs. The next article counts palindromes the same way."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "\"bb\", found from the even centre between the two bs.",
    "question": "\"cbbd\"?",
-   "answer": "\"bb\", found from the even centre between the two bs."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "\"abba\" has no middle letter. Odd centres alone would only find \"a\" or \"b\".",
    "question": "Why do we need even centres at all?",
-   "answer": "\"abba\" has no middle letter. Odd centres alone would only find \"a\" or \"b\"."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Expand around centre"
+ ],
+ "schema": 2,
+ "signals": [
+  "longest palindromic substring"
+ ],
+ "slug": "longest-palindromic-substring",
+ "tagline": "Every palindrome grows out from a centre: try all 2n - 1 centres and expand.",
+ "title": "Longest Palindromic Substring"
 }

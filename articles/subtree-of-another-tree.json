@@ -1,0 +1,190 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return `True` if `subRoot` appears in `root` as a **subtree**: some node of root together with *all* of its descendants is identical to subRoot.",
+   "type": "p"
+  },
+  {
+   "input": "root = [3,4,5,1,2], subRoot = [4,1,2]",
+   "output": "True",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A subtree is fixed by its top node. So for every node of root, check whether the tree below it is the same tree as subRoot, using the Same Tree function.",
+   "title": "Reuse Same Tree",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Try every node of root as the top of a match: is the tree hanging from it the **same tree** as subRoot?",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "root",
+       "values": [
+        "3",
+        "4",
+        "5",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "subRoot",
+       "values": [
+        "4",
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "From node 3: not the same tree.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "root",
+       "marks": {
+        "0": "active",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "window"
+       },
+       "values": [
+        "3",
+        "4",
+        "5",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "subRoot",
+       "values": [
+        "4",
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "From node 4: same shape and values → **True**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "root",
+       "marks": {
+        "1": "good",
+        "3": "window",
+        "4": "window"
+       },
+       "values": [
+        "3",
+        "4",
+        "5",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "subRoot",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "4",
+        "1",
+        "2"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        def same(a, b):\n            if not a or not b:\n                return a is b\n            return a.val == b.val and same(a.left, b.left) and same(a.right, b.right)\n\n        def dfs(node):\n            if not node:\n                return False\n            return same(node, subRoot) or dfs(node.left) or dfs(node.right)\n\n        return dfs(root)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 12,
+     "text": "If either is empty, they match only if both are."
+    },
+    {
+     "line": 18,
+     "text": "Try this node as the top, otherwise look further down."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(m · n)",
+   "type": "complexity",
+   "why": "Up to m nodes of root, each compared against n nodes of subRoot. (Serializing both trees and searching for one string in the other gets O(m + n).)"
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Several tree problems are \"run problem X at every node\". Write X as its own helper first.",
+   "title": "Build on smaller solutions",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "False. The node 4 in root has an extra 0 below the 2, so the trees aren't identical.",
+   "question": "root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]?",
+   "type": "quiz"
+  },
+  {
+   "answer": "A subtree must include *all* descendants of its top node, so the whole shape must match.",
+   "question": "Why isn't matching values on a path enough?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "subtree",
+  "same structure and node values"
+ ],
+ "slug": "subtree-of-another-tree",
+ "tagline": "At every node of the big tree, ask Same Tree.",
+ "title": "Subtree of Another Tree"
+}

@@ -1,0 +1,607 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design `serialize(root)`, which turns a binary tree into a string, and `deserialize(data)`, which rebuilds the identical tree from that string.",
+   "type": "p"
+  },
+  {
+   "input": "root = [1,2,3,null,null,4,5]",
+   "output": "any string that rebuilds the same tree",
+   "type": "example"
+  },
+  {
+   "text": "Why values alone aren't enough",
+   "type": "heading"
+  },
+  {
+   "text": "The pre-order values 1, 2, 3 fit many shapes: 2 could be the left or the right child of 1. We must also record where children are **missing**.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Write the node, then its left subtree, then its right, and write a marker (N) for each empty child. Reading the tokens back in the same order, the very next token is always \"the node at this position\", so a recursive builder can rebuild the tree with no ambiguity.",
+   "title": "Pre-order plus null markers",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Serialize with a pre-order walk (node, left, right), writing **N** for every empty child. The Ns pin down the shape.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "tokens",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Write 1, then its left subtree, then its right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Write 2, then its left subtree, then its right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2's left child is empty: write N.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "2": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "N"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2's right child is empty: write N.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "3": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "N",
+        "N"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Write 3, then its left subtree, then its right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "N",
+        "N",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Write 4, then its left subtree, then its right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "N",
+        "N",
+        "3",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "4's left child is empty: write N.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "6": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "N",
+        "N",
+        "3",
+        "4",
+        "N"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "4's right child is empty: write N.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "7": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "N",
+        "N",
+        "3",
+        "4",
+        "N",
+        "N"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Write 5, then its left subtree, then its right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "good",
+        "6": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "8": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "N",
+        "N",
+        "3",
+        "4",
+        "N",
+        "N",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "5's left child is empty: write N.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "9": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "N",
+        "N",
+        "3",
+        "4",
+        "N",
+        "N",
+        "5",
+        "N"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "5's right child is empty: write N.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "10": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "N",
+        "N",
+        "3",
+        "4",
+        "N",
+        "N",
+        "5",
+        "N",
+        "N"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Serialized: **\"1,2,N,N,3,4,N,N,5,N,N\"**. Deserializing reads the tokens in the same order: a number makes a node and recurses left then right; N returns None.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "10": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good",
+        "6": "good",
+        "7": "good",
+        "8": "good",
+        "9": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "N",
+        "N",
+        "3",
+        "4",
+        "N",
+        "N",
+        "5",
+        "N",
+        "N"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Codec:\n    def serialize(self, root: Optional[TreeNode]) -> str:\n        out = []\n\n        def dfs(node):\n            if not node:\n                out.append(\"N\")\n                return\n            out.append(str(node.val))\n            dfs(node.left)\n            dfs(node.right)\n\n        dfs(root)\n        return \",\".join(out)\n\n    def deserialize(self, data: str) -> Optional[TreeNode]:\n        tokens = iter(data.split(\",\"))\n\n        def build():\n            token = next(tokens)\n            if token == \"N\":\n                return None\n            node = TreeNode(int(token))\n            node.left = build()\n            node.right = build()\n            return node\n\n        return build()",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 14,
+     "text": "The marker for an empty child."
+    },
+    {
+     "line": 21,
+     "text": "Commas separate tokens, so multi-digit and negative numbers are fine."
+    },
+    {
+     "line": 24,
+     "text": "An iterator hands out tokens one at a time, in order, across all recursive calls."
+    },
+    {
+     "line": 31,
+     "text": "Same order as serialize: node, then left, then right."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each node (and each empty child) is written and read once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "A single traversal plus null markers fully describes a tree. Without markers you need two traversals, which is the next-but-one article.",
+   "title": "Shape needs markers",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"N\".",
+   "question": "What does an empty tree serialize to?",
+   "type": "quiz"
+  },
+  {
+   "answer": "Yes, LeetCode itself does: BFS with N for empty children. Either works if serialize and deserialize use the same order.",
+   "question": "Could you use level order instead?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "serialize",
+  "deserialize"
+ ],
+ "slug": "serialize-and-deserialize-binary-tree",
+ "tagline": "Pre-order with markers for empty children records the shape exactly, so it can be rebuilt in the same order.",
+ "title": "Serialize and Deserialize Binary Tree"
+}

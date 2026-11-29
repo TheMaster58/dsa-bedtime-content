@@ -1,67 +1,52 @@
 {
- "schema": 2,
- "slug": "find-median-from-data-stream",
- "title": "Find Median from Data Stream",
- "category": "Heap",
- "tagline": "Split the numbers into a max-heap of the lower half and a min-heap of the upper half; the median is at their tops.",
- "patterns": [
-  "Two heaps"
- ],
- "signals": [
-  "median",
-  "data stream",
-  "addNum / findMedian"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Design `MedianFinder` with `addNum(num)`, which adds a number from a stream, and `findMedian()`, which returns the median of everything added so far (the average of the middle two for an even count)."
+   "text": "Design `MedianFinder` with `addNum(num)`, which adds a number from a stream, and `findMedian()`, which returns the median of everything added so far (the average of the middle two for an even count).",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "addNum(1), addNum(2), findMedian(), addNum(3), findMedian()",
-   "output": "1.5, 2.0"
+   "output": "1.5, 2.0",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious ways"
+   "text": "The obvious ways",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Keep a sorted list: `bisect.insort` makes adding O(n) (shifting elements) and finding O(1). Or append and sort when asked: O(n log n) per query. Both are too slow for many calls."
+   "text": "Keep a sorted list: `bisect.insort` makes adding O(n) (shifting elements) and finding O(1). Or append and sort when asked: O(n log n) per query. Both are too slow for many calls.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "The median only needs the *largest of the lower half* and the *smallest of the upper half*. A max-heap holds the lower half with its largest on top; a min-heap holds the upper half with its smallest on top. Keep them balanced (the lower half may have one extra) and every number in the lower half ≤ every number in the upper half.",
    "title": "Two heaps facing each other",
-   "text": "The median only needs the *largest of the lower half* and the *smallest of the upper half*. A max-heap holds the lower half with its largest on top; a min-heap holds the upper half with its smallest on top. Keep them balanced (the lower half may have one extra) and every number in the lower half ≤ every number in the upper half."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Keep the numbers split into a **lower half** (max-heap) and an **upper half** (min-heap). The median sits at their tops.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [],
        "label": "lower half (max-heap, top = largest)",
-       "compact": true
+       "values": []
       },
       {
+       "compact": true,
        "kind": "array",
-       "values": [],
        "label": "upper half (min-heap, top = smallest)",
-       "compact": true
+       "values": []
       }
      ]
     },
@@ -69,31 +54,31 @@
      "caption": "Add **5**: into the lower half, then its largest (5) moves up. Upper half too big: 5 moves back down. Median = lower top = **5**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "5"
-       ],
        "label": "lower half (max-heap, top = largest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "5"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
-       "values": [],
        "label": "upper half (min-heap, top = smallest)",
-       "compact": true
+       "values": []
       },
       {
-       "kind": "vars",
        "items": [
         [
          "median",
          "5",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -101,36 +86,36 @@
      "caption": "Add **15**: into the lower half, then its largest (15) moves up. Median = (5 + 15) / 2 = **10**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "5"
-       ],
        "label": "lower half (max-heap, top = largest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "5"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "15"
-       ],
        "label": "upper half (min-heap, top = smallest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "15"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "median",
          "10",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -138,37 +123,37 @@
      "caption": "Add **1**: into the lower half, then its largest (5) moves up. Upper half too big: 5 moves back down. Median = lower top = **5**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "5",
-        "1"
-       ],
        "label": "lower half (max-heap, top = largest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "5",
+        "1"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "15"
-       ],
        "label": "upper half (min-heap, top = smallest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "15"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "median",
          "5",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -176,38 +161,38 @@
      "caption": "Add **3**: into the lower half, then its largest (5) moves up. Median = (3 + 5) / 2 = **4**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "3",
-        "1"
-       ],
        "label": "lower half (max-heap, top = largest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "3",
+        "1"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "5",
-        "15"
-       ],
        "label": "upper half (min-heap, top = smallest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "5",
+        "15"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "median",
          "4",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -215,39 +200,39 @@
      "caption": "Add **8**: into the lower half, then its largest (8) moves up. Upper half too big: 5 moves back down. Median = lower top = **5**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "5",
-        "3",
-        "1"
-       ],
        "label": "lower half (max-heap, top = largest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "5",
+        "3",
+        "1"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "8",
-        "15"
-       ],
        "label": "upper half (min-heap, top = smallest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "8",
+        "15"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "median",
          "5",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -255,53 +240,53 @@
      "caption": "Add **7**: into the lower half, then its largest (7) moves up. Median = (5 + 7) / 2 = **6**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "5",
-        "3",
-        "1"
-       ],
        "label": "lower half (max-heap, top = largest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "5",
+        "3",
+        "1"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "7",
-        "8",
-        "15"
-       ],
        "label": "upper half (min-heap, top = smallest)",
        "marks": {
         "0": "compare"
        },
-       "compact": true
+       "values": [
+        "7",
+        "8",
+        "15"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "median",
          "6",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        self.small = []  # lower half, max-heap (stored as negatives)\n        self.large = []  # upper half, min-heap\n\n    def addNum(self, num: int) -> None:\n        heapq.heappush(self.small, -num)\n        # Move the lower half's largest up, keeping the halves ordered.\n        heapq.heappush(self.large, -heapq.heappop(self.small))\n        # Keep small the same size as large, or one bigger.\n        if len(self.large) > len(self.small):\n            heapq.heappush(self.small, -heapq.heappop(self.large))\n\n    def findMedian(self) -> float:\n        if len(self.small) > len(self.large):\n            return float(-self.small[0])\n        return (-self.small[0] + self.large[0]) / 2",
+   "lang": "python",
    "notes": [
     {
      "line": 5,
@@ -319,41 +304,56 @@
      "line": 19,
      "text": "Even count: average the two middle values."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(log n) add, O(1) median",
    "space": "O(n)",
+   "time": "O(log n) add, O(1) median",
+   "type": "complexity",
    "why": "A few heap pushes and pops per add; the median reads two tops."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Whenever you need the middle (or a percentile) of a growing collection, split it into a max-heap below and a min-heap above. Sliding Window Median adds removals to the same idea.",
    "title": "Two heaps for a moving middle",
-   "text": "Whenever you need the middle (or a percentile) of a growing collection, split it into a max-heap below and a min-heap above. Sliding Window Median adds removals to the same idea."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "It guarantees the ordering without comparing against both tops: the biggest of (lower half + new number) is the only one that might belong in the upper half.",
    "question": "Why push into the lower half first and then move its top up?",
-   "answer": "It guarantees the ordering without comparing against both tops: the biggest of (lower half + new number) is the only one that might belong in the upper half."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "Keep 101 counters and walk them to the middle position: O(1) add and O(100) median.",
    "question": "If all numbers are 0..100, what's faster?",
-   "answer": "Keep 101 counters and walk them to the middle position: O(1) add and O(100) median."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Heap",
+ "minutes": 5,
+ "patterns": [
+  "Two heaps"
+ ],
+ "schema": 2,
+ "signals": [
+  "median",
+  "data stream",
+  "addNum / findMedian"
+ ],
+ "slug": "find-median-from-data-stream",
+ "tagline": "Split the numbers into a max-heap of the lower half and a min-heap of the upper half; the median is at their tops.",
+ "title": "Find Median from Data Stream"
 }

@@ -1,65 +1,52 @@
 {
- "schema": 2,
- "slug": "best-time-to-buy-and-sell-stock",
- "title": "Best Time to Buy and Sell Stock",
- "category": "Arrays",
- "tagline": "For every day you might sell, the only buy day that matters is the cheapest one before it.",
- "patterns": [
-  "Running minimum",
-  "Greedy"
- ],
- "signals": [
-  "buy once and sell once later",
-  "maximum profit"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "`prices[i]` is a stock's price on day `i`. You may buy once and sell once, and the sale must come **after** the purchase. Return the biggest profit you can make, or `0` if no trade makes money."
+   "text": "`prices[i]` is a stock's price on day `i`. You may buy once and sell once, and the sale must come **after** the purchase. Return the biggest profit you can make, or `0` if no trade makes money.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "Buy on day 1 at 1, sell on day 4 at 6. Profit 6 - 1 = 5.",
    "input": "prices = [7, 1, 5, 3, 6, 4]",
    "output": "5",
-   "explain": "Buy on day 1 at 1, sell on day 4 at 6. Profit 6 - 1 = 5."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Try every buy day with every later sell day. That's about n²/2 pairs, O(n²). It works, but for 100,000 days it's billions of checks."
+   "text": "Try every buy day with every later sell day. That's about n²/2 pairs, O(n²). It works, but for 100,000 days it's billions of checks.",
+   "type": "p"
   },
   {
-   "type": "callout",
    "style": "warning",
+   "text": "\"Just take max(prices) - min(prices)\" fails, because the maximum might come **before** the minimum. In `[7, 6, 4, 3, 1]` that would give 7 - 1 = 6, but you can't sell before you buy. The real answer is 0.",
    "title": "Tempting but wrong",
-   "text": "\"Just take max(prices) - min(prices)\" fails, because the maximum might come **before** the minimum. In `[7, 6, 4, 3, 1]` that would give 7 - 1 = 6, but you can't sell before you buy. The real answer is 0."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Imagine you're going to sell today. Which buy day gives the most profit? Obviously the **cheapest day before today**. So as we walk forward we only need to remember one number: the lowest price seen so far.",
    "title": "Fix the sell day, the buy day picks itself",
-   "text": "Imagine you're going to sell today. Which buy day gives the most profit? Obviously the **cheapest day before today**. So as we walk forward we only need to remember one number: the lowest price seen so far."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Each bar is a day's price. We'll walk the days once, remembering the **cheapest day so far** and the **best profit so far**.",
      "parts": [
       {
+       "bars": true,
        "kind": "array",
+       "label": "prices",
        "values": [
         "7",
         "1",
@@ -67,12 +54,9 @@
         "3",
         "6",
         "4"
-       ],
-       "label": "prices",
-       "bars": true
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "min",
@@ -82,7 +66,8 @@
          "best",
          "0"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -90,15 +75,8 @@
      "caption": "Day 0: price **7**. That's the cheapest so far, so it becomes our buy day. Selling on the day you buy earns 0.",
      "parts": [
       {
+       "bars": true,
        "kind": "array",
-       "values": [
-        "7",
-        "1",
-        "5",
-        "3",
-        "6",
-        "4"
-       ],
        "label": "prices",
        "marks": {
         "0": "good"
@@ -106,10 +84,16 @@
        "pointers": {
         "day": 0
        },
-       "bars": true
+       "values": [
+        "7",
+        "1",
+        "5",
+        "3",
+        "6",
+        "4"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "min",
@@ -120,7 +104,8 @@
          "0",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -128,15 +113,8 @@
      "caption": "Day 1: price **1** is cheaper than 7. New best buy day. Any future sale is better measured from here.",
      "parts": [
       {
+       "bars": true,
        "kind": "array",
-       "values": [
-        "7",
-        "1",
-        "5",
-        "3",
-        "6",
-        "4"
-       ],
        "label": "prices",
        "marks": {
         "1": "good"
@@ -144,10 +122,16 @@
        "pointers": {
         "day": 1
        },
-       "bars": true
+       "values": [
+        "7",
+        "1",
+        "5",
+        "3",
+        "6",
+        "4"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "min",
@@ -158,7 +142,8 @@
          "0",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -166,15 +151,8 @@
      "caption": "Day 2: sell at **5** after buying at 1 → profit **4**. New best!",
      "parts": [
       {
+       "bars": true,
        "kind": "array",
-       "values": [
-        "7",
-        "1",
-        "5",
-        "3",
-        "6",
-        "4"
-       ],
        "label": "prices",
        "marks": {
         "1": "good",
@@ -183,10 +161,16 @@
        "pointers": {
         "day": 2
        },
-       "bars": true
+       "values": [
+        "7",
+        "1",
+        "5",
+        "3",
+        "6",
+        "4"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "min",
@@ -197,7 +181,8 @@
          "4",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -205,15 +190,8 @@
      "caption": "Day 3: sell at 3 → profit 2. Not better than 4, so keep the old best.",
      "parts": [
       {
+       "bars": true,
        "kind": "array",
-       "values": [
-        "7",
-        "1",
-        "5",
-        "3",
-        "6",
-        "4"
-       ],
        "label": "prices",
        "marks": {
         "1": "good",
@@ -222,10 +200,16 @@
        "pointers": {
         "day": 3
        },
-       "bars": true
+       "values": [
+        "7",
+        "1",
+        "5",
+        "3",
+        "6",
+        "4"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "min",
@@ -236,7 +220,8 @@
          "4",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -244,15 +229,8 @@
      "caption": "Day 4: sell at **6** after buying at 1 → profit **5**. New best!",
      "parts": [
       {
+       "bars": true,
        "kind": "array",
-       "values": [
-        "7",
-        "1",
-        "5",
-        "3",
-        "6",
-        "4"
-       ],
        "label": "prices",
        "marks": {
         "1": "good",
@@ -261,10 +239,16 @@
        "pointers": {
         "day": 4
        },
-       "bars": true
+       "values": [
+        "7",
+        "1",
+        "5",
+        "3",
+        "6",
+        "4"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "min",
@@ -275,7 +259,8 @@
          "5",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -283,15 +268,8 @@
      "caption": "Day 5: sell at 4 → profit 3. Not better than 5, so keep the old best.",
      "parts": [
       {
+       "bars": true,
        "kind": "array",
-       "values": [
-        "7",
-        "1",
-        "5",
-        "3",
-        "6",
-        "4"
-       ],
        "label": "prices",
        "marks": {
         "1": "good",
@@ -300,10 +278,16 @@
        "pointers": {
         "day": 5
        },
-       "bars": true
+       "values": [
+        "7",
+        "1",
+        "5",
+        "3",
+        "6",
+        "4"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "min",
@@ -314,7 +298,8 @@
          "5",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -322,7 +307,13 @@
      "caption": "Done. Buy on day 1 at 1, sell on day 4 at 6: **max profit = 5**.",
      "parts": [
       {
+       "bars": true,
        "kind": "array",
+       "label": "prices",
+       "marks": {
+        "1": "good",
+        "4": "good"
+       },
        "values": [
         "7",
         "1",
@@ -330,50 +321,44 @@
         "3",
         "6",
         "4"
-       ],
-       "label": "prices",
-       "marks": {
-        "1": "good",
-        "4": "good"
-       },
-       "bars": true
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "5",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "The approach"
+   "text": "The approach",
+   "type": "heading"
   },
   {
-   "type": "steps",
    "items": [
     "Keep `min_price`, the cheapest price seen so far. It starts at infinity.",
     "Keep `best`, the best profit so far. It starts at 0.",
     "For each price `p`, update `min_price = min(min_price, p)`.",
     "Then the profit from selling today is `p - min_price`. If it's bigger than `best`, update `best`.",
     "Return `best`."
-   ]
+   ],
+   "type": "steps"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        min_price = float('inf')\n        best = 0\n        for p in prices:\n            min_price = min(min_price, p)\n            best = max(best, p - min_price)\n        return best",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -391,49 +376,64 @@
      "line": 7,
      "text": "Profit if we sell today, having bought on the cheapest earlier day."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "One pass, and we only keep two numbers no matter how long the list is."
   },
   {
-   "type": "heading",
-   "text": "Another way to see it"
+   "text": "Another way to see it",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Many people solve this with **two pointers**: `L` is the buy day and `R` is the sell day. Move `R` forward every step, and whenever `prices[R] < prices[L]`, jump `L` to `R`. It's the same idea in different clothes: `L` always points at the cheapest day so far."
+   "text": "Many people solve this with **two pointers**: `L` is the buy day and `R` is the sell day. Move `R` forward every step, and whenever `prices[R] < prices[L]`, jump `L` to `R`. It's the same idea in different clothes: `L` always points at the cheapest day so far.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "When the answer for position `i` only depends on something about everything *before* `i` (the minimum, the maximum, a sum), carry that one value forward instead of looking back every time. That turns O(n²) into O(n).",
    "title": "Pattern: carry the best-so-far",
-   "text": "When the answer for position `i` only depends on something about everything *before* `i` (the minimum, the maximum, a sum), carry that one value forward instead of looking back every time. That turns O(n²) into O(n)."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "`0`. The minimum keeps dropping, so `p - min_price` is always 0 and `best` never changes.",
    "question": "What does the code return for `[7, 6, 4, 3, 1]`?",
-   "answer": "`0`. The minimum keeps dropping, so `p - min_price` is always 0 and `best` never changes."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "The question only asks for the profit, and the profit only needs the cheapest *price*. If you had to return the days, you'd store the index too.",
    "question": "Why don't we need to remember *which* day was the cheapest?",
-   "answer": "The question only asks for the profit, and the profit only needs the cheapest *price*. If you had to return the days, you'd store the index too."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Running minimum",
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "buy once and sell once later",
+  "maximum profit"
+ ],
+ "slug": "best-time-to-buy-and-sell-stock",
+ "tagline": "For every day you might sell, the only buy day that matters is the cheapest one before it.",
+ "title": "Best Time to Buy and Sell Stock"
 }

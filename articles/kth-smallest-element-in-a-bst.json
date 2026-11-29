@@ -1,0 +1,304 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the **k-th smallest** value in a binary search tree (k starts at 1).",
+   "type": "p"
+  },
+  {
+   "input": "root = [3,1,4,null,2], k = 1",
+   "output": "1",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "For a BST, in-order traversal (left subtree, node, right subtree) visits values from smallest to largest. So walk it and stop at the k-th visit. An explicit stack lets us stop early without unwinding recursion.",
+   "title": "In-order is sorted order",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "In-order (left, node, right) visits a BST in **sorted** order. Walk it with a stack and stop at the 3rd value.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "5",
+        "3",
+        "6",
+        "2",
+        "4",
+        null,
+        null,
+        "1"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "k",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Go left as far as possible, pushing [5, 3, 2, 1].",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "3": "compare",
+        "7": "compare"
+       },
+       "values": [
+        "5",
+        "3",
+        "6",
+        "2",
+        "4",
+        null,
+        null,
+        "1"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "5",
+        "3",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "k",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop 1: visit #1 in sorted order. Then go to its right child.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "7": "active"
+       },
+       "values": [
+        "5",
+        "3",
+        "6",
+        "2",
+        "4",
+        null,
+        null,
+        "1"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": [
+        "5",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "k",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop 2: visit #2 in sorted order. Then go to its right child.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "3": "active",
+        "7": "good"
+       },
+       "values": [
+        "5",
+        "3",
+        "6",
+        "2",
+        "4",
+        null,
+        null,
+        "1"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": [
+        "5",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "k",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop 3: visit #3. That's the 3rd smallest: **3**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "active",
+        "3": "good",
+        "7": "good"
+       },
+       "values": [
+        "5",
+        "3",
+        "6",
+        "2",
+        "4",
+        null,
+        null,
+        "1"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": [
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "k",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:\n        stack, node = [], root\n        while True:\n            while node:              # slide down-left\n                stack.append(node)\n                node = node.left\n            node = stack.pop()       # next smallest value\n            k -= 1\n            if k == 0:\n                return node.val\n            node = node.right",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 12,
+     "text": "Each node pushed is smaller than the nodes below it on the stack, so the top is always the next smallest."
+    },
+    {
+     "line": 15,
+     "text": "The smallest value not yet visited."
+    },
+    {
+     "line": 19,
+     "text": "After a node, its right subtree comes next in sorted order."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(h + k)",
+   "type": "complexity",
+   "why": "Go down once, then k pops. The stack never holds more than the height."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Push lefts, pop, go right\" is worth memorising. It also powers the BST Iterator problem and early-stopping searches.",
+   "title": "Iterative in-order",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Store each node's subtree size; then walk down choosing left or right in O(h).",
+   "question": "What if k is asked many times while the tree changes?",
+   "type": "quiz"
+  },
+  {
+   "answer": "That works (O(n)), but visits every node even when k is small.",
+   "question": "Why not collect the whole in-order list and index it?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "BST",
+  "In-order traversal"
+ ],
+ "schema": 2,
+ "signals": [
+  "kth smallest",
+  "BST"
+ ],
+ "slug": "kth-smallest-element-in-a-bst",
+ "tagline": "In-order traversal of a BST is sorted: count k steps of it.",
+ "title": "Kth Smallest Element in a BST"
+}

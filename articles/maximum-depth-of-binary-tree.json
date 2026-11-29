@@ -1,0 +1,359 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the **maximum depth** of a binary tree: the number of nodes on the longest path from the root down to a leaf.",
+   "type": "p"
+  },
+  {
+   "input": "root = [3,9,20,null,null,15,7]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "An empty tree has depth 0. Any other tree has depth 1 (the root) plus the depth of its deeper subtree. That definition is already the code.",
+   "title": "Define it recursively",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "depth(node) = 1 + the larger depth of its two children. An empty child has depth 0. Children are answered before their parent (post-order).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Node 9: left depth 0, right depth 0, so depth = 1 + 0 = **1**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "9",
+         "1"
+        ]
+       ],
+       "hot": "9",
+       "kind": "map",
+       "label": "depth of each subtree"
+      }
+     ]
+    },
+    {
+     "caption": "Node 15: left depth 0, right depth 0, so depth = 1 + 0 = **1**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "good",
+        "5": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "9",
+         "1"
+        ],
+        [
+         "15",
+         "1"
+        ]
+       ],
+       "hot": "15",
+       "kind": "map",
+       "label": "depth of each subtree"
+      }
+     ]
+    },
+    {
+     "caption": "Node 7: left depth 0, right depth 0, so depth = 1 + 0 = **1**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "good",
+        "5": "good",
+        "6": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "9",
+         "1"
+        ],
+        [
+         "15",
+         "1"
+        ],
+        [
+         "7",
+         "1"
+        ]
+       ],
+       "hot": "7",
+       "kind": "map",
+       "label": "depth of each subtree"
+      }
+     ]
+    },
+    {
+     "caption": "Node 20: left depth 1, right depth 1, so depth = 1 + 1 = **2**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "good",
+        "2": "active",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "9",
+         "1"
+        ],
+        [
+         "15",
+         "1"
+        ],
+        [
+         "7",
+         "1"
+        ],
+        [
+         "20",
+         "2"
+        ]
+       ],
+       "hot": "20",
+       "kind": "map",
+       "label": "depth of each subtree"
+      }
+     ]
+    },
+    {
+     "caption": "Node 3: left depth 1, right depth 2, so depth = 1 + 2 = **3**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "active",
+        "1": "good",
+        "2": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "9",
+         "1"
+        ],
+        [
+         "15",
+         "1"
+        ],
+        [
+         "7",
+         "1"
+        ],
+        [
+         "20",
+         "2"
+        ],
+        [
+         "3",
+         "3"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "depth of each subtree"
+      }
+     ]
+    },
+    {
+     "caption": "The root's answer is the tree's depth: **3**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "style": "tip",
+   "text": "Trust the recursive call: assume it already returns the right answer for a child's subtree. Then you only decide two things: what to return for an empty tree, and how to combine the children's answers with the current node.",
+   "title": "How to think about tree recursion",
+   "type": "callout"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        if not root:\n            return 0\n        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "Base case: an empty tree has no levels."
+    },
+    {
+     "line": 12,
+     "text": "This node, plus the deeper of its two subtrees."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Breadth-first search level by level (see Level Order Traversal) and count the levels. Useful for very deep trees, where recursion could hit Python's limit.",
+   "title": "Without recursion",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Every node once; the recursion is as deep as the tree's height h."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When a node's answer depends on its children's answers (depth, size, balance, path sums), compute the children first and combine. Most tree problems are this shape.",
+   "title": "Post-order: children first",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1.",
+   "question": "Depth of a single node?",
+   "type": "quiz"
+  },
+  {
+   "answer": "About log₂ n when balanced; n for a chain.",
+   "question": "What is h for a balanced tree and for a long chain?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "maximum depth",
+  "root to the farthest leaf"
+ ],
+ "slug": "maximum-depth-of-binary-tree",
+ "tagline": "A tree is one level deeper than its deepest child.",
+ "title": "Maximum Depth of Binary Tree"
+}

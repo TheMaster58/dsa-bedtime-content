@@ -1,51 +1,36 @@
 {
- "schema": 2,
- "slug": "non-overlapping-intervals",
- "title": "Non-overlapping Intervals",
- "category": "Interval",
- "tagline": "Sort by end and keep whatever finishes first; everything that clashes with it is removed.",
- "patterns": [
-  "Intervals",
-  "Greedy"
- ],
- "signals": [
-  "minimum number of intervals to remove",
-  "non-overlapping"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Return the **minimum number of intervals to remove** so the rest don't overlap. Intervals that only touch, like [1, 2] and [2, 3], do not overlap here."
+   "text": "Return the **minimum number of intervals to remove** so the rest don't overlap. Intervals that only touch, like [1, 2] and [2, 3], do not overlap here.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "Remove [1, 3].",
    "input": "intervals = [[1,2],[2,3],[3,4],[1,3]]",
    "output": "1",
-   "explain": "Remove [1, 3]."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Removing the fewest means keeping the most. Classic greedy: sort by end time and keep an interval whenever it starts at or after the last kept one ends. Choosing the one that ends earliest never hurts: it leaves the most space for the rest.",
    "title": "Earliest finish wins",
-   "text": "Removing the fewest means keeping the most. Classic greedy: sort by end time and keep an interval whenever it starts at or after the last kept one ends. Choosing the one that ends earliest never hurts: it leaves the most space for the rest."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Sort by **end** time. Greedy rule: keep the interval that finishes first, because it leaves the most room for the rest.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 9,
        "items": [
         [
          2,
@@ -68,12 +53,11 @@
          8
         ]
        ],
-       "lo": 0,
-       "hi": 9,
-       "label": "sorted by end"
+       "kind": "intervals",
+       "label": "sorted by end",
+       "lo": 0
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prev_end",
@@ -83,7 +67,8 @@
          "removed",
          "0"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -91,7 +76,7 @@
      "caption": "[2, 3] ends first: **keep** it. prev_end = 3.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 9,
        "items": [
         [
          2,
@@ -114,15 +99,14 @@
          8
         ]
        ],
-       "lo": 0,
-       "hi": 9,
+       "kind": "intervals",
        "label": "sorted by end",
+       "lo": 0,
        "marks": {
         "0": "good"
        }
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prev_end",
@@ -133,7 +117,8 @@
          "0",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -141,7 +126,7 @@
      "caption": "[1, 4] starts before 3, so it overlaps a kept one: **remove** it.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 9,
        "items": [
         [
          2,
@@ -164,16 +149,15 @@
          8
         ]
        ],
-       "lo": 0,
-       "hi": 9,
+       "kind": "intervals",
        "label": "sorted by end",
+       "lo": 0,
        "marks": {
         "0": "good",
         "1": "bad"
        }
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prev_end",
@@ -184,7 +168,8 @@
          "1",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -192,7 +177,7 @@
      "caption": "[3, 6] starts at or after 3: **keep** it. prev_end = 6.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 9,
        "items": [
         [
          2,
@@ -215,9 +200,9 @@
          8
         ]
        ],
-       "lo": 0,
-       "hi": 9,
+       "kind": "intervals",
        "label": "sorted by end",
+       "lo": 0,
        "marks": {
         "0": "good",
         "1": "bad",
@@ -225,7 +210,6 @@
        }
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prev_end",
@@ -236,7 +220,8 @@
          "1",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -244,7 +229,7 @@
      "caption": "[5, 7] starts before 6, so it overlaps a kept one: **remove** it.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 9,
        "items": [
         [
          2,
@@ -267,9 +252,9 @@
          8
         ]
        ],
-       "lo": 0,
-       "hi": 9,
+       "kind": "intervals",
        "label": "sorted by end",
+       "lo": 0,
        "marks": {
         "0": "good",
         "1": "bad",
@@ -278,7 +263,6 @@
        }
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prev_end",
@@ -289,7 +273,8 @@
          "2",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -297,7 +282,7 @@
      "caption": "[6, 8] starts at or after 6: **keep** it. prev_end = 8.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 9,
        "items": [
         [
          2,
@@ -320,9 +305,9 @@
          8
         ]
        ],
-       "lo": 0,
-       "hi": 9,
+       "kind": "intervals",
        "label": "sorted by end",
+       "lo": 0,
        "marks": {
         "0": "good",
         "1": "bad",
@@ -332,7 +317,6 @@
        }
       },
       {
-       "kind": "vars",
        "items": [
         [
          "prev_end",
@@ -343,7 +327,8 @@
          "2",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -351,7 +336,7 @@
      "caption": "Minimum removals: **2**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 9,
        "items": [
         [
          2,
@@ -374,9 +359,9 @@
          8
         ]
        ],
-       "lo": 0,
-       "hi": 9,
+       "kind": "intervals",
        "label": "sorted by end",
+       "lo": 0,
        "marks": {
         "0": "good",
         "1": "bad",
@@ -386,27 +371,27 @@
        }
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "2",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        intervals.sort(key=lambda iv: iv[1])\n        removed = 0\n        prev_end = float('-inf')\n        for start, end in intervals:\n            if start >= prev_end:\n                prev_end = end      # keep it\n            else:\n                removed += 1        # it clashes: drop it\n        return removed",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -416,47 +401,62 @@
      "line": 7,
      "text": "`>=` because touching intervals don't overlap in this problem."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "Sorted by start, a long interval like [1, 100] comes first and would be kept, blocking everything. You'd then need to swap it for a shorter one when a clash appears (keep the smaller end). Sorting by end avoids that.",
    "title": "Why sorting by start is trickier",
-   "text": "Sorted by start, a long interval like [1, 100] comes first and would be kept, blocking everything. You'd then need to swap it for a shorter one when a clash appears (keep the smaller end). Sorting by end avoids that."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n log n)",
    "space": "O(1) extra",
+   "time": "O(n log n)",
+   "type": "complexity",
    "why": "Sort, then one pass with two variables."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "\"Most non-overlapping intervals\" or \"fewest to remove\" → sort by end, keep greedily. The same greedy solves Minimum Number of Arrows to Burst Balloons.",
    "title": "Interval scheduling",
-   "text": "\"Most non-overlapping intervals\" or \"fewest to remove\" → sort by end, keep greedily. The same greedy solves Minimum Number of Arrows to Burst Balloons."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "2. Keep one, remove the other two.",
    "question": "[[1,2],[1,2],[1,2]]?",
-   "answer": "2. Keep one, remove the other two."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "Any best solution can swap its first interval for the earliest-ending one without creating a clash, because that one ends no later. So some best solution starts with it.",
    "question": "Why is keeping the earliest-ending interval always safe?",
-   "answer": "Any best solution can swap its first interval for the earliest-ending one without creating a clash, because that one ends no later. So some best solution starts with it."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Interval",
+ "minutes": 5,
+ "patterns": [
+  "Intervals",
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "minimum number of intervals to remove",
+  "non-overlapping"
+ ],
+ "slug": "non-overlapping-intervals",
+ "tagline": "Sort by end and keep whatever finishes first; everything that clashes with it is removed.",
+ "title": "Non-overlapping Intervals"
 }

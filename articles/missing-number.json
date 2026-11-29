@@ -1,69 +1,53 @@
 {
- "schema": 2,
- "slug": "missing-number",
- "title": "Missing Number",
- "category": "Binary",
- "tagline": "You know what 0..n should add up to. The shortfall is the missing number.",
- "patterns": [
-  "Math / XOR"
- ],
- "signals": [
-  "distinct numbers in the range 0..n",
-  "one is missing",
-  "O(1) extra space"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "`nums` holds `n` distinct numbers taken from the range `0..n`, so exactly one number in that range is missing. Return it, in O(n) time and O(1) extra space."
+   "text": "`nums` holds `n` distinct numbers taken from the range `0..n`, so exactly one number in that range is missing. Return it, in O(n) time and O(1) extra space.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "nums = [3, 0, 1]",
-   "output": "2"
+   "output": "2",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious ways"
+   "text": "The obvious ways",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Sort and look for the gap: O(n log n). Or put everything in a set and check 0..n: O(n) time but O(n) space. We can do better than both."
+   "text": "Sort and look for the gap: O(n log n). Or put everything in a set and check 0..n: O(n) time but O(n) space. We can do better than both.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "The numbers 0..n always add up to n(n + 1) / 2. Our list is that set minus one number, so its sum is smaller by exactly the missing number.",
    "title": "Compare with the complete sum",
-   "text": "The numbers 0..n always add up to n(n + 1) / 2. Our list is that set minus one number, so its sum is smaller by exactly the missing number."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "5 numbers from the range 0..5, so exactly one is missing. If none were missing, they'd add up to 0 + 1 + … + 5 = **15**.",
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
        "values": [
         "3",
         "0",
         "1",
         "5",
         "2"
-       ],
-       "label": "nums"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "expected",
@@ -73,7 +57,8 @@
          "total",
          "0"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -82,23 +67,22 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "3",
-        "0",
-        "1",
-        "5",
-        "2"
-       ],
        "label": "nums",
        "marks": {
         "0": "active"
        },
        "pointers": {
         "i": 0
-       }
+       },
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "expected",
@@ -109,7 +93,8 @@
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -118,13 +103,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "3",
-        "0",
-        "1",
-        "5",
-        "2"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -132,10 +110,16 @@
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "expected",
@@ -146,7 +130,8 @@
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -155,13 +140,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "3",
-        "0",
-        "1",
-        "5",
-        "2"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -170,10 +148,16 @@
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "expected",
@@ -184,7 +168,8 @@
          "4",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -193,13 +178,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "3",
-        "0",
-        "1",
-        "5",
-        "2"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -209,10 +187,16 @@
        },
        "pointers": {
         "i": 3
-       }
+       },
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "expected",
@@ -223,7 +207,8 @@
          "9",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -232,13 +217,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "3",
-        "0",
-        "1",
-        "5",
-        "2"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -249,10 +227,16 @@
        },
        "pointers": {
         "i": 4
-       }
+       },
+       "values": [
+        "3",
+        "0",
+        "1",
+        "5",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "expected",
@@ -263,7 +247,8 @@
          "11",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -272,83 +257,98 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
        "values": [
         "3",
         "0",
         "1",
         "5",
         "2"
-       ],
-       "label": "nums"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "4",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        n = len(nums)\n        return n * (n + 1) // 2 - sum(nums)",
+   "lang": "python",
    "notes": [
     {
      "line": 4,
      "text": "Gauss's formula for 0 + 1 + … + n. Use `//` so the result stays an int."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "XOR every index 0..n with every value. Each number that's present appears twice and cancels (x ^ x = 0); the missing one is left over. It avoids huge sums in languages where ints overflow: `res = len(nums)` then `for i, x in enumerate(nums): res ^= i ^ x`.",
    "title": "The XOR version",
-   "text": "XOR every index 0..n with every value. Each number that's present appears twice and cancels (x ^ x = 0); the missing one is left over. It avoids huge sums in languages where ints overflow: `res = len(nums)` then `for i, x in enumerate(nums): res ^= i ^ x`."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "One pass to sum. Python ints can't overflow, so the sum is safe."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "When the full set is known in advance (0..n, 1..n), compare against it with a sum or an XOR instead of searching. The same idea finds a duplicated number.",
    "title": "Expected minus actual",
-   "text": "When the full set is known in advance (0..n, 1..n), compare against it with a sum or an XOR instead of searching. The same idea finds a duplicated number."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "n = 2, expected = 3, actual = 1, so the answer is 2. The missing number can be n itself.",
    "question": "What does the formula give for `[0, 1]`?",
-   "answer": "n = 2, expected = 3, actual = 1, so the answer is 2. The missing number can be n itself."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "x ^ x = 0 and x ^ 0 = x, and order doesn't matter. Every number present shows up once as an index and once as a value, so it cancels. Only the missing number appears once.",
    "question": "Why does the XOR trick work?",
-   "answer": "x ^ x = 0 and x ^ 0 = x, and order doesn't matter. Every number present shows up once as an index and once as a value, so it cancels. Only the missing number appears once."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Binary",
+ "minutes": 5,
+ "patterns": [
+  "Math / XOR"
+ ],
+ "schema": 2,
+ "signals": [
+  "distinct numbers in the range 0..n",
+  "one is missing",
+  "O(1) extra space"
+ ],
+ "slug": "missing-number",
+ "tagline": "You know what 0..n should add up to. The shortfall is the missing number.",
+ "title": "Missing Number"
 }

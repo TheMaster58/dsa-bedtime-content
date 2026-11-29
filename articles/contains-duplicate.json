@@ -1,61 +1,49 @@
 {
- "schema": 2,
- "slug": "contains-duplicate",
- "title": "Contains Duplicate",
- "category": "Arrays",
- "tagline": "A set remembers everything you've seen and answers \"seen it?\" instantly.",
- "patterns": [
-  "Hash set"
- ],
- "signals": [
-  "any value appears at least twice"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given a list `nums`, return `True` if any value appears **at least twice**, and `False` if every value is distinct."
+   "text": "Given a list `nums`, return `True` if any value appears **at least twice**, and `False` if every value is distinct.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "1 appears at index 1 and index 4.",
    "input": "nums = [4, 1, 7, 3, 1, 9]",
    "output": "True",
-   "explain": "1 appears at index 1 and index 4."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "Three ways to do it"
+   "text": "Three ways to do it",
+   "type": "heading"
   },
   {
-   "type": "bullets",
    "items": [
     "**Compare every pair.** O(n²) time, O(1) space. Too slow for big inputs.",
     "**Sort first**, then any duplicates end up side by side, so check neighbours. O(n log n) time, and it changes the input order.",
     "**Use a set.** O(n) time, O(n) space. This is the one interviewers expect."
-   ]
+   ],
+   "type": "bullets"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "The only question we ever ask is *have I seen this before?* A Python `set` is built for exactly that: `x in seen` is O(1) on average, while `x in some_list` is O(n).",
    "title": "Membership questions want a set",
-   "text": "The only question we ever ask is *have I seen this before?* A Python `set` is built for exactly that: `x in seen` is O(1) on average, while `x in some_list` is O(n)."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "We walk the list once, dropping every number into a set. If we ever meet a number that's already in the set, that's a duplicate.",
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
        "values": [
         "4",
         "1",
@@ -63,13 +51,12 @@
         "3",
         "1",
         "9"
-       ],
-       "label": "nums"
+       ]
       },
       {
+       "entries": [],
        "kind": "map",
-       "label": "seen  (set)",
-       "entries": []
+       "label": "seen  (set)"
       }
      ]
     },
@@ -78,6 +65,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
        "values": [
         "4",
         "1",
@@ -85,24 +79,17 @@
         "3",
         "1",
         "9"
-       ],
-       "label": "nums",
-       "marks": {
-        "0": "active"
-       },
-       "pointers": {
-        "i": 0
-       }
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (set)",
        "entries": [
         [
          "4"
         ]
        ],
-       "hot": "4"
+       "hot": "4",
+       "kind": "map",
+       "label": "seen  (set)"
       }
      ]
     },
@@ -111,14 +98,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "4",
-        "1",
-        "7",
-        "3",
-        "1",
-        "9"
-       ],
        "label": "nums",
        "marks": {
         "0": "dim",
@@ -126,11 +105,17 @@
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "4",
+        "1",
+        "7",
+        "3",
+        "1",
+        "9"
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (set)",
        "entries": [
         [
          "4"
@@ -139,7 +124,9 @@
          "1"
         ]
        ],
-       "hot": "1"
+       "hot": "1",
+       "kind": "map",
+       "label": "seen  (set)"
       }
      ]
     },
@@ -148,14 +135,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "4",
-        "1",
-        "7",
-        "3",
-        "1",
-        "9"
-       ],
        "label": "nums",
        "marks": {
         "0": "dim",
@@ -164,11 +143,17 @@
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "4",
+        "1",
+        "7",
+        "3",
+        "1",
+        "9"
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (set)",
        "entries": [
         [
          "4"
@@ -180,7 +165,9 @@
          "7"
         ]
        ],
-       "hot": "7"
+       "hot": "7",
+       "kind": "map",
+       "label": "seen  (set)"
       }
      ]
     },
@@ -189,14 +176,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "4",
-        "1",
-        "7",
-        "3",
-        "1",
-        "9"
-       ],
        "label": "nums",
        "marks": {
         "0": "dim",
@@ -206,11 +185,17 @@
        },
        "pointers": {
         "i": 3
-       }
+       },
+       "values": [
+        "4",
+        "1",
+        "7",
+        "3",
+        "1",
+        "9"
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (set)",
        "entries": [
         [
          "4"
@@ -225,7 +210,9 @@
          "3"
         ]
        ],
-       "hot": "3"
+       "hot": "3",
+       "kind": "map",
+       "label": "seen  (set)"
       }
      ]
     },
@@ -234,14 +221,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "4",
-        "1",
-        "7",
-        "3",
-        "1",
-        "9"
-       ],
        "label": "nums",
        "marks": {
         "0": "dim",
@@ -252,11 +231,17 @@
        },
        "pointers": {
         "i": 4
-       }
+       },
+       "values": [
+        "4",
+        "1",
+        "7",
+        "3",
+        "1",
+        "9"
+       ]
       },
       {
-       "kind": "map",
-       "label": "seen  (set)",
        "entries": [
         [
          "4"
@@ -271,30 +256,32 @@
          "3"
         ]
        ],
-       "hot": "1"
+       "hot": "1",
+       "kind": "map",
+       "label": "seen  (set)"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "True",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        seen = set()\n        for x in nums:\n            if x in seen:\n                return True\n            seen.add(x)\n        return False",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -308,47 +295,60 @@
      "line": 6,
      "text": "Stop as soon as we find one. No need to look at the rest."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "`return len(set(nums)) != len(nums)` also works: a set throws away duplicates, so if it's shorter than the list, something repeated. It's neat, but it always builds the whole set, while the loop can stop early.",
    "title": "The one-liner",
-   "text": "`return len(set(nums)) != len(nums)` also works: a set throws away duplicates, so if it's shorter than the list, something repeated. It's neat, but it always builds the whole set, while the loop can stop early."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "Each element is checked and inserted once. In the worst case (no duplicates) the set ends up holding all n values."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Any time you catch yourself thinking *have I seen this before?*, reach for a set. If you also need *where* or *how many times*, upgrade to a dict.",
    "title": "Pattern: seen-set",
-   "text": "Any time you catch yourself thinking *have I seen this before?*, reach for a set. If you also need *where* or *how many times*, upgrade to a dict."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "When memory is tight. Sorting in place uses O(1) extra space, at the cost of O(n log n) time.",
    "question": "When might you prefer the sorting approach?",
-   "answer": "When memory is tight. Sorting in place uses O(1) extra space, at the cost of O(n log n) time."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "Return `x` instead of `True` on the line where `x in seen`.",
    "question": "How would you return *which* number is duplicated?",
-   "answer": "Return `x` instead of `True` on the line where `x in seen`."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Hash set"
+ ],
+ "schema": 2,
+ "signals": [
+  "any value appears at least twice"
+ ],
+ "slug": "contains-duplicate",
+ "tagline": "A set remembers everything you've seen and answers \"seen it?\" instantly.",
+ "title": "Contains Duplicate"
 }

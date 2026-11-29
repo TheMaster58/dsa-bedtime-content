@@ -1,57 +1,52 @@
 {
- "schema": 2,
- "slug": "linked-list-cycle",
- "title": "Detect Cycle in a Linked List",
- "category": "Linked List",
- "tagline": "A fast runner on a circular track always laps the slow one.",
- "patterns": [
-  "Fast & slow pointers"
- ],
- "signals": [
-  "cycle in the linked list",
-  "O(1) memory"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Return `True` if the linked list has a **cycle**: following `next` from the head eventually revisits a node. Can you do it with O(1) memory?"
+   "text": "Return `True` if the linked list has a **cycle**: following `next` from the head eventually revisits a node. Can you do it with O(1) memory?",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "1 → 2 → 3 → 4 → 5 → 6 → (back to 3)",
-   "output": "True"
+   "output": "True",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Walk the list and store every node in a set; if you see a node twice, there's a cycle. O(n) time, but O(n) memory."
+   "text": "Walk the list and store every node in a set; if you see a node twice, there's a cycle. O(n) time, but O(n) memory.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Move `slow` one step and `fast` two steps at a time. With no cycle, fast reaches the end. With a cycle, both end up going round it, and each step fast gains exactly one node on slow, so it can't jump over it. They must meet.",
    "title": "Floyd's tortoise and hare",
-   "text": "Move `slow` one step and `fast` two steps at a time. With no cycle, fast reaches the end. With a cycle, both end up going round it, and each step fast gains exactly one node on slow, so it can't jump over it. They must meet."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "The last node links back to node 3: a cycle. `slow` moves 1 step at a time, `fast` moves 2.",
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "2"
+       },
        "nodes": [
         {
          "id": "0",
@@ -78,18 +73,9 @@
          "value": "6"
         }
        ],
-       "next": {
-        "0": "1",
-        "1": "2",
-        "2": "3",
-        "3": "4",
-        "4": "5",
-        "5": "2"
-       },
-       "label": "list",
        "pointers": {
-        "slow": "0",
-        "fast": "0"
+        "fast": "0",
+        "slow": "0"
        }
       }
      ]
@@ -99,6 +85,19 @@
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "marks": {
+        "1": "compare",
+        "2": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "2"
+       },
        "nodes": [
         {
          "id": "0",
@@ -125,22 +124,9 @@
          "value": "6"
         }
        ],
-       "next": {
-        "0": "1",
-        "1": "2",
-        "2": "3",
-        "3": "4",
-        "4": "5",
-        "5": "2"
-       },
-       "label": "list",
-       "marks": {
-        "1": "compare",
-        "2": "active"
-       },
        "pointers": {
-        "slow": "1",
-        "fast": "2"
+        "fast": "2",
+        "slow": "1"
        }
       }
      ]
@@ -150,6 +136,19 @@
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "marks": {
+        "2": "compare",
+        "4": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "2"
+       },
        "nodes": [
         {
          "id": "0",
@@ -176,22 +175,9 @@
          "value": "6"
         }
        ],
-       "next": {
-        "0": "1",
-        "1": "2",
-        "2": "3",
-        "3": "4",
-        "4": "5",
-        "5": "2"
-       },
-       "label": "list",
-       "marks": {
-        "2": "compare",
-        "4": "active"
-       },
        "pointers": {
-        "slow": "2",
-        "fast": "4"
+        "fast": "4",
+        "slow": "2"
        }
       }
      ]
@@ -201,6 +187,19 @@
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "marks": {
+        "2": "active",
+        "3": "compare"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "2"
+       },
        "nodes": [
         {
          "id": "0",
@@ -227,22 +226,9 @@
          "value": "6"
         }
        ],
-       "next": {
-        "0": "1",
-        "1": "2",
-        "2": "3",
-        "3": "4",
-        "4": "5",
-        "5": "2"
-       },
-       "label": "list",
-       "marks": {
-        "3": "compare",
-        "2": "active"
-       },
        "pointers": {
-        "slow": "3",
-        "fast": "2"
+        "fast": "2",
+        "slow": "3"
        }
       }
      ]
@@ -252,6 +238,18 @@
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "marks": {
+        "4": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "2"
+       },
        "nodes": [
         {
          "id": "0",
@@ -278,35 +276,23 @@
          "value": "6"
         }
        ],
-       "next": {
-        "0": "1",
-        "1": "2",
-        "2": "3",
-        "3": "4",
-        "4": "5",
-        "5": "2"
-       },
-       "label": "list",
-       "marks": {
-        "4": "good"
-       },
        "pointers": {
-        "slow": "4",
-        "fast": "4"
+        "fast": "4",
+        "slow": "4"
        }
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:\n                return True\n        return False",
+   "lang": "python",
    "notes": [
     {
      "line": 10,
@@ -316,41 +302,55 @@
      "line": 13,
      "text": "`is` compares node identity. Two different nodes can hold the same value."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "Before the cycle, slow takes at most n steps; inside it, fast closes the gap by one node per step. Two pointers, no set."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Two speeds solve several list puzzles: detect a cycle, find where it starts (Linked List Cycle II), and find the middle (when fast reaches the end, slow is halfway). Reorder List uses that last one.",
    "title": "Fast and slow pointers",
-   "text": "Two speeds solve several list puzzles: detect a cycle, find where it starts (Linked List Cycle II), and find the middle (when fast reaches the end, slow is halfway). Reorder List uses that last one."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "Each step the gap between them shrinks by exactly 1 (fast +2, slow +1). A gap that shrinks by 1 must pass through 0.",
    "question": "Why can't fast jump over slow inside the cycle?",
-   "answer": "Each step the gap between them shrinks by exactly 1 (fast +2, slow +1). A gap that shrinks by 1 must pass through 0."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "After they meet, move one pointer back to the head and step both one at a time. They meet again exactly at the cycle's start.",
    "question": "How do you find the node where the cycle starts?",
-   "answer": "After they meet, move one pointer back to the head and step both one at a time. They meet again exactly at the cycle's start."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Fast & slow pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "cycle in the linked list",
+  "O(1) memory"
+ ],
+ "slug": "linked-list-cycle",
+ "tagline": "A fast runner on a circular track always laps the slow one.",
+ "title": "Detect Cycle in a Linked List"
 }

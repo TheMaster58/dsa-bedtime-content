@@ -1,74 +1,58 @@
 {
- "schema": 2,
- "slug": "maximum-product-subarray",
- "title": "Maximum Product Subarray",
- "category": "Arrays",
- "tagline": "Negatives flip the biggest into the smallest, so keep track of both.",
- "patterns": [
-  "Kadane / 1-D DP"
- ],
- "signals": [
-  "contiguous subarray",
-  "largest product",
-  "negative numbers"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Find the contiguous stretch of `nums` with the largest **product**, and return that product."
+   "text": "Find the contiguous stretch of `nums` with the largest **product**, and return that product.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "The whole array: 2 × 3 × -2 × 4 × -1 = 48. The two negatives cancel.",
    "input": "nums = [2, 3, -2, 4, -1]",
    "output": "48",
-   "explain": "The whole array: 2 × 3 × -2 × 4 × -1 = 48. The two negatives cancel."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "Why Kadane alone fails"
+   "text": "Why Kadane alone fails",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "In Maximum Subarray we kept only the best sum ending here. With products that breaks: a very *negative* product is bad now but becomes *great* the moment you multiply by another negative. Throwing it away loses the answer."
+   "text": "In Maximum Subarray we kept only the best sum ending here. With products that breaks: a very *negative* product is bad now but becomes *great* the moment you multiply by another negative. Throwing it away loses the answer.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "At each index keep both the **largest** and the **smallest** product of a stretch ending here. The next number `x` produces three candidates: `x` alone, `x × max`, and `x × min`. The new max and min are simply the largest and smallest of those three.",
    "title": "Carry the max and the min",
-   "text": "At each index keep both the **largest** and the **smallest** product of a stretch ending here. The next number `x` produces three candidates: `x` alone, `x × max`, and `x × min`. The new max and min are simply the largest and smallest of those three."
+   "type": "callout"
   },
   {
-   "type": "p",
-   "text": "Why three? `x × max` wins when `x` is positive. `x × min` wins when `x` is negative and `min` is negative too. `x` alone wins when starting fresh is better, for example right after a zero."
+   "text": "Why three? `x × max` wins when `x` is positive. `x × min` wins when `x` is negative and `min` is negative too. `x` alone wins when starting fresh is better, for example right after a zero.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "We track **two** running products: the biggest (`hi`) and the smallest (`lo`) product of a stretch ending here. Both start at 1.",
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
        "values": [
         "2",
         "3",
         "-2",
         "4",
         "-1"
-       ],
-       "label": "nums"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "hi",
@@ -82,7 +66,8 @@
          "res",
          "4"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -91,23 +76,22 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "-2",
-        "4",
-        "-1"
-       ],
        "label": "nums",
        "marks": {
         "0": "active"
        },
        "pointers": {
         "i": 0
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "hi",
@@ -122,7 +106,8 @@
          "res",
          "4"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -131,13 +116,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "-2",
-        "4",
-        "-1"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -145,10 +123,16 @@
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "hi",
@@ -163,7 +147,8 @@
          "res",
          "6"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -172,13 +157,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "-2",
-        "4",
-        "-1"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -187,10 +165,16 @@
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "hi",
@@ -205,7 +189,8 @@
          "res",
          "6"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -214,13 +199,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "-2",
-        "4",
-        "-1"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -230,10 +208,16 @@
        },
        "pointers": {
         "i": 3
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "hi",
@@ -248,7 +232,8 @@
          "res",
          "6"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -257,13 +242,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "-2",
-        "4",
-        "-1"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -274,10 +252,16 @@
        },
        "pointers": {
         "i": 4
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "hi",
@@ -292,7 +276,8 @@
          "res",
          "48"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -301,13 +286,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "-2",
-        "4",
-        "-1"
-       ],
        "label": "nums",
        "marks": {
         "0": "good",
@@ -315,30 +293,37 @@
         "2": "good",
         "3": "good",
         "4": "good"
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "-2",
+        "4",
+        "-1"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "48",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        res = max(nums)\n        cur_max, cur_min = 1, 1\n        for x in nums:\n            candidates = (x, x * cur_max, x * cur_min)\n            cur_max = max(candidates)\n            cur_min = min(candidates)\n            res = max(res, cur_max)\n        return res",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -352,47 +337,62 @@
      "line": 7,
      "text": "Compute both from the same tuple. Updating one, then using it for the other, is the most common bug here."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "warning",
+   "text": "Writing `cur_max = max(x, x*cur_max, x*cur_min)` and then `cur_min = min(x, x*cur_max, x*cur_min)` is wrong, because the second line uses the *new* `cur_max`. Building the tuple first avoids it.",
    "title": "The overwrite trap",
-   "text": "Writing `cur_max = max(x, x*cur_max, x*cur_min)` and then `cur_min = min(x, x*cur_max, x*cur_min)` is wrong, because the second line uses the *new* `cur_max`. Building the tuple first avoids it."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "One pass, three variables."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "When an operation can flip order (multiplying by a negative), the worst value can become the best one. Keep both ends.",
    "title": "Pattern: track both extremes",
-   "text": "When an operation can flip order (multiplying by a negative), the worst value can become the best one. Keep both ends."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "`0`. Every stretch containing both negatives also contains the zero. On their own, -2 and -1 are negative, so 0 is the best.",
    "question": "What's the answer for `[-2, 0, -1]`?",
-   "answer": "`0`. Every stretch containing both negatives also contains the zero. On their own, -2 and -1 are negative, so 0 is the best."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "It lets the stretch restart. After a zero, both `cur_max` and `cur_min` are 0, and only `x` alone can bring us back.",
    "question": "Why is `x` alone one of the candidates?",
-   "answer": "It lets the stretch restart. After a zero, both `cur_max` and `cur_min` are 0, and only `x` alone can bring us back."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Kadane / 1-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "contiguous subarray",
+  "largest product",
+  "negative numbers"
+ ],
+ "slug": "maximum-product-subarray",
+ "tagline": "Negatives flip the biggest into the smallest, so keep track of both.",
+ "title": "Maximum Product Subarray"
 }

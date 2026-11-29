@@ -1,63 +1,49 @@
 {
- "schema": 2,
- "slug": "counting-bits",
- "title": "Counting Bits",
- "category": "Binary",
- "tagline": "i has the same 1 bits as i >> 1, plus its own last bit.",
- "patterns": [
-  "Bit manipulation",
-  "1-D DP"
- ],
- "signals": [
-  "for every i from 0 to n",
-  "number of 1 bits"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given `n`, return a list `ans` of length `n + 1` where `ans[i]` is the number of 1 bits in `i`, for every i from 0 to n."
+   "text": "Given `n`, return a list `ans` of length `n + 1` where `ans[i]` is the number of 1 bits in `i`, for every i from 0 to n.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.",
    "input": "n = 5",
    "output": "[0, 1, 1, 2, 1, 2]",
-   "explain": "0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Count the bits of every number separately (the previous problem). That's about 32 steps per number, O(n log n) overall. The follow-up asks for O(n): each answer in O(1)."
+   "text": "Count the bits of every number separately (the previous problem). That's about 32 steps per number, O(n log n) overall. The follow-up asks for O(n): each answer in O(1).",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "`i >> 1` is i with its last bit chopped off, and it's smaller than i, so we already know its answer. The only bit we lost is `i & 1`. So `ans[i] = ans[i >> 1] + (i & 1)`.",
    "title": "Shift right, then add the last bit",
-   "text": "`i >> 1` is i with its last bit chopped off, and it's smaller than i, so we already know its answer. The only bit we lost is `i & 1`. So `ans[i] = ans[i >> 1] + (i & 1)`."
+   "type": "callout"
   },
   {
-   "type": "p",
-   "text": "Example: 6 = 110. Chop the last bit: 11 = 3, which has 2 ones. The chopped bit was 0. So 6 has 2 + 0 = 2 ones."
+   "text": "Example: 6 = 110. Chop the last bit: 11 = 3, which has 2 ones. The chopped bit was 0. So 6 has 2 + 0 = 2 ones.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "ans[i] = number of 1 bits in i. ans[0] = 0. Every later answer reuses one we already have.",
      "parts": [
       {
        "kind": "array",
+       "label": "ans",
        "values": [
         "0",
         "·",
@@ -68,8 +54,7 @@
         "·",
         "·",
         "·"
-       ],
-       "label": "ans"
+       ]
       }
      ]
     },
@@ -77,37 +62,26 @@
      "caption": "i = 1: dropping its last bit gives i >> 1 = 0, which has **0** ones. Its last bit is 1. So ans[1] = 0 + 1 = **1**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "1"
-       ],
-       "label": "i = 1",
-       "marks": {
-        "3": "active"
-       },
        "indexLabels": [
         "3",
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "i = 1",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "1"
        ]
       },
       {
        "kind": "array",
-       "values": [
-        "0",
-        "1",
-        "·",
-        "·",
-        "·",
-        "·",
-        "·",
-        "·",
-        "·"
-       ],
        "label": "ans",
        "marks": {
         "0": "compare",
@@ -115,7 +89,18 @@
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "0",
+        "1",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
       }
      ]
     },
@@ -123,37 +108,26 @@
      "caption": "i = 2: dropping its last bit gives i >> 1 = 1, which has **1** ones. Its last bit is 0. So ans[2] = 1 + 0 = **1**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
+       "indexLabels": [
+        "3",
+        "2",
         "1",
         "0"
        ],
+       "kind": "array",
        "label": "i = 2",
        "marks": {
         "3": "active"
        },
-       "indexLabels": [
-        "3",
-        "2",
+       "values": [
+        "0",
+        "0",
         "1",
         "0"
        ]
       },
       {
        "kind": "array",
-       "values": [
-        "0",
-        "1",
-        "1",
-        "·",
-        "·",
-        "·",
-        "·",
-        "·",
-        "·"
-       ],
        "label": "ans",
        "marks": {
         "1": "compare",
@@ -161,7 +135,18 @@
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
       }
      ]
     },
@@ -169,37 +154,26 @@
      "caption": "i = 3: dropping its last bit gives i >> 1 = 1, which has **1** ones. Its last bit is 1. So ans[3] = 1 + 1 = **2**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "1",
-        "1"
-       ],
-       "label": "i = 3",
-       "marks": {
-        "3": "active"
-       },
        "indexLabels": [
         "3",
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "i = 3",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "1"
        ]
       },
       {
        "kind": "array",
-       "values": [
-        "0",
-        "1",
-        "1",
-        "2",
-        "·",
-        "·",
-        "·",
-        "·",
-        "·"
-       ],
        "label": "ans",
        "marks": {
         "1": "compare",
@@ -207,7 +181,18 @@
        },
        "pointers": {
         "i": 3
-       }
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
       }
      ]
     },
@@ -215,37 +200,26 @@
      "caption": "i = 4: dropping its last bit gives i >> 1 = 2, which has **1** ones. Its last bit is 0. So ans[4] = 1 + 0 = **1**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "1",
-        "0",
-        "0"
-       ],
-       "label": "i = 4",
-       "marks": {
-        "3": "active"
-       },
        "indexLabels": [
         "3",
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "i = 4",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "0",
+        "0"
        ]
       },
       {
        "kind": "array",
-       "values": [
-        "0",
-        "1",
-        "1",
-        "2",
-        "1",
-        "·",
-        "·",
-        "·",
-        "·"
-       ],
        "label": "ans",
        "marks": {
         "2": "compare",
@@ -253,7 +227,18 @@
        },
        "pointers": {
         "i": 4
-       }
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "1",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
       }
      ]
     },
@@ -261,37 +246,26 @@
      "caption": "i = 5: dropping its last bit gives i >> 1 = 2, which has **1** ones. Its last bit is 1. So ans[5] = 1 + 1 = **2**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "1",
-        "0",
-        "1"
-       ],
-       "label": "i = 5",
-       "marks": {
-        "3": "active"
-       },
        "indexLabels": [
         "3",
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "i = 5",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "0",
+        "1"
        ]
       },
       {
        "kind": "array",
-       "values": [
-        "0",
-        "1",
-        "1",
-        "2",
-        "1",
-        "2",
-        "·",
-        "·",
-        "·"
-       ],
        "label": "ans",
        "marks": {
         "2": "compare",
@@ -299,7 +273,18 @@
        },
        "pointers": {
         "i": 5
-       }
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "1",
+        "2",
+        "·",
+        "·",
+        "·"
+       ]
       }
      ]
     },
@@ -307,26 +292,34 @@
      "caption": "i = 6: dropping its last bit gives i >> 1 = 3, which has **2** ones. Its last bit is 0. So ans[6] = 2 + 0 = **2**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "1",
+       "indexLabels": [
+        "3",
+        "2",
         "1",
         "0"
        ],
+       "kind": "array",
        "label": "i = 6",
        "marks": {
         "3": "active"
        },
-       "indexLabels": [
-        "3",
-        "2",
+       "values": [
+        "0",
+        "1",
         "1",
         "0"
        ]
       },
       {
        "kind": "array",
+       "label": "ans",
+       "marks": {
+        "3": "compare",
+        "6": "good"
+       },
+       "pointers": {
+        "i": 6
+       },
        "values": [
         "0",
         "1",
@@ -337,15 +330,7 @@
         "2",
         "·",
         "·"
-       ],
-       "label": "ans",
-       "marks": {
-        "3": "compare",
-        "6": "good"
-       },
-       "pointers": {
-        "i": 6
-       }
+       ]
       }
      ]
     },
@@ -353,26 +338,34 @@
      "caption": "i = 7: dropping its last bit gives i >> 1 = 3, which has **2** ones. Its last bit is 1. So ans[7] = 2 + 1 = **3**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "1",
-        "1",
-        "1"
-       ],
-       "label": "i = 7",
-       "marks": {
-        "3": "active"
-       },
        "indexLabels": [
         "3",
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "i = 7",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1"
        ]
       },
       {
        "kind": "array",
+       "label": "ans",
+       "marks": {
+        "3": "compare",
+        "7": "good"
+       },
+       "pointers": {
+        "i": 7
+       },
        "values": [
         "0",
         "1",
@@ -383,15 +376,7 @@
         "2",
         "3",
         "·"
-       ],
-       "label": "ans",
-       "marks": {
-        "3": "compare",
-        "7": "good"
-       },
-       "pointers": {
-        "i": 7
-       }
+       ]
       }
      ]
     },
@@ -399,26 +384,34 @@
      "caption": "i = 8: dropping its last bit gives i >> 1 = 4, which has **1** ones. Its last bit is 0. So ans[8] = 1 + 0 = **1**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "1",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "i = 8",
-       "marks": {
-        "3": "active"
-       },
        "indexLabels": [
         "3",
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "i = 8",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "0",
+        "0",
+        "0"
        ]
       },
       {
        "kind": "array",
+       "label": "ans",
+       "marks": {
+        "4": "compare",
+        "8": "good"
+       },
+       "pointers": {
+        "i": 8
+       },
        "values": [
         "0",
         "1",
@@ -429,15 +422,7 @@
         "2",
         "3",
         "1"
-       ],
-       "label": "ans",
-       "marks": {
-        "4": "compare",
-        "8": "good"
-       },
-       "pointers": {
-        "i": 8
-       }
+       ]
       }
      ]
     },
@@ -446,17 +431,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "0",
-        "1",
-        "1",
-        "2",
-        "1",
-        "2",
-        "2",
-        "3",
-        "1"
-       ],
        "label": "ans",
        "marks": {
         "0": "good",
@@ -468,66 +442,92 @@
         "6": "good",
         "7": "good",
         "8": "good"
-       }
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "1",
+        "2",
+        "2",
+        "3",
+        "1"
+       ]
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def countBits(self, n: int) -> List[int]:\n        ans = [0] * (n + 1)\n        for i in range(1, n + 1):\n            ans[i] = ans[i >> 1] + (i & 1)\n        return ans",
+   "lang": "python",
    "notes": [
     {
      "line": 5,
      "text": "`i >> 1` is smaller than i, so its answer is already filled in. That makes this dynamic programming."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "`ans[i] = ans[i & (i - 1)] + 1` also works: i & (i - 1) is i with its lowest 1 bit removed (from Number of 1 Bits).",
    "title": "Another recurrence",
-   "text": "`ans[i] = ans[i & (i - 1)] + 1` also works: i & (i - 1) is i with its lowest 1 bit removed (from Number of 1 Bits)."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(1) extra",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "One O(1) step per number. The output list doesn't count as extra space."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "When you need an answer for every number up to n, look for a smaller number whose answer you can reuse: i >> 1, i - 1, i & (i - 1). Then fill a table from small to big.",
    "title": "DP over numbers",
-   "text": "When you need an answer for every number up to n, look for a smaller number whose answer you can reuse: i >> 1, i - 1, i & (i - 1). Then fill a table from small to big."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "13 = 1101. 13 >> 1 = 6 (110), which has 2 ones. 13 & 1 = 1. So ans[13] = 3.",
    "question": "What is ans[13], using ans[i >> 1] + (i & 1)?",
-   "answer": "13 = 1101. 13 >> 1 = 6 (110), which has 2 ones. 13 & 1 = 1. So ans[13] = 3."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "Because i >> 1 < i for every i ≥ 1, and we fill from small to large.",
    "question": "Why is it safe to read ans[i >> 1] while filling ans[i]?",
-   "answer": "Because i >> 1 < i for every i ≥ 1, and we fill from small to large."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Binary",
+ "minutes": 5,
+ "patterns": [
+  "Bit manipulation",
+  "1-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "for every i from 0 to n",
+  "number of 1 bits"
+ ],
+ "slug": "counting-bits",
+ "tagline": "i has the same 1 bits as i >> 1, plus its own last bit.",
+ "title": "Counting Bits"
 }

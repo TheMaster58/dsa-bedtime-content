@@ -1,58 +1,48 @@
 {
- "schema": 2,
- "slug": "search-in-rotated-sorted-array",
- "title": "Search in Rotated Sorted Array",
- "category": "Arrays",
- "tagline": "One half is always sorted. Check whether the target lives there, and drop the other half.",
- "patterns": [
-  "Binary search"
- ],
- "signals": [
-  "rotated sorted array",
-  "O(log n) time",
-  "index of target"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "`nums` is a sorted list of distinct numbers that has been rotated (like the previous problem). Return the **index of `target`**, or `-1` if it isn't there, in **O(log n)** time."
+   "text": "`nums` is a sorted list of distinct numbers that has been rotated (like the previous problem). Return the **index of `target`**, or `-1` if it isn't there, in **O(log n)** time.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "nums = [4, 5, 6, 7, 0, 1, 2], target = 0",
-   "output": "4"
+   "output": "4",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "Where normal binary search breaks"
+   "text": "Where normal binary search breaks",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Plain binary search assumes that if `target < nums[m]`, the target is on the left. In a rotated list that's false: in `[4, 5, 6, 7, 0, 1, 2]`, 0 is smaller than 7 but sits on the right."
+   "text": "Plain binary search assumes that if `target < nums[m]`, the target is on the left. In a rotated list that's false: in `[4, 5, 6, 7, 0, 1, 2]`, 0 is smaller than 7 but sits on the right.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Cut a rotated list at any midpoint and **at least one side is in perfect order**. If `nums[l] <= nums[m]`, the left side is sorted; otherwise the right side is. For the sorted side we can check *is the target between its ends?* in O(1). If yes, search there. If no, it must be on the other side.",
    "title": "At least one half is always sorted",
-   "text": "Cut a rotated list at any midpoint and **at least one side is in perfect order**. If `nums[l] <= nums[m]`, the left side is sorted; otherwise the right side is. For the sorted side we can check *is the target between its ends?* in O(1). If yes, search there. If no, it must be on the other side."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Find **0**. The trick: at any midpoint, at least one half is properly sorted, and in a sorted half it's easy to check whether the target fits.",
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "pointers": {
+        "l": 0,
+        "r": 6
+       },
        "values": [
         "4",
         "5",
@@ -61,21 +51,16 @@
         "0",
         "1",
         "2"
-       ],
-       "label": "nums",
-       "pointers": {
-        "l": 0,
-        "r": 6
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "target",
          "0"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -84,15 +69,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "4",
-        "5",
-        "6",
-        "7",
-        "0",
-        "1",
-        "2"
-       ],
        "label": "nums",
        "marks": {
         "0": "window",
@@ -104,24 +80,7 @@
         "l": 0,
         "m": 3,
         "r": 6
-       }
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "target",
-         "0"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "m = 5 (1). The left half 0…1 is sorted, and 0 fits inside it, so go **left**: r = 4.",
-     "parts": [
-      {
-       "kind": "array",
+       },
        "values": [
         "4",
         "5",
@@ -130,7 +89,24 @@
         "0",
         "1",
         "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "target",
+         "0"
+        ]
        ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "m = 5 (1). The left half 0…1 is sorted, and 0 fits inside it, so go **left**: r = 4.",
+     "parts": [
+      {
+       "kind": "array",
        "label": "nums",
        "marks": {
         "0": "dim",
@@ -144,24 +120,7 @@
         "l": 4,
         "m": 5,
         "r": 6
-       }
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "target",
-         "0"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "m = 4: nums[m] = **0**, which is the target! Return **4**.",
-     "parts": [
-      {
-       "kind": "array",
+       },
        "values": [
         "4",
         "5",
@@ -170,25 +129,50 @@
         "0",
         "1",
         "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "target",
+         "0"
+        ]
        ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "m = 4: nums[m] = **0**, which is the target! Return **4**.",
+     "parts": [
+      {
+       "kind": "array",
        "label": "nums",
        "marks": {
         "0": "dim",
         "1": "dim",
         "2": "dim",
         "3": "dim",
+        "4": "good",
         "5": "dim",
-        "6": "dim",
-        "4": "good"
+        "6": "dim"
        },
        "pointers": {
         "l": 4,
         "m": 4,
         "r": 4
-       }
+       },
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "target",
@@ -199,34 +183,35 @@
          "4",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "The approach"
+   "text": "The approach",
+   "type": "heading"
   },
   {
-   "type": "steps",
    "items": [
     "`l, r = 0, len(nums) - 1`. Loop while `l <= r`.",
     "`m = (l + r) // 2`. If `nums[m] == target`, return `m`.",
     "If the left half is sorted (`nums[l] <= nums[m]`): go left if `nums[l] <= target < nums[m]`, else go right.",
     "Otherwise the right half is sorted: go right if `nums[m] < target <= nums[r]`, else go left.",
     "If the loop ends, return `-1`."
-   ]
+   ],
+   "type": "steps"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        l, r = 0, len(nums) - 1\n        while l <= r:\n            m = (l + r) // 2\n            if nums[m] == target:\n                return m\n            if nums[l] <= nums[m]:  # left half sorted\n                if nums[l] <= target < nums[m]:\n                    r = m - 1\n                else:\n                    l = m + 1\n            else:  # right half sorted\n                if nums[m] < target <= nums[r]:\n                    l = m + 1\n                else:\n                    r = m - 1\n        return -1",
+   "lang": "python",
    "notes": [
     {
      "line": 4,
@@ -244,41 +229,56 @@
      "line": 14,
      "text": "Mirror image for the right half: is target in (nums[m], nums[r]]?"
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(log n)",
    "space": "O(1)",
+   "time": "O(log n)",
+   "type": "complexity",
    "why": "Each step discards half of the remaining range."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "For any rotated-array question, start by asking *which half is sorted?* Then all your normal sorted-array reasoning works on that half.",
    "title": "Pattern: find the sorted half",
-   "text": "For any rotated-array question, start by asking *which half is sorted?* Then all your normal sorted-array reasoning works on that half."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "m=3 (7): left sorted, 3 not in [4,7) → l=4. m=5 (1): left [0,1] sorted, 3 not in [0,1) → l=6. m=6 (2): not equal; the one-element left half is sorted, 3 not in it → l=7. l > r, so return -1.",
    "question": "Trace `nums = [4, 5, 6, 7, 0, 1, 2]`, `target = 3`.",
-   "answer": "m=3 (7): left sorted, 3 not in [4,7) → l=4. m=5 (1): left [0,1] sorted, 3 not in [0,1) → l=6. m=6 (2): not equal; the one-element left half is sorted, 3 not in it → l=7. l > r, so return -1."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "Both work if you're careful. Here we need to know *which half is sorted*, and `nums[l] <= nums[m]` answers that directly. There we only needed *which side holds the drop*.",
    "question": "Why does the previous problem compare with `nums[r]`, but this one with `nums[l]`?",
-   "answer": "Both work if you're careful. Here we need to know *which half is sorted*, and `nums[l] <= nums[m]` answers that directly. There we only needed *which side holds the drop*."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Binary search"
+ ],
+ "schema": 2,
+ "signals": [
+  "rotated sorted array",
+  "O(log n) time",
+  "index of target"
+ ],
+ "slug": "search-in-rotated-sorted-array",
+ "tagline": "One half is always sorted. Check whether the target lives there, and drop the other half.",
+ "title": "Search in Rotated Sorted Array"
 }

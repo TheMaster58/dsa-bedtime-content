@@ -1,69 +1,43 @@
 {
- "schema": 2,
- "slug": "number-of-1-bits",
- "title": "Number of 1 Bits",
- "category": "Binary",
- "tagline": "n & (n - 1) deletes the lowest 1 bit, so count how many times you can do it.",
- "patterns": [
-  "Bit manipulation"
- ],
- "signals": [
-  "number of 1 bits",
-  "Hamming weight"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given a positive integer `n`, return how many **1 bits** its binary form has (also called its *Hamming weight*)."
+   "text": "Given a positive integer `n`, return how many **1 bits** its binary form has (also called its *Hamming weight*).",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "11 in binary is 1011, which has three 1s.",
    "input": "n = 11",
    "output": "3",
-   "explain": "11 in binary is 1011, which has three 1s."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Check the last bit with `n & 1`, add it to a count, shift right with `n >>= 1`, and repeat until n is 0. That loops once per bit (32 times for a 32-bit number) even if only one bit is set. It's fine, but there's a neater trick interviewers love."
+   "text": "Check the last bit with `n & 1`, add it to a count, shift right with `n >>= 1`, and repeat until n is 0. That loops once per bit (32 times for a 32-bit number) even if only one bit is set. It's fine, but there's a neater trick interviewers love.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Subtract 1 from a binary number and the lowest 1 bit becomes 0, while every 0 below it becomes 1. Everything above stays the same. So `n & (n - 1)` is n with its lowest 1 bit removed. Each round removes exactly one 1 bit, so the loop runs once per 1 bit, not once per bit.",
    "title": "Subtracting 1 flips the lowest 1 bit",
-   "text": "Subtract 1 from a binary number and the lowest 1 bit becomes 0, while every 0 below it becomes 1. Everything above stays the same. So `n & (n - 1)` is n with its lowest 1 bit removed. Each round removes exactly one 1 bit, so the loop runs once per 1 bit, not once per bit."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "n = 11. Each round, `n & (n - 1)` switches off the lowest 1 bit. Count the rounds until n is 0.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "1",
-        "1"
-       ],
-       "label": "n = 11",
        "indexLabels": [
         "7",
         "6",
@@ -73,16 +47,28 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 11",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "1"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "0"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -90,7 +76,21 @@
      "caption": "n - 1 = 10: subtracting 1 flips the lowest 1 bit (position 0) to 0 and every 0 below it to 1.",
      "parts": [
       {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
        "kind": "array",
+       "label": "n = 11",
+       "marks": {
+        "7": "bad"
+       },
        "values": [
         "0",
         "0",
@@ -100,11 +100,9 @@
         "0",
         "1",
         "1"
-       ],
-       "label": "n = 11",
-       "marks": {
-        "7": "bad"
-       },
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -114,10 +112,12 @@
         "2",
         "1",
         "0"
-       ]
-      },
-      {
+       ],
        "kind": "array",
+       "label": "n - 1 = 10",
+       "marks": {
+        "7": "compare"
+       },
        "values": [
         "0",
         "0",
@@ -127,30 +127,16 @@
         "0",
         "1",
         "0"
-       ],
-       "label": "n - 1 = 10",
-       "marks": {
-        "7": "compare"
-       },
-       "indexLabels": [
-        "7",
-        "6",
-        "5",
-        "4",
-        "3",
-        "2",
-        "1",
-        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "0"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -158,18 +144,6 @@
      "caption": "ANDing them keeps everything above and clears that bit: n = **10**, count = **1**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "1",
-        "0"
-       ],
-       "label": "n = 10",
        "indexLabels": [
         "7",
         "6",
@@ -179,17 +153,29 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 10",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "1",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -197,21 +183,6 @@
      "caption": "n - 1 = 9: subtracting 1 flips the lowest 1 bit (position 1) to 0 and every 0 below it to 1.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "1",
-        "0"
-       ],
-       "label": "n = 10",
-       "marks": {
-        "6": "bad"
-       },
        "indexLabels": [
         "7",
         "6",
@@ -221,10 +192,40 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 10",
+       "marks": {
+        "6": "bad"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
        ]
       },
       {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
        "kind": "array",
+       "label": "n - 1 = 9",
+       "marks": {
+        "6": "compare",
+        "7": "compare"
+       },
        "values": [
         "0",
         "0",
@@ -234,31 +235,16 @@
         "0",
         "0",
         "1"
-       ],
-       "label": "n - 1 = 9",
-       "marks": {
-        "7": "compare",
-        "6": "compare"
-       },
-       "indexLabels": [
-        "7",
-        "6",
-        "5",
-        "4",
-        "3",
-        "2",
-        "1",
-        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "1"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -266,18 +252,6 @@
      "caption": "ANDing them keeps everything above and clears that bit: n = **8**, count = **2**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "n = 8",
        "indexLabels": [
         "7",
         "6",
@@ -287,17 +261,29 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 8",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "2",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -305,21 +291,6 @@
      "caption": "n - 1 = 7: subtracting 1 flips the lowest 1 bit (position 3) to 0 and every 0 below it to 1.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "n = 8",
-       "marks": {
-        "4": "bad"
-       },
        "indexLabels": [
         "7",
         "6",
@@ -329,10 +300,42 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 8",
+       "marks": {
+        "4": "bad"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
        ]
       },
       {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
        "kind": "array",
+       "label": "n - 1 = 7",
+       "marks": {
+        "4": "compare",
+        "5": "compare",
+        "6": "compare",
+        "7": "compare"
+       },
        "values": [
         "0",
         "0",
@@ -342,33 +345,16 @@
         "1",
         "1",
         "1"
-       ],
-       "label": "n - 1 = 7",
-       "marks": {
-        "7": "compare",
-        "6": "compare",
-        "5": "compare",
-        "4": "compare"
-       },
-       "indexLabels": [
-        "7",
-        "6",
-        "5",
-        "4",
-        "3",
-        "2",
-        "1",
-        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "2"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -376,18 +362,6 @@
      "caption": "ANDing them keeps everything above and clears that bit: n = **0**, count = **3**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "n = 0",
        "indexLabels": [
         "7",
         "6",
@@ -397,17 +371,29 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 0",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -415,18 +401,6 @@
      "caption": "n is 0. There were **3** one-bits.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "n = 0",
        "indexLabels": [
         "7",
         "6",
@@ -436,30 +410,42 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 0",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        count = 0\n        while n:\n            n &= n - 1  # clear the lowest 1 bit\n            count += 1\n        return count",
+   "lang": "python",
    "notes": [
     {
      "line": 4,
@@ -469,47 +455,61 @@
      "line": 5,
      "text": "The famous trick. Worth memorising on its own."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "`bin(n).count('1')` also works in Python, and from Python 3.10 `n.bit_count()` does it directly. Say so in an interview, then show the bit trick, which is what they're testing.",
    "title": "The one-liner",
-   "text": "`bin(n).count('1')` also works in Python, and from Python 3.10 `n.bit_count()` does it directly. Say so in an interview, then show the bit trick, which is what they're testing."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(k)",
    "space": "O(1)",
+   "time": "O(k)",
+   "type": "complexity",
    "why": "k is the number of 1 bits, at most 32. The space is a single counter."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "It clears the lowest set bit. Two famous uses: counting 1 bits, and checking for a power of two (`n > 0 and n & (n - 1) == 0`, because a power of two has exactly one 1 bit).",
    "title": "n & (n - 1)",
-   "text": "It clears the lowest set bit. Two famous uses: counting 1 bits, and checking for a power of two (`n > 0 and n & (n - 1) == 0`, because a power of two has exactly one 1 bit)."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "12 = 1100, 11 = 1011. AND = 1000 = 8. The lowest 1 bit of 12 (the 4s place) is gone.",
    "question": "What is `12 & 11`?",
-   "answer": "12 = 1100, 11 = 1011. AND = 1000 = 8. The lowest 1 bit of 12 (the 4s place) is gone."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "`n > 0 and n & (n - 1) == 0`. A power of two has a single 1 bit, so clearing it leaves 0.",
    "question": "How would you test whether n is a power of two?",
-   "answer": "`n > 0 and n & (n - 1) == 0`. A power of two has a single 1 bit, so clearing it leaves 0."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Binary",
+ "minutes": 5,
+ "patterns": [
+  "Bit manipulation"
+ ],
+ "schema": 2,
+ "signals": [
+  "number of 1 bits",
+  "Hamming weight"
+ ],
+ "slug": "number-of-1-bits",
+ "tagline": "n & (n - 1) deletes the lowest 1 bit, so count how many times you can do it.",
+ "title": "Number of 1 Bits"
 }

@@ -1,0 +1,457 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design `WordDictionary` with `addWord(word)` and `search(word)`, where the search word may contain **'.'**, which matches any single letter.",
+   "type": "p"
+  },
+  {
+   "input": "addWord(\"bad\"), addWord(\"dad\"), addWord(\"mad\"), search(\"pad\"), search(\".ad\"), search(\"b..\")",
+   "output": "False, True, True",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Store words in a trie. Searching a normal letter follows one child. A '.' could be any letter, so recursively try every child at that point and succeed if any branch succeeds.",
+   "title": "Branch only at the dots",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Words: ['bad', 'dad', 'mad']. A '.' matches any letter, so at a '.' we must try **every** child.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "root",
+         "_b"
+        ],
+        [
+         "root",
+         "_d"
+        ],
+        [
+         "root",
+         "_m"
+        ],
+        [
+         "_b",
+         "_ba"
+        ],
+        [
+         "_ba",
+         "_bad"
+        ],
+        [
+         "_d",
+         "_da"
+        ],
+        [
+         "_da",
+         "_dad"
+        ],
+        [
+         "_m",
+         "_ma"
+        ],
+        [
+         "_ma",
+         "_mad"
+        ]
+       ],
+       "height": 240,
+       "kind": "graph",
+       "label": "trie",
+       "marks": {
+        "_bad": "good",
+        "_dad": "good",
+        "_mad": "good"
+       },
+       "nodes": [
+        {
+         "id": "root",
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": "_b",
+         "label": "b",
+         "x": 0.167,
+         "y": 0.333
+        },
+        {
+         "id": "_ba",
+         "label": "a",
+         "x": 0.167,
+         "y": 0.667
+        },
+        {
+         "id": "_bad",
+         "label": "d",
+         "x": 0.167,
+         "y": 1.0
+        },
+        {
+         "id": "_d",
+         "label": "d",
+         "x": 0.5,
+         "y": 0.333
+        },
+        {
+         "id": "_da",
+         "label": "a",
+         "x": 0.5,
+         "y": 0.667
+        },
+        {
+         "id": "_dad",
+         "label": "d",
+         "x": 0.5,
+         "y": 1.0
+        },
+        {
+         "id": "_m",
+         "label": "m",
+         "x": 0.833,
+         "y": 0.333
+        },
+        {
+         "id": "_ma",
+         "label": "a",
+         "x": 0.833,
+         "y": 0.667
+        },
+        {
+         "id": "_mad",
+         "label": "d",
+         "x": 0.833,
+         "y": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'.' → try 'b', then 'a' → 'd': it's a word end. Found: **True**.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "_b-_ba": "active",
+        "_ba-_bad": "active",
+        "root-_b": "active"
+       },
+       "edges": [
+        [
+         "root",
+         "_b"
+        ],
+        [
+         "root",
+         "_d"
+        ],
+        [
+         "root",
+         "_m"
+        ],
+        [
+         "_b",
+         "_ba"
+        ],
+        [
+         "_ba",
+         "_bad"
+        ],
+        [
+         "_d",
+         "_da"
+        ],
+        [
+         "_da",
+         "_dad"
+        ],
+        [
+         "_m",
+         "_ma"
+        ],
+        [
+         "_ma",
+         "_mad"
+        ]
+       ],
+       "height": 240,
+       "kind": "graph",
+       "label": "trie",
+       "marks": {
+        "_bad": "good",
+        "_dad": "good",
+        "_mad": "good"
+       },
+       "nodes": [
+        {
+         "id": "root",
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": "_b",
+         "label": "b",
+         "x": 0.167,
+         "y": 0.333
+        },
+        {
+         "id": "_ba",
+         "label": "a",
+         "x": 0.167,
+         "y": 0.667
+        },
+        {
+         "id": "_bad",
+         "label": "d",
+         "x": 0.167,
+         "y": 1.0
+        },
+        {
+         "id": "_d",
+         "label": "d",
+         "x": 0.5,
+         "y": 0.333
+        },
+        {
+         "id": "_da",
+         "label": "a",
+         "x": 0.5,
+         "y": 0.667
+        },
+        {
+         "id": "_dad",
+         "label": "d",
+         "x": 0.5,
+         "y": 1.0
+        },
+        {
+         "id": "_m",
+         "label": "m",
+         "x": 0.833,
+         "y": 0.333
+        },
+        {
+         "id": "_ma",
+         "label": "a",
+         "x": 0.833,
+         "y": 0.667
+        },
+        {
+         "id": "_mad",
+         "label": "d",
+         "x": 0.833,
+         "y": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "search(\"pad\") has no '.', so it walks one path: there's no 'p' child at the root. **False** right away.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "root",
+         "_b"
+        ],
+        [
+         "root",
+         "_d"
+        ],
+        [
+         "root",
+         "_m"
+        ],
+        [
+         "_b",
+         "_ba"
+        ],
+        [
+         "_ba",
+         "_bad"
+        ],
+        [
+         "_d",
+         "_da"
+        ],
+        [
+         "_da",
+         "_dad"
+        ],
+        [
+         "_m",
+         "_ma"
+        ],
+        [
+         "_ma",
+         "_mad"
+        ]
+       ],
+       "height": 240,
+       "kind": "graph",
+       "label": "trie",
+       "marks": {
+        "_bad": "good",
+        "_dad": "good",
+        "_mad": "good",
+        "root": "bad"
+       },
+       "nodes": [
+        {
+         "id": "root",
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": "_b",
+         "label": "b",
+         "x": 0.167,
+         "y": 0.333
+        },
+        {
+         "id": "_ba",
+         "label": "a",
+         "x": 0.167,
+         "y": 0.667
+        },
+        {
+         "id": "_bad",
+         "label": "d",
+         "x": 0.167,
+         "y": 1.0
+        },
+        {
+         "id": "_d",
+         "label": "d",
+         "x": 0.5,
+         "y": 0.333
+        },
+        {
+         "id": "_da",
+         "label": "a",
+         "x": 0.5,
+         "y": 0.667
+        },
+        {
+         "id": "_dad",
+         "label": "d",
+         "x": 0.5,
+         "y": 1.0
+        },
+        {
+         "id": "_m",
+         "label": "m",
+         "x": 0.833,
+         "y": 0.333
+        },
+        {
+         "id": "_ma",
+         "label": "a",
+         "x": 0.833,
+         "y": 0.667
+        },
+        {
+         "id": "_mad",
+         "label": "d",
+         "x": 0.833,
+         "y": 1.0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class WordDictionary:\n    def __init__(self):\n        self.root = {}           # letter -> child dict; '$' marks a word end\n\n    def addWord(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node['$'] = True\n\n    def search(self, word: str) -> bool:\n        def dfs(node, i):\n            if i == len(word):\n                return '$' in node\n            ch = word[i]\n            if ch == '.':\n                return any(dfs(child, i + 1)\n                           for key, child in node.items() if key != '$')\n            return ch in node and dfs(node[ch], i + 1)\n\n        return dfs(self.root, 0)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Plain nested dicts work as trie nodes; '$' can't clash with a lowercase letter."
+    },
+    {
+     "line": 14,
+     "text": "All letters used: is this a word end?"
+    },
+    {
+     "line": 17,
+     "text": "A dot tries every child, stopping at the first success."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(total letters)",
+   "time": "O(L) add; O(26^d · L) search",
+   "type": "complexity",
+   "why": "Without dots a search is O(L). Each dot can branch up to 26 ways (d = number of dots), though real tries are much sparser."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Exact letters walk; wildcards branch. The same idea handles pattern matching on many stored words at once.",
+   "title": "Wildcards → DFS over the trie",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "False. No stored word has two letters.",
+   "question": "search(\"..\")?",
+   "type": "quiz"
+  },
+  {
+   "answer": "With a list, every search compares against every word. The trie shares prefixes and stops dead paths early.",
+   "question": "Why store words in a trie instead of a list?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Trie",
+  "DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "'.' matches any letter",
+  "addWord / search"
+ ],
+ "slug": "design-add-and-search-words-data-structure",
+ "tagline": "A trie, plus depth-first search that tries every child whenever it meets a '.'.",
+ "title": "Add and Search Word"
+}

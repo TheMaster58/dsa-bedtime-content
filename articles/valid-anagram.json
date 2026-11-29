@@ -1,72 +1,59 @@
 {
- "schema": 2,
- "slug": "valid-anagram",
- "title": "Valid Anagram",
- "category": "String",
- "tagline": "Anagrams have identical letter counts.",
- "patterns": [
-  "Hash map",
-  "Counting"
- ],
- "signals": [
-  "anagram",
-  "same letters"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Return `True` if `t` is an **anagram** of `s`: the same letters, each used the same number of times, in any order."
+   "text": "Return `True` if `t` is an **anagram** of `s`: the same letters, each used the same number of times, in any order.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "s = \"anagram\", t = \"nagaram\"",
-   "output": "True"
+   "output": "True",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "Two good ways"
+   "text": "Two good ways",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "**Sort both** and compare: O(n log n), one line: `sorted(s) == sorted(t)`. **Count letters**: O(n). The counting version is the one to explain, because it's faster and leads to Group Anagrams."
+   "text": "**Sort both** and compare: O(n log n), one line: `sorted(s) == sorted(t)`. **Count letters**: O(n). The counting version is the one to explain, because it's faster and leads to Group Anagrams.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Two strings are anagrams exactly when every letter appears the same number of times in both. Add 1 for each letter of s and subtract 1 for each letter of t; anagrams leave every count at 0.",
    "title": "Order doesn't matter, counts do",
-   "text": "Two strings are anagrams exactly when every letter appears the same number of times in both. Add 1 for each letter of s and subtract 1 for each letter of t; anagrams leave every count at 0."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Same length, so check letter counts. Walk both strings together: +1 for each letter of s, -1 for each letter of t.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "n",
-        "a",
-        "g",
-        "r",
-        "a",
-        "m"
-       ],
        "label": "s",
-       "compact": true
+       "values": [
+        "a",
+        "n",
+        "a",
+        "g",
+        "r",
+        "a",
+        "m"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
+       "label": "t",
        "values": [
         "n",
         "a",
@@ -75,14 +62,12 @@
         "r",
         "a",
         "m"
-       ],
-       "label": "t",
-       "compact": true
+       ]
       },
       {
+       "entries": [],
        "kind": "map",
-       "label": "count",
-       "entries": []
+       "label": "count"
       }
      ]
     },
@@ -90,16 +75,8 @@
      "caption": "i = 0: +1 for 'a', -1 for 'n'.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "n",
-        "a",
-        "g",
-        "r",
-        "a",
-        "m"
-       ],
        "label": "s",
        "marks": {
         "0": "active"
@@ -107,19 +84,19 @@
        "pointers": {
         "i": 0
        },
-       "compact": true
-      },
-      {
-       "kind": "array",
        "values": [
+        "a",
         "n",
         "a",
         "g",
-        "a",
         "r",
         "a",
         "m"
-       ],
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
        "label": "t",
        "marks": {
         "0": "compare"
@@ -127,11 +104,17 @@
        "pointers": {
         "i": 0
        },
-       "compact": true
+       "values": [
+        "n",
+        "a",
+        "g",
+        "a",
+        "r",
+        "a",
+        "m"
+       ]
       },
       {
-       "kind": "map",
-       "label": "count",
        "entries": [
         [
          "a",
@@ -142,7 +125,9 @@
          "-1"
         ]
        ],
-       "hot": "a"
+       "hot": "a",
+       "kind": "map",
+       "label": "count"
       }
      ]
     },
@@ -150,16 +135,8 @@
      "caption": "i = 1: +1 for 'n', -1 for 'a'.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "n",
-        "a",
-        "g",
-        "r",
-        "a",
-        "m"
-       ],
        "label": "s",
        "marks": {
         "1": "active"
@@ -167,10 +144,26 @@
        "pointers": {
         "i": 1
        },
-       "compact": true
+       "values": [
+        "a",
+        "n",
+        "a",
+        "g",
+        "r",
+        "a",
+        "m"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
+       "label": "t",
+       "marks": {
+        "1": "compare"
+       },
+       "pointers": {
+        "i": 1
+       },
        "values": [
         "n",
         "a",
@@ -179,19 +172,9 @@
         "r",
         "a",
         "m"
-       ],
-       "label": "t",
-       "marks": {
-        "1": "compare"
-       },
-       "pointers": {
-        "i": 1
-       },
-       "compact": true
+       ]
       },
       {
-       "kind": "map",
-       "label": "count",
        "entries": [
         [
          "a",
@@ -202,7 +185,9 @@
          "0"
         ]
        ],
-       "hot": "n"
+       "hot": "n",
+       "kind": "map",
+       "label": "count"
       }
      ]
     },
@@ -210,16 +195,8 @@
      "caption": "i = 2: +1 for 'a', -1 for 'g'.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "n",
-        "a",
-        "g",
-        "r",
-        "a",
-        "m"
-       ],
        "label": "s",
        "marks": {
         "2": "active"
@@ -227,10 +204,26 @@
        "pointers": {
         "i": 2
        },
-       "compact": true
+       "values": [
+        "a",
+        "n",
+        "a",
+        "g",
+        "r",
+        "a",
+        "m"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
+       "label": "t",
+       "marks": {
+        "2": "compare"
+       },
+       "pointers": {
+        "i": 2
+       },
        "values": [
         "n",
         "a",
@@ -239,19 +232,9 @@
         "r",
         "a",
         "m"
-       ],
-       "label": "t",
-       "marks": {
-        "2": "compare"
-       },
-       "pointers": {
-        "i": 2
-       },
-       "compact": true
+       ]
       },
       {
-       "kind": "map",
-       "label": "count",
        "entries": [
         [
          "a",
@@ -266,7 +249,9 @@
          "0"
         ]
        ],
-       "hot": "a"
+       "hot": "a",
+       "kind": "map",
+       "label": "count"
       }
      ]
     },
@@ -274,16 +259,8 @@
      "caption": "i = 3: +1 for 'g', -1 for 'a'.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "n",
-        "a",
-        "g",
-        "r",
-        "a",
-        "m"
-       ],
        "label": "s",
        "marks": {
         "3": "active"
@@ -291,19 +268,19 @@
        "pointers": {
         "i": 3
        },
-       "compact": true
-      },
-      {
-       "kind": "array",
        "values": [
+        "a",
         "n",
         "a",
         "g",
-        "a",
         "r",
         "a",
         "m"
-       ],
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
        "label": "t",
        "marks": {
         "3": "compare"
@@ -311,11 +288,17 @@
        "pointers": {
         "i": 3
        },
-       "compact": true
+       "values": [
+        "n",
+        "a",
+        "g",
+        "a",
+        "r",
+        "a",
+        "m"
+       ]
       },
       {
-       "kind": "map",
-       "label": "count",
        "entries": [
         [
          "a",
@@ -330,7 +313,9 @@
          "0"
         ]
        ],
-       "hot": "g"
+       "hot": "g",
+       "kind": "map",
+       "label": "count"
       }
      ]
     },
@@ -338,16 +323,8 @@
      "caption": "i = 4: +1 for 'r', -1 for 'r'.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "n",
-        "a",
-        "g",
-        "r",
-        "a",
-        "m"
-       ],
        "label": "s",
        "marks": {
         "4": "active"
@@ -355,19 +332,19 @@
        "pointers": {
         "i": 4
        },
-       "compact": true
-      },
-      {
-       "kind": "array",
        "values": [
+        "a",
         "n",
         "a",
         "g",
-        "a",
         "r",
         "a",
         "m"
-       ],
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
        "label": "t",
        "marks": {
         "4": "compare"
@@ -375,11 +352,17 @@
        "pointers": {
         "i": 4
        },
-       "compact": true
+       "values": [
+        "n",
+        "a",
+        "g",
+        "a",
+        "r",
+        "a",
+        "m"
+       ]
       },
       {
-       "kind": "map",
-       "label": "count",
        "entries": [
         [
          "a",
@@ -398,7 +381,9 @@
          "0"
         ]
        ],
-       "hot": "r"
+       "hot": "r",
+       "kind": "map",
+       "label": "count"
       }
      ]
     },
@@ -406,16 +391,8 @@
      "caption": "i = 5: +1 for 'a', -1 for 'a'.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "n",
-        "a",
-        "g",
-        "r",
-        "a",
-        "m"
-       ],
        "label": "s",
        "marks": {
         "5": "active"
@@ -423,19 +400,19 @@
        "pointers": {
         "i": 5
        },
-       "compact": true
-      },
-      {
-       "kind": "array",
        "values": [
+        "a",
         "n",
         "a",
         "g",
-        "a",
         "r",
         "a",
         "m"
-       ],
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
        "label": "t",
        "marks": {
         "5": "compare"
@@ -443,11 +420,17 @@
        "pointers": {
         "i": 5
        },
-       "compact": true
+       "values": [
+        "n",
+        "a",
+        "g",
+        "a",
+        "r",
+        "a",
+        "m"
+       ]
       },
       {
-       "kind": "map",
-       "label": "count",
        "entries": [
         [
          "a",
@@ -466,7 +449,9 @@
          "0"
         ]
        ],
-       "hot": "a"
+       "hot": "a",
+       "kind": "map",
+       "label": "count"
       }
      ]
     },
@@ -474,16 +459,8 @@
      "caption": "i = 6: +1 for 'm', -1 for 'm'.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "n",
-        "a",
-        "g",
-        "r",
-        "a",
-        "m"
-       ],
        "label": "s",
        "marks": {
         "6": "active"
@@ -491,19 +468,19 @@
        "pointers": {
         "i": 6
        },
-       "compact": true
-      },
-      {
-       "kind": "array",
        "values": [
+        "a",
         "n",
         "a",
         "g",
-        "a",
         "r",
         "a",
         "m"
-       ],
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
        "label": "t",
        "marks": {
         "6": "compare"
@@ -511,11 +488,17 @@
        "pointers": {
         "i": 6
        },
-       "compact": true
+       "values": [
+        "n",
+        "a",
+        "g",
+        "a",
+        "r",
+        "a",
+        "m"
+       ]
       },
       {
-       "kind": "map",
-       "label": "count",
        "entries": [
         [
          "a",
@@ -538,7 +521,9 @@
          "0"
         ]
        ],
-       "hot": "m"
+       "hot": "m",
+       "kind": "map",
+       "label": "count"
       }
      ]
     },
@@ -546,21 +531,23 @@
      "caption": "Every count is back to 0, so both strings use exactly the same letters: **True**.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "n",
-        "a",
-        "g",
-        "r",
-        "a",
-        "m"
-       ],
        "label": "s",
-       "compact": true
+       "values": [
+        "a",
+        "n",
+        "a",
+        "g",
+        "r",
+        "a",
+        "m"
+       ]
       },
       {
+       "compact": true,
        "kind": "array",
+       "label": "t",
        "values": [
         "n",
         "a",
@@ -569,13 +556,9 @@
         "r",
         "a",
         "m"
-       ],
-       "label": "t",
-       "compact": true
+       ]
       },
       {
-       "kind": "map",
-       "label": "count",
        "entries": [
         [
          "a",
@@ -597,20 +580,22 @@
          "r",
          "0"
         ]
-       ]
+       ],
+       "kind": "map",
+       "label": "count"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):\n            return False\n        count = {}\n        for a, b in zip(s, t):\n            count[a] = count.get(a, 0) + 1\n            count[b] = count.get(b, 0) - 1\n        return all(v == 0 for v in count.values())",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -620,47 +605,62 @@
      "line": 9,
      "text": "Any leftover count means a letter is used more in one string."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "`Counter(s) == Counter(t)` does the same thing. Fine to use, but be ready to explain what Counter does underneath.",
    "title": "The Python one-liner",
-   "text": "`Counter(s) == Counter(t)` does the same thing. Fine to use, but be ready to explain what Counter does underneath."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "At most 26 different letters for lowercase input, so the dict stays small."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "A count of each letter identifies a string up to reordering. Group Anagrams uses that fingerprint as a dictionary key.",
    "title": "Letter counts as a fingerprint",
-   "text": "A count of each letter identifies a string up to reordering. Group Anagrams uses that fingerprint as a dictionary key."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "False. t and c don't cancel.",
    "question": "\"rat\" and \"car\"?",
-   "answer": "False. t and c don't cancel."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "The dict version still works unchanged. A fixed 26-slot array would not.",
    "question": "What if the input could contain any Unicode characters?",
-   "answer": "The dict version still works unchanged. A fixed 26-slot array would not."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "Counting"
+ ],
+ "schema": 2,
+ "signals": [
+  "anagram",
+  "same letters"
+ ],
+ "slug": "valid-anagram",
+ "tagline": "Anagrams have identical letter counts.",
+ "title": "Valid Anagram"
 }

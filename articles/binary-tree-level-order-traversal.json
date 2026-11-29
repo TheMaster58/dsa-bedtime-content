@@ -1,0 +1,284 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the values of a binary tree **level by level**, left to right: a list of lists, one per level.",
+   "type": "p"
+  },
+  {
+   "input": "root = [3,9,20,null,null,15,7]",
+   "output": "[[3],[9,20],[15,7]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Breadth-first search visits nodes in level order already. To know where one level ends, note the queue's length at the start of a round: exactly that many nodes belong to this level. Pop them, collect their values, push their children.",
+   "title": "Measure the queue before each level",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Breadth-first search with a queue. The trick: at the start of each level, the queue holds **exactly** that level's nodes.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "compare"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take all 1 node in the queue: level **[3]**. Their children form the next level.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "compare",
+        "2": "compare"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "9",
+        "20"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "[3]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take all 2 nodes in the queue: level **[9, 20]**. Their children form the next level.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "compare",
+        "6": "compare"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "[3]",
+        "[9, 20]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take all 2 nodes in the queue: level **[15, 7]**. Their children form the next level.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "empty"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "[3]",
+        "[9, 20]",
+        "[15, 7]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Queue empty: **[[3], [9, 20], [15, 7]]**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "[3]",
+        "[9, 20]",
+        "[15, 7]"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nfrom collections import deque\n\nclass Solution:\n    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        if not root:\n            return []\n        res, queue = [], deque([root])\n        while queue:\n            level = []\n            for _ in range(len(queue)):   # just this level's nodes\n                node = queue.popleft()\n                level.append(node.val)\n                if node.left:\n                    queue.append(node.left)\n                if node.right:\n                    queue.append(node.right)\n            res.append(level)\n        return res",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 14,
+     "text": "A deque pops from the left in O(1). `list.pop(0)` would be O(n)."
+    },
+    {
+     "line": 17,
+     "text": "The length is read once, before children are added, so it counts only this level."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(w)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each node enters and leaves the queue once; w is the widest level (up to n/2)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "The `for _ in range(len(queue))` loop turns BFS into level processing. Right Side View, Zigzag Order and minimum depth all use it.",
+   "title": "Level-by-level BFS",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Take the last value of each level.",
+   "question": "How would you get the right side view?",
+   "type": "quiz"
+  },
+  {
+   "answer": "[]. Handled before the loop.",
+   "question": "Empty tree?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree BFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "level by level",
+  "left to right"
+ ],
+ "slug": "binary-tree-level-order-traversal",
+ "tagline": "BFS, taking the whole queue as one level each round.",
+ "title": "Binary Tree Level Order Traversal"
+}

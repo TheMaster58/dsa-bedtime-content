@@ -1,49 +1,37 @@
 {
- "schema": 2,
- "slug": "valid-parentheses",
- "title": "Valid Parentheses",
- "category": "String",
- "tagline": "Push openers; every closer must match the opener on top of the stack.",
- "patterns": [
-  "Stack"
- ],
- "signals": [
-  "open brackets closed by the same type",
-  "correct order"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given a string of `()[]{}`, return `True` if every bracket is closed by the same type of bracket, in the right order."
+   "text": "Given a string of `()[]{}`, return `True` if every bracket is closed by the same type of bracket, in the right order.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "s = \"([]{})\"",
-   "output": "True"
+   "output": "True",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "The bracket that must close next is always the most recently opened one that's still open. \"Most recent first\" is exactly what a stack gives you.",
    "title": "Last opened, first closed",
-   "text": "The bracket that must close next is always the most recently opened one that's still open. \"Most recent first\" is exactly what a stack gives you."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Every opening bracket waits on a **stack**. A closing bracket must match the one on top.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
        "values": [
         "(",
         "[",
@@ -51,14 +39,12 @@
         "{",
         "}",
         ")"
-       ],
-       "label": "s",
-       "compact": true
+       ]
       },
       {
        "kind": "stack",
-       "values": [],
-       "label": "stack"
+       "label": "stack",
+       "values": []
       }
      ]
     },
@@ -66,15 +52,8 @@
      "caption": "'(' opens: push it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "[",
-        "]",
-        "{",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "0": "active"
@@ -82,17 +61,24 @@
        "pointers": {
         "i": 0
        },
-       "compact": true
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "("
-       ],
        "label": "stack",
        "marks": {
         "0": "active"
-       }
+       },
+       "values": [
+        "("
+       ]
       }
      ]
     },
@@ -100,15 +86,8 @@
      "caption": "'[' opens: push it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "[",
-        "]",
-        "{",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "1": "active"
@@ -116,18 +95,25 @@
        "pointers": {
         "i": 1
        },
-       "compact": true
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "(",
-        "["
-       ],
        "label": "stack",
        "marks": {
         "1": "active"
-       }
+       },
+       "values": [
+        "(",
+        "["
+       ]
       }
      ]
     },
@@ -135,15 +121,8 @@
      "caption": "']' closes '[' on top: match, pop it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "[",
-        "]",
-        "{",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "2": "good"
@@ -151,18 +130,25 @@
        "pointers": {
         "i": 2
        },
-       "compact": true
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "(",
-        "["
-       ],
        "label": "stack",
        "marks": {
         "1": "good"
-       }
+       },
+       "values": [
+        "(",
+        "["
+       ]
       }
      ]
     },
@@ -170,15 +156,8 @@
      "caption": "'{' opens: push it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "[",
-        "]",
-        "{",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "3": "active"
@@ -186,18 +165,25 @@
        "pointers": {
         "i": 3
        },
-       "compact": true
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "(",
-        "{"
-       ],
        "label": "stack",
        "marks": {
         "1": "active"
-       }
+       },
+       "values": [
+        "(",
+        "{"
+       ]
       }
      ]
     },
@@ -205,15 +191,8 @@
      "caption": "'}' closes '{' on top: match, pop it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "[",
-        "]",
-        "{",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "4": "good"
@@ -221,18 +200,25 @@
        "pointers": {
         "i": 4
        },
-       "compact": true
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "(",
-        "{"
-       ],
        "label": "stack",
        "marks": {
         "1": "good"
-       }
+       },
+       "values": [
+        "(",
+        "{"
+       ]
       }
      ]
     },
@@ -240,15 +226,8 @@
      "caption": "')' closes '(' on top: match, pop it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "[",
-        "]",
-        "{",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "5": "good"
@@ -256,25 +235,6 @@
        "pointers": {
         "i": 5
        },
-       "compact": true
-      },
-      {
-       "kind": "stack",
-       "values": [
-        "("
-       ],
-       "label": "stack",
-       "marks": {
-        "0": "good"
-       }
-      }
-     ]
-    },
-    {
-     "caption": "End of string and the stack is empty: every bracket was closed in the right order. **True**.",
-     "parts": [
-      {
-       "kind": "array",
        "values": [
         "(",
         "[",
@@ -282,7 +242,26 @@
         "{",
         "}",
         ")"
-       ],
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "("
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "End of string and the stack is empty: every bracket was closed in the right order. **True**.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
        "label": "s",
        "marks": {
         "0": "good",
@@ -292,25 +271,32 @@
         "4": "good",
         "5": "good"
        },
-       "compact": true
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
-       "values": [],
-       "label": "stack"
+       "label": "stack",
+       "values": []
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def isValid(self, s: str) -> bool:\n        pairs = {')': '(', ']': '[', '}': '{'}\n        stack = []\n        for ch in s:\n            if ch in pairs:                       # closing bracket\n                if not stack or stack[-1] != pairs[ch]:\n                    return False\n                stack.pop()\n            else:                                 # opening bracket\n                stack.append(ch)\n        return not stack",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -324,41 +310,55 @@
      "line": 12,
      "text": "Anything still open at the end makes it invalid, e.g. \"((\"."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "One pass; the stack can hold up to n openers."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Whenever things must be closed in the reverse order they were opened (brackets, HTML tags, function calls, undo), use a stack.",
    "title": "Nesting → stack",
-   "text": "Whenever things must be closed in the reverse order they were opened (brackets, HTML tags, function calls, undo), use a stack."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "False. ']' arrives while '(' is on top.",
    "question": "\"(]\"?",
-   "answer": "False. ']' arrives while '(' is on top."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "False. The loop finishes, but the stack isn't empty.",
    "question": "\"((\"?",
-   "answer": "False. The loop finishes, but the stack isn't empty."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "open brackets closed by the same type",
+  "correct order"
+ ],
+ "slug": "valid-parentheses",
+ "tagline": "Push openers; every closer must match the opener on top of the stack.",
+ "title": "Valid Parentheses"
 }

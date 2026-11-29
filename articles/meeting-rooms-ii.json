@@ -1,49 +1,35 @@
 {
- "schema": 2,
- "slug": "meeting-rooms-ii",
- "title": "Meeting Rooms II",
- "category": "Interval",
- "tagline": "Sort by start; reuse the room that frees up earliest (a min-heap of end times), or open a new one.",
- "patterns": [
-  "Intervals",
-  "Heap"
- ],
- "signals": [
-  "minimum number of conference rooms"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given meeting times `[start, end]`, return the **minimum number of rooms** needed so every meeting has a room. A room is free again the moment its meeting ends."
+   "text": "Given meeting times `[start, end]`, return the **minimum number of rooms** needed so every meeting has a room. A room is free again the moment its meeting ends.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "intervals = [[0,30],[5,10],[15,20]]",
-   "output": "2"
+   "output": "2",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Take meetings in order of start time. For each one, the only room worth checking is the one that becomes free **earliest**. If it's free by now, reuse it; if not, no room is, so open a new one. A min-heap of end times gives that earliest room in O(1).",
    "title": "Ask for the room that frees up first",
-   "text": "Take meetings in order of start time. For each one, the only room worth checking is the one that becomes free **earliest**. If it's free by now, reuse it; if not, no room is, so open a new one. A min-heap of end times gives that earliest room in O(1)."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Process meetings by start time. A min-heap holds the **end times** of rooms in use; the earliest-free room is on top.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 11,
        "items": [
         [
          1,
@@ -66,14 +52,14 @@
          10
         ]
        ],
-       "lo": 0,
-       "hi": 11,
-       "label": "meetings"
+       "kind": "intervals",
+       "label": "meetings",
+       "lo": 0
       },
       {
        "kind": "array",
-       "values": [],
-       "label": "rooms in use (end times, min-heap)"
+       "label": "rooms in use (end times, min-heap)",
+       "values": []
       }
      ]
     },
@@ -81,7 +67,7 @@
      "caption": "[1, 5]: no rooms yet, so open the first one. Rooms: **1**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 11,
        "items": [
         [
          1,
@@ -104,22 +90,22 @@
          10
         ]
        ],
-       "lo": 0,
-       "hi": 11,
+       "kind": "intervals",
        "label": "meetings",
+       "lo": 0,
        "marks": {
         "0": "active"
        }
       },
       {
        "kind": "array",
-       "values": [
-        "5"
-       ],
        "label": "rooms in use (end times, min-heap)",
        "marks": {
         "0": "compare"
-       }
+       },
+       "values": [
+        "5"
+       ]
       }
      ]
     },
@@ -127,7 +113,7 @@
      "caption": "[2, 6]: every room is busy at 2 (the earliest frees at 5). Open a new one. Rooms: **2**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 11,
        "items": [
         [
          1,
@@ -150,9 +136,9 @@
          10
         ]
        ],
-       "lo": 0,
-       "hi": 11,
+       "kind": "intervals",
        "label": "meetings",
+       "lo": 0,
        "marks": {
         "0": "dim",
         "1": "active"
@@ -160,14 +146,14 @@
       },
       {
        "kind": "array",
-       "values": [
-        "5",
-        "6"
-       ],
        "label": "rooms in use (end times, min-heap)",
        "marks": {
         "0": "compare"
-       }
+       },
+       "values": [
+        "5",
+        "6"
+       ]
       }
      ]
     },
@@ -175,7 +161,7 @@
      "caption": "[4, 8]: every room is busy at 4 (the earliest frees at 5). Open a new one. Rooms: **3**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 11,
        "items": [
         [
          1,
@@ -198,9 +184,9 @@
          10
         ]
        ],
-       "lo": 0,
-       "hi": 11,
+       "kind": "intervals",
        "label": "meetings",
+       "lo": 0,
        "marks": {
         "0": "dim",
         "1": "dim",
@@ -209,15 +195,15 @@
       },
       {
        "kind": "array",
+       "label": "rooms in use (end times, min-heap)",
+       "marks": {
+        "0": "compare"
+       },
        "values": [
         "5",
         "6",
         "8"
-       ],
-       "label": "rooms in use (end times, min-heap)",
-       "marks": {
-        "0": "compare"
-       }
+       ]
       }
      ]
     },
@@ -225,7 +211,7 @@
      "caption": "[6, 9]: the earliest room frees up at 5 ≤ 6. Reuse it; it's now busy until 9. Rooms: **3**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 11,
        "items": [
         [
          1,
@@ -248,9 +234,9 @@
          10
         ]
        ],
-       "lo": 0,
-       "hi": 11,
+       "kind": "intervals",
        "label": "meetings",
+       "lo": 0,
        "marks": {
         "0": "dim",
         "1": "dim",
@@ -260,15 +246,15 @@
       },
       {
        "kind": "array",
+       "label": "rooms in use (end times, min-heap)",
+       "marks": {
+        "0": "compare"
+       },
        "values": [
         "6",
         "9",
         "8"
-       ],
-       "label": "rooms in use (end times, min-heap)",
-       "marks": {
-        "0": "compare"
-       }
+       ]
       }
      ]
     },
@@ -276,7 +262,7 @@
      "caption": "[8, 10]: the earliest room frees up at 6 ≤ 8. Reuse it; it's now busy until 10. Rooms: **3**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 11,
        "items": [
         [
          1,
@@ -299,9 +285,9 @@
          10
         ]
        ],
-       "lo": 0,
-       "hi": 11,
+       "kind": "intervals",
        "label": "meetings",
+       "lo": 0,
        "marks": {
         "0": "dim",
         "1": "dim",
@@ -312,15 +298,15 @@
       },
       {
        "kind": "array",
+       "label": "rooms in use (end times, min-heap)",
+       "marks": {
+        "0": "compare"
+       },
        "values": [
         "8",
         "9",
         "10"
-       ],
-       "label": "rooms in use (end times, min-heap)",
-       "marks": {
-        "0": "compare"
-       }
+       ]
       }
      ]
     },
@@ -328,7 +314,7 @@
      "caption": "The heap's size is the number of rooms ever needed at once: **3**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 11,
        "items": [
         [
          1,
@@ -351,41 +337,41 @@
          10
         ]
        ],
-       "lo": 0,
-       "hi": 11,
-       "label": "meetings"
+       "kind": "intervals",
+       "label": "meetings",
+       "lo": 0
       },
       {
        "kind": "array",
+       "label": "rooms in use (end times, min-heap)",
        "values": [
         "8",
         "9",
         "10"
-       ],
-       "label": "rooms in use (end times, min-heap)"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "import heapq\n\nclass Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        intervals.sort()\n        ends = []  # min-heap: end time of each room in use\n        for start, end in intervals:\n            if ends and ends[0] <= start:\n                heapq.heapreplace(ends, end)  # reuse that room\n            else:\n                heapq.heappush(ends, end)     # open a new room\n        return len(ends)",
+   "lang": "python",
    "notes": [
     {
      "line": 8,
@@ -399,47 +385,61 @@
      "line": 12,
      "text": "Rooms are never closed, so the heap size is the most ever needed."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "Sort all starts and all ends separately. Walk through the starts with a pointer into the ends: each start that comes before the next end needs one more room; otherwise a room frees up. Same O(n log n), no heap.",
    "title": "The sweep-line alternative",
-   "text": "Sort all starts and all ends separately. Walk through the starts with a pointer into the ends: each start that comes before the next end needs one more room; otherwise a room frees up. Same O(n log n), no heap."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n log n)",
    "space": "O(n)",
+   "time": "O(n log n)",
+   "type": "complexity",
    "why": "Sorting plus n heap operations; the heap can hold n rooms."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "\"How many resources at once?\" (rooms, platforms, CPUs) → sort by start and keep a min-heap of when each resource frees up.",
    "title": "Min-heap of end times",
-   "text": "\"How many resources at once?\" (rooms, platforms, CPUs) → sort by start and keep a min-heap of when each resource frees up."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "1. They don't overlap, so one room is reused.",
    "question": "[[7,10],[2,4]]?",
-   "answer": "1. They don't overlap, so one room is reused."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "We never remove a room without immediately reusing it, so the heap only grows when all rooms are busy. Its final size is the peak number of rooms.",
    "question": "Why does the answer equal the heap size at the end?",
-   "answer": "We never remove a room without immediately reusing it, so the heap only grows when all rooms are busy. Its final size is the peak number of rooms."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Interval",
+ "minutes": 5,
+ "patterns": [
+  "Intervals",
+  "Heap"
+ ],
+ "schema": 2,
+ "signals": [
+  "minimum number of conference rooms"
+ ],
+ "slug": "meeting-rooms-ii",
+ "tagline": "Sort by start; reuse the room that frees up earliest (a min-heap of end times), or open a new one.",
+ "title": "Meeting Rooms II"
 }

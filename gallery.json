@@ -1,53 +1,26 @@
 {
- "schema": 2,
- "slug": "gallery",
- "title": "Animation gallery",
- "category": "Preview",
- "tagline": "Every kind of animation the articles can use, each on a real algorithm.",
- "patterns": [
-  "Preview"
- ],
- "signals": [
-  "preview"
- ],
- "minutes": 10,
  "blocks": [
   {
-   "type": "heading",
-   "text": "Grid: a DP table"
+   "text": "Grid: a DP table",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Matrices and dynamic-programming tables."
+   "text": "Matrices and dynamic-programming tables.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Unique Paths on a 3 × 4 grid. The top row and left column have exactly **one** path each, so they start as 1.",
      "parts": [
       {
-       "kind": "grid",
-       "rows": [
-        [
-         "1",
-         "1",
-         "1",
-         "1"
-        ],
-        [
-         "1",
-         "·",
-         "·",
-         "·"
-        ],
-        [
-         "1",
-         "·",
-         "·",
-         "·"
-        ]
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
        ],
+       "kind": "grid",
        "label": "dp[r][c] = paths to (r, c)",
        "marks": {
         "0,0": "good",
@@ -62,20 +35,6 @@
         "1",
         "2"
        ],
-       "colLabels": [
-        "0",
-        "1",
-        "2",
-        "3"
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "dp[1][1] = from above (1) + from the left (1) = **2**.",
-     "parts": [
-      {
-       "kind": "grid",
        "rows": [
         [
          "1",
@@ -85,7 +44,7 @@
         ],
         [
          "1",
-         "2",
+         "·",
          "·",
          "·"
         ],
@@ -95,7 +54,21 @@
          "·",
          "·"
         ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[1][1] = from above (1) + from the left (1) = **2**.",
+     "parts": [
+      {
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
        ],
+       "kind": "grid",
        "label": "dp[r][c] = paths to (r, c)",
        "marks": {
         "0,1": "compare",
@@ -107,20 +80,6 @@
         "1",
         "2"
        ],
-       "colLabels": [
-        "0",
-        "1",
-        "2",
-        "3"
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "dp[1][2] = from above (1) + from the left (2) = **3**.",
-     "parts": [
-      {
-       "kind": "grid",
        "rows": [
         [
          "1",
@@ -131,7 +90,7 @@
         [
          "1",
          "2",
-         "3",
+         "·",
          "·"
         ],
         [
@@ -140,7 +99,21 @@
          "·",
          "·"
         ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[1][2] = from above (1) + from the left (2) = **3**.",
+     "parts": [
+      {
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
        ],
+       "kind": "grid",
        "label": "dp[r][c] = paths to (r, c)",
        "marks": {
         "0,2": "compare",
@@ -152,20 +125,6 @@
         "1",
         "2"
        ],
-       "colLabels": [
-        "0",
-        "1",
-        "2",
-        "3"
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "dp[1][3] = from above (1) + from the left (3) = **4**.",
-     "parts": [
-      {
-       "kind": "grid",
        "rows": [
         [
          "1",
@@ -177,7 +136,7 @@
          "1",
          "2",
          "3",
-         "4"
+         "·"
         ],
         [
          "1",
@@ -185,7 +144,21 @@
          "·",
          "·"
         ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[1][3] = from above (1) + from the left (3) = **4**.",
+     "parts": [
+      {
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
        ],
+       "kind": "grid",
        "label": "dp[r][c] = paths to (r, c)",
        "marks": {
         "0,3": "compare",
@@ -197,11 +170,25 @@
         "1",
         "2"
        ],
-       "colLabels": [
-        "0",
-        "1",
-        "2",
-        "3"
+       "rows": [
+        [
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "1",
+         "·",
+         "·",
+         "·"
+        ]
        ]
       }
      ]
@@ -210,7 +197,24 @@
      "caption": "dp[2][1] = from above (2) + from the left (1) = **3**.",
      "parts": [
       {
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
        "kind": "grid",
+       "label": "dp[r][c] = paths to (r, c)",
+       "marks": {
+        "1,1": "compare",
+        "2,0": "compare",
+        "2,1": "active"
+       },
+       "rowLabels": [
+        "0",
+        "1",
+        "2"
+       ],
        "rows": [
         [
          "1",
@@ -230,23 +234,6 @@
          "·",
          "·"
         ]
-       ],
-       "label": "dp[r][c] = paths to (r, c)",
-       "marks": {
-        "1,1": "compare",
-        "2,0": "compare",
-        "2,1": "active"
-       },
-       "rowLabels": [
-        "0",
-        "1",
-        "2"
-       ],
-       "colLabels": [
-        "0",
-        "1",
-        "2",
-        "3"
        ]
       }
      ]
@@ -255,7 +242,24 @@
      "caption": "dp[2][2] = from above (3) + from the left (3) = **6**.",
      "parts": [
       {
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ],
        "kind": "grid",
+       "label": "dp[r][c] = paths to (r, c)",
+       "marks": {
+        "1,2": "compare",
+        "2,1": "compare",
+        "2,2": "active"
+       },
+       "rowLabels": [
+        "0",
+        "1",
+        "2"
+       ],
        "rows": [
         [
          "1",
@@ -275,23 +279,6 @@
          "6",
          "·"
         ]
-       ],
-       "label": "dp[r][c] = paths to (r, c)",
-       "marks": {
-        "1,2": "compare",
-        "2,1": "compare",
-        "2,2": "active"
-       },
-       "rowLabels": [
-        "0",
-        "1",
-        "2"
-       ],
-       "colLabels": [
-        "0",
-        "1",
-        "2",
-        "3"
        ]
       }
      ]
@@ -300,27 +287,13 @@
      "caption": "dp[2][3] = from above (4) + from the left (6) = **10**.",
      "parts": [
       {
-       "kind": "grid",
-       "rows": [
-        [
-         "1",
-         "1",
-         "1",
-         "1"
-        ],
-        [
-         "1",
-         "2",
-         "3",
-         "4"
-        ],
-        [
-         "1",
-         "3",
-         "6",
-         "10"
-        ]
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
        ],
+       "kind": "grid",
        "label": "dp[r][c] = paths to (r, c)",
        "marks": {
         "1,3": "compare",
@@ -332,20 +305,6 @@
         "1",
         "2"
        ],
-       "colLabels": [
-        "0",
-        "1",
-        "2",
-        "3"
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "The bottom-right cell holds the answer: **10** paths.",
-     "parts": [
-      {
-       "kind": "grid",
        "rows": [
         [
          "1",
@@ -365,7 +324,21 @@
          "6",
          "10"
         ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The bottom-right cell holds the answer: **10** paths.",
+     "parts": [
+      {
+       "colLabels": [
+        "0",
+        "1",
+        "2",
+        "3"
        ],
+       "kind": "grid",
        "label": "dp[r][c] = paths to (r, c)",
        "marks": {
         "2,3": "good"
@@ -375,34 +348,54 @@
         "1",
         "2"
        ],
-       "colLabels": [
-        "0",
-        "1",
-        "2",
-        "3"
+       "rows": [
+        [
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "2",
+         "3",
+         "4"
+        ],
+        [
+         "1",
+         "3",
+         "6",
+         "10"
+        ]
        ]
       }
      ]
     }
    ],
-   "title": "Grid: a DP table"
+   "title": "Grid: a DP table",
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "String window"
+   "text": "String window",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "A sliding window over a string."
+   "text": "A sliding window over a string.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Slide a window over the string. It may never hold the same character twice.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
+       "pointers": {
+        "L": 0,
+        "R": 0
+       },
        "values": [
         "a",
         "b",
@@ -412,27 +405,21 @@
         "c",
         "b",
         "b"
-       ],
-       "label": "s",
-       "pointers": {
-        "L": 0,
-        "R": 0
-       },
-       "compact": true
+       ]
       },
       {
+       "entries": [],
        "kind": "map",
-       "label": "in window",
-       "entries": []
+       "label": "in window"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "0"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -440,17 +427,8 @@
      "caption": "R = 0: window is **a**, length 1. Best so far: 1.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "c",
-        "a",
-        "b",
-        "c",
-        "b",
-        "b"
-       ],
        "label": "s",
        "marks": {
         "0": "active"
@@ -459,35 +437,6 @@
         "L": 0,
         "R": 0
        },
-       "compact": true
-      },
-      {
-       "kind": "map",
-       "label": "in window",
-       "entries": [
-        [
-         "a"
-        ]
-       ],
-       "hot": "a"
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "best",
-         "1",
-         "hot"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "R = 1: window is **ab**, length 2. Best so far: 2.",
-     "parts": [
-      {
-       "kind": "array",
        "values": [
         "a",
         "b",
@@ -497,7 +446,36 @@
         "c",
         "b",
         "b"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a"
+        ]
        ],
+       "hot": "a",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 1: window is **ab**, length 2. Best so far: 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
        "label": "s",
        "marks": {
         "0": "window",
@@ -507,38 +485,6 @@
         "L": 0,
         "R": 1
        },
-       "compact": true
-      },
-      {
-       "kind": "map",
-       "label": "in window",
-       "entries": [
-        [
-         "a"
-        ],
-        [
-         "b"
-        ]
-       ],
-       "hot": "b"
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "best",
-         "2",
-         "hot"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "R = 2: window is **abc**, length 3. Best so far: 3.",
-     "parts": [
-      {
-       "kind": "array",
        "values": [
         "a",
         "b",
@@ -548,7 +494,39 @@
         "c",
         "b",
         "b"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a"
+        ],
+        [
+         "b"
+        ]
        ],
+       "hot": "b",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 2: window is **abc**, length 3. Best so far: 3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
        "label": "s",
        "marks": {
         "0": "window",
@@ -559,11 +537,18 @@
         "L": 0,
         "R": 2
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "c",
+        "a",
+        "b",
+        "c",
+        "b",
+        "b"
+       ]
       },
       {
-       "kind": "map",
-       "label": "in window",
        "entries": [
         [
          "a"
@@ -575,17 +560,19 @@
          "c"
         ]
        ],
-       "hot": "c"
+       "hot": "c",
+       "kind": "map",
+       "label": "in window"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -593,17 +580,8 @@
      "caption": "R = 3: **a** is already in the window. Shrink from the left.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "c",
-        "a",
-        "b",
-        "c",
-        "b",
-        "b"
-       ],
        "label": "s",
        "marks": {
         "0": "bad",
@@ -615,11 +593,18 @@
         "L": 0,
         "R": 3
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "c",
+        "a",
+        "b",
+        "c",
+        "b",
+        "b"
+       ]
       },
       {
-       "kind": "map",
-       "label": "in window",
        "entries": [
         [
          "a"
@@ -631,16 +616,18 @@
          "c"
         ]
        ],
-       "hot": "a"
+       "hot": "a",
+       "kind": "map",
+       "label": "in window"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "3"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -648,17 +635,8 @@
      "caption": "R = 3: window is **bca**, length 3. Best so far: 3.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "c",
-        "a",
-        "b",
-        "c",
-        "b",
-        "b"
-       ],
        "label": "s",
        "marks": {
         "1": "window",
@@ -669,11 +647,18 @@
         "L": 1,
         "R": 3
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "c",
+        "a",
+        "b",
+        "c",
+        "b",
+        "b"
+       ]
       },
       {
-       "kind": "map",
-       "label": "in window",
        "entries": [
         [
          "b"
@@ -685,17 +670,19 @@
          "a"
         ]
        ],
-       "hot": "a"
+       "hot": "a",
+       "kind": "map",
+       "label": "in window"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -703,17 +690,8 @@
      "caption": "R = 4: **b** is already in the window. Shrink from the left.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "c",
-        "a",
-        "b",
-        "c",
-        "b",
-        "b"
-       ],
        "label": "s",
        "marks": {
         "1": "bad",
@@ -725,11 +703,18 @@
         "L": 1,
         "R": 4
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "c",
+        "a",
+        "b",
+        "c",
+        "b",
+        "b"
+       ]
       },
       {
-       "kind": "map",
-       "label": "in window",
        "entries": [
         [
          "b"
@@ -741,16 +726,18 @@
          "a"
         ]
        ],
-       "hot": "b"
+       "hot": "b",
+       "kind": "map",
+       "label": "in window"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "3"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -758,17 +745,8 @@
      "caption": "R = 4: window is **cab**, length 3. Best so far: 3.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "c",
-        "a",
-        "b",
-        "c",
-        "b",
-        "b"
-       ],
        "label": "s",
        "marks": {
         "2": "window",
@@ -779,11 +757,18 @@
         "L": 2,
         "R": 4
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "c",
+        "a",
+        "b",
+        "c",
+        "b",
+        "b"
+       ]
       },
       {
-       "kind": "map",
-       "label": "in window",
        "entries": [
         [
          "c"
@@ -795,17 +780,19 @@
          "b"
         ]
        ],
-       "hot": "b"
+       "hot": "b",
+       "kind": "map",
+       "label": "in window"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -813,17 +800,8 @@
      "caption": "R = 5: **c** is already in the window. Shrink from the left.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "c",
-        "a",
-        "b",
-        "c",
-        "b",
-        "b"
-       ],
        "label": "s",
        "marks": {
         "2": "bad",
@@ -835,11 +813,18 @@
         "L": 2,
         "R": 5
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "c",
+        "a",
+        "b",
+        "c",
+        "b",
+        "b"
+       ]
       },
       {
-       "kind": "map",
-       "label": "in window",
        "entries": [
         [
          "c"
@@ -851,16 +836,18 @@
          "b"
         ]
        ],
-       "hot": "c"
+       "hot": "c",
+       "kind": "map",
+       "label": "in window"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "3"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -868,17 +855,8 @@
      "caption": "R = 5: window is **abc**, length 3. Best so far: 3.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "c",
-        "a",
-        "b",
-        "c",
-        "b",
-        "b"
-       ],
        "label": "s",
        "marks": {
         "3": "window",
@@ -889,11 +867,18 @@
         "L": 3,
         "R": 5
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "c",
+        "a",
+        "b",
+        "c",
+        "b",
+        "b"
+       ]
       },
       {
-       "kind": "map",
-       "label": "in window",
        "entries": [
         [
          "a"
@@ -905,17 +890,19 @@
          "c"
         ]
        ],
-       "hot": "c"
+       "hot": "c",
+       "kind": "map",
+       "label": "in window"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -923,17 +910,8 @@
      "caption": "R = 6: **b** is already in the window. Shrink from the left.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "c",
-        "a",
-        "b",
-        "c",
-        "b",
-        "b"
-       ],
        "label": "s",
        "marks": {
         "3": "window",
@@ -945,11 +923,18 @@
         "L": 3,
         "R": 6
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "c",
+        "a",
+        "b",
+        "c",
+        "b",
+        "b"
+       ]
       },
       {
-       "kind": "map",
-       "label": "in window",
        "entries": [
         [
          "a"
@@ -961,16 +946,18 @@
          "c"
         ]
        ],
-       "hot": "b"
+       "hot": "b",
+       "kind": "map",
+       "label": "in window"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "3"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -978,17 +965,8 @@
      "caption": "R = 6: window is **cb**, length 2. Best so far: 3.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "a",
-        "b",
-        "c",
-        "a",
-        "b",
-        "c",
-        "b",
-        "b"
-       ],
        "label": "s",
        "marks": {
         "5": "window",
@@ -998,38 +976,6 @@
         "L": 5,
         "R": 6
        },
-       "compact": true
-      },
-      {
-       "kind": "map",
-       "label": "in window",
-       "entries": [
-        [
-         "c"
-        ],
-        [
-         "b"
-        ]
-       ],
-       "hot": "b"
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "best",
-         "3",
-         "hot"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "R = 7: **b** is already in the window. Shrink from the left.",
-     "parts": [
-      {
-       "kind": "array",
        "values": [
         "a",
         "b",
@@ -1039,7 +985,39 @@
         "c",
         "b",
         "b"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "c"
+        ],
+        [
+         "b"
+        ]
        ],
+       "hot": "b",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 7: **b** is already in the window. Shrink from the left.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
        "label": "s",
        "marks": {
         "5": "window",
@@ -1050,37 +1028,6 @@
         "L": 5,
         "R": 7
        },
-       "compact": true
-      },
-      {
-       "kind": "map",
-       "label": "in window",
-       "entries": [
-        [
-         "c"
-        ],
-        [
-         "b"
-        ]
-       ],
-       "hot": "b"
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "best",
-         "3"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "R = 7: window is **b**, length 1. Best so far: 3.",
-     "parts": [
-      {
-       "kind": "array",
        "values": [
         "a",
         "b",
@@ -1090,7 +1037,38 @@
         "c",
         "b",
         "b"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "c"
+        ],
+        [
+         "b"
+        ]
        ],
+       "hot": "b",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 7: window is **b**, length 1. Best so far: 3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
        "label": "s",
        "marks": {
         "7": "active"
@@ -1099,60 +1077,57 @@
         "L": 7,
         "R": 7
        },
-       "compact": true
+       "values": [
+        "a",
+        "b",
+        "c",
+        "a",
+        "b",
+        "c",
+        "b",
+        "b"
+       ]
       },
       {
-       "kind": "map",
-       "label": "in window",
        "entries": [
         [
          "b"
         ]
        ],
-       "hot": "b"
+       "hot": "b",
+       "kind": "map",
+       "label": "in window"
       },
       {
-       "kind": "vars",
        "items": [
         [
          "best",
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
    ],
-   "title": "String window"
+   "title": "String window",
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Bits"
+   "text": "Bits",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "An integer as bits, most significant first."
+   "text": "An integer as bits, most significant first.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "n = 13. Count its 1 bits with the trick `n & (n - 1)`, which clears the lowest 1 bit.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "1",
-        "0",
-        "1"
-       ],
-       "label": "n = 13",
        "indexLabels": [
         "7",
         "6",
@@ -1162,16 +1137,28 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 13",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "0"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -1179,7 +1166,21 @@
      "caption": "The lowest 1 bit is at position 0. `n & (n - 1)` clears it.",
      "parts": [
       {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
        "kind": "array",
+       "label": "n = 13",
+       "marks": {
+        "7": "bad"
+       },
        "values": [
         "0",
         "0",
@@ -1189,30 +1190,16 @@
         "1",
         "0",
         "1"
-       ],
-       "label": "n = 13",
-       "marks": {
-        "7": "bad"
-       },
-       "indexLabels": [
-        "7",
-        "6",
-        "5",
-        "4",
-        "3",
-        "2",
-        "1",
-        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "0"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -1220,18 +1207,6 @@
      "caption": "n is now **12**, count = **1**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "1",
-        "0",
-        "0"
-       ],
-       "label": "n = 12",
        "indexLabels": [
         "7",
         "6",
@@ -1241,17 +1216,29 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 12",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "1",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -1259,21 +1246,6 @@
      "caption": "The lowest 1 bit is at position 2. `n & (n - 1)` clears it.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "1",
-        "0",
-        "0"
-       ],
-       "label": "n = 12",
-       "marks": {
-        "5": "bad"
-       },
        "indexLabels": [
         "7",
         "6",
@@ -1283,16 +1255,31 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 12",
+       "marks": {
+        "5": "bad"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "1"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -1300,18 +1287,6 @@
      "caption": "n is now **8**, count = **2**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "n = 8",
        "indexLabels": [
         "7",
         "6",
@@ -1321,17 +1296,29 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 8",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "2",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -1339,21 +1326,6 @@
      "caption": "The lowest 1 bit is at position 3. `n & (n - 1)` clears it.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "n = 8",
-       "marks": {
-        "4": "bad"
-       },
        "indexLabels": [
         "7",
         "6",
@@ -1363,16 +1335,31 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 8",
+       "marks": {
+        "4": "bad"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "2"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -1380,18 +1367,6 @@
      "caption": "n is now **0**, count = **3**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "n = 0",
        "indexLabels": [
         "7",
         "6",
@@ -1401,17 +1376,29 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 0",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "count",
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -1419,18 +1406,6 @@
      "caption": "n is 0, so we stop. **3** bits were set.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "n = 0",
        "indexLabels": [
         "7",
         "6",
@@ -1440,39 +1415,58 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "n = 0",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
        ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "3",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
    ],
-   "title": "Bits"
+   "title": "Bits",
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Linked list"
+   "text": "Linked list",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Nodes and next pointers that can be rewired."
+   "text": "Nodes and next pointers that can be rewired.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Reverse the list in place. `prev` starts as null and `curr` at the head.",
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": null
+       },
        "nodes": [
         {
          "id": "0",
@@ -1491,13 +1485,6 @@
          "value": "4"
         }
        ],
-       "next": {
-        "0": "1",
-        "1": "2",
-        "2": "3",
-        "3": null
-       },
-       "label": "list",
        "pointers": {
         "curr": "0"
        }
@@ -1509,6 +1496,16 @@
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "marks": {
+        "0": "active"
+       },
+       "next": {
+        "0": null,
+        "1": "2",
+        "2": "3",
+        "3": null
+       },
        "nodes": [
         {
          "id": "0",
@@ -1527,19 +1524,9 @@
          "value": "4"
         }
        ],
-       "next": {
-        "0": null,
-        "1": "2",
-        "2": "3",
-        "3": null
-       },
-       "label": "list",
-       "marks": {
-        "0": "active"
-       },
        "pointers": {
-        "prev": "0",
-        "curr": "1"
+        "curr": "1",
+        "prev": "0"
        }
       }
      ]
@@ -1549,6 +1536,16 @@
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "marks": {
+        "1": "active"
+       },
+       "next": {
+        "0": null,
+        "1": "0",
+        "2": "3",
+        "3": null
+       },
        "nodes": [
         {
          "id": "0",
@@ -1567,19 +1564,9 @@
          "value": "4"
         }
        ],
-       "next": {
-        "0": null,
-        "1": "0",
-        "2": "3",
-        "3": null
-       },
-       "label": "list",
-       "marks": {
-        "1": "active"
-       },
        "pointers": {
-        "prev": "1",
-        "curr": "2"
+        "curr": "2",
+        "prev": "1"
        }
       }
      ]
@@ -1589,6 +1576,16 @@
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "marks": {
+        "2": "active"
+       },
+       "next": {
+        "0": null,
+        "1": "0",
+        "2": "1",
+        "3": null
+       },
        "nodes": [
         {
          "id": "0",
@@ -1607,19 +1604,9 @@
          "value": "4"
         }
        ],
-       "next": {
-        "0": null,
-        "1": "0",
-        "2": "1",
-        "3": null
-       },
-       "label": "list",
-       "marks": {
-        "2": "active"
-       },
        "pointers": {
-        "prev": "2",
-        "curr": "3"
+        "curr": "3",
+        "prev": "2"
        }
       }
      ]
@@ -1629,6 +1616,16 @@
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "marks": {
+        "3": "active"
+       },
+       "next": {
+        "0": null,
+        "1": "0",
+        "2": "1",
+        "3": "2"
+       },
        "nodes": [
         {
          "id": "0",
@@ -1647,16 +1644,6 @@
          "value": "4"
         }
        ],
-       "next": {
-        "0": null,
-        "1": "0",
-        "2": "1",
-        "3": "2"
-       },
-       "label": "list",
-       "marks": {
-        "3": "active"
-       },
        "pointers": {
         "prev": "3"
        }
@@ -1668,6 +1655,16 @@
      "parts": [
       {
        "kind": "list",
+       "label": "list",
+       "marks": {
+        "3": "good"
+       },
+       "next": {
+        "0": null,
+        "1": "0",
+        "2": "1",
+        "3": "2"
+       },
        "nodes": [
         {
          "id": "0",
@@ -1686,16 +1683,6 @@
          "value": "4"
         }
        ],
-       "next": {
-        "0": null,
-        "1": "0",
-        "2": "1",
-        "3": "2"
-       },
-       "label": "list",
-       "marks": {
-        "3": "good"
-       },
        "pointers": {
         "head": "3"
        }
@@ -1703,24 +1690,25 @@
      ]
     }
    ],
-   "title": "Linked list"
+   "title": "Linked list",
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Tree"
+   "text": "Tree",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Binary trees drawn level by level."
+   "text": "Binary trees drawn level by level.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Invert the tree: every node swaps its left and right child. We visit nodes top to bottom.",
      "parts": [
       {
        "kind": "tree",
+       "label": "tree",
        "values": [
         "4",
         "2",
@@ -1729,8 +1717,7 @@
         "3",
         "6",
         "9"
-       ],
-       "label": "tree"
+       ]
       }
      ]
     },
@@ -1739,6 +1726,10 @@
      "parts": [
       {
        "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "active"
+       },
        "values": [
         "4",
         "7",
@@ -1747,11 +1738,7 @@
         "9",
         "1",
         "3"
-       ],
-       "label": "tree",
-       "marks": {
-        "0": "active"
-       }
+       ]
       }
      ]
     },
@@ -1760,6 +1747,10 @@
      "parts": [
       {
        "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "active"
+       },
        "values": [
         "4",
         "7",
@@ -1768,11 +1759,7 @@
         "6",
         "1",
         "3"
-       ],
-       "label": "tree",
-       "marks": {
-        "1": "active"
-       }
+       ]
       }
      ]
     },
@@ -1781,6 +1768,10 @@
      "parts": [
       {
        "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "2": "active"
+       },
        "values": [
         "4",
         "7",
@@ -1789,11 +1780,7 @@
         "6",
         "3",
         "1"
-       ],
-       "label": "tree",
-       "marks": {
-        "2": "active"
-       }
+       ]
       }
      ]
     },
@@ -1802,15 +1789,6 @@
      "parts": [
       {
        "kind": "tree",
-       "values": [
-        "4",
-        "7",
-        "2",
-        "9",
-        "6",
-        "3",
-        "1"
-       ],
        "label": "tree",
        "marks": {
         "0": "good",
@@ -1820,36 +1798,45 @@
         "4": "good",
         "5": "good",
         "6": "good"
-       }
+       },
+       "values": [
+        "4",
+        "7",
+        "2",
+        "9",
+        "6",
+        "3",
+        "1"
+       ]
       }
      ]
     }
    ],
-   "title": "Tree"
+   "title": "Tree",
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Heap"
+   "text": "Heap",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "A heap shown as a tree and as the array that stores it."
+   "text": "A heap shown as a tree and as the array that stores it.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "A min-heap keeps the smallest value at the top. Each new value goes at the end, then **sifts up** past bigger parents.",
      "parts": [
       {
        "kind": "tree",
-       "values": [],
-       "label": "heap (as a tree)"
+       "label": "heap (as a tree)",
+       "values": []
       },
       {
        "kind": "array",
-       "values": [],
-       "label": "heap (as an array)"
+       "label": "heap (as an array)",
+       "values": []
       }
      ]
     },
@@ -1858,23 +1845,23 @@
      "parts": [
       {
        "kind": "tree",
-       "values": [
-        "5"
-       ],
        "label": "heap (as a tree)",
        "marks": {
         "0": "active"
-       }
+       },
+       "values": [
+        "5"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "5"
-       ],
        "label": "heap (as an array)",
        "marks": {
         "0": "active"
-       }
+       },
+       "values": [
+        "5"
+       ]
       }
      ]
     },
@@ -1883,23 +1870,23 @@
      "parts": [
       {
        "kind": "tree",
-       "values": [
-        "5"
-       ],
        "label": "heap (as a tree)",
        "marks": {
         "0": "good"
-       }
+       },
+       "values": [
+        "5"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "5"
-       ],
        "label": "heap (as an array)",
        "marks": {
         "0": "good"
-       }
+       },
+       "values": [
+        "5"
+       ]
       }
      ]
     },
@@ -1908,25 +1895,25 @@
      "parts": [
       {
        "kind": "tree",
-       "values": [
-        "5",
-        "3"
-       ],
        "label": "heap (as a tree)",
        "marks": {
         "1": "active"
-       }
-      },
-      {
-       "kind": "array",
+       },
        "values": [
         "5",
         "3"
-       ],
+       ]
+      },
+      {
+       "kind": "array",
        "label": "heap (as an array)",
        "marks": {
         "1": "active"
-       }
+       },
+       "values": [
+        "5",
+        "3"
+       ]
       }
      ]
     },
@@ -1935,27 +1922,27 @@
      "parts": [
       {
        "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "compare",
+        "1": "active"
+       },
        "values": [
         "5",
         "3"
-       ],
-       "label": "heap (as a tree)",
-       "marks": {
-        "1": "active",
-        "0": "compare"
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "compare",
+        "1": "active"
+       },
        "values": [
         "5",
         "3"
-       ],
-       "label": "heap (as an array)",
-       "marks": {
-        "1": "active",
-        "0": "compare"
-       }
+       ]
       }
      ]
     },
@@ -1964,25 +1951,25 @@
      "parts": [
       {
        "kind": "tree",
-       "values": [
-        "3",
-        "5"
-       ],
        "label": "heap (as a tree)",
        "marks": {
         "0": "good"
-       }
-      },
-      {
-       "kind": "array",
+       },
        "values": [
         "3",
         "5"
-       ],
+       ]
+      },
+      {
+       "kind": "array",
        "label": "heap (as an array)",
        "marks": {
         "0": "good"
-       }
+       },
+       "values": [
+        "3",
+        "5"
+       ]
       }
      ]
     },
@@ -1991,27 +1978,27 @@
      "parts": [
       {
        "kind": "tree",
-       "values": [
-        "3",
-        "5",
-        "8"
-       ],
        "label": "heap (as a tree)",
        "marks": {
         "2": "active"
-       }
-      },
-      {
-       "kind": "array",
+       },
        "values": [
         "3",
         "5",
         "8"
-       ],
+       ]
+      },
+      {
+       "kind": "array",
        "label": "heap (as an array)",
        "marks": {
         "2": "active"
-       }
+       },
+       "values": [
+        "3",
+        "5",
+        "8"
+       ]
       }
      ]
     },
@@ -2020,29 +2007,29 @@
      "parts": [
       {
        "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "compare",
+        "2": "good"
+       },
        "values": [
         "3",
         "5",
         "8"
-       ],
-       "label": "heap (as a tree)",
-       "marks": {
-        "2": "good",
-        "0": "compare"
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "compare",
+        "2": "good"
+       },
        "values": [
         "3",
         "5",
         "8"
-       ],
-       "label": "heap (as an array)",
-       "marks": {
-        "2": "good",
-        "0": "compare"
-       }
+       ]
       }
      ]
     },
@@ -2051,29 +2038,29 @@
      "parts": [
       {
        "kind": "tree",
-       "values": [
-        "3",
-        "5",
-        "8",
-        "1"
-       ],
        "label": "heap (as a tree)",
        "marks": {
         "3": "active"
-       }
-      },
-      {
-       "kind": "array",
+       },
        "values": [
         "3",
         "5",
         "8",
         "1"
-       ],
+       ]
+      },
+      {
+       "kind": "array",
        "label": "heap (as an array)",
        "marks": {
         "3": "active"
-       }
+       },
+       "values": [
+        "3",
+        "5",
+        "8",
+        "1"
+       ]
       }
      ]
     },
@@ -2082,31 +2069,31 @@
      "parts": [
       {
        "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "1": "compare",
+        "3": "active"
+       },
        "values": [
         "3",
         "5",
         "8",
         "1"
-       ],
-       "label": "heap (as a tree)",
-       "marks": {
-        "3": "active",
-        "1": "compare"
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "1": "compare",
+        "3": "active"
+       },
        "values": [
         "3",
         "5",
         "8",
         "1"
-       ],
-       "label": "heap (as an array)",
-       "marks": {
-        "3": "active",
-        "1": "compare"
-       }
+       ]
       }
      ]
     },
@@ -2115,31 +2102,31 @@
      "parts": [
       {
        "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "compare",
+        "1": "active"
+       },
        "values": [
         "3",
         "1",
         "8",
         "5"
-       ],
-       "label": "heap (as a tree)",
-       "marks": {
-        "1": "active",
-        "0": "compare"
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "compare",
+        "1": "active"
+       },
        "values": [
         "3",
         "1",
         "8",
         "5"
-       ],
-       "label": "heap (as an array)",
-       "marks": {
-        "1": "active",
-        "0": "compare"
-       }
+       ]
       }
      ]
     },
@@ -2148,29 +2135,29 @@
      "parts": [
       {
        "kind": "tree",
-       "values": [
-        "1",
-        "3",
-        "8",
-        "5"
-       ],
        "label": "heap (as a tree)",
        "marks": {
         "0": "good"
-       }
-      },
-      {
-       "kind": "array",
+       },
        "values": [
         "1",
         "3",
         "8",
         "5"
-       ],
+       ]
+      },
+      {
+       "kind": "array",
        "label": "heap (as an array)",
        "marks": {
         "0": "good"
-       }
+       },
+       "values": [
+        "1",
+        "3",
+        "8",
+        "5"
+       ]
       }
      ]
     },
@@ -2179,31 +2166,31 @@
      "parts": [
       {
        "kind": "tree",
-       "values": [
-        "1",
-        "3",
-        "8",
-        "5",
-        "4"
-       ],
        "label": "heap (as a tree)",
        "marks": {
         "4": "active"
-       }
-      },
-      {
-       "kind": "array",
+       },
        "values": [
         "1",
         "3",
         "8",
         "5",
         "4"
-       ],
+       ]
+      },
+      {
+       "kind": "array",
        "label": "heap (as an array)",
        "marks": {
         "4": "active"
-       }
+       },
+       "values": [
+        "1",
+        "3",
+        "8",
+        "5",
+        "4"
+       ]
       }
      ]
     },
@@ -2212,55 +2199,90 @@
      "parts": [
       {
        "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "1": "compare",
+        "4": "good"
+       },
        "values": [
         "1",
         "3",
         "8",
         "5",
         "4"
-       ],
-       "label": "heap (as a tree)",
-       "marks": {
-        "4": "good",
-        "1": "compare"
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "1": "compare",
+        "4": "good"
+       },
        "values": [
         "1",
         "3",
         "8",
         "5",
         "4"
-       ],
-       "label": "heap (as an array)",
-       "marks": {
-        "4": "good",
-        "1": "compare"
-       }
+       ]
       }
      ]
     }
    ],
-   "title": "Heap"
+   "title": "Heap",
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Graph"
+   "text": "Graph",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Nodes, edges and a queue for BFS."
+   "text": "Nodes, edges and a queue for BFS.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Breadth-first search from **A** visits nodes in rings: first A's neighbours, then theirs.",
      "parts": [
       {
+       "directed": false,
+       "edges": [
+        [
+         "A",
+         "B"
+        ],
+        [
+         "A",
+         "C"
+        ],
+        [
+         "B",
+         "D"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "C",
+         "E"
+        ],
+        [
+         "D",
+         "F"
+        ],
+        [
+         "E",
+         "F"
+        ]
+       ],
        "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "A": "compare"
+       },
        "nodes": [
         {
          "id": "A",
@@ -2292,50 +2314,15 @@
          "x": 0.92,
          "y": 0.5
         }
-       ],
-       "edges": [
-        [
-         "A",
-         "B"
-        ],
-        [
-         "A",
-         "C"
-        ],
-        [
-         "B",
-         "D"
-        ],
-        [
-         "C",
-         "D"
-        ],
-        [
-         "C",
-         "E"
-        ],
-        [
-         "D",
-         "F"
-        ],
-        [
-         "E",
-         "F"
-        ]
-       ],
-       "directed": false,
-       "label": "graph",
-       "marks": {
-        "A": "compare"
-       }
+       ]
       },
       {
+       "index": false,
        "kind": "array",
+       "label": "queue",
        "values": [
         "A"
-       ],
-       "label": "queue",
-       "index": false
+       ]
       }
      ]
     },
@@ -2343,7 +2330,48 @@
      "caption": "Take **A** from the queue. Add its unseen neighbours: B, C.",
      "parts": [
       {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good"
+       },
+       "edges": [
+        [
+         "A",
+         "B"
+        ],
+        [
+         "A",
+         "C"
+        ],
+        [
+         "B",
+         "D"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "C",
+         "E"
+        ],
+        [
+         "D",
+         "F"
+        ],
+        [
+         "E",
+         "F"
+        ]
+       ],
        "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "A": "active",
+        "B": "compare",
+        "C": "compare"
+       },
        "nodes": [
         {
          "id": "A",
@@ -2375,57 +2403,16 @@
          "x": 0.92,
          "y": 0.5
         }
-       ],
-       "edges": [
-        [
-         "A",
-         "B"
-        ],
-        [
-         "A",
-         "C"
-        ],
-        [
-         "B",
-         "D"
-        ],
-        [
-         "C",
-         "D"
-        ],
-        [
-         "C",
-         "E"
-        ],
-        [
-         "D",
-         "F"
-        ],
-        [
-         "E",
-         "F"
-        ]
-       ],
-       "directed": false,
-       "label": "graph",
-       "marks": {
-        "A": "active",
-        "B": "compare",
-        "C": "compare"
-       },
-       "edgeMarks": {
-        "A-B": "good",
-        "A-C": "good"
-       }
+       ]
       },
       {
+       "index": false,
        "kind": "array",
+       "label": "queue",
        "values": [
         "B",
         "C"
-       ],
-       "label": "queue",
-       "index": false
+       ]
       }
      ]
     },
@@ -2433,39 +2420,12 @@
      "caption": "Take **B** from the queue. Add its unseen neighbours: D.",
      "parts": [
       {
-       "kind": "graph",
-       "nodes": [
-        {
-         "id": "A",
-         "x": 0.08,
-         "y": 0.5
-        },
-        {
-         "id": "B",
-         "x": 0.36,
-         "y": 0.12
-        },
-        {
-         "id": "C",
-         "x": 0.36,
-         "y": 0.88
-        },
-        {
-         "id": "D",
-         "x": 0.64,
-         "y": 0.5
-        },
-        {
-         "id": "E",
-         "x": 0.64,
-         "y": 0.95
-        },
-        {
-         "id": "F",
-         "x": 0.92,
-         "y": 0.5
-        }
-       ],
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good"
+       },
        "edges": [
         [
          "A",
@@ -2496,7 +2456,7 @@
          "F"
         ]
        ],
-       "directed": false,
+       "kind": "graph",
        "label": "graph",
        "marks": {
         "A": "good",
@@ -2504,28 +2464,6 @@
         "C": "compare",
         "D": "compare"
        },
-       "edgeMarks": {
-        "A-B": "good",
-        "A-C": "good",
-        "B-D": "good"
-       }
-      },
-      {
-       "kind": "array",
-       "values": [
-        "C",
-        "D"
-       ],
-       "label": "queue",
-       "index": false
-      }
-     ]
-    },
-    {
-     "caption": "Take **C** from the queue. Add its unseen neighbours: E.",
-     "parts": [
-      {
-       "kind": "graph",
        "nodes": [
         {
          "id": "A",
@@ -2557,7 +2495,30 @@
          "x": 0.92,
          "y": 0.5
         }
-       ],
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "C",
+        "D"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take **C** from the queue. Add its unseen neighbours: E.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good",
+        "C-E": "good"
+       },
        "edges": [
         [
          "A",
@@ -2588,7 +2549,7 @@
          "F"
         ]
        ],
-       "directed": false,
+       "kind": "graph",
        "label": "graph",
        "marks": {
         "A": "good",
@@ -2597,29 +2558,6 @@
         "D": "compare",
         "E": "compare"
        },
-       "edgeMarks": {
-        "A-B": "good",
-        "A-C": "good",
-        "B-D": "good",
-        "C-E": "good"
-       }
-      },
-      {
-       "kind": "array",
-       "values": [
-        "D",
-        "E"
-       ],
-       "label": "queue",
-       "index": false
-      }
-     ]
-    },
-    {
-     "caption": "Take **D** from the queue. Add its unseen neighbours: F.",
-     "parts": [
-      {
-       "kind": "graph",
        "nodes": [
         {
          "id": "A",
@@ -2651,7 +2589,31 @@
          "x": 0.92,
          "y": 0.5
         }
-       ],
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "D",
+        "E"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take **D** from the queue. Add its unseen neighbours: F.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good",
+        "C-E": "good",
+        "D-F": "good"
+       },
        "edges": [
         [
          "A",
@@ -2682,7 +2644,7 @@
          "F"
         ]
        ],
-       "directed": false,
+       "kind": "graph",
        "label": "graph",
        "marks": {
         "A": "good",
@@ -2692,30 +2654,6 @@
         "E": "compare",
         "F": "compare"
        },
-       "edgeMarks": {
-        "A-B": "good",
-        "A-C": "good",
-        "B-D": "good",
-        "C-E": "good",
-        "D-F": "good"
-       }
-      },
-      {
-       "kind": "array",
-       "values": [
-        "E",
-        "F"
-       ],
-       "label": "queue",
-       "index": false
-      }
-     ]
-    },
-    {
-     "caption": "Take **E** from the queue. All its neighbours are already seen.",
-     "parts": [
-      {
-       "kind": "graph",
        "nodes": [
         {
          "id": "A",
@@ -2747,7 +2685,31 @@
          "x": 0.92,
          "y": 0.5
         }
-       ],
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "E",
+        "F"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take **E** from the queue. All its neighbours are already seen.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good",
+        "C-E": "good",
+        "D-F": "good"
+       },
        "edges": [
         [
          "A",
@@ -2778,7 +2740,7 @@
          "F"
         ]
        ],
-       "directed": false,
+       "kind": "graph",
        "label": "graph",
        "marks": {
         "A": "good",
@@ -2788,29 +2750,6 @@
         "E": "active",
         "F": "compare"
        },
-       "edgeMarks": {
-        "A-B": "good",
-        "A-C": "good",
-        "B-D": "good",
-        "C-E": "good",
-        "D-F": "good"
-       }
-      },
-      {
-       "kind": "array",
-       "values": [
-        "F"
-       ],
-       "label": "queue",
-       "index": false
-      }
-     ]
-    },
-    {
-     "caption": "Take **F** from the queue. All its neighbours are already seen.",
-     "parts": [
-      {
-       "kind": "graph",
        "nodes": [
         {
          "id": "A",
@@ -2842,7 +2781,30 @@
          "x": 0.92,
          "y": 0.5
         }
-       ],
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "F"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take **F** from the queue. All its neighbours are already seen.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good",
+        "C-E": "good",
+        "D-F": "good"
+       },
        "edges": [
         [
          "A",
@@ -2873,7 +2835,7 @@
          "F"
         ]
        ],
-       "directed": false,
+       "kind": "graph",
        "label": "graph",
        "marks": {
         "A": "good",
@@ -2883,29 +2845,6 @@
         "E": "good",
         "F": "active"
        },
-       "edgeMarks": {
-        "A-B": "good",
-        "A-C": "good",
-        "B-D": "good",
-        "C-E": "good",
-        "D-F": "good"
-       }
-      },
-      {
-       "kind": "array",
-       "values": [
-        "empty"
-       ],
-       "label": "queue",
-       "index": false
-      }
-     ]
-    },
-    {
-     "caption": "Visit order: **A → B → C → D → E → F**.",
-     "parts": [
-      {
-       "kind": "graph",
        "nodes": [
         {
          "id": "A",
@@ -2937,7 +2876,30 @@
          "x": 0.92,
          "y": 0.5
         }
-       ],
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "empty"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Visit order: **A → B → C → D → E → F**.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good",
+        "C-E": "good",
+        "D-F": "good"
+       },
        "edges": [
         [
          "A",
@@ -2968,7 +2930,7 @@
          "F"
         ]
        ],
-       "directed": false,
+       "kind": "graph",
        "label": "graph",
        "marks": {
         "A": "good",
@@ -2978,43 +2940,70 @@
         "E": "good",
         "F": "good"
        },
-       "edgeMarks": {
-        "A-B": "good",
-        "A-C": "good",
-        "B-D": "good",
-        "C-E": "good",
-        "D-F": "good"
-       }
+       "nodes": [
+        {
+         "id": "A",
+         "x": 0.08,
+         "y": 0.5
+        },
+        {
+         "id": "B",
+         "x": 0.36,
+         "y": 0.12
+        },
+        {
+         "id": "C",
+         "x": 0.36,
+         "y": 0.88
+        },
+        {
+         "id": "D",
+         "x": 0.64,
+         "y": 0.5
+        },
+        {
+         "id": "E",
+         "x": 0.64,
+         "y": 0.95
+        },
+        {
+         "id": "F",
+         "x": 0.92,
+         "y": 0.5
+        }
+       ]
       },
       {
+       "index": false,
        "kind": "array",
+       "label": "queue",
        "values": [
         "empty"
-       ],
-       "label": "queue",
-       "index": false
+       ]
       }
      ]
     }
    ],
-   "title": "Graph"
+   "title": "Graph",
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Stack"
+   "text": "Stack",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Push and pop, top at the top."
+   "text": "Push and pop, top at the top.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Push every opening bracket. Each closing bracket must match the one on top of the stack.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
+       "label": "s",
        "values": [
         "(",
         "{",
@@ -3022,14 +3011,12 @@
         "]",
         "}",
         ")"
-       ],
-       "label": "s",
-       "compact": true
+       ]
       },
       {
        "kind": "stack",
-       "values": [],
-       "label": "stack"
+       "label": "stack",
+       "values": []
       }
      ]
     },
@@ -3037,15 +3024,8 @@
      "caption": "**(** opens: push it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "{",
-        "[",
-        "]",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "0": "active"
@@ -3053,17 +3033,24 @@
        "pointers": {
         "i": 0
        },
-       "compact": true
+       "values": [
+        "(",
+        "{",
+        "[",
+        "]",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "("
-       ],
        "label": "stack",
        "marks": {
         "0": "active"
-       }
+       },
+       "values": [
+        "("
+       ]
       }
      ]
     },
@@ -3071,15 +3058,8 @@
      "caption": "**{** opens: push it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "{",
-        "[",
-        "]",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "1": "active"
@@ -3087,18 +3067,25 @@
        "pointers": {
         "i": 1
        },
-       "compact": true
+       "values": [
+        "(",
+        "{",
+        "[",
+        "]",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "(",
-        "{"
-       ],
        "label": "stack",
        "marks": {
         "1": "active"
-       }
+       },
+       "values": [
+        "(",
+        "{"
+       ]
       }
      ]
     },
@@ -3106,15 +3093,8 @@
      "caption": "**[** opens: push it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "{",
-        "[",
-        "]",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "2": "active"
@@ -3122,19 +3102,26 @@
        "pointers": {
         "i": 2
        },
-       "compact": true
+       "values": [
+        "(",
+        "{",
+        "[",
+        "]",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "2": "active"
+       },
        "values": [
         "(",
         "{",
         "["
-       ],
-       "label": "stack",
-       "marks": {
-        "2": "active"
-       }
+       ]
       }
      ]
     },
@@ -3142,15 +3129,8 @@
      "caption": "**]** closes **[** on top: they match, so pop it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "{",
-        "[",
-        "]",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "3": "good"
@@ -3158,19 +3138,26 @@
        "pointers": {
         "i": 3
        },
-       "compact": true
+       "values": [
+        "(",
+        "{",
+        "[",
+        "]",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "2": "good"
+       },
        "values": [
         "(",
         "{",
         "["
-       ],
-       "label": "stack",
-       "marks": {
-        "2": "good"
-       }
+       ]
       }
      ]
     },
@@ -3178,15 +3165,8 @@
      "caption": "**}** closes **{** on top: they match, so pop it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "{",
-        "[",
-        "]",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "4": "good"
@@ -3194,18 +3174,25 @@
        "pointers": {
         "i": 4
        },
-       "compact": true
+       "values": [
+        "(",
+        "{",
+        "[",
+        "]",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "(",
-        "{"
-       ],
        "label": "stack",
        "marks": {
         "1": "good"
-       }
+       },
+       "values": [
+        "(",
+        "{"
+       ]
       }
      ]
     },
@@ -3213,15 +3200,8 @@
      "caption": "**)** closes **(** on top: they match, so pop it.",
      "parts": [
       {
+       "compact": true,
        "kind": "array",
-       "values": [
-        "(",
-        "{",
-        "[",
-        "]",
-        "}",
-        ")"
-       ],
        "label": "s",
        "marks": {
         "5": "good"
@@ -3229,25 +3209,6 @@
        "pointers": {
         "i": 5
        },
-       "compact": true
-      },
-      {
-       "kind": "stack",
-       "values": [
-        "("
-       ],
-       "label": "stack",
-       "marks": {
-        "0": "good"
-       }
-      }
-     ]
-    },
-    {
-     "caption": "The stack is empty at the end, so every bracket was matched: **valid**.",
-     "parts": [
-      {
-       "kind": "array",
        "values": [
         "(",
         "{",
@@ -3255,7 +3216,26 @@
         "]",
         "}",
         ")"
-       ],
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "("
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The stack is empty at the end, so every bracket was matched: **valid**.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
        "label": "s",
        "marks": {
         "0": "good",
@@ -3265,34 +3245,41 @@
         "4": "good",
         "5": "good"
        },
-       "compact": true
+       "values": [
+        "(",
+        "{",
+        "[",
+        "]",
+        "}",
+        ")"
+       ]
       },
       {
        "kind": "stack",
-       "values": [],
-       "label": "stack"
+       "label": "stack",
+       "values": []
       }
      ]
     }
    ],
-   "title": "Stack"
+   "title": "Stack",
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Intervals"
+   "text": "Intervals",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Ranges on a number line."
+   "text": "Ranges on a number line.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Sort by start, then sweep: each interval either overlaps the last merged one or starts a new one.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -3311,16 +3298,16 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
-       "label": "input"
+       "kind": "intervals",
+       "label": "input",
+       "lo": 0
       },
       {
-       "kind": "intervals",
-       "items": [],
-       "lo": 0,
        "hi": 18,
-       "label": "merged"
+       "items": [],
+       "kind": "intervals",
+       "label": "merged",
+       "lo": 0
       }
      ]
     },
@@ -3328,7 +3315,7 @@
      "caption": "[1, 3] doesn't overlap: start a new interval.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -3347,24 +3334,24 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "input",
+       "lo": 0,
        "marks": {
         "0": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
          3
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "merged",
+       "lo": 0,
        "marks": {
         "0": "good"
        }
@@ -3375,7 +3362,7 @@
      "caption": "[2, 6] starts before [1, 3] ends: merge into **[1, 6]**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -3394,24 +3381,24 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "input",
+       "lo": 0,
        "marks": {
         "1": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
          6
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "merged",
+       "lo": 0,
        "marks": {
         "0": "active"
        }
@@ -3422,7 +3409,7 @@
      "caption": "[8, 10] doesn't overlap: start a new interval.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -3441,15 +3428,15 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "input",
+       "lo": 0,
        "marks": {
         "2": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -3460,9 +3447,9 @@
          10
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "merged",
+       "lo": 0,
        "marks": {
         "1": "good"
        }
@@ -3473,7 +3460,7 @@
      "caption": "[15, 18] doesn't overlap: start a new interval.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -3492,15 +3479,15 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "input",
+       "lo": 0,
        "marks": {
         "3": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -3515,9 +3502,9 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "merged",
+       "lo": 0,
        "marks": {
         "2": "good"
        }
@@ -3528,7 +3515,7 @@
      "caption": "Result: **[1, 6], [8, 10], [15, 18]**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -3547,12 +3534,12 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
-       "label": "input"
+       "kind": "intervals",
+       "label": "input",
+       "lo": 0
       },
       {
-       "kind": "intervals",
+       "hi": 18,
        "items": [
         [
          1,
@@ -3567,9 +3554,9 @@
          18
         ]
        ],
-       "lo": 0,
-       "hi": 18,
+       "kind": "intervals",
        "label": "merged",
+       "lo": 0,
        "marks": {
         "0": "good",
         "1": "good",
@@ -3579,7 +3566,20 @@
      ]
     }
    ],
-   "title": "Intervals"
+   "title": "Intervals",
+   "type": "viz"
   }
- ]
+ ],
+ "category": "Preview",
+ "minutes": 10,
+ "patterns": [
+  "Preview"
+ ],
+ "schema": 2,
+ "signals": [
+  "preview"
+ ],
+ "slug": "gallery",
+ "tagline": "Every kind of animation the articles can use, each on a real algorithm.",
+ "title": "Animation gallery"
 }

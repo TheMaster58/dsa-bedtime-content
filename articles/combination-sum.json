@@ -1,77 +1,61 @@
 {
- "schema": 2,
- "slug": "combination-sum",
- "title": "Combination Sum",
- "category": "Dynamic Programming",
- "tagline": "Choose numbers one at a time, only from your current position onwards, and back up when you overshoot.",
- "patterns": [
-  "Backtracking"
- ],
- "signals": [
-  "all unique combinations",
-  "sum to target",
-  "same number may be chosen unlimited times"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given **distinct** positive `candidates` and a `target`, return every unique combination that sums to target. Each number may be used any number of times. [2, 2, 3] and [3, 2, 2] count as the same combination."
+   "text": "Given **distinct** positive `candidates` and a `target`, return every unique combination that sums to target. Each number may be used any number of times. [2, 2, 3] and [3, 2, 2] count as the same combination.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "candidates = [2, 3, 6, 7], target = 7",
-   "output": "[[2, 2, 3], [7]]"
+   "output": "[[2, 2, 3], [7]]",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "Why this is backtracking"
+   "text": "Why this is backtracking",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "We need to *list* every answer, not just count them, so we have to actually build each combination. Backtracking builds a candidate answer step by step and undoes the last step when it can't lead anywhere."
+   "text": "We need to *list* every answer, not just count them, so we have to actually build each combination. Backtracking builds a candidate answer step by step and undoes the last step when it can't lead anywhere.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "To avoid [2, 3, 2] and [3, 2, 2] both appearing, each choice may only use the current number or *later* ones. Passing the start index `i` (not i + 1) allows reuse of the same number without ever producing a reordering.",
    "title": "Never look back",
-   "text": "To avoid [2, 3, 2] and [3, 2, 2] both appearing, each choice may only use the current number or *later* ones. Passing the start index `i` (not i + 1) allows reuse of the same number without ever producing a reordering."
+   "type": "callout"
   },
   {
-   "type": "p",
-   "text": "Sorting first adds a free speed-up: once a number is bigger than what's left, every number after it is too, so the loop can stop."
+   "text": "Sorting first adds a free speed-up: once a number is bigger than what's left, every number after it is too, so the loop can stop.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Find every combination of [2, 3, 6, 7] (reuse allowed) that sums to **7**. Build it one number at a time; back up when it overshoots.",
      "parts": [
       {
        "kind": "array",
+       "label": "candidates",
        "values": [
         "2",
         "3",
         "6",
         "7"
-       ],
-       "label": "candidates"
+       ]
       },
       {
        "kind": "stack",
-       "values": [],
-       "label": "path"
+       "label": "path",
+       "values": []
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -81,7 +65,8 @@
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -90,32 +75,31 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "0": "active"
        },
        "pointers": {
         "i": 0
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "2"
-       ],
        "label": "path",
        "marks": {
         "0": "active"
-       }
+       },
+       "values": [
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -125,7 +109,8 @@
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -134,33 +119,32 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "0": "active"
        },
        "pointers": {
         "i": 0
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "2",
-        "2"
-       ],
        "label": "path",
        "marks": {
         "1": "active"
-       }
+       },
+       "values": [
+        "2",
+        "2"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -170,7 +154,8 @@
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -179,34 +164,33 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "0": "active"
        },
        "pointers": {
         "i": 0
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
+       "label": "path",
+       "marks": {
+        "2": "active"
+       },
        "values": [
         "2",
         "2",
         "2"
-       ],
-       "label": "path",
-       "marks": {
-        "2": "active"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -216,7 +200,8 @@
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -225,12 +210,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "0": "bad",
@@ -240,19 +219,24 @@
        },
        "pointers": {
         "i": 0
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
+       "label": "path",
        "values": [
         "2",
         "2",
         "2"
-       ],
-       "label": "path"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -262,7 +246,8 @@
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -271,34 +256,33 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "1": "active"
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
+       "label": "path",
+       "marks": {
+        "2": "active"
+       },
        "values": [
         "2",
         "2",
         "3"
-       ],
-       "label": "path",
-       "marks": {
-        "2": "active"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -308,7 +292,8 @@
          "found",
          "none yet"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -317,30 +302,29 @@
      "parts": [
       {
        "kind": "array",
+       "label": "candidates",
        "values": [
         "2",
         "3",
         "6",
         "7"
-       ],
-       "label": "candidates"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "2",
-        "2",
-        "3"
-       ],
        "label": "path",
        "marks": {
         "0": "good",
         "1": "good",
         "2": "good"
-       }
+       },
+       "values": [
+        "2",
+        "2",
+        "3"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -351,7 +335,8 @@
          "[2, 2, 3]",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -360,12 +345,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "2": "bad",
@@ -373,18 +352,23 @@
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
+       "label": "path",
        "values": [
         "2",
         "2"
-       ],
-       "label": "path"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -394,7 +378,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -403,33 +388,32 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "1": "active"
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "2",
-        "3"
-       ],
        "label": "path",
        "marks": {
         "1": "active"
-       }
+       },
+       "values": [
+        "2",
+        "3"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -439,7 +423,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -448,12 +433,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "1": "bad",
@@ -462,18 +441,23 @@
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
+       "label": "path",
        "values": [
         "2",
         "3"
-       ],
-       "label": "path"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -483,7 +467,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -492,12 +477,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "2": "bad",
@@ -505,17 +484,22 @@
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
+       "label": "path",
        "values": [
         "2"
-       ],
-       "label": "path"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -525,7 +509,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -534,32 +519,31 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "1": "active"
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "3"
-       ],
        "label": "path",
        "marks": {
         "0": "active"
-       }
+       },
+       "values": [
+        "3"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -569,7 +553,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -578,33 +563,32 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "1": "active"
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "3",
-        "3"
-       ],
        "label": "path",
        "marks": {
         "1": "active"
-       }
+       },
+       "values": [
+        "3",
+        "3"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -614,7 +598,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -623,12 +608,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "1": "bad",
@@ -637,18 +616,23 @@
        },
        "pointers": {
         "i": 1
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
+       "label": "path",
        "values": [
         "3",
         "3"
-       ],
-       "label": "path"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -658,7 +642,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -667,12 +652,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "2": "bad",
@@ -680,17 +659,22 @@
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
+       "label": "path",
        "values": [
         "3"
-       ],
-       "label": "path"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -700,7 +684,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -709,32 +694,31 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "2": "active"
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "6"
-       ],
        "label": "path",
        "marks": {
         "0": "active"
-       }
+       },
+       "values": [
+        "6"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -744,7 +728,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -753,12 +738,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "2": "bad",
@@ -766,17 +745,22 @@
        },
        "pointers": {
         "i": 2
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
+       "label": "path",
        "values": [
         "6"
-       ],
-       "label": "path"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -786,7 +770,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -795,32 +780,31 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "3",
-        "6",
-        "7"
-       ],
        "label": "candidates",
        "marks": {
         "3": "active"
        },
        "pointers": {
         "i": 3
-       }
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "7"
-       ],
        "label": "path",
        "marks": {
         "0": "active"
-       }
+       },
+       "values": [
+        "7"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -830,7 +814,8 @@
          "found",
          "[2, 2, 3]"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -839,26 +824,25 @@
      "parts": [
       {
        "kind": "array",
+       "label": "candidates",
        "values": [
         "2",
         "3",
         "6",
         "7"
-       ],
-       "label": "candidates"
+       ]
       },
       {
        "kind": "stack",
-       "values": [
-        "7"
-       ],
        "label": "path",
        "marks": {
         "0": "good"
-       }
+       },
+       "values": [
+        "7"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "remain",
@@ -869,7 +853,8 @@
          "[2, 2, 3], [7]",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -878,53 +863,53 @@
      "parts": [
       {
        "kind": "array",
+       "label": "candidates",
        "values": [
         "2",
         "3",
         "6",
         "7"
-       ],
-       "label": "candidates"
+       ]
       },
       {
        "kind": "stack",
-       "values": [],
-       "label": "path"
+       "label": "path",
+       "values": []
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "[2, 2, 3], [7]",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "The approach"
+   "text": "The approach",
+   "type": "heading"
   },
   {
-   "type": "steps",
    "items": [
     "Sort the candidates.",
     "dfs(start, remain): if remain is 0, save a copy of the path.",
     "Otherwise try each candidate from `start` on: stop if it's bigger than remain; else push it, recurse with the *same* index and remain - c, then pop it."
-   ]
+   ],
+   "type": "steps"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:\n        candidates.sort()\n        res, path = [], []\n\n        def dfs(start, remain):\n            if remain == 0:\n                res.append(path[:])\n                return\n            for i in range(start, len(candidates)):\n                c = candidates[i]\n                if c > remain:\n                    break\n                path.append(c)\n                dfs(i, remain - c)\n                path.pop()\n\n        dfs(0, target)\n        return res",
+   "lang": "python",
    "notes": [
     {
      "line": 8,
@@ -942,41 +927,56 @@
      "line": 16,
      "text": "Undo the choice before trying the next candidate. That's the 'back' in backtracking."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n^(t/m))",
    "space": "O(t/m)",
+   "time": "O(n^(t/m))",
+   "type": "complexity",
    "why": "Roughly: n choices at each level, and the depth is at most target / smallest candidate (t/m). The recursion stack and path are that deep. Exponential, but pruning helps a lot in practice."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "choose → recurse → un-choose, with a `start` index to avoid duplicate orderings. Subsets, Permutations, Combination Sum II and Word Search all reuse this skeleton.",
    "title": "Backtracking template",
-   "text": "choose → recurse → un-choose, with a `start` index to avoid duplicate orderings. Subsets, Permutations, Combination Sum II and Word Search all reuse this skeleton."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "Recurse with i + 1 instead of i. If the input also has duplicates (Combination Sum II), skip `candidates[i] == candidates[i - 1]` when i > start.",
    "question": "What changes if each number may be used only once?",
-   "answer": "Recurse with i + 1 instead of i. If the input also has duplicates (Combination Sum II), skip `candidates[i] == candidates[i - 1]` when i > start."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "`path` is one list that keeps changing. Appending it stores a reference, so every saved answer would end up as the final (empty) path.",
    "question": "Why `res.append(path[:])` and not `res.append(path)`?",
-   "answer": "`path` is one list that keeps changing. Appending it stores a reference, so every saved answer would end up as the final (empty) path."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "Backtracking"
+ ],
+ "schema": 2,
+ "signals": [
+  "all unique combinations",
+  "sum to target",
+  "same number may be chosen unlimited times"
+ ],
+ "slug": "combination-sum",
+ "tagline": "Choose numbers one at a time, only from your current position onwards, and back up when you overshoot.",
+ "title": "Combination Sum"
 }

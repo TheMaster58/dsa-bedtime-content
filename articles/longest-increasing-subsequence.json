@@ -1,59 +1,45 @@
 {
- "schema": 2,
- "slug": "longest-increasing-subsequence",
- "title": "Longest Increasing Subsequence",
- "category": "Dynamic Programming",
- "tagline": "For each number, the best run ending there is 1 + the best run ending at any smaller number before it.",
- "patterns": [
-  "1-D DP",
-  "Binary search"
- ],
- "signals": [
-  "strictly increasing subsequence",
-  "longest"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Return the length of the longest **strictly increasing subsequence** of `nums`. A subsequence keeps the original order but may skip elements."
+   "text": "Return the length of the longest **strictly increasing subsequence** of `nums`. A subsequence keeps the original order but may skip elements.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "For example 2, 3, 7, 18.",
    "input": "nums = [10, 9, 2, 5, 3, 7, 101, 18]",
    "output": "4",
-   "explain": "For example 2, 3, 7, 18."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Check every subsequence: 2ⁿ of them. Hopeless beyond about 25 numbers."
+   "text": "Check every subsequence: 2ⁿ of them. Hopeless beyond about 25 numbers.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Let dp[i] be the longest increasing run that *ends exactly at* nums[i]. The number before nums[i] in that run is some smaller nums[j] with j < i, so dp[i] = 1 + max(dp[j]) over those j. The answer is the biggest dp value anywhere.",
    "title": "Fix where the run ends",
-   "text": "Let dp[i] be the longest increasing run that *ends exactly at* nums[i]. The number before nums[i] in that run is some smaller nums[j] with j < i, so dp[i] = 1 + max(dp[j]) over those j. The answer is the biggest dp value anywhere."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "dp[i] = length of the longest increasing subsequence that **ends at** nums[i].",
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
        "values": [
         "10",
         "9",
@@ -63,11 +49,11 @@
         "7",
         "101",
         "18"
-       ],
-       "label": "nums"
+       ]
       },
       {
        "kind": "array",
+       "label": "dp",
        "values": [
         "·",
         "·",
@@ -77,8 +63,7 @@
         "·",
         "·",
         "·"
-       ],
-       "label": "dp"
+       ]
       }
      ]
     },
@@ -87,6 +72,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
        "values": [
         "10",
         "9",
@@ -96,17 +88,14 @@
         "7",
         "101",
         "18"
-       ],
-       "label": "nums",
-       "marks": {
-        "0": "active"
-       },
-       "pointers": {
-        "i": 0
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "good"
+       },
        "values": [
         "1",
         "·",
@@ -116,11 +105,7 @@
         "·",
         "·",
         "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "0": "good"
-       }
+       ]
       }
      ]
     },
@@ -129,6 +114,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
        "values": [
         "10",
         "9",
@@ -138,17 +130,14 @@
         "7",
         "101",
         "18"
-       ],
-       "label": "nums",
-       "marks": {
-        "1": "active"
-       },
-       "pointers": {
-        "i": 1
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "1": "good"
+       },
        "values": [
         "1",
         "1",
@@ -158,11 +147,7 @@
         "·",
         "·",
         "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "1": "good"
-       }
+       ]
       }
      ]
     },
@@ -171,6 +156,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
        "values": [
         "10",
         "9",
@@ -180,17 +172,14 @@
         "7",
         "101",
         "18"
-       ],
-       "label": "nums",
-       "marks": {
-        "2": "active"
-       },
-       "pointers": {
-        "i": 2
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "2": "good"
+       },
        "values": [
         "1",
         "1",
@@ -200,11 +189,7 @@
         "·",
         "·",
         "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "2": "good"
-       }
+       ]
       }
      ]
     },
@@ -213,6 +198,14 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "compare",
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
        "values": [
         "10",
         "9",
@@ -222,18 +215,15 @@
         "7",
         "101",
         "18"
-       ],
-       "label": "nums",
-       "marks": {
-        "2": "compare",
-        "3": "active"
-       },
-       "pointers": {
-        "i": 3
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "2": "compare",
+        "3": "good"
+       },
        "values": [
         "1",
         "1",
@@ -243,12 +233,7 @@
         "·",
         "·",
         "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "2": "compare",
-        "3": "good"
-       }
+       ]
       }
      ]
     },
@@ -257,6 +242,14 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "compare",
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       },
        "values": [
         "10",
         "9",
@@ -266,18 +259,15 @@
         "7",
         "101",
         "18"
-       ],
-       "label": "nums",
-       "marks": {
-        "2": "compare",
-        "4": "active"
-       },
-       "pointers": {
-        "i": 4
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "2": "compare",
+        "4": "good"
+       },
        "values": [
         "1",
         "1",
@@ -287,12 +277,7 @@
         "·",
         "·",
         "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "2": "compare",
-        "4": "good"
-       }
+       ]
       }
      ]
     },
@@ -301,16 +286,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "10",
-        "9",
-        "2",
-        "5",
-        "3",
-        "7",
-        "101",
-        "18"
-       ],
        "label": "nums",
        "marks": {
         "2": "compare",
@@ -320,35 +295,7 @@
        },
        "pointers": {
         "i": 5
-       }
-      },
-      {
-       "kind": "array",
-       "values": [
-        "1",
-        "1",
-        "1",
-        "2",
-        "2",
-        "3",
-        "·",
-        "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "2": "compare",
-        "3": "compare",
-        "4": "compare",
-        "5": "good"
-       }
-      }
-     ]
-    },
-    {
-     "caption": "nums[6] = 101 can extend any run ending at a smaller number: 10, 9, 2, 5, 3, 7. The longest of those is 3, so dp[6] = **4**.",
-     "parts": [
-      {
-       "kind": "array",
+       },
        "values": [
         "10",
         "9",
@@ -358,7 +305,35 @@
         "7",
         "101",
         "18"
-       ],
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "2": "compare",
+        "3": "compare",
+        "4": "compare",
+        "5": "good"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "·",
+        "·"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[6] = 101 can extend any run ending at a smaller number: 10, 9, 2, 5, 3, 7. The longest of those is 3, so dp[6] = **4**.",
+     "parts": [
+      {
+       "kind": "array",
        "label": "nums",
        "marks": {
         "0": "compare",
@@ -371,38 +346,7 @@
        },
        "pointers": {
         "i": 6
-       }
-      },
-      {
-       "kind": "array",
-       "values": [
-        "1",
-        "1",
-        "1",
-        "2",
-        "2",
-        "3",
-        "4",
-        "·"
-       ],
-       "label": "dp",
-       "marks": {
-        "0": "compare",
-        "1": "compare",
-        "2": "compare",
-        "3": "compare",
-        "4": "compare",
-        "5": "compare",
-        "6": "good"
-       }
-      }
-     ]
-    },
-    {
-     "caption": "nums[7] = 18 can extend any run ending at a smaller number: 10, 9, 2, 5, 3, 7. The longest of those is 3, so dp[7] = **4**.",
-     "parts": [
-      {
-       "kind": "array",
+       },
        "values": [
         "10",
         "9",
@@ -412,7 +356,38 @@
         "7",
         "101",
         "18"
-       ],
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "compare",
+        "3": "compare",
+        "4": "compare",
+        "5": "compare",
+        "6": "good"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "4",
+        "·"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[7] = 18 can extend any run ending at a smaller number: 10, 9, 2, 5, 3, 7. The longest of those is 3, so dp[7] = **4**.",
+     "parts": [
+      {
+       "kind": "array",
        "label": "nums",
        "marks": {
         "0": "compare",
@@ -425,38 +400,7 @@
        },
        "pointers": {
         "i": 7
-       }
-      },
-      {
-       "kind": "array",
-       "values": [
-        "1",
-        "1",
-        "1",
-        "2",
-        "2",
-        "3",
-        "4",
-        "4"
-       ],
-       "label": "dp",
-       "marks": {
-        "0": "compare",
-        "1": "compare",
-        "2": "compare",
-        "3": "compare",
-        "4": "compare",
-        "5": "compare",
-        "7": "good"
-       }
-      }
-     ]
-    },
-    {
-     "caption": "The answer is the largest dp value: **4** (for example 2, 3, 7, 18).",
-     "parts": [
-      {
-       "kind": "array",
+       },
        "values": [
         "10",
         "9",
@@ -466,17 +410,20 @@
         "7",
         "101",
         "18"
-       ],
-       "label": "nums",
-       "marks": {
-        "2": "good",
-        "4": "good",
-        "5": "good",
-        "7": "good"
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "compare",
+        "3": "compare",
+        "4": "compare",
+        "5": "compare",
+        "7": "good"
+       },
        "values": [
         "1",
         "1",
@@ -486,25 +433,63 @@
         "3",
         "4",
         "4"
-       ],
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The answer is the largest dp value: **4** (for example 2, 3, 7, 18).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "good",
+        "4": "good",
+        "5": "good",
+        "7": "good"
+       },
+       "values": [
+        "10",
+        "9",
+        "2",
+        "5",
+        "3",
+        "7",
+        "101",
+        "18"
+       ]
+      },
+      {
+       "kind": "array",
        "label": "dp",
        "marks": {
         "6": "good",
         "7": "good"
-       }
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "2",
+        "2",
+        "3",
+        "4",
+        "4"
+       ]
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        dp = [1] * len(nums)  # every number alone is a run of 1\n        for i in range(len(nums)):\n            for j in range(i):\n                if nums[j] < nums[i]:\n                    dp[i] = max(dp[i], dp[j] + 1)\n        return max(dp)",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -518,47 +503,62 @@
      "line": 8,
      "text": "The best run can end anywhere, so take the max over all of dp."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n²)",
    "space": "O(n)",
+   "time": "O(n²)",
+   "type": "complexity",
    "why": "Each i looks back at every earlier j."
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "Keep a list `tails` where tails[k] is the smallest possible last number of an increasing run of length k + 1. For each x, `bisect_left(tails, x)` finds where it goes: replace that slot, or append if x is bigger than everything. The answer is `len(tails)`. Mention it in interviews; the O(n²) DP is the one to explain first.",
    "title": "The O(n log n) follow-up",
-   "text": "Keep a list `tails` where tails[k] is the smallest possible last number of an increasing run of length k + 1. For each x, `bisect_left(tails, x)` finds where it goes: replace that slot, or append if x is bigger than everything. The answer is `len(tails)`. Mention it in interviews; the O(n²) DP is the one to explain first."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "For subsequence problems, define the state as *the best answer that ends at index i*. Then the overall answer is a max over i. The same trick appears in Maximum Subarray and Longest String Chain.",
    "title": "\"Ends at i\" states",
-   "text": "For subsequence problems, define the state as *the best answer that ends at index i*. Then the overall answer is a max over i. The same trick appears in Maximum Subarray and Longest String Chain."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "1. Strictly increasing means equal numbers can't follow each other.",
    "question": "What is the LIS of `[7, 7, 7, 7]`?",
-   "answer": "1. Strictly increasing means equal numbers can't follow each other."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "The longest run doesn't have to end at the last number. In the example, dp[6] (for 101) is 4 as well as dp[7].",
    "question": "Why isn't dp[n - 1] the answer?",
-   "answer": "The longest run doesn't have to end at the last number. In the example, dp[6] (for 101) is 4 as well as dp[7]."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "1-D DP",
+  "Binary search"
+ ],
+ "schema": 2,
+ "signals": [
+  "strictly increasing subsequence",
+  "longest"
+ ],
+ "slug": "longest-increasing-subsequence",
+ "tagline": "For each number, the best run ending there is 1 + the best run ending at any smaller number before it.",
+ "title": "Longest Increasing Subsequence"
 }

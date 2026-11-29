@@ -1,0 +1,466 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given the **pre-order** and **in-order** traversals of a binary tree with unique values, rebuild the tree.",
+   "type": "p"
+  },
+  {
+   "input": "preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]",
+   "output": "[3,9,20,null,null,15,7]",
+   "type": "example"
+  },
+  {
+   "text": "What each traversal tells you",
+   "type": "heading"
+  },
+  {
+   "text": "**Pre-order** (node, left, right) starts with the root, then the whole left subtree, then the whole right subtree. **In-order** (left, node, right) puts the root *between* its left and right subtrees.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Take the next pre-order value: it's the root of the current subtree. Find it in in-order: values to its left form the left subtree, values to its right the right subtree. Recurse on the left first, because that's the order pre-order lists them in.",
+   "title": "Root from one, split from the other",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Pre-order's first value is always the root. Finding it in in-order splits the rest: everything to its left is the left subtree, everything to its right is the right subtree.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "preorder",
+       "pointers": {
+        "next": 0
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "inorder",
+       "values": [
+        "9",
+        "3",
+        "15",
+        "20",
+        "7"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Next pre-order value: **3**, at in-order index 1. Left subtree: [9]. Right subtree: [15, 20, 7].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "preorder",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "next": 0
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "inorder",
+       "marks": {
+        "0": "window",
+        "1": "active",
+        "2": "compare",
+        "3": "compare",
+        "4": "compare"
+       },
+       "values": [
+        "9",
+        "3",
+        "15",
+        "20",
+        "7"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Next pre-order value: **9**. In its in-order range it has nothing on either side, so it's a leaf.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "preorder",
+       "marks": {
+        "0": "good",
+        "1": "active"
+       },
+       "pointers": {
+        "next": 1
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "inorder",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "9",
+        "3",
+        "15",
+        "20",
+        "7"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "3",
+        "9"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Next pre-order value: **20**, at in-order index 3. Left subtree: [15]. Right subtree: [7].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "preorder",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "active"
+       },
+       "pointers": {
+        "next": 2
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "inorder",
+       "marks": {
+        "2": "window",
+        "3": "active",
+        "4": "compare"
+       },
+       "values": [
+        "9",
+        "3",
+        "15",
+        "20",
+        "7"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Next pre-order value: **15**. In its in-order range it has nothing on either side, so it's a leaf.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "preorder",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "active"
+       },
+       "pointers": {
+        "next": 3
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "inorder",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "9",
+        "3",
+        "15",
+        "20",
+        "7"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Next pre-order value: **7**. In its in-order range it has nothing on either side, so it's a leaf.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "preorder",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "active"
+       },
+       "pointers": {
+        "next": 4
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "inorder",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "9",
+        "3",
+        "15",
+        "20",
+        "7"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "6": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Every value placed: the tree is rebuilt.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "preorder",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "inorder",
+       "values": [
+        "9",
+        "3",
+        "15",
+        "20",
+        "7"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        index = {v: i for i, v in enumerate(inorder)}\n        pre = iter(preorder)\n\n        def build(lo, hi):          # subtree made of inorder[lo..hi]\n            if lo > hi:\n                return None\n            val = next(pre)\n            node = TreeNode(val)\n            mid = index[val]\n            node.left = build(lo, mid - 1)\n            node.right = build(mid + 1, hi)\n            return node\n\n        return build(0, len(inorder) - 1)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "Finding a value's in-order position in O(1) instead of scanning."
+    },
+    {
+     "line": 11,
+     "text": "Pre-order values are consumed in order, across all calls."
+    },
+    {
+     "line": 19,
+     "text": "Left first: pre-order lists the whole left subtree before the right."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "Many solutions pass slices like `preorder[1:mid+1]`. That copies lists at every level: O(n²) time. Indexes and an iterator keep it O(n).",
+   "title": "The slicing trap",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each value is placed once; the index map holds n entries."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Pre-order: root first. Post-order: root last. In-order: root in the middle (and sorted, for a BST). Many reconstruction problems combine one \"where's the root\" traversal with in-order.",
+   "title": "Traversal properties",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "2 is 1's left child: [1,2].",
+   "question": "preorder = [1,2], inorder = [2,1]?",
+   "type": "quiz"
+  },
+  {
+   "answer": "With duplicates, a value could appear at several in-order positions and the split would be ambiguous.",
+   "question": "Why must the values be unique?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS",
+  "Hash map"
+ ],
+ "schema": 2,
+ "signals": [
+  "preorder and inorder",
+  "construct the tree"
+ ],
+ "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+ "tagline": "Pre-order tells you the root; in-order tells you which values go left and right of it.",
+ "title": "Construct Binary Tree from Preorder and Inorder Traversal"
+}

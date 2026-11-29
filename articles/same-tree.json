@@ -1,0 +1,273 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return `True` if two binary trees `p` and `q` have the same shape and the same values in the same places.",
+   "type": "p"
+  },
+  {
+   "input": "p = [1,2,3], q = [1,2,3]",
+   "output": "True",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Two empty trees are the same. One empty and one not: different. Otherwise the roots' values must match, and the left subtrees must be the same, and so must the right ones.",
+   "title": "Compare, then recurse",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Walk both trees together. At each pair of positions, both must be empty, or both present with equal values.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "p",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "q",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Both have **1** here. Now compare their left subtrees, then their right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "p",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "q",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Both have **2** here. Now compare their left subtrees, then their right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "p",
+       "marks": {
+        "0": "good",
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "q",
+       "marks": {
+        "0": "good",
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Both have **4** here. Now compare their left subtrees, then their right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "p",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "q",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At this position p has 5 and q has 6: different. **False**, no need to look further.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "p",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "3": "good",
+        "4": "bad"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "q",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "3": "good",
+        "4": "bad"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        if not p and not q:\n            return True\n        if not p or not q or p.val != q.val:\n            return False\n        return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "Both empty: same."
+    },
+    {
+     "line": 12,
+     "text": "Exactly one empty, or different values."
+    },
+    {
+     "line": 14,
+     "text": "`and` stops early: if the left sides differ, the right side is never checked."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each pair of nodes is compared once; recursion depth is the height."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Pass both nodes into one recursive call and move them in step. Subtree of Another Tree and Symmetric Tree reuse this exact function.",
+   "title": "Recursing on two trees at once",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "False. The 2 is a left child in p and a right child in q.",
+   "question": "p = [1,2], q = [1,null,2]?",
+   "type": "quiz"
+  },
+  {
+   "answer": "If both are empty, the second test would wrongly return False.",
+   "question": "Why check `not p and not q` before `not p or not q`?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "structurally identical",
+  "same values"
+ ],
+ "slug": "same-tree",
+ "tagline": "Two trees are the same if their roots match and both pairs of subtrees are the same.",
+ "title": "Same Tree"
+}

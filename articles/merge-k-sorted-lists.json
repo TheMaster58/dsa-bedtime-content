@@ -1,113 +1,98 @@
 {
- "schema": 2,
- "slug": "merge-k-sorted-lists",
- "title": "Merge K Sorted Lists",
- "category": "Linked List",
- "tagline": "A min-heap of the k current heads hands you the next smallest node every time.",
- "patterns": [
-  "Heap",
-  "K-way merge"
- ],
- "signals": [
-  "k sorted linked lists",
-  "merge into one"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "You're given `k` sorted linked lists. Merge them into one sorted list and return it."
+   "text": "You're given `k` sorted linked lists. Merge them into one sorted list and return it.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "lists = [1→4→5, 1→3→4, 2→6]",
-   "output": "1→1→2→3→4→4→5→6"
+   "output": "1→1→2→3→4→4→5→6",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious ways"
+   "text": "The obvious ways",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Merge them one at a time into a growing result: each merge re-walks the result, which costs O(k · N) in total for N nodes. Or dump all values into an array and sort: O(N log N), and it ignores that the lists are already sorted."
+   "text": "Merge them one at a time into a growing result: each merge re-walks the result, which costs O(k · N) in total for N nodes. Or dump all values into an array and sort: O(N log N), and it ignores that the lists are already sorted.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "The next node of the answer is always one of the k current heads. A min-heap keeps those k heads and gives the smallest in O(log k). Pop it, attach it, and push that list's next node.",
    "title": "Only k candidates at any moment",
-   "text": "The next node of the answer is always one of the k current heads. A min-heap keeps those k heads and gives the smallest in O(log k). Pop it, attach it, and push that list's next node."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Put the head of every list into a **min-heap** (each entry remembers which list it came from: 1a = value 1 from list a).",
      "parts": [
       {
        "kind": "array",
+       "label": "list a",
+       "pointers": {
+        "head": 0
+       },
        "values": [
         "1",
         "4",
         "5"
-       ],
-       "label": "list a",
-       "pointers": {
-        "head": 0
-       }
+       ]
       },
       {
        "kind": "array",
+       "label": "list b",
+       "pointers": {
+        "head": 0
+       },
        "values": [
         "1",
         "3",
         "4"
-       ],
-       "label": "list b",
-       "pointers": {
-        "head": 0
-       }
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "2",
-        "6"
-       ],
        "label": "list c",
        "pointers": {
         "head": 0
-       }
+       },
+       "values": [
+        "2",
+        "6"
+       ]
       },
       {
        "kind": "tree",
+       "label": "heap of heads (as a tree)",
        "values": [
         "1a",
         "1b",
         "2c"
-       ],
-       "label": "heap of heads (as a tree)"
+       ]
       },
       {
        "kind": "array",
+       "label": "heap of heads (as an array)",
        "values": [
         "1a",
         "1b",
         "2c"
-       ],
-       "label": "heap of heads (as an array)"
+       ]
       },
       {
        "kind": "array",
-       "values": [],
-       "label": "merged"
+       "label": "merged",
+       "values": []
       }
      ]
     },
@@ -116,11 +101,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "4",
-        "5"
-       ],
        "label": "list a",
        "marks": {
         "0": "dim",
@@ -128,55 +108,60 @@
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "1",
+        "4",
+        "5"
+       ]
       },
       {
        "kind": "array",
+       "label": "list b",
+       "pointers": {
+        "head": 0
+       },
        "values": [
         "1",
         "3",
         "4"
-       ],
-       "label": "list b",
-       "pointers": {
-        "head": 0
-       }
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "2",
-        "6"
-       ],
        "label": "list c",
        "pointers": {
         "head": 0
-       }
+       },
+       "values": [
+        "2",
+        "6"
+       ]
       },
       {
        "kind": "tree",
+       "label": "heap of heads (as a tree)",
        "values": [
         "1b",
         "2c",
         "4a"
-       ],
-       "label": "heap of heads (as a tree)"
+       ]
       },
       {
        "kind": "array",
+       "label": "heap of heads (as an array)",
        "values": [
         "1b",
         "2c",
         "4a"
-       ],
-       "label": "heap of heads (as an array)"
+       ]
       },
       {
        "kind": "array",
+       "label": "merged",
        "values": [
         "1"
-       ],
-       "label": "merged"
+       ]
       }
      ]
     },
@@ -185,26 +170,21 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "4",
-        "5"
-       ],
        "label": "list a",
        "marks": {
         "0": "dim"
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "1",
+        "4",
+        "5"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "1",
-        "3",
-        "4"
-       ],
        "label": "list b",
        "marks": {
         "0": "dim",
@@ -212,44 +192,49 @@
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "1",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "2",
-        "6"
-       ],
        "label": "list c",
        "pointers": {
         "head": 0
-       }
+       },
+       "values": [
+        "2",
+        "6"
+       ]
       },
       {
        "kind": "tree",
+       "label": "heap of heads (as a tree)",
        "values": [
         "2c",
         "4a",
         "3b"
-       ],
-       "label": "heap of heads (as a tree)"
+       ]
       },
       {
        "kind": "array",
+       "label": "heap of heads (as an array)",
        "values": [
         "2c",
         "4a",
         "3b"
-       ],
-       "label": "heap of heads (as an array)"
+       ]
       },
       {
        "kind": "array",
+       "label": "merged",
        "values": [
         "1",
         "1"
-       ],
-       "label": "merged"
+       ]
       }
      ]
     },
@@ -258,40 +243,36 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "4",
-        "5"
-       ],
        "label": "list a",
        "marks": {
         "0": "dim"
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "1",
+        "4",
+        "5"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "1",
-        "3",
-        "4"
-       ],
        "label": "list b",
        "marks": {
         "0": "dim"
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "1",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "2",
-        "6"
-       ],
        "label": "list c",
        "marks": {
         "0": "dim",
@@ -299,34 +280,38 @@
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "2",
+        "6"
+       ]
       },
       {
        "kind": "tree",
+       "label": "heap of heads (as a tree)",
        "values": [
         "3b",
         "4a",
         "6c"
-       ],
-       "label": "heap of heads (as a tree)"
+       ]
       },
       {
        "kind": "array",
+       "label": "heap of heads (as an array)",
        "values": [
         "3b",
         "4a",
         "6c"
-       ],
-       "label": "heap of heads (as an array)"
+       ]
       },
       {
        "kind": "array",
+       "label": "merged",
        "values": [
         "1",
         "1",
         "2"
-       ],
-       "label": "merged"
+       ]
       }
      ]
     },
@@ -335,26 +320,21 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "4",
-        "5"
-       ],
        "label": "list a",
        "marks": {
         "0": "dim"
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "1",
+        "4",
+        "5"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "1",
-        "3",
-        "4"
-       ],
        "label": "list b",
        "marks": {
         "0": "dim",
@@ -363,49 +343,54 @@
        },
        "pointers": {
         "head": 2
-       }
+       },
+       "values": [
+        "1",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "2",
-        "6"
-       ],
        "label": "list c",
        "marks": {
         "0": "dim"
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "2",
+        "6"
+       ]
       },
       {
        "kind": "tree",
+       "label": "heap of heads (as a tree)",
        "values": [
         "4a",
         "6c",
         "4b"
-       ],
-       "label": "heap of heads (as a tree)"
+       ]
       },
       {
        "kind": "array",
+       "label": "heap of heads (as an array)",
        "values": [
         "4a",
         "6c",
         "4b"
-       ],
-       "label": "heap of heads (as an array)"
+       ]
       },
       {
        "kind": "array",
+       "label": "merged",
        "values": [
         "1",
         "1",
         "2",
         "3"
-       ],
-       "label": "merged"
+       ]
       }
      ]
     },
@@ -414,11 +399,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "4",
-        "5"
-       ],
        "label": "list a",
        "marks": {
         "0": "dim",
@@ -427,15 +407,15 @@
        },
        "pointers": {
         "head": 2
-       }
+       },
+       "values": [
+        "1",
+        "4",
+        "5"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "1",
-        "3",
-        "4"
-       ],
        "label": "list b",
        "marks": {
         "0": "dim",
@@ -443,50 +423,55 @@
        },
        "pointers": {
         "head": 2
-       }
+       },
+       "values": [
+        "1",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "2",
-        "6"
-       ],
        "label": "list c",
        "marks": {
         "0": "dim"
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "2",
+        "6"
+       ]
       },
       {
        "kind": "tree",
+       "label": "heap of heads (as a tree)",
        "values": [
         "4b",
         "6c",
         "5a"
-       ],
-       "label": "heap of heads (as a tree)"
+       ]
       },
       {
        "kind": "array",
+       "label": "heap of heads (as an array)",
        "values": [
         "4b",
         "6c",
         "5a"
-       ],
-       "label": "heap of heads (as an array)"
+       ]
       },
       {
        "kind": "array",
+       "label": "merged",
        "values": [
         "1",
         "1",
         "2",
         "3",
         "4"
-       ],
-       "label": "merged"
+       ]
       }
      ]
     },
@@ -495,11 +480,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "4",
-        "5"
-       ],
        "label": "list a",
        "marks": {
         "0": "dim",
@@ -507,54 +487,60 @@
        },
        "pointers": {
         "head": 2
-       }
+       },
+       "values": [
+        "1",
+        "4",
+        "5"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "1",
-        "3",
-        "4"
-       ],
        "label": "list b",
        "marks": {
         "0": "dim",
         "1": "dim",
         "2": "dim"
-       }
+       },
+       "values": [
+        "1",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "2",
-        "6"
-       ],
        "label": "list c",
        "marks": {
         "0": "dim"
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "2",
+        "6"
+       ]
       },
       {
        "kind": "tree",
+       "label": "heap of heads (as a tree)",
        "values": [
         "5a",
         "6c"
-       ],
-       "label": "heap of heads (as a tree)"
+       ]
       },
       {
        "kind": "array",
+       "label": "heap of heads (as an array)",
        "values": [
         "5a",
         "6c"
-       ],
-       "label": "heap of heads (as an array)"
+       ]
       },
       {
        "kind": "array",
+       "label": "merged",
        "values": [
         "1",
         "1",
@@ -562,8 +548,7 @@
         "3",
         "4",
         "4"
-       ],
-       "label": "merged"
+       ]
       }
      ]
     },
@@ -572,62 +557,63 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "4",
-        "5"
-       ],
        "label": "list a",
        "marks": {
         "0": "dim",
         "1": "dim",
         "2": "dim"
-       }
+       },
+       "values": [
+        "1",
+        "4",
+        "5"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "1",
-        "3",
-        "4"
-       ],
        "label": "list b",
        "marks": {
         "0": "dim",
         "1": "dim",
         "2": "dim"
-       }
+       },
+       "values": [
+        "1",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "2",
-        "6"
-       ],
        "label": "list c",
        "marks": {
         "0": "dim"
        },
        "pointers": {
         "head": 1
-       }
+       },
+       "values": [
+        "2",
+        "6"
+       ]
       },
       {
        "kind": "tree",
+       "label": "heap of heads (as a tree)",
        "values": [
         "6c"
-       ],
-       "label": "heap of heads (as a tree)"
+       ]
       },
       {
        "kind": "array",
+       "label": "heap of heads (as an array)",
        "values": [
         "6c"
-       ],
-       "label": "heap of heads (as an array)"
+       ]
       },
       {
        "kind": "array",
+       "label": "merged",
        "values": [
         "1",
         "1",
@@ -636,8 +622,7 @@
         "4",
         "4",
         "5"
-       ],
-       "label": "merged"
+       ]
       }
      ]
     },
@@ -646,56 +631,57 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "4",
-        "5"
-       ],
        "label": "list a",
        "marks": {
         "0": "dim",
         "1": "dim",
         "2": "dim"
-       }
+       },
+       "values": [
+        "1",
+        "4",
+        "5"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "1",
-        "3",
-        "4"
-       ],
        "label": "list b",
        "marks": {
         "0": "dim",
         "1": "dim",
         "2": "dim"
-       }
+       },
+       "values": [
+        "1",
+        "3",
+        "4"
+       ]
       },
       {
        "kind": "array",
-       "values": [
-        "2",
-        "6"
-       ],
        "label": "list c",
        "marks": {
         "0": "dim",
         "1": "dim"
-       }
+       },
+       "values": [
+        "2",
+        "6"
+       ]
       },
       {
        "kind": "tree",
-       "values": [],
-       "label": "heap of heads (as a tree)"
+       "label": "heap of heads (as a tree)",
+       "values": []
       },
       {
        "kind": "array",
-       "values": [],
-       "label": "heap of heads (as an array)"
+       "label": "heap of heads (as an array)",
+       "values": []
       },
       {
        "kind": "array",
+       "label": "merged",
        "values": [
         "1",
         "1",
@@ -705,8 +691,7 @@
         "4",
         "5",
         "6"
-       ],
-       "label": "merged"
+       ]
       }
      ]
     },
@@ -715,16 +700,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "1",
-        "1",
-        "2",
-        "3",
-        "4",
-        "4",
-        "5",
-        "6"
-       ],
        "label": "merged",
        "marks": {
         "0": "good",
@@ -735,20 +710,30 @@
         "5": "good",
         "6": "good",
         "7": "good"
-       }
+       },
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "4",
+        "4",
+        "5",
+        "6"
+       ]
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nimport heapq\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        heap = [(node.val, i, node) for i, node in enumerate(lists) if node]\n        heapq.heapify(heap)\n        dummy = tail = ListNode()\n        while heap:\n            _, i, node = heapq.heappop(heap)\n            tail.next = tail = node\n            if node.next:\n                heapq.heappush(heap, (node.next.val, i, node.next))\n        return dummy.next",
+   "lang": "python",
    "notes": [
     {
      "line": 11,
@@ -762,47 +747,62 @@
      "line": 18,
      "text": "Replace the popped head with that list's next node."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "Merge the lists in pairs (1 with 2, 3 with 4, …), then merge the results in pairs, and so on, using Merge Two Sorted Lists. Also O(N log k), and no heap needed.",
    "title": "Divide and conquer also works",
-   "text": "Merge the lists in pairs (1 with 2, 3 with 4, …), then merge the results in pairs, and so on, using Merge Two Sorted Lists. Also O(N log k), and no heap needed."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(N log k)",
    "space": "O(k)",
+   "time": "O(N log k)",
+   "type": "complexity",
    "why": "Each of the N nodes is pushed and popped once, and the heap never holds more than k entries."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "\"Combine k sorted things\" → a heap of size k holding one candidate from each. Kth Smallest in a Sorted Matrix and Smallest Range Covering K Lists use the same move.",
    "title": "K-way merge",
-   "text": "\"Combine k sorted things\" → a heap of size k holding one candidate from each. Kth Smallest in a Sorted Matrix and Smallest Range Covering K Lists use the same move."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "If two values tie, Python compares the next tuple item. Without i it would compare ListNodes and raise a TypeError.",
    "question": "Why store `i` in the heap tuple?",
-   "answer": "If two values tie, Python compares the next tuple item. Without i it would compare ListNodes and raise a TypeError."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "The heap starts empty, so the loop never runs and dummy.next is None.",
    "question": "What happens with lists = [] or [None]?",
-   "answer": "The heap starts empty, so the loop never runs and dummy.next is None."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Heap",
+  "K-way merge"
+ ],
+ "schema": 2,
+ "signals": [
+  "k sorted linked lists",
+  "merge into one"
+ ],
+ "slug": "merge-k-sorted-lists",
+ "tagline": "A min-heap of the k current heads hands you the next smallest node every time.",
+ "title": "Merge K Sorted Lists"
 }

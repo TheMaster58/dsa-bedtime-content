@@ -1,0 +1,682 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Implement a **trie** (prefix tree) with `insert(word)`, `search(word)` (is this exact word stored?) and `startsWith(prefix)` (does any stored word start with it?).",
+   "type": "p"
+  },
+  {
+   "input": "insert(\"apple\"), search(\"apple\"), search(\"app\"), startsWith(\"app\")",
+   "output": "True, False, True",
+   "type": "example"
+  },
+  {
+   "text": "Why not a set?",
+   "type": "heading"
+  },
+  {
+   "text": "A set answers `search` in O(1), but `startsWith` would have to check every word. A trie answers both by walking one letter at a time, in time proportional to the word's length.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The root is the empty prefix. Each child pointer adds one letter. A node's `end` flag says whether the prefix it represents is a whole word. search = walk + check the flag; startsWith = walk only.",
+   "title": "Each node is a prefix",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A trie stores words letter by letter along paths from the root. Words that share a beginning share a path. Green marks a node where a word ends.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [],
+       "height": 80,
+       "kind": "graph",
+       "label": "trie",
+       "nodes": [
+        {
+         "id": "root",
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "insert(\"car\"): add 'c', 'a', 'r', and mark the last node as a word end.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "_c-_ca": "active",
+        "_ca-_car": "active",
+        "root-_c": "active"
+       },
+       "edges": [
+        [
+         "root",
+         "_c"
+        ],
+        [
+         "_c",
+         "_ca"
+        ],
+        [
+         "_ca",
+         "_car"
+        ]
+       ],
+       "height": 240,
+       "kind": "graph",
+       "label": "trie",
+       "marks": {
+        "_c": "active",
+        "_ca": "active",
+        "_car": "active"
+       },
+       "nodes": [
+        {
+         "id": "root",
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": "_c",
+         "label": "c",
+         "x": 0.5,
+         "y": 0.333
+        },
+        {
+         "id": "_ca",
+         "label": "a",
+         "x": 0.5,
+         "y": 0.667
+        },
+        {
+         "id": "_car",
+         "label": "r",
+         "x": 0.5,
+         "y": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "insert(\"cat\"): follow the existing path for \"ca\", then add 't', and mark the last node as a word end.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "_c-_ca": "active",
+        "_ca-_cat": "active",
+        "root-_c": "active"
+       },
+       "edges": [
+        [
+         "root",
+         "_c"
+        ],
+        [
+         "_c",
+         "_ca"
+        ],
+        [
+         "_ca",
+         "_car"
+        ],
+        [
+         "_ca",
+         "_cat"
+        ]
+       ],
+       "height": 240,
+       "kind": "graph",
+       "label": "trie",
+       "marks": {
+        "_car": "good",
+        "_cat": "active"
+       },
+       "nodes": [
+        {
+         "id": "root",
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": "_c",
+         "label": "c",
+         "x": 0.5,
+         "y": 0.333
+        },
+        {
+         "id": "_ca",
+         "label": "a",
+         "x": 0.5,
+         "y": 0.667
+        },
+        {
+         "id": "_car",
+         "label": "r",
+         "x": 0.25,
+         "y": 1.0
+        },
+        {
+         "id": "_cat",
+         "label": "t",
+         "x": 0.75,
+         "y": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "insert(\"cart\"): follow the existing path for \"car\", then add 't', and mark the last node as a word end.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "_c-_ca": "active",
+        "_ca-_car": "active",
+        "_car-_cart": "active",
+        "root-_c": "active"
+       },
+       "edges": [
+        [
+         "root",
+         "_c"
+        ],
+        [
+         "_c",
+         "_ca"
+        ],
+        [
+         "_ca",
+         "_car"
+        ],
+        [
+         "_ca",
+         "_cat"
+        ],
+        [
+         "_car",
+         "_cart"
+        ]
+       ],
+       "height": 260,
+       "kind": "graph",
+       "label": "trie",
+       "marks": {
+        "_car": "good",
+        "_cart": "active",
+        "_cat": "good"
+       },
+       "nodes": [
+        {
+         "id": "root",
+         "label": "•",
+         "x": 0.5,
+         "y": 0.0
+        },
+        {
+         "id": "_c",
+         "label": "c",
+         "x": 0.5,
+         "y": 0.25
+        },
+        {
+         "id": "_ca",
+         "label": "a",
+         "x": 0.5,
+         "y": 0.5
+        },
+        {
+         "id": "_car",
+         "label": "r",
+         "x": 0.25,
+         "y": 0.75
+        },
+        {
+         "id": "_cat",
+         "label": "t",
+         "x": 0.75,
+         "y": 0.75
+        },
+        {
+         "id": "_cart",
+         "label": "t",
+         "x": 0.25,
+         "y": 1.0
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "insert(\"dog\"): add 'd', 'o', 'g', and mark the last node as a word end.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "_d-_do": "active",
+        "_do-_dog": "active",
+        "root-_d": "active"
+       },
+       "edges": [
+        [
+         "root",
+         "_c"
+        ],
+        [
+         "root",
+         "_d"
+        ],
+        [
+         "_c",
+         "_ca"
+        ],
+        [
+         "_ca",
+         "_car"
+        ],
+        [
+         "_ca",
+         "_cat"
+        ],
+        [
+         "_car",
+         "_cart"
+        ],
+        [
+         "_d",
+         "_do"
+        ],
+        [
+         "_do",
+         "_dog"
+        ]
+       ],
+       "height": 260,
+       "kind": "graph",
+       "label": "trie",
+       "marks": {
+        "_car": "good",
+        "_cart": "good",
+        "_cat": "good",
+        "_d": "active",
+        "_do": "active",
+        "_dog": "active"
+       },
+       "nodes": [
+        {
+         "id": "root",
+         "label": "•",
+         "x": 0.583,
+         "y": 0.0
+        },
+        {
+         "id": "_c",
+         "label": "c",
+         "x": 0.333,
+         "y": 0.25
+        },
+        {
+         "id": "_ca",
+         "label": "a",
+         "x": 0.333,
+         "y": 0.5
+        },
+        {
+         "id": "_car",
+         "label": "r",
+         "x": 0.167,
+         "y": 0.75
+        },
+        {
+         "id": "_cat",
+         "label": "t",
+         "x": 0.5,
+         "y": 0.75
+        },
+        {
+         "id": "_cart",
+         "label": "t",
+         "x": 0.167,
+         "y": 1.0
+        },
+        {
+         "id": "_d",
+         "label": "d",
+         "x": 0.833,
+         "y": 0.25
+        },
+        {
+         "id": "_do",
+         "label": "o",
+         "x": 0.833,
+         "y": 0.5
+        },
+        {
+         "id": "_dog",
+         "label": "g",
+         "x": 0.833,
+         "y": 0.75
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "search(\"ca\"): the path c → a exists, but its last node isn't a word end: **False**. startsWith(\"ca\") only needs the path: **True**.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "_c-_ca": "compare",
+        "root-_c": "compare"
+       },
+       "edges": [
+        [
+         "root",
+         "_c"
+        ],
+        [
+         "root",
+         "_d"
+        ],
+        [
+         "_c",
+         "_ca"
+        ],
+        [
+         "_ca",
+         "_car"
+        ],
+        [
+         "_ca",
+         "_cat"
+        ],
+        [
+         "_car",
+         "_cart"
+        ],
+        [
+         "_d",
+         "_do"
+        ],
+        [
+         "_do",
+         "_dog"
+        ]
+       ],
+       "height": 260,
+       "kind": "graph",
+       "label": "trie",
+       "marks": {
+        "_ca": "compare",
+        "_car": "good",
+        "_cart": "good",
+        "_cat": "good",
+        "_dog": "good"
+       },
+       "nodes": [
+        {
+         "id": "root",
+         "label": "•",
+         "x": 0.583,
+         "y": 0.0
+        },
+        {
+         "id": "_c",
+         "label": "c",
+         "x": 0.333,
+         "y": 0.25
+        },
+        {
+         "id": "_ca",
+         "label": "a",
+         "x": 0.333,
+         "y": 0.5
+        },
+        {
+         "id": "_car",
+         "label": "r",
+         "x": 0.167,
+         "y": 0.75
+        },
+        {
+         "id": "_cat",
+         "label": "t",
+         "x": 0.5,
+         "y": 0.75
+        },
+        {
+         "id": "_cart",
+         "label": "t",
+         "x": 0.167,
+         "y": 1.0
+        },
+        {
+         "id": "_d",
+         "label": "d",
+         "x": 0.833,
+         "y": 0.25
+        },
+        {
+         "id": "_do",
+         "label": "o",
+         "x": 0.833,
+         "y": 0.5
+        },
+        {
+         "id": "_dog",
+         "label": "g",
+         "x": 0.833,
+         "y": 0.75
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "search(\"cart\"): the path exists and ends on a word mark: **True**.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "_c-_ca": "good",
+        "_ca-_car": "good",
+        "_car-_cart": "good",
+        "root-_c": "good"
+       },
+       "edges": [
+        [
+         "root",
+         "_c"
+        ],
+        [
+         "root",
+         "_d"
+        ],
+        [
+         "_c",
+         "_ca"
+        ],
+        [
+         "_ca",
+         "_car"
+        ],
+        [
+         "_ca",
+         "_cat"
+        ],
+        [
+         "_car",
+         "_cart"
+        ],
+        [
+         "_d",
+         "_do"
+        ],
+        [
+         "_do",
+         "_dog"
+        ]
+       ],
+       "height": 260,
+       "kind": "graph",
+       "label": "trie",
+       "marks": {
+        "_car": "good",
+        "_cart": "good",
+        "_cat": "good",
+        "_dog": "good"
+       },
+       "nodes": [
+        {
+         "id": "root",
+         "label": "•",
+         "x": 0.583,
+         "y": 0.0
+        },
+        {
+         "id": "_c",
+         "label": "c",
+         "x": 0.333,
+         "y": 0.25
+        },
+        {
+         "id": "_ca",
+         "label": "a",
+         "x": 0.333,
+         "y": 0.5
+        },
+        {
+         "id": "_car",
+         "label": "r",
+         "x": 0.167,
+         "y": 0.75
+        },
+        {
+         "id": "_cat",
+         "label": "t",
+         "x": 0.5,
+         "y": 0.75
+        },
+        {
+         "id": "_cart",
+         "label": "t",
+         "x": 0.167,
+         "y": 1.0
+        },
+        {
+         "id": "_d",
+         "label": "d",
+         "x": 0.833,
+         "y": 0.25
+        },
+        {
+         "id": "_do",
+         "label": "o",
+         "x": 0.833,
+         "y": 0.5
+        },
+        {
+         "id": "_dog",
+         "label": "g",
+         "x": 0.833,
+         "y": 0.75
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}   # letter -> TrieNode\n        self.end = False     # does a word end here?\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.end = True\n\n    def _walk(self, s: str):\n        node = self.root\n        for ch in s:\n            node = node.children.get(ch)\n            if node is None:\n                return None\n        return node\n\n    def search(self, word: str) -> bool:\n        node = self._walk(word)\n        return node is not None and node.end\n\n    def startsWith(self, prefix: str) -> bool:\n        return self._walk(prefix) is not None",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "A dict handles any alphabet. A 26-slot list is a common alternative."
+    },
+    {
+     "line": 13,
+     "text": "Use the existing child, or create it if missing."
+    },
+    {
+     "line": 26,
+     "text": "The path must exist and end on a word mark."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(total letters)",
+   "time": "O(L) per call",
+   "type": "complexity",
+   "why": "L is the length of the word or prefix."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Autocomplete, \"does any word start with…\", and searching many words at once (Word Search II) all point to a trie.",
+   "title": "Prefix questions → trie",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "False. The path exists, but no word ends at 'l'.",
+   "question": "After insert(\"app\") and insert(\"apple\"), what is search(\"appl\")?",
+   "type": "quiz"
+  },
+  {
+   "answer": "Without it, every prefix of a stored word would look like a stored word.",
+   "question": "Why is `end` needed at all?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Trie"
+ ],
+ "schema": 2,
+ "signals": [
+  "insert, search, startsWith",
+  "prefix"
+ ],
+ "slug": "implement-trie-prefix-tree",
+ "tagline": "A tree of letters where shared prefixes share nodes, plus a flag for where words end.",
+ "title": "Implement Trie (Prefix Tree)"
+}

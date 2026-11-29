@@ -1,62 +1,49 @@
 {
- "schema": 2,
- "slug": "maximum-subarray",
- "title": "Maximum Subarray",
- "category": "Arrays",
- "tagline": "A negative running total is dead weight. Drop it and start fresh.",
- "patterns": [
-  "Kadane / 1-D DP"
- ],
- "signals": [
-  "contiguous subarray",
-  "largest sum"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Find the **contiguous** stretch of `nums` (at least one number) with the largest sum, and return that sum."
+   "text": "Find the **contiguous** stretch of `nums` (at least one number) with the largest sum, and return that sum.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "The stretch [4, -1, 2, 1] adds up to 6.",
    "input": "nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]",
    "output": "6",
-   "explain": "The stretch [4, -1, 2, 1] adds up to 6."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The obvious way"
+   "text": "The obvious way",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Try every start and every end: O(n²) stretches, and summing each one naively makes it O(n³). Keeping a running sum per start gets you to O(n²). We can do it in one pass."
+   "text": "Try every start and every end: O(n²) stretches, and summing each one naively makes it O(n³). Keeping a running sum per start gets you to O(n²). We can do it in one pass.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "At index `i`, the best stretch ending here either **extends** the best stretch ending at `i - 1`, or **starts fresh** at `i`. Extending only makes sense if what came before is positive. A negative prefix can only make things smaller, so throw it away.",
    "title": "Ask one question at every step",
-   "text": "At index `i`, the best stretch ending here either **extends** the best stretch ending at `i - 1`, or **starts fresh** at `i`. Extending only makes sense if what came before is positive. A negative prefix can only make things smaller, so throw it away."
+   "type": "callout"
   },
   {
-   "type": "p",
-   "text": "Think of it as carrying a backpack of numbers. If the backpack's total ever goes negative it's only slowing you down, so drop it and pick up a new one."
+   "text": "Think of it as carrying a backpack of numbers. If the backpack's total ever goes negative it's only slowing you down, so drop it and pick up a new one.",
+   "type": "p"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "We keep a running sum `cur` of the current stretch. Before adding each number we ask: *is the stretch so far dragging me down?*",
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
        "values": [
         "-2",
         "1",
@@ -67,11 +54,9 @@
         "1",
         "-5",
         "4"
-       ],
-       "label": "nums"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "cur",
@@ -81,7 +66,8 @@
          "best",
          "-∞"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -90,6 +76,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
        "values": [
         "-2",
         "1",
@@ -100,17 +93,9 @@
         "1",
         "-5",
         "4"
-       ],
-       "label": "nums",
-       "marks": {
-        "0": "active"
-       },
-       "pointers": {
-        "i": 0
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "cur",
@@ -121,7 +106,8 @@
          "best",
          "-2"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -130,6 +116,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
        "values": [
         "-2",
         "1",
@@ -140,17 +133,9 @@
         "1",
         "-5",
         "4"
-       ],
-       "label": "nums",
-       "marks": {
-        "1": "active"
-       },
-       "pointers": {
-        "i": 1
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "cur",
@@ -161,7 +146,8 @@
          "best",
          "1"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -170,6 +156,14 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "window",
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
        "values": [
         "-2",
         "1",
@@ -180,18 +174,9 @@
         "1",
         "-5",
         "4"
-       ],
-       "label": "nums",
-       "marks": {
-        "1": "window",
-        "2": "active"
-       },
-       "pointers": {
-        "i": 2
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "cur",
@@ -202,7 +187,8 @@
          "best",
          "1"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -211,6 +197,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
        "values": [
         "-2",
         "1",
@@ -221,17 +214,9 @@
         "1",
         "-5",
         "4"
-       ],
-       "label": "nums",
-       "marks": {
-        "3": "active"
-       },
-       "pointers": {
-        "i": 3
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "cur",
@@ -242,7 +227,8 @@
          "best",
          "4"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -251,6 +237,14 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "window",
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       },
        "values": [
         "-2",
         "1",
@@ -261,18 +255,9 @@
         "1",
         "-5",
         "4"
-       ],
-       "label": "nums",
-       "marks": {
-        "3": "window",
-        "4": "active"
-       },
-       "pointers": {
-        "i": 4
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "cur",
@@ -283,7 +268,8 @@
          "best",
          "4"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -292,6 +278,15 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "window",
+        "4": "window",
+        "5": "active"
+       },
+       "pointers": {
+        "i": 5
+       },
        "values": [
         "-2",
         "1",
@@ -302,19 +297,9 @@
         "1",
         "-5",
         "4"
-       ],
-       "label": "nums",
-       "marks": {
-        "3": "window",
-        "4": "window",
-        "5": "active"
-       },
-       "pointers": {
-        "i": 5
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "cur",
@@ -325,7 +310,8 @@
          "best",
          "5"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -334,6 +320,16 @@
      "parts": [
       {
        "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "active"
+       },
+       "pointers": {
+        "i": 6
+       },
        "values": [
         "-2",
         "1",
@@ -344,20 +340,9 @@
         "1",
         "-5",
         "4"
-       ],
-       "label": "nums",
-       "marks": {
-        "3": "window",
-        "4": "window",
-        "5": "window",
-        "6": "active"
-       },
-       "pointers": {
-        "i": 6
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "cur",
@@ -368,7 +353,8 @@
          "best",
          "6"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -377,17 +363,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "-2",
-        "1",
-        "-3",
-        "4",
-        "-1",
-        "2",
-        "1",
-        "-5",
-        "4"
-       ],
        "label": "nums",
        "marks": {
         "3": "window",
@@ -398,29 +373,7 @@
        },
        "pointers": {
         "i": 7
-       }
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "cur",
-         "1",
-         "hot"
-        ],
-        [
-         "best",
-         "6"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "i = 8: extend the stretch with 4. cur = **5**.",
-     "parts": [
-      {
-       "kind": "array",
+       },
        "values": [
         "-2",
         "1",
@@ -431,7 +384,29 @@
         "1",
         "-5",
         "4"
+       ]
+      },
+      {
+       "items": [
+        [
+         "cur",
+         "1",
+         "hot"
+        ],
+        [
+         "best",
+         "6"
+        ]
        ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "i = 8: extend the stretch with 4. cur = **5**.",
+     "parts": [
+      {
+       "kind": "array",
        "label": "nums",
        "marks": {
         "3": "window",
@@ -443,29 +418,7 @@
        },
        "pointers": {
         "i": 8
-       }
-      },
-      {
-       "kind": "vars",
-       "items": [
-        [
-         "cur",
-         "5",
-         "hot"
-        ],
-        [
-         "best",
-         "6"
-        ]
-       ]
-      }
-     ]
-    },
-    {
-     "caption": "Best stretch is indices 3–6: 4 + -1 + 2 + 1 = **6**.",
-     "parts": [
-      {
-       "kind": "array",
+       },
        "values": [
         "-2",
         "1",
@@ -476,51 +429,84 @@
         "1",
         "-5",
         "4"
+       ]
+      },
+      {
+       "items": [
+        [
+         "cur",
+         "5",
+         "hot"
+        ],
+        [
+         "best",
+         "6"
+        ]
        ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Best stretch is indices 3–6: 4 + -1 + 2 + 1 = **6**.",
+     "parts": [
+      {
+       "kind": "array",
        "label": "nums",
        "marks": {
         "3": "good",
         "4": "good",
         "5": "good",
         "6": "good"
-       }
+       },
+       "values": [
+        "-2",
+        "1",
+        "-3",
+        "4",
+        "-1",
+        "2",
+        "1",
+        "-5",
+        "4"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "6",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "The approach"
+   "text": "The approach",
+   "type": "heading"
   },
   {
-   "type": "steps",
    "items": [
     "Set `best = nums[0]` (the answer must include at least one number) and `cur = 0`.",
     "For each `x`: if `cur < 0`, reset `cur = 0`.",
     "Add `x` to `cur`.",
     "Update `best = max(best, cur)`.",
     "Return `best`."
-   ]
+   ],
+   "type": "steps"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        best = nums[0]\n        cur = 0\n        for x in nums:\n            if cur < 0:\n                cur = 0\n            cur += x\n            best = max(best, cur)\n        return best",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -534,47 +520,61 @@
      "line": 9,
      "text": "Record the best stretch seen at any point."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "warning",
+   "text": "Starting with `best = 0` gives the wrong answer for all-negative input, because it returns 0, which means choosing *no* numbers. The problem requires at least one.",
    "title": "Classic bug",
-   "text": "Starting with `best = 0` gives the wrong answer for all-negative input, because it returns 0, which means choosing *no* numbers. The problem requires at least one."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "One pass, two variables. This is Kadane's algorithm, and it's the simplest example of dynamic programming you'll see."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "Many array DP problems become easy once you define *the best answer that ends exactly at index i*. Then the overall answer is the max over all i. Maximum Product Subarray (next article) is the same idea with a twist.",
    "title": "Pattern: best ending here",
-   "text": "Many array DP problems become easy once you define *the best answer that ends exactly at index i*. Then the overall answer is the max over all i. Maximum Product Subarray (next article) is the same idea with a twist."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "`-1`. `cur` resets before every number, so each number stands alone, and the largest of them is -1.",
    "question": "What does the code return for `[-3, -1, -2]`?",
-   "answer": "`-1`. `cur` resets before every number, so each number stands alone, and the largest of them is -1."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "Remember `start` whenever you reset, and save `(start, i)` whenever `best` improves. The animation above does exactly that.",
    "question": "How would you also return *where* the best stretch is?",
-   "answer": "Remember `start` whenever you reset, and save `(start, i)` whenever `best` improves. The animation above does exactly that."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Kadane / 1-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "contiguous subarray",
+  "largest sum"
+ ],
+ "slug": "maximum-subarray",
+ "tagline": "A negative running total is dead weight. Drop it and start fresh.",
+ "title": "Maximum Subarray"
 }

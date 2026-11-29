@@ -1,49 +1,36 @@
 {
- "schema": 2,
- "slug": "group-anagrams",
- "title": "Group Anagrams",
- "category": "String",
- "tagline": "Give every word a key that ignores letter order, then group by key.",
- "patterns": [
-  "Hash map",
-  "Canonical key"
- ],
- "signals": [
-  "group the anagrams together"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Group a list of words so that anagrams end up together. Return the groups in any order."
+   "text": "Group a list of words so that anagrams end up together. Return the groups in any order.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
-   "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
+   "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Anagrams differ only in letter order, so build a key that forgets order: the sorted letters (\"aet\"), or better, the 26 letter counts as a tuple. Words with equal keys are anagrams. A dictionary from key to list does the grouping in one pass.",
    "title": "A key that ignores order",
-   "text": "Anagrams differ only in letter order, so build a key that forgets order: the sorted letters (\"aet\"), or better, the 26 letter counts as a tuple. Words with equal keys are anagrams. A dictionary from key to list does the grouping in one pass."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Give each word a key that's the same for all its anagrams: its letter counts (shown here as sorted letters). Group by key.",
      "parts": [
       {
        "kind": "array",
+       "label": "strs",
        "values": [
         "eat",
         "tea",
@@ -51,13 +38,12 @@
         "ate",
         "nat",
         "bat"
-       ],
-       "label": "strs"
+       ]
       },
       {
+       "entries": [],
        "kind": "map",
-       "label": "groups",
-       "entries": []
+       "label": "groups"
       }
      ]
     },
@@ -66,6 +52,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "strs",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
        "values": [
         "eat",
         "tea",
@@ -73,25 +66,18 @@
         "ate",
         "nat",
         "bat"
-       ],
-       "label": "strs",
-       "marks": {
-        "0": "active"
-       },
-       "pointers": {
-        "i": 0
-       }
+       ]
       },
       {
-       "kind": "map",
-       "label": "groups",
        "entries": [
         [
          "aet",
          "eat"
         ]
        ],
-       "hot": "aet"
+       "hot": "aet",
+       "kind": "map",
+       "label": "groups"
       }
      ]
     },
@@ -100,6 +86,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "strs",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
        "values": [
         "eat",
         "tea",
@@ -107,25 +100,18 @@
         "ate",
         "nat",
         "bat"
-       ],
-       "label": "strs",
-       "marks": {
-        "1": "active"
-       },
-       "pointers": {
-        "i": 1
-       }
+       ]
       },
       {
-       "kind": "map",
-       "label": "groups",
        "entries": [
         [
          "aet",
          "eat tea"
         ]
        ],
-       "hot": "aet"
+       "hot": "aet",
+       "kind": "map",
+       "label": "groups"
       }
      ]
     },
@@ -134,6 +120,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "strs",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
        "values": [
         "eat",
         "tea",
@@ -141,18 +134,9 @@
         "ate",
         "nat",
         "bat"
-       ],
-       "label": "strs",
-       "marks": {
-        "2": "active"
-       },
-       "pointers": {
-        "i": 2
-       }
+       ]
       },
       {
-       "kind": "map",
-       "label": "groups",
        "entries": [
         [
          "aet",
@@ -163,7 +147,9 @@
          "tan"
         ]
        ],
-       "hot": "ant"
+       "hot": "ant",
+       "kind": "map",
+       "label": "groups"
       }
      ]
     },
@@ -172,6 +158,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "strs",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
        "values": [
         "eat",
         "tea",
@@ -179,18 +172,9 @@
         "ate",
         "nat",
         "bat"
-       ],
-       "label": "strs",
-       "marks": {
-        "3": "active"
-       },
-       "pointers": {
-        "i": 3
-       }
+       ]
       },
       {
-       "kind": "map",
-       "label": "groups",
        "entries": [
         [
          "aet",
@@ -201,7 +185,9 @@
          "tan"
         ]
        ],
-       "hot": "aet"
+       "hot": "aet",
+       "kind": "map",
+       "label": "groups"
       }
      ]
     },
@@ -210,6 +196,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "strs",
+       "marks": {
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       },
        "values": [
         "eat",
         "tea",
@@ -217,18 +210,9 @@
         "ate",
         "nat",
         "bat"
-       ],
-       "label": "strs",
-       "marks": {
-        "4": "active"
-       },
-       "pointers": {
-        "i": 4
-       }
+       ]
       },
       {
-       "kind": "map",
-       "label": "groups",
        "entries": [
         [
          "aet",
@@ -239,7 +223,9 @@
          "tan nat"
         ]
        ],
-       "hot": "ant"
+       "hot": "ant",
+       "kind": "map",
+       "label": "groups"
       }
      ]
     },
@@ -248,6 +234,13 @@
      "parts": [
       {
        "kind": "array",
+       "label": "strs",
+       "marks": {
+        "5": "active"
+       },
+       "pointers": {
+        "i": 5
+       },
        "values": [
         "eat",
         "tea",
@@ -255,18 +248,9 @@
         "ate",
         "nat",
         "bat"
-       ],
-       "label": "strs",
-       "marks": {
-        "5": "active"
-       },
-       "pointers": {
-        "i": 5
-       }
+       ]
       },
       {
-       "kind": "map",
-       "label": "groups",
        "entries": [
         [
          "aet",
@@ -281,7 +265,9 @@
          "bat"
         ]
        ],
-       "hot": "abt"
+       "hot": "abt",
+       "kind": "map",
+       "label": "groups"
       }
      ]
     },
@@ -290,6 +276,7 @@
      "parts": [
       {
        "kind": "array",
+       "label": "strs",
        "values": [
         "eat",
         "tea",
@@ -297,12 +284,9 @@
         "ate",
         "nat",
         "bat"
-       ],
-       "label": "strs"
+       ]
       },
       {
-       "kind": "map",
-       "label": "groups",
        "entries": [
         [
          "aet",
@@ -316,20 +300,22 @@
          "abt",
          "bat"
         ]
-       ]
+       ],
+       "kind": "map",
+       "label": "groups"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "from collections import defaultdict\n\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        groups = defaultdict(list)\n        for word in strs:\n            count = [0] * 26\n            for ch in word:\n                count[ord(ch) - ord('a')] += 1\n            groups[tuple(count)].append(word)\n        return list(groups.values())",
+   "lang": "python",
    "notes": [
     {
      "line": 5,
@@ -343,47 +329,61 @@
      "line": 10,
      "text": "Lists can't be dict keys (they can change); tuples can."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "callout",
    "style": "tip",
+   "text": "`groups[''.join(sorted(word))].append(word)` is shorter and costs O(k log k) per word instead of O(k). Both are accepted; mention the trade-off.",
    "title": "Sorted-letters key",
-   "text": "`groups[''.join(sorted(word))].append(word)` is shorter and costs O(k log k) per word instead of O(k). Both are accepted; mention the trade-off."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n · k)",
    "space": "O(n · k)",
+   "time": "O(n · k)",
+   "type": "complexity",
    "why": "n words of length up to k: counting letters is O(k) per word. Storing all words is O(n · k)."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "To group things that are \"the same up to X\", map each to a canonical form that erases X, and use it as a dict key. Group Shifted Strings and Find Duplicate Subtrees work the same way.",
    "title": "Canonical keys",
-   "text": "To group things that are \"the same up to X\", map each to a canonical form that erases X, and use it as a dict key. Group Shifted Strings and Find Duplicate Subtrees work the same way."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "[[\"\"]]. The empty word has a key of 26 zeros.",
    "question": "[\"\"]?",
-   "answer": "[[\"\"]]. The empty word has a key of 26 zeros."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "Dictionary keys must be hashable. Lists aren't, because they can change.",
    "question": "Why not use the count list itself as the key?",
-   "answer": "Dictionary keys must be hashable. Lists aren't, because they can change."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "Canonical key"
+ ],
+ "schema": 2,
+ "signals": [
+  "group the anagrams together"
+ ],
+ "slug": "group-anagrams",
+ "tagline": "Give every word a key that ignores letter order, then group by key.",
+ "title": "Group Anagrams"
 }

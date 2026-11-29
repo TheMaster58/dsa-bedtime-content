@@ -1,72 +1,46 @@
 {
- "schema": 2,
- "slug": "sum-of-two-integers",
- "title": "Sum of Two Integers",
- "category": "Binary",
- "tagline": "XOR adds without carrying; AND, shifted left, is the carry. Repeat until the carry is gone.",
- "patterns": [
-  "Bit manipulation"
- ],
- "signals": [
-  "without using + or -",
-  "sum of two integers"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Return the sum of two integers `a` and `b` **without using `+` or `-`**. The numbers can be negative and fit in 32 bits."
+   "text": "Return the sum of two integers `a` and `b` **without using `+` or `-`**. The numbers can be negative and fit in 32 bits.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "a = 5, b = 3",
-   "output": "8"
+   "output": "8",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "How addition really works"
+   "text": "How addition really works",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Think about adding by hand in binary. In each column you write down a digit and maybe carry 1 to the next column. Two bit operations do exactly those two jobs:"
+   "text": "Think about adding by hand in binary. In each column you write down a digit and maybe carry 1 to the next column. Two bit operations do exactly those two jobs:",
+   "type": "p"
   },
   {
-   "type": "p",
-   "text": "**XOR** (`a ^ b`) gives each column's digit *ignoring* carries: 1 + 0 = 1, 0 + 1 = 1, 1 + 1 = 0 (carry lost), 0 + 0 = 0."
+   "text": "**XOR** (`a ^ b`) gives each column's digit *ignoring* carries: 1 + 0 = 1, 0 + 1 = 1, 1 + 1 = 0 (carry lost), 0 + 0 = 0.",
+   "type": "p"
   },
   {
-   "type": "p",
-   "text": "**AND** (`a & b`) marks the columns where *both* bits are 1, which are exactly the columns that produce a carry. The carry belongs one column to the left, so shift it: `(a & b) << 1`."
+   "text": "**AND** (`a & b`) marks the columns where *both* bits are 1, which are exactly the columns that produce a carry. The carry belongs one column to the left, so shift it: `(a & b) << 1`.",
+   "type": "p"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "`a + b` equals `(a ^ b) + ((a & b) << 1)`. That's still an addition, but the carry moves one place left each round, so it eventually falls off the end and becomes 0. When it does, the XOR part is the answer.",
    "title": "Add the carry, again and again",
-   "text": "`a + b` equals `(a ^ b) + ((a & b) << 1)`. That's still an addition, but the carry moves one place left each round, so it eventually falls off the end and becomes 0. When it does, the XOR part is the answer."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Add **5** and **3** without `+`. Line up their bits.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "1"
-       ],
-       "label": "a = 5",
        "indexLabels": [
         "7",
         "6",
@@ -76,21 +50,21 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "a = 5",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1"
        ]
       },
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "1"
-       ],
-       "label": "b = 3",
        "indexLabels": [
         "7",
         "6",
@@ -100,6 +74,18 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "b = 3",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
        ]
       }
      ]
@@ -108,21 +94,33 @@
      "caption": "Round 1. XOR adds each column but drops carries: **6**. AND finds columns where both bits are 1; shifted left, that's the carry: **2**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
         "1",
-        "0",
-        "1"
+        "0"
        ],
+       "kind": "array",
        "label": "a = 5",
        "marks": {
         "7": "active"
        },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -132,10 +130,12 @@
         "2",
         "1",
         "0"
-       ]
-      },
-      {
+       ],
        "kind": "array",
+       "label": "b = 3",
+       "marks": {
+        "7": "active"
+       },
        "values": [
         "0",
         "0",
@@ -145,11 +145,9 @@
         "0",
         "1",
         "1"
-       ],
-       "label": "b = 3",
-       "marks": {
-        "7": "active"
-       },
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -159,21 +157,21 @@
         "2",
         "1",
         "0"
-       ]
-      },
-      {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "1",
-        "0"
        ],
+       "kind": "array",
        "label": "a ^ b = 6  (sum without carry)",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -183,10 +181,9 @@
         "2",
         "1",
         "0"
-       ]
-      },
-      {
+       ],
        "kind": "array",
+       "label": "(a & b) << 1 = 2  (carry)",
        "values": [
         "0",
         "0",
@@ -194,17 +191,6 @@
         "0",
         "0",
         "0",
-        "1",
-        "0"
-       ],
-       "label": "(a & b) << 1 = 2  (carry)",
-       "indexLabels": [
-        "7",
-        "6",
-        "5",
-        "4",
-        "3",
-        "2",
         "1",
         "0"
        ]
@@ -215,18 +201,6 @@
      "caption": "The carry isn't zero yet, so add it in: a = 6, b = 2. Repeat.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "1",
-        "0"
-       ],
-       "label": "a = 6",
        "indexLabels": [
         "7",
         "6",
@@ -234,23 +208,23 @@
         "4",
         "3",
         "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "a = 6",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
         "1",
         "0"
        ]
       },
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0"
-       ],
-       "label": "b = 2",
        "indexLabels": [
         "7",
         "6",
@@ -258,6 +232,18 @@
         "4",
         "3",
         "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "b = 2",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
         "1",
         "0"
        ]
@@ -268,21 +254,33 @@
      "caption": "Round 2. XOR adds each column but drops carries: **4**. AND finds columns where both bits are 1; shifted left, that's the carry: **4**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
         "1",
         "0"
        ],
+       "kind": "array",
        "label": "a = 6",
        "marks": {
         "6": "active"
        },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -292,24 +290,24 @@
         "2",
         "1",
         "0"
-       ]
-      },
-      {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0"
        ],
+       "kind": "array",
        "label": "b = 2",
        "marks": {
         "6": "active"
        },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -319,34 +317,9 @@
         "2",
         "1",
         "0"
-       ]
-      },
-      {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "0"
        ],
+       "kind": "array",
        "label": "a ^ b = 4  (sum without carry)",
-       "indexLabels": [
-        "7",
-        "6",
-        "5",
-        "4",
-        "3",
-        "2",
-        "1",
-        "0"
-       ]
-      },
-      {
-       "kind": "array",
        "values": [
         "0",
         "0",
@@ -356,8 +329,9 @@
         "1",
         "0",
         "0"
-       ],
-       "label": "(a & b) << 1 = 4  (carry)",
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -366,6 +340,18 @@
         "3",
         "2",
         "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "(a & b) << 1 = 4  (carry)",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
         "0"
        ]
       }
@@ -375,18 +361,6 @@
      "caption": "The carry isn't zero yet, so add it in: a = 4, b = 4. Repeat.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "0"
-       ],
-       "label": "a = 4",
        "indexLabels": [
         "7",
         "6",
@@ -395,22 +369,22 @@
         "3",
         "2",
         "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "a = 4",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
         "0"
        ]
       },
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "0"
-       ],
-       "label": "b = 4",
        "indexLabels": [
         "7",
         "6",
@@ -419,6 +393,18 @@
         "3",
         "2",
         "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "b = 4",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
         "0"
        ]
       }
@@ -428,34 +414,21 @@
      "caption": "Round 3. XOR adds each column but drops carries: **0**. AND finds columns where both bits are 1; shifted left, that's the carry: **8**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
         "1",
-        "0",
         "0"
        ],
+       "kind": "array",
        "label": "a = 4",
        "marks": {
         "5": "active"
        },
-       "indexLabels": [
-        "7",
-        "6",
-        "5",
-        "4",
-        "3",
-        "2",
-        "1",
-        "0"
-       ]
-      },
-      {
-       "kind": "array",
        "values": [
         "0",
         "0",
@@ -465,11 +438,36 @@
         "1",
         "0",
         "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
        ],
+       "kind": "array",
        "label": "b = 4",
        "marks": {
         "5": "active"
        },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -479,21 +477,21 @@
         "2",
         "1",
         "0"
-       ]
-      },
-      {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0"
        ],
+       "kind": "array",
        "label": "a ^ b = 0  (sum without carry)",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -503,10 +501,9 @@
         "2",
         "1",
         "0"
-       ]
-      },
-      {
+       ],
        "kind": "array",
+       "label": "(a & b) << 1 = 8  (carry)",
        "values": [
         "0",
         "0",
@@ -515,17 +512,6 @@
         "1",
         "0",
         "0",
-        "0"
-       ],
-       "label": "(a & b) << 1 = 8  (carry)",
-       "indexLabels": [
-        "7",
-        "6",
-        "5",
-        "4",
-        "3",
-        "2",
-        "1",
         "0"
        ]
       }
@@ -535,18 +521,6 @@
      "caption": "The carry isn't zero yet, so add it in: a = 0, b = 8. Repeat.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "a = 0",
        "indexLabels": [
         "7",
         "6",
@@ -555,22 +529,22 @@
         "3",
         "2",
         "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "a = 0",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
         "0"
        ]
       },
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "b = 8",
        "indexLabels": [
         "7",
         "6",
@@ -579,6 +553,18 @@
         "3",
         "2",
         "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "b = 8",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
         "0"
        ]
       }
@@ -588,18 +574,30 @@
      "caption": "Round 4. XOR adds each column but drops carries: **8**. AND finds columns where both bits are 1; shifted left, that's the carry: **0**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
-        "0",
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
         "0"
        ],
+       "kind": "array",
        "label": "a = 0",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -609,34 +607,9 @@
         "2",
         "1",
         "0"
-       ]
-      },
-      {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "0",
-        "0"
        ],
+       "kind": "array",
        "label": "b = 8",
-       "indexLabels": [
-        "7",
-        "6",
-        "5",
-        "4",
-        "3",
-        "2",
-        "1",
-        "0"
-       ]
-      },
-      {
-       "kind": "array",
        "values": [
         "0",
         "0",
@@ -646,8 +619,33 @@
         "0",
         "0",
         "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
        ],
+       "kind": "array",
        "label": "a ^ b = 8  (sum without carry)",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
        "indexLabels": [
         "7",
         "6",
@@ -657,10 +655,9 @@
         "2",
         "1",
         "0"
-       ]
-      },
-      {
+       ],
        "kind": "array",
+       "label": "(a & b) << 1 = 0  (carry)",
        "values": [
         "0",
         "0",
@@ -669,17 +666,6 @@
         "0",
         "0",
         "0",
-        "0"
-       ],
-       "label": "(a & b) << 1 = 0  (carry)",
-       "indexLabels": [
-        "7",
-        "6",
-        "5",
-        "4",
-        "3",
-        "2",
-        "1",
         "0"
        ]
       }
@@ -689,21 +675,6 @@
      "caption": "The carry is 0, so there's nothing left to add. Answer: **8**.",
      "parts": [
       {
-       "kind": "array",
-       "values": [
-        "0",
-        "0",
-        "0",
-        "0",
-        "1",
-        "0",
-        "0",
-        "0"
-       ],
-       "label": "a = 8",
-       "marks": {
-        "4": "good"
-       },
        "indexLabels": [
         "7",
         "6",
@@ -713,28 +684,43 @@
         "2",
         "1",
         "0"
+       ],
+       "kind": "array",
+       "label": "a = 8",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
        ]
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "The Python catch: numbers never overflow"
+   "text": "The Python catch: numbers never overflow",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "In Java or C++ an `int` is 32 bits, so a negative carry eventually shifts out and the loop stops. Python integers grow forever, so with a negative number the carry keeps moving left **and the loop never ends**. The fix is to keep every value inside 32 bits with a mask, then turn the result back into a signed number at the end."
+   "text": "In Java or C++ an `int` is 32 bits, so a negative carry eventually shifts out and the loop stops. Python integers grow forever, so with a negative number the carry keeps moving left **and the loop never ends**. The fix is to keep every value inside 32 bits with a mask, then turn the result back into a signed number at the end.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        MASK = 0xFFFFFFFF  # 32 ones\n        a, b = a & MASK, b & MASK\n        while b:\n            a, b = (a ^ b) & MASK, ((a & b) << 1) & MASK\n        # Bit 31 set means the 32-bit answer is negative.\n        return a if a < 0x80000000 else a - 0x100000000",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -752,41 +738,55 @@
      "line": 8,
      "text": "If bit 31 is set, the value is negative in 32-bit terms: subtract 2³² to get it back."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(1)",
    "space": "O(1)",
+   "time": "O(1)",
+   "type": "complexity",
    "why": "The carry moves at least one place left per round, so there are at most 32 rounds."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "XOR shows up whenever you need \"add, but forget the carry\": toggling flags, finding the odd one out (Missing Number), and here. And in Python, any bit trick with negative numbers needs a 32-bit mask.",
    "title": "XOR is addition without carry",
-   "text": "XOR shows up whenever you need \"add, but forget the carry\": toggling flags, finding the odd one out (Missing Number), and here. And in Python, any bit trick with negative numbers needs a 32-bit mask."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "6 = 110, 3 = 011. XOR = 101 = 5. AND = 010 = 2, shifted = 4. Then 5 + 4 → XOR 001 = 1, carry (101 & 100) << 1 = 1000 = 8, → 1 + 8 = 9, carry 0. So 6 + 3 = 9.",
    "question": "What's `6 ^ 3` and `(6 & 3) << 1`?",
-   "answer": "6 = 110, 3 = 011. XOR = 101 = 5. AND = 010 = 2, shifted = 4. Then 5 + 4 → XOR 001 = 1, carry (101 & 100) << 1 = 1000 = 8, → 1 + 8 = 9, carry 0. So 6 + 3 = 9."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "Java ints are fixed at 32 bits, so the carry eventually shifts out of bit 31. Python ints have no fixed size, so without the mask a negative carry keeps growing forever.",
    "question": "Why does the loop stop in Java but not in plain Python?",
-   "answer": "Java ints are fixed at 32 bits, so the carry eventually shifts out of bit 31. Python ints have no fixed size, so without the mask a negative carry keeps growing forever."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Binary",
+ "minutes": 5,
+ "patterns": [
+  "Bit manipulation"
+ ],
+ "schema": 2,
+ "signals": [
+  "without using + or -",
+  "sum of two integers"
+ ],
+ "slug": "sum-of-two-integers",
+ "tagline": "XOR adds without carrying; AND, shifted left, is the carry. Repeat until the carry is gone.",
+ "title": "Sum of Two Integers"
 }

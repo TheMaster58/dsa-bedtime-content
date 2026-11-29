@@ -1,59 +1,48 @@
 {
- "schema": 2,
- "slug": "coin-change",
- "title": "Coin Change",
- "category": "Dynamic Programming",
- "tagline": "The fewest coins for amount a = 1 + the fewest for a minus the last coin.",
- "patterns": [
-  "1-D DP",
-  "Unbounded knapsack"
- ],
- "signals": [
-  "fewest number of coins",
-  "infinite number of each coin"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given coin values `coins` (unlimited of each) and an `amount`, return the **fewest coins** that add up to exactly that amount, or `-1` if it can't be done."
+   "text": "Given coin values `coins` (unlimited of each) and an `amount`, return the **fewest coins** that add up to exactly that amount, or `-1` if it can't be done.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "3 + 3.",
    "input": "coins = [1, 3, 4], amount = 6",
    "output": "2",
-   "explain": "3 + 3."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "Why greedy fails"
+   "text": "Why greedy fails",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Taking the biggest coin that fits works for real currencies, but not in general. With coins [1, 3, 4] and amount 6, greedy takes 4, then 1, then 1: three coins. Two 3s is better. We have to consider every coin, not just the biggest."
+   "text": "Taking the biggest coin that fits works for real currencies, but not in general. With coins [1, 3, 4] and amount 6, greedy takes 4, then 1, then 1: three coins. Two 3s is better. We have to consider every coin, not just the biggest.",
+   "type": "p"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "If the last coin used is c, the rest makes amount a - c, and that rest should itself use the fewest coins. So dp[a] = 1 + min(dp[a - c]) over every coin c that fits. Fill dp from 0 up to the amount.",
    "title": "Try every coin as the last one",
-   "text": "If the last coin used is c, the rest makes amount a - c, and that rest should itself use the fewest coins. So dp[a] = 1 + min(dp[a - c]) over every coin c that fits. Fill dp from 0 up to the amount."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "dp[a] = fewest coins that make amount a, using coins [1, 3, 4]. dp[0] = 0; everything else starts as ∞.",
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "good"
+       },
        "values": [
         "0",
         "∞",
@@ -62,11 +51,7 @@
         "∞",
         "∞",
         "∞"
-       ],
-       "label": "dp",
-       "marks": {
-        "0": "good"
-       }
+       ]
       }
      ]
     },
@@ -75,6 +60,14 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "compare",
+        "1": "active"
+       },
+       "pointers": {
+        "a": 1
+       },
        "values": [
         "0",
         "1",
@@ -83,15 +76,7 @@
         "∞",
         "∞",
         "∞"
-       ],
-       "label": "dp",
-       "marks": {
-        "0": "compare",
-        "1": "active"
-       },
-       "pointers": {
-        "a": 1
-       }
+       ]
       }
      ]
     },
@@ -100,6 +85,14 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "1": "compare",
+        "2": "active"
+       },
+       "pointers": {
+        "a": 2
+       },
        "values": [
         "0",
         "1",
@@ -108,15 +101,7 @@
         "∞",
         "∞",
         "∞"
-       ],
-       "label": "dp",
-       "marks": {
-        "1": "compare",
-        "2": "active"
-       },
-       "pointers": {
-        "a": 2
-       }
+       ]
       }
      ]
     },
@@ -125,6 +110,15 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "compare",
+        "2": "compare",
+        "3": "active"
+       },
+       "pointers": {
+        "a": 3
+       },
        "values": [
         "0",
         "1",
@@ -133,16 +127,7 @@
         "∞",
         "∞",
         "∞"
-       ],
-       "label": "dp",
-       "marks": {
-        "2": "compare",
-        "0": "compare",
-        "3": "active"
-       },
-       "pointers": {
-        "a": 3
-       }
+       ]
       }
      ]
     },
@@ -151,6 +136,16 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "3": "compare",
+        "4": "active"
+       },
+       "pointers": {
+        "a": 4
+       },
        "values": [
         "0",
         "1",
@@ -159,17 +154,7 @@
         "1",
         "∞",
         "∞"
-       ],
-       "label": "dp",
-       "marks": {
-        "3": "compare",
-        "1": "compare",
-        "0": "compare",
-        "4": "active"
-       },
-       "pointers": {
-        "a": 4
-       }
+       ]
       }
      ]
     },
@@ -178,6 +163,16 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "1": "compare",
+        "2": "compare",
+        "4": "compare",
+        "5": "active"
+       },
+       "pointers": {
+        "a": 5
+       },
        "values": [
         "0",
         "1",
@@ -186,17 +181,7 @@
         "1",
         "2",
         "∞"
-       ],
-       "label": "dp",
-       "marks": {
-        "4": "compare",
-        "2": "compare",
-        "1": "compare",
-        "5": "active"
-       },
-       "pointers": {
-        "a": 5
-       }
+       ]
       }
      ]
     },
@@ -205,6 +190,16 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "2": "compare",
+        "3": "compare",
+        "5": "compare",
+        "6": "active"
+       },
+       "pointers": {
+        "a": 6
+       },
        "values": [
         "0",
         "1",
@@ -213,17 +208,7 @@
         "1",
         "2",
         "2"
-       ],
-       "label": "dp",
-       "marks": {
-        "5": "compare",
-        "3": "compare",
-        "2": "compare",
-        "6": "active"
-       },
-       "pointers": {
-        "a": 6
-       }
+       ]
       }
      ]
     },
@@ -232,6 +217,10 @@
      "parts": [
       {
        "kind": "array",
+       "label": "dp",
+       "marks": {
+        "6": "good"
+       },
        "values": [
         "0",
         "1",
@@ -240,24 +229,20 @@
         "1",
         "2",
         "2"
-       ],
-       "label": "dp",
-       "marks": {
-        "6": "good"
-       }
+       ]
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        INF = amount + 1  # more coins than could ever be needed\n        dp = [0] + [INF] * amount\n        for a in range(1, amount + 1):\n            for c in coins:\n                if c <= a:\n                    dp[a] = min(dp[a], dp[a - c] + 1)\n        return dp[amount] if dp[amount] != INF else -1",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -271,41 +256,56 @@
      "line": 8,
      "text": "If dp[a - c] is unreachable (INF), INF + 1 never beats the minimum, so no special case is needed."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(amount × coins)",
    "space": "O(amount)",
+   "time": "O(amount × coins)",
+   "type": "complexity",
    "why": "For each amount we try each coin once."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "\"Unlimited copies of each item\" + \"fewest / count ways\" → a 1-D table over the target, trying every item as the last one. Combination Sum IV and Perfect Squares are the same shape.",
    "title": "Unbounded knapsack",
-   "text": "\"Unlimited copies of each item\" + \"fewest / count ways\" → a 1-D table over the target, trying every item as the last one. Combination Sum IV and Perfect Squares are the same shape."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "dp[1] stays INF, dp[2] = 1, dp[3] = INF (3 - 2 = 1 is unreachable). The answer is -1.",
    "question": "coins = [2], amount = 3. What happens?",
-   "answer": "dp[1] stays INF, dp[2] = 1, dp[3] = INF (3 - 2 = 1 is unreachable). The answer is -1."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "dp[0] = 1, and add instead of min. To count combinations (not orderings), loop over coins on the outside and amounts on the inside.",
    "question": "How would you count the *number of ways* instead?",
-   "answer": "dp[0] = 1, and add instead of min. To count combinations (not orderings), loop over coins on the outside and amounts on the inside."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "1-D DP",
+  "Unbounded knapsack"
+ ],
+ "schema": 2,
+ "signals": [
+  "fewest number of coins",
+  "infinite number of each coin"
+ ],
+ "slug": "coin-change",
+ "tagline": "The fewest coins for amount a = 1 + the fewest for a minus the last coin.",
+ "title": "Coin Change"
 }

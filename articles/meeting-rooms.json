@@ -1,50 +1,36 @@
 {
- "schema": 2,
- "slug": "meeting-rooms",
- "title": "Meeting Rooms",
- "category": "Interval",
- "tagline": "Sort by start time; a person can attend everything unless some meeting starts before the previous one ends.",
- "patterns": [
-  "Intervals",
-  "Sorting"
- ],
- "signals": [
-  "attend all meetings"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Given meeting times `[start, end]`, can one person attend **all** of them? A meeting may start exactly when another ends."
+   "text": "Given meeting times `[start, end]`, can one person attend **all** of them? A meeting may start exactly when another ends.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "[0, 30] clashes with both others.",
    "input": "intervals = [[0,30],[5,10],[15,20]]",
    "output": "False",
-   "explain": "[0, 30] clashes with both others."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "After sorting by start, if meeting i doesn't clash with meeting i - 1, it can't clash with anything earlier either (those started even earlier). So only adjacent pairs need checking.",
    "title": "Sort, then check neighbours",
-   "text": "After sorting by start, if meeting i doesn't clash with meeting i - 1, it can't clash with anything earlier either (those started even earlier). So only adjacent pairs need checking."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "Sort the meetings by start time. Then only neighbours can clash.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 31,
        "items": [
         [
          0,
@@ -59,9 +45,9 @@
          20
         ]
        ],
-       "lo": 0,
-       "hi": 31,
-       "label": "meetings"
+       "kind": "intervals",
+       "label": "meetings",
+       "lo": 0
       }
      ]
     },
@@ -69,7 +55,7 @@
      "caption": "[5, 10] starts at 5, before [0, 30] ends at 30. You can't be in both: **False**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 31,
        "items": [
         [
          0,
@@ -84,9 +70,9 @@
          20
         ]
        ],
-       "lo": 0,
-       "hi": 31,
+       "kind": "intervals",
        "label": "meetings",
+       "lo": 0,
        "marks": {
         "0": "bad",
         "1": "bad"
@@ -94,16 +80,16 @@
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:\n        intervals.sort()\n        for i in range(1, len(intervals)):\n            if intervals[i][0] < intervals[i - 1][1]:\n                return False\n        return True",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -113,41 +99,55 @@
      "line": 5,
      "text": "`<`: starting exactly when the last one ends is fine."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n log n)",
    "space": "O(1) extra",
+   "time": "O(n log n)",
+   "type": "complexity",
    "why": "Sorting dominates."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "After sorting, many \"any pair\" checks shrink to \"adjacent pairs\". Contains Duplicate solved by sorting is the same idea.",
    "title": "Sorted neighbours",
-   "text": "After sorting, many \"any pair\" checks shrink to \"adjacent pairs\". Contains Duplicate solved by sorting is the same idea."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "True. Sorted: [2, 4], [7, 10], no clash.",
    "question": "[[7,10],[2,4]]?",
-   "answer": "True. Sorted: [2, 4], [7, 10], no clash."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "True. The second starts exactly when the first ends.",
    "question": "[[1,5],[5,8]]?",
-   "answer": "True. The second starts exactly when the first ends."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Interval",
+ "minutes": 5,
+ "patterns": [
+  "Intervals",
+  "Sorting"
+ ],
+ "schema": 2,
+ "signals": [
+  "attend all meetings"
+ ],
+ "slug": "meeting-rooms",
+ "tagline": "Sort by start time; a person can attend everything unless some meeting starts before the previous one ends.",
+ "title": "Meeting Rooms"
 }

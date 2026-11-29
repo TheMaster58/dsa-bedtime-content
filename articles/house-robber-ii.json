@@ -1,62 +1,48 @@
 {
- "schema": 2,
- "slug": "house-robber-ii",
- "title": "House Robber II",
- "category": "Dynamic Programming",
- "tagline": "In a circle, the first and last house can't both be robbed: solve the row twice, once without each.",
- "patterns": [
-  "1-D DP"
- ],
- "signals": [
-  "houses arranged in a circle",
-  "adjacent houses"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "Same as House Robber, but the houses stand in a **circle**: the first and last houses are neighbours too."
+   "text": "Same as House Robber, but the houses stand in a **circle**: the first and last houses are neighbours too.",
+   "type": "p"
   },
   {
-   "type": "example",
+   "explain": "Rob houses 0 and 2: 2 + 9. Houses 0, 2 and 4 would rob two neighbours (4 and 0).",
    "input": "nums = [2, 7, 9, 3, 1]",
    "output": "11",
-   "explain": "Rob houses 0 and 2: 2 + 9. Houses 0, 2 and 4 would rob two neighbours (4 and 0)."
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Any valid plan leaves out house 0 or leaves out the last house (possibly both). If house 0 is out, the rest is an ordinary row; same if the last is out. Solve both rows with House Robber and take the better.",
    "title": "Break the circle",
-   "text": "Any valid plan leaves out house 0 or leaves out the last house (possibly both). If house 0 is out, the rest is an ordinary row; same if the last is out. Solve both rows with House Robber and take the better."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "The houses form a circle, so house 0 and the last house are neighbours. We can't rob both of them.",
      "parts": [
       {
        "kind": "array",
+       "label": "houses",
+       "marks": {
+        "0": "bad",
+        "4": "bad"
+       },
        "values": [
         "2",
         "7",
         "9",
         "3",
         "1"
-       ],
-       "label": "houses",
-       "marks": {
-        "0": "bad",
-        "4": "bad"
-       }
+       ]
       }
      ]
     },
@@ -65,13 +51,6 @@
      "parts": [
       {
        "kind": "array",
-       "values": [
-        "2",
-        "7",
-        "9",
-        "3",
-        "1"
-       ],
        "label": "houses",
        "marks": {
         "0": "dim",
@@ -79,17 +58,24 @@
         "2": "window",
         "3": "window",
         "4": "window"
-       }
+       },
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "skip first",
          "10",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -98,24 +84,23 @@
      "parts": [
       {
        "kind": "array",
+       "label": "houses",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "dim"
+       },
        "values": [
         "2",
         "7",
         "9",
         "3",
         "1"
-       ],
-       "label": "houses",
-       "marks": {
-        "4": "dim",
-        "0": "window",
-        "1": "window",
-        "2": "window",
-        "3": "window"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "skip first",
@@ -126,7 +111,8 @@
          "11",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     },
@@ -135,41 +121,41 @@
      "parts": [
       {
        "kind": "array",
+       "label": "houses",
+       "marks": {
+        "0": "good",
+        "2": "good"
+       },
        "values": [
         "2",
         "7",
         "9",
         "3",
         "1"
-       ],
-       "label": "houses",
-       "marks": {
-        "0": "good",
-        "2": "good"
-       }
+       ]
       },
       {
-       "kind": "vars",
        "items": [
         [
          "answer",
          "11",
          "hot"
         ]
-       ]
+       ],
+       "kind": "vars"
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        def line(houses):\n            prev2, prev1 = 0, 0\n            for x in houses:\n                prev2, prev1 = prev1, max(prev1, prev2 + x)\n            return prev1\n\n        if len(nums) == 1:\n            return nums[0]\n        return max(line(nums[1:]), line(nums[:-1]))",
+   "lang": "python",
    "notes": [
     {
      "line": 3,
@@ -183,41 +169,55 @@
      "line": 11,
      "text": "Skip the first house, or skip the last one."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "Two linear passes. The slices copy the list (O(n) space); passing start and end indexes instead would make it O(1)."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "When a circle only adds one extra constraint between the ends, split into cases that each break the circle, solve the straight version, and combine.",
    "title": "Circle → two lines",
-   "text": "When a circle only adds one extra constraint between the ends, split into cases that each break the circle, solve the straight version, and combine."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "3. Houses 0 and 2 are neighbours in the circle.",
    "question": "Answer for [2, 3, 2]?",
-   "answer": "3. Houses 0 and 2 are neighbours in the circle."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "nums[1:] and nums[:-1] would both be empty, giving 0 instead of nums[0].",
    "question": "Why isn't the single-house case covered by the formula?",
-   "answer": "nums[1:] and nums[:-1] would both be empty, giving 0 instead of nums[0]."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "1-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "houses arranged in a circle",
+  "adjacent houses"
+ ],
+ "slug": "house-robber-ii",
+ "tagline": "In a circle, the first and last house can't both be robbed: solve the row twice, once without each.",
+ "title": "House Robber II"
 }

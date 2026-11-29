@@ -1,49 +1,35 @@
 {
- "schema": 2,
- "slug": "insert-interval",
- "title": "Insert Interval",
- "category": "Interval",
- "tagline": "Copy what ends before it, swallow what overlaps it, copy what starts after it.",
- "patterns": [
-  "Intervals"
- ],
- "signals": [
-  "sorted, non-overlapping intervals",
-  "insert and merge"
- ],
- "minutes": 5,
  "blocks": [
   {
-   "type": "heading",
-   "text": "The problem"
+   "text": "The problem",
+   "type": "heading"
   },
   {
-   "type": "p",
-   "text": "`intervals` is sorted by start and has no overlaps. Insert `newInterval` so the list stays sorted with no overlaps, merging where necessary, and return the result."
+   "text": "`intervals` is sorted by start and has no overlaps. Insert `newInterval` so the list stays sorted with no overlaps, merging where necessary, and return the result.",
+   "type": "p"
   },
   {
-   "type": "example",
    "input": "intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]",
-   "output": "[[1,2],[3,10],[12,16]]"
+   "output": "[[1,2],[3,10],[12,16]]",
+   "type": "example"
   },
   {
-   "type": "heading",
-   "text": "The key insight"
+   "text": "The key insight",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "insight",
+   "text": "Because the list is sorted, the intervals fall into three runs: those that **end before** the new one starts (copy them), those that **overlap** it (merge them into it by taking the min start and max end), and those that **start after** it ends (copy them). One pass, no sorting.",
    "title": "Three zones",
-   "text": "Because the list is sorted, the intervals fall into three runs: those that **end before** the new one starts (copy them), those that **overlap** it (merge them into it by taking the min start and max end), and those that **start after** it ends (copy them). One pass, no sorting."
+   "type": "callout"
   },
   {
-   "type": "viz",
    "frames": [
     {
      "caption": "The list is sorted and has no overlaps. Insert the new interval [4, 8], merging where needed.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
@@ -66,31 +52,31 @@
          16
         ]
        ],
-       "lo": 0,
-       "hi": 17,
-       "label": "intervals"
+       "kind": "intervals",
+       "label": "intervals",
+       "lo": 0
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          4,
          8
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "new",
+       "lo": 0,
        "marks": {
         "0": "active"
        }
       },
       {
-       "kind": "intervals",
-       "items": [],
-       "lo": 0,
        "hi": 17,
-       "label": "result"
+       "items": [],
+       "kind": "intervals",
+       "label": "result",
+       "lo": 0
       }
      ]
     },
@@ -98,7 +84,7 @@
      "caption": "[1, 2] ends before the new one starts (2 < 4): copy it.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
@@ -121,39 +107,39 @@
          16
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "intervals",
+       "lo": 0,
        "marks": {
         "0": "good"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          4,
          8
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "new",
+       "lo": 0,
        "marks": {
         "0": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
          2
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "result",
+       "lo": 0,
        "marks": {
         "0": "good"
        }
@@ -164,7 +150,7 @@
      "caption": "[3, 5] starts before the new one ends (3 ≤ 8): absorb it. New interval grows to **[3, 8]**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
@@ -187,39 +173,39 @@
          16
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "intervals",
+       "lo": 0,
        "marks": {
         "1": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          3,
          8
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "new",
+       "lo": 0,
        "marks": {
         "0": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
          2
         ]
        ],
-       "lo": 0,
-       "hi": 17,
-       "label": "result"
+       "kind": "intervals",
+       "label": "result",
+       "lo": 0
       }
      ]
     },
@@ -227,7 +213,7 @@
      "caption": "[6, 7] starts before the new one ends (6 ≤ 8): absorb it. New interval grows to **[3, 8]**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
@@ -250,39 +236,39 @@
          16
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "intervals",
+       "lo": 0,
        "marks": {
         "2": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          3,
          8
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "new",
+       "lo": 0,
        "marks": {
         "0": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
          2
         ]
        ],
-       "lo": 0,
-       "hi": 17,
-       "label": "result"
+       "kind": "intervals",
+       "label": "result",
+       "lo": 0
       }
      ]
     },
@@ -290,7 +276,7 @@
      "caption": "[8, 10] starts before the new one ends (8 ≤ 8): absorb it. New interval grows to **[3, 10]**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
@@ -313,39 +299,39 @@
          16
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "intervals",
+       "lo": 0,
        "marks": {
         "3": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          3,
          10
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "new",
+       "lo": 0,
        "marks": {
         "0": "active"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
          2
         ]
        ],
-       "lo": 0,
-       "hi": 17,
-       "label": "result"
+       "kind": "intervals",
+       "label": "result",
+       "lo": 0
       }
      ]
     },
@@ -353,7 +339,7 @@
      "caption": "Nothing else overlaps. Add the merged [3, 10].",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
@@ -376,27 +362,27 @@
          16
         ]
        ],
-       "lo": 0,
-       "hi": 17,
-       "label": "intervals"
+       "kind": "intervals",
+       "label": "intervals",
+       "lo": 0
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          3,
          10
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "new",
+       "lo": 0,
        "marks": {
         "0": "good"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
@@ -407,9 +393,9 @@
          10
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "result",
+       "lo": 0,
        "marks": {
         "1": "good"
        }
@@ -420,7 +406,7 @@
      "caption": "Everything after starts after it ends: copy the rest. Result: **[1, 2], [3, 10], [12, 16]**.",
      "parts": [
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
@@ -443,15 +429,15 @@
          16
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "intervals",
+       "lo": 0,
        "marks": {
         "4": "good"
        }
       },
       {
-       "kind": "intervals",
+       "hi": 17,
        "items": [
         [
          1,
@@ -466,9 +452,9 @@
          16
         ]
        ],
-       "lo": 0,
-       "hi": 17,
+       "kind": "intervals",
        "label": "result",
+       "lo": 0,
        "marks": {
         "0": "good",
         "1": "good",
@@ -477,16 +463,16 @@
       }
      ]
     }
-   ]
+   ],
+   "type": "viz"
   },
   {
-   "type": "heading",
-   "text": "Python code"
+   "text": "Python code",
+   "type": "heading"
   },
   {
-   "type": "code",
-   "lang": "python",
    "code": "class Solution:\n    def insert(self, intervals: List[List[int]],\n               newInterval: List[int]) -> List[List[int]]:\n        res = []\n        start, end = newInterval\n        i, n = 0, len(intervals)\n        while i < n and intervals[i][1] < start:   # before\n            res.append(intervals[i])\n            i += 1\n        while i < n and intervals[i][0] <= end:    # overlapping\n            start = min(start, intervals[i][0])\n            end = max(end, intervals[i][1])\n            i += 1\n        res.append([start, end])\n        res.extend(intervals[i:])                  # after\n        return res",
+   "lang": "python",
    "notes": [
     {
      "line": 7,
@@ -500,41 +486,55 @@
      "line": 14,
      "text": "The new interval, grown to cover everything it touched."
     }
-   ]
+   ],
+   "type": "code"
   },
   {
-   "type": "heading",
-   "text": "Complexity"
+   "text": "Complexity",
+   "type": "heading"
   },
   {
-   "type": "complexity",
-   "time": "O(n)",
    "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
    "why": "One pass; the output can hold all n intervals."
   },
   {
-   "type": "heading",
-   "text": "Remember this"
+   "text": "Remember this",
+   "type": "heading"
   },
   {
-   "type": "callout",
    "style": "remember",
+   "text": "When intervals are already sorted, a single pointer walks through \"before / overlapping / after\". No need to sort or merge everything again.",
    "title": "Sorted input = zones",
-   "text": "When intervals are already sorted, a single pointer walks through \"before / overlapping / after\". No need to sort or merge everything again."
+   "type": "callout"
   },
   {
-   "type": "heading",
-   "text": "Check yourself"
+   "text": "Check yourself",
+   "type": "heading"
   },
   {
-   "type": "quiz",
+   "answer": "[[5, 7]]. Both loops are skipped.",
    "question": "intervals = [], newInterval = [5, 7]?",
-   "answer": "[[5, 7]]. Both loops are skipped."
+   "type": "quiz"
   },
   {
-   "type": "quiz",
+   "answer": "[1, 4] and [4, 6] touch at 4 and should merge. `<` lets [1, 4] fall through to the merge loop, and `<=` merges it.",
    "question": "Why `< start` in the first loop but `<= end` in the second?",
-   "answer": "[1, 4] and [4, 6] touch at 4 and should merge. `<` lets [1, 4] fall through to the merge loop, and `<=` merges it."
+   "type": "quiz"
   }
- ]
+ ],
+ "category": "Interval",
+ "minutes": 5,
+ "patterns": [
+  "Intervals"
+ ],
+ "schema": 2,
+ "signals": [
+  "sorted, non-overlapping intervals",
+  "insert and merge"
+ ],
+ "slug": "insert-interval",
+ "tagline": "Copy what ends before it, swallow what overlaps it, copy what starts after it.",
+ "title": "Insert Interval"
 }
