@@ -1,0 +1,253 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "`nums[i]` is the longest jump you can make from index i. Starting at index 0, return the fewest jumps to reach the last index (it's always reachable).",
+   "type": "p"
+  },
+  {
+   "explain": "0 → 1 → 4",
+   "input": "nums = [2, 3, 1, 1, 4]",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "DP: `jumps[i] = 1 + min(jumps[j])` over every j that can reach i: O(n²).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "All indexes reachable in exactly k jumps form a contiguous window. The window for k + 1 starts right after it and ends at the farthest `i + nums[i]` from inside it. Count windows until one covers the last index. One pass, tracking `end` (this window's edge) and `far` (the next one's).",
+   "title": "Windows of equal jump count",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Think in rounds, like BFS: the indexes reachable with the same number of jumps form a window. The next window reaches as far as any index in this one can jump.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window"
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "jumps",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 0..0: the farthest jump is from index 0 to 2. Jump 1 reaches indexes 1..2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "jumps",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 1..2: the farthest jump is from index 1 to 4. Jump 2 reaches indexes 3..4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "active",
+        "2": "window",
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "jumps",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 3..4: the farthest jump is from index 4 to 8. Jump 3 reaches indexes 5..6.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "window",
+        "4": "active",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "jumps",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The last index is inside window 3: 3 jumps.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def jump(self, nums: List[int]) -> int:\n        jumps = end = far = 0\n        for i in range(len(nums) - 1):\n            far = max(far, i + nums[i])\n            if i == end:\n                jumps += 1\n                end = far\n        return jumps",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Stop before the last index: no jump is needed from there."
+    },
+    {
+     "line": 6,
+     "text": "Leaving the current window: one more jump, and the next window ends at far."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass with three counters."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Fewest steps with a range per step → treat ranges as BFS levels; no queue needed when each level is a contiguous window.",
+   "title": "Pattern: implicit BFS levels",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: you're already at the last index.",
+   "question": "nums = [1]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Greedy",
+ "minutes": 5,
+ "patterns": [
+  "Greedy",
+  "BFS levels"
+ ],
+ "schema": 2,
+ "signals": [
+  "fewest jumps",
+  "maximum jump length"
+ ],
+ "slug": "jump-game-ii",
+ "tagline": "BFS by windows: each jump's window ends where the last window could reach.",
+ "title": "Jump Game II"
+}

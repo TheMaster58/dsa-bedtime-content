@@ -1,0 +1,218 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design `DetectSquares` with `add(point)` (duplicates allowed) and `count(point)`: the number of ways to pick three added points that form an axis-aligned square of positive area with the query point.",
+   "type": "p"
+  },
+  {
+   "input": "add (3,10), (11,2), (3,2); count (11,10)",
+   "output": "1",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A square is fixed by two diagonal corners. For each stored point (x, y) with `|x − qx| == |y − qy| ≠ 0`, the other two corners are (x, qy) and (qx, y). Multiply the counts of the diagonal point and the two corners: duplicates give extra choices.",
+   "title": "Fix the diagonal",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Count each added point. For a query, every square has a corner diagonally opposite the query: try each stored point as that corner.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "3,10",
+         "1"
+        ],
+        [
+         "11,2",
+         "1"
+        ],
+        [
+         "3,2",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "(3, 10): not diagonal to (11, 10) (the side lengths differ or it's on the same line). Skip.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "3,10",
+         "1"
+        ],
+        [
+         "11,2",
+         "1"
+        ],
+        [
+         "3,2",
+         "1"
+        ]
+       ],
+       "hot": "3,10",
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "(11, 2): not diagonal to (11, 10) (the side lengths differ or it's on the same line). Skip.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "3,10",
+         "1"
+        ],
+        [
+         "11,2",
+         "1"
+        ],
+        [
+         "3,2",
+         "1"
+        ]
+       ],
+       "hot": "11,2",
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "(3, 2) is diagonal. The other corners are (3, 10) and (11, 2): count 1.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "3,10",
+         "1"
+        ],
+        [
+         "11,2",
+         "1"
+        ],
+        [
+         "3,2",
+         "1"
+        ]
+       ],
+       "hot": "3,2",
+       "kind": "map",
+       "label": "count"
+      },
+      {
+       "items": [
+        [
+         "squares",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "count(11, 10) = 1.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import Counter\n\nclass DetectSquares:\n    def __init__(self):\n        self.points = Counter()\n\n    def add(self, point: List[int]) -> None:\n        self.points[tuple(point)] += 1\n\n    def count(self, point: List[int]) -> int:\n        qx, qy = point\n        total = 0\n        for (x, y), c in list(self.points.items()):\n            if abs(x - qx) != abs(y - qy) or x == qx:\n                continue\n            total += c * self.points[(x, qy)] * self.points[(qx, y)]\n        return total",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 8,
+     "text": "Lists can't be dict keys; tuples can. (Naming it self.count would hide the count method.)"
+    },
+    {
+     "line": 14,
+     "text": "Only true diagonals of a positive-area square."
+    },
+    {
+     "line": 16,
+     "text": "Every combination of duplicate points counts."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n) per count",
+   "type": "complexity",
+   "why": "n = number of distinct points; add is O(1)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "For geometric counting, fix the piece that determines the rest (here the diagonal corner) and look the others up in a hash map.",
+   "title": "Pattern: enumerate one degree of freedom",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "With the same x (and so the same distance in y) the \"square\" has zero area.",
+   "question": "Why skip points with x == qx?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Math",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "axis-aligned squares",
+  "count with duplicates"
+ ],
+ "slug": "detect-squares",
+ "tagline": "Count points; for a query, try each point as the opposite corner of a square.",
+ "title": "Detect Squares"
+}

@@ -1,0 +1,278 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Can the cards in `hand` be split into groups of `groupSize` consecutive values, using every card exactly once?",
+   "type": "p"
+  },
+  {
+   "explain": "[1,2,3], [2,3,4], [6,7,8]",
+   "input": "hand = [1, 2, 3, 6, 2, 3, 4, 7, 8], groupSize = 3",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The smallest card can't be the middle or end of a run, because nothing smaller exists. So it starts one: remove `x, x+1, …, x+k−1` from the counts, failing if any is missing. Repeat with the new smallest.",
+   "title": "No choice for the smallest card",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Make groups of 3 consecutive cards. The smallest card left must start a group (nothing smaller can include it), so always build from the smallest.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "hand",
+       "values": [
+        "1",
+        "2",
+        "2",
+        "3",
+        "3",
+        "4",
+        "6",
+        "7",
+        "8"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "1"
+        ],
+        [
+         "2",
+         "2"
+        ],
+        [
+         "3",
+         "2"
+        ],
+        [
+         "4",
+         "1"
+        ],
+        [
+         "6",
+         "1"
+        ],
+        [
+         "7",
+         "1"
+        ],
+        [
+         "8",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "Smallest card left is 1: take [1, 2, 3].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "group",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "2",
+         "1"
+        ],
+        [
+         "3",
+         "1"
+        ],
+        [
+         "4",
+         "1"
+        ],
+        [
+         "6",
+         "1"
+        ],
+        [
+         "7",
+         "1"
+        ],
+        [
+         "8",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "Smallest card left is 2: take [2, 3, 4].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "group",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "2",
+        "3",
+        "4"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "6",
+         "1"
+        ],
+        [
+         "7",
+         "1"
+        ],
+        [
+         "8",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "Smallest card left is 6: take [6, 7, 8].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "group",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "6",
+        "7",
+        "8"
+       ]
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "Every card fits in a group: True.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import Counter\n\nclass Solution:\n    def isNStraightHand(self, hand: List[int], groupSize: int) -> bool:\n        if len(hand) % groupSize:\n            return False\n        count = Counter(hand)\n        for x in sorted(count):\n            need = count[x]\n            if need == 0:\n                continue\n            for y in range(x, x + groupSize):\n                if count[y] < need:\n                    return False\n                count[y] -= need\n        return True",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Quick reject: the cards can't divide evenly."
+    },
+    {
+     "line": 9,
+     "text": "Every remaining copy of x must start its own run."
+    },
+    {
+     "line": 13,
+     "text": "A missing card breaks a run."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n log n)",
+   "type": "complexity",
+   "why": "Sorting the distinct values; each run is removed in O(groupSize)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When the smallest (or largest) item has only one possible role, handle it first and the rest follows.",
+   "title": "Pattern: greedy from the extreme",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "False: 5 cards can't form groups of 4.",
+   "question": "hand = [1, 2, 3, 4, 5], groupSize = 4?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Greedy",
+ "minutes": 5,
+ "patterns": [
+  "Greedy",
+  "Hash map"
+ ],
+ "schema": 2,
+ "signals": [
+  "groups of consecutive cards",
+  "use every card"
+ ],
+ "slug": "hand-of-straights",
+ "tagline": "The smallest card must start a run; take runs from the smallest up.",
+ "title": "Hand of Straights"
+}

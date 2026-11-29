@@ -1,0 +1,97 @@
+{
+ "bugs": [
+  {
+   "buggy": "return True",
+   "got": "True",
+   "input": "hand = [1, 2, 3, 4, 5], groupSize = 4",
+   "kind": "return",
+   "line": 5,
+   "want": "False",
+   "why": "The function returns the opposite answer here."
+  },
+  {
+   "buggy": "if count[y] <= need:",
+   "got": "False",
+   "input": "hand = [1, 1, 2, 2, 3, 3], groupSize = 3",
+   "kind": "comparison",
+   "line": 12,
+   "want": "True",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "return False",
+   "got": "False",
+   "input": "hand = [1, 1, 2, 2, 3, 3], groupSize = 3",
+   "kind": "flag",
+   "line": 15,
+   "want": "True",
+   "why": "A flag is set to the wrong value."
+  }
+ ],
+ "code": "from collections import Counter\nclass Solution:\n    def isNStraightHand(self, hand: List[int], groupSize: int) -> bool:\n        if len(hand) % groupSize:\n            return False\n        count = Counter(hand)\n        for x in sorted(count):\n            need = count[x]\n            if need == 0:\n                continue\n            for y in range(x, x + groupSize):\n                if count[y] < need:\n                    return False\n                count[y] -= need\n        return True",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n log n)",
+   "O(n + m)",
+   "O(2ⁿ)",
+   "O(log n)"
+  ],
+  "space": "O(n)",
+  "why": "Sorting the distinct values; each run is removed in O(groupSize)."
+ },
+ "order": {
+  "chunks": [
+   "from collections import Counter",
+   "class Solution:",
+   "    def isNStraightHand(self, hand: List[int], groupSize: int) -> bool:",
+   "        if len(hand) % groupSize:\n            return False",
+   "        count = Counter(hand)",
+   "        for x in sorted(count):",
+   "            need = count[x]",
+   "            if need == 0:\n                continue",
+   "            for y in range(x, x + groupSize):",
+   "                if count[y] < need:\n                    return False",
+   "                count[y] -= need",
+   "        return True"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "hand-of-straights",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Backtracking",
+   "Union-find",
+   "Topological sort",
+   "Greedy"
+  ],
+  "lesson": "greedy",
+  "patterns": [
+   "Greedy",
+   "Hash map"
+  ],
+  "problem": [
+   {
+    "text": "Can the cards in `hand` be split into groups of `groupSize` consecutive values, using every card exactly once?",
+    "type": "p"
+   },
+   {
+    "explain": "[1,2,3], [2,3,4], [6,7,8]",
+    "input": "hand = [1, 2, 3, 6, 2, 3, 4, 7, 8], groupSize = 3",
+    "output": "true",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "groups of consecutive cards",
+   "use every card"
+  ]
+ }
+}

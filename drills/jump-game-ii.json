@@ -1,0 +1,93 @@
+{
+ "bugs": [
+  {
+   "buggy": "jumps = end = far = 1",
+   "got": "1",
+   "input": "nums = [1]",
+   "kind": "start-value",
+   "line": 3,
+   "want": "0",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "for i in range(len(nums)):",
+   "got": "1",
+   "input": "nums = [1]",
+   "kind": "off-by-one",
+   "line": 4,
+   "want": "0",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "far = min(far, i + nums[i])",
+   "got": "1",
+   "input": "nums = [2, 3, 1, 1, 4]",
+   "kind": "min-max",
+   "line": 5,
+   "want": "2",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def jump(self, nums: List[int]) -> int:\n        jumps = end = far = 0\n        for i in range(len(nums) - 1):\n            far = max(far, i + nums[i])\n            if i == end:\n                jumps += 1\n                end = far\n        return jumps",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(k log n)",
+   "O(1)",
+   "O(n³)"
+  ],
+  "space": "O(1)",
+  "why": "One pass with three counters."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def jump(self, nums: List[int]) -> int:",
+   "        jumps = end = far = 0",
+   "        for i in range(len(nums) - 1):",
+   "            far = max(far, i + nums[i])",
+   "            if i == end:",
+   "                jumps += 1",
+   "                end = far",
+   "        return jumps"
+  ],
+  "groups": [
+   [
+    5,
+    6
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "jump-game-ii",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Binary search",
+   "Heaps and top-k",
+   "Greedy",
+   "Backtracking"
+  ],
+  "lesson": "greedy",
+  "patterns": [
+   "Greedy",
+   "BFS levels"
+  ],
+  "problem": [
+   {
+    "text": "`nums[i]` is the longest jump you can make from index i. Starting at index 0, return the fewest jumps to reach the last index (it's always reachable).",
+    "type": "p"
+   },
+   {
+    "explain": "0 → 1 → 4",
+    "input": "nums = [2, 3, 1, 1, 4]",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "fewest jumps",
+   "maximum jump length"
+  ]
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "code": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        if n < 0:\n            x, n = 1 / x, -n\n        result = 1.0\n        while n:\n            if n & 1:\n                result *= x\n            x *= x\n            n >>= 1\n        return result",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n + m)",
+   "O(log n)",
+   "O(n log n)",
+   "O(n²)"
+  ],
+  "space": "O(1)",
+  "why": "One step per bit of n."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def myPow(self, x: float, n: int) -> float:",
+   "        if n < 0:\n            x, n = 1 / x, -n",
+   "        result = 1.0",
+   "        while n:",
+   "            if n & 1:\n                result *= x",
+   "            x *= x",
+   "            n >>= 1",
+   "        return result"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "powx-n",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Hash maps and sets",
+   "Bit manipulation",
+   "Union-find",
+   "Simulation and in-place tricks"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Math",
+   "Fast exponentiation"
+  ],
+  "problem": [
+   {
+    "text": "Implement `pow(x, n)`: x raised to the integer power n, which may be negative or very large.",
+    "type": "p"
+   },
+   {
+    "input": "x = 2.0, n = 10",
+    "output": "1024.0",
+    "type": "example"
+   },
+   {
+    "input": "x = 2.0, n = -2",
+    "output": "0.25",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "x to the power n",
+   "n can be negative"
+  ]
+ }
+}

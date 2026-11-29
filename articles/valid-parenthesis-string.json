@@ -1,0 +1,286 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A string has `(`, `)` and `*`, where `*` can be `(`, `)` or empty. Return True if some choice makes the brackets valid.",
+   "type": "p"
+  },
+  {
+   "explain": "* becomes (",
+   "input": "s = \"(*))\"",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Try all 3 choices for every `*`: O(3ⁿ). DP over (index, open count) is O(n²).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Without stars, one counter of open brackets decides validity. With stars, keep the smallest and largest possible counts. If `hi` drops below 0, even all-( stars can't save it. `lo` is clamped at 0, because we'd never choose a `)` that makes the count negative. Valid at the end if `lo == 0`.",
+   "title": "A count becomes a range",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "We don't know what each * is, so track a range: lo = fewest open brackets possible, hi = most. ( adds 1 to both; ) takes 1 from both; * could be ( or ) or nothing, so lo − 1 and hi + 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "(",
+        "*",
+        ")",
+        ")"
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "0"
+        ],
+        [
+         "hi",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'(': open count is now between 1 and 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "(",
+        "*",
+        ")",
+        ")"
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "1",
+         "hot"
+        ],
+        [
+         "hi",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'*': open count is now between 0 and 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "(",
+        "*",
+        ")",
+        ")"
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "0",
+         "hot"
+        ],
+        [
+         "hi",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "')': open count is now between 0 and 1. lo can't go below 0 (that would mean more ) than ( so far): clamp to 0.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "(",
+        "*",
+        ")",
+        ")"
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "0",
+         "hot"
+        ],
+        [
+         "hi",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "')': open count is now between 0 and 0. lo can't go below 0 (that would mean more ) than ( so far): clamp to 0.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "(",
+        "*",
+        ")",
+        ")"
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "0",
+         "hot"
+        ],
+        [
+         "hi",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At the end lo = 0: zero open brackets is possible, so True.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        lo = hi = 0\n        for c in s:\n            if c == \"(\":\n                lo, hi = lo + 1, hi + 1\n            elif c == \")\":\n                lo, hi = lo - 1, hi - 1\n            else:\n                lo, hi = lo - 1, hi + 1\n            if hi < 0:\n                return False\n            lo = max(lo, 0)\n        return lo == 0",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "A star: one fewer open (it's a ')') up to one more (it's a '(')."
+    },
+    {
+     "line": 11,
+     "text": "Even the most generous choice has too many ')'."
+    },
+    {
+     "line": 13,
+     "text": "Negative counts are never valid choices; drop them."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Two counters."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When unknowns make one value uncertain, but the valid values form an interval, track just its two ends.",
+   "title": "Pattern: track a range of states",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "False: lo ends at 1, the ( is never closed.",
+   "question": "s = \"*(\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Greedy",
+ "minutes": 5,
+ "patterns": [
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "* can be (, ) or empty",
+  "valid parentheses"
+ ],
+ "slug": "valid-parenthesis-string",
+ "tagline": "Track the range of possible open counts instead of one count.",
+ "title": "Valid Parenthesis String"
+}

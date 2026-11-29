@@ -1,0 +1,438 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Implement matching of a pattern `p` against the whole string `s`, where `.` matches any single letter and `x*` matches zero or more copies of the letter (or `.`) before it.",
+   "type": "p"
+  },
+  {
+   "input": "s = \"aa\", p = \"a*\"",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "explain": "zero cs, two as, one b",
+   "input": "s = \"aab\", p = \"c*a*b\"",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Let `dp(i, j)` mean \"s[i:] matches p[j:]\". If `p[j + 1]` is `*`, either use zero copies, `dp(i, j + 2)`, or, if `s[i]` matches `p[j]`, eat one letter and keep the star: `dp(i + 1, j)`. Otherwise the letters must match and both move: `dp(i + 1, j + 1)`.",
+   "title": "Two moves for a star",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "dp[i][j] = does s[i:] match p[j:]? Fill from the bottom-right (both empty: True). A letter followed by * is handled as one unit: skip it (zero copies) or use one copy and stay on it.",
+     "parts": [
+      {
+       "colLabels": [
+        "c",
+        "*",
+        "a",
+        "*",
+        "b",
+        "end"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "3,5": "good"
+       },
+       "rowLabels": [
+        "a",
+        "a",
+        "b",
+        "end"
+       ],
+       "rows": [
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "T"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Row 3 (s from 'empty'): an empty string only matches patterns made of 'x*' pairs.",
+     "parts": [
+      {
+       "colLabels": [
+        "c",
+        "*",
+        "a",
+        "*",
+        "b",
+        "end"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "3,0": "dim",
+        "3,1": "dim",
+        "3,2": "dim",
+        "3,3": "dim",
+        "3,4": "dim",
+        "3,5": "good"
+       },
+       "rowLabels": [
+        "a",
+        "a",
+        "b",
+        "end"
+       ],
+       "rows": [
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "T"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Row 2 (s from 'b'): 'x*' cells copy from two to the right (skip it) or from the row below if the letter matches; plain letters need a match and the cell down-right.",
+     "parts": [
+      {
+       "colLabels": [
+        "c",
+        "*",
+        "a",
+        "*",
+        "b",
+        "end"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "2,0": "good",
+        "2,1": "dim",
+        "2,2": "good",
+        "2,3": "dim",
+        "2,4": "good",
+        "2,5": "dim"
+       },
+       "rowLabels": [
+        "a",
+        "a",
+        "b",
+        "end"
+       ],
+       "rows": [
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "·",
+         "T",
+         "·",
+         "T",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "T"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Row 1 (s from 'ab'): 'x*' cells copy from two to the right (skip it) or from the row below if the letter matches; plain letters need a match and the cell down-right.",
+     "parts": [
+      {
+       "colLabels": [
+        "c",
+        "*",
+        "a",
+        "*",
+        "b",
+        "end"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "1,0": "good",
+        "1,1": "dim",
+        "1,2": "good",
+        "1,3": "dim",
+        "1,4": "dim",
+        "1,5": "dim"
+       },
+       "rowLabels": [
+        "a",
+        "a",
+        "b",
+        "end"
+       ],
+       "rows": [
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "·",
+         "T",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "·",
+         "T",
+         "·",
+         "T",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "T"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Row 0 (s from 'aab'): 'x*' cells copy from two to the right (skip it) or from the row below if the letter matches; plain letters need a match and the cell down-right.",
+     "parts": [
+      {
+       "colLabels": [
+        "c",
+        "*",
+        "a",
+        "*",
+        "b",
+        "end"
+       ],
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,0": "good",
+        "0,1": "dim",
+        "0,2": "good",
+        "0,3": "dim",
+        "0,4": "dim",
+        "0,5": "dim"
+       },
+       "rowLabels": [
+        "a",
+        "a",
+        "b",
+        "end"
+       ],
+       "rows": [
+        [
+         "T",
+         "·",
+         "T",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "·",
+         "T",
+         "·",
+         "·",
+         "·"
+        ],
+        [
+         "T",
+         "·",
+         "T",
+         "·",
+         "T",
+         "·"
+        ],
+        [
+         "·",
+         "·",
+         "·",
+         "·",
+         "·",
+         "T"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[0][0] = True: \"aab\" matches \"c*a*b\".",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from functools import cache\n\nclass Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        @cache\n        def dp(i, j):\n            if j == len(p):\n                return i == len(s)\n            first = i < len(s) and p[j] in (s[i], \".\")\n            if j + 1 < len(p) and p[j + 1] == \"*\":\n                return dp(i, j + 2) or (first and dp(i + 1, j))\n            return first and dp(i + 1, j + 1)\n\n        return dp(0, 0)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "An empty pattern matches only an empty string."
+    },
+    {
+     "line": 9,
+     "text": "Does the current letter match?"
+    },
+    {
+     "line": 11,
+     "text": "Zero copies, or one copy and the star stays available."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(m · n)",
+   "time": "O(m · n)",
+   "type": "complexity",
+   "why": "Each (i, j) is solved once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Regex and Wildcard Matching are 2-D DP over (position in s, position in p); a repeat operator gives a \"stay on this pattern piece\" move.",
+   "title": "Pattern: matching with wildcards",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "True: .* matches any string.",
+   "question": "s = \"ab\", p = \".*\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "2-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "'.' and '*'",
+  "match the entire string"
+ ],
+ "slug": "regular-expression-matching",
+ "tagline": "DP on suffixes: 'x*' means skip it, or eat one matching letter and stay.",
+ "title": "Regular Expression Matching"
+}

@@ -1,0 +1,82 @@
+{
+ "bugs": [
+  {
+   "buggy": "while n != 1 and n in seen:",
+   "got": "False",
+   "input": "n = 7",
+   "kind": "logic",
+   "line": 4,
+   "want": "True",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "return n != 1",
+   "got": "False",
+   "input": "n = 1",
+   "kind": "comparison",
+   "line": 7,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        seen = set()\n        while n != 1 and n not in seen:\n            seen.add(n)\n            n = sum(int(d) ** 2 for d in str(n))\n        return n == 1",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n²)",
+   "O(2ⁿ)",
+   "O(log n)",
+   "O(n · m)"
+  ],
+  "space": "O(log n)",
+  "why": "After the first step the numbers stay small; the loop is short."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isHappy(self, n: int) -> bool:",
+   "        seen = set()",
+   "        while n != 1 and n not in seen:",
+   "            seen.add(n)",
+   "            n = sum(int(d) ** 2 for d in str(n))",
+   "        return n == 1"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "happy-number",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Simulation and in-place tricks",
+   "Backtracking",
+   "Graph BFS and DFS",
+   "Topological sort"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Cycle detection",
+   "Hash set"
+  ],
+  "problem": [
+   {
+    "text": "Start with n and repeatedly replace it by the sum of the squares of its digits. n is **happy** if this reaches 1. Return whether it is.",
+    "type": "p"
+   },
+   {
+    "explain": "82 → 68 → 100 → 1",
+    "input": "n = 19",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "input": "n = 2",
+    "output": "false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "sum of squares of digits",
+   "loops forever or reaches 1"
+  ]
+ }
+}

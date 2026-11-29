@@ -15,7 +15,8 @@
      "valid-sudoku",
      "time-based-key-value-store",
      "copy-list-with-random-pointer",
-     "lru-cache"
+     "lru-cache",
+     "detect-squares"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -112,7 +113,8 @@
      "insert-interval",
      "non-overlapping-intervals",
      "meeting-rooms",
-     "meeting-rooms-ii"
+     "meeting-rooms-ii",
+     "minimum-interval-to-include-each-query"
     ],
     "summary": "Sort by start (or end), then compare each interval only with the last one kept.",
     "title": "Intervals"
@@ -124,7 +126,13 @@
      "best-time-to-buy-and-sell-stock",
      "maximum-subarray",
      "non-overlapping-intervals",
-     "task-scheduler"
+     "task-scheduler",
+     "jump-game-ii",
+     "gas-station",
+     "hand-of-straights",
+     "merge-triplets-to-form-target-triplet",
+     "partition-labels",
+     "valid-parenthesis-string"
     ],
     "summary": "Make the locally best choice at each step, when you can argue it never hurts.",
     "title": "Greedy"
@@ -136,7 +144,8 @@
      "counting-bits",
      "reverse-bits",
      "missing-number",
-     "sum-of-two-integers"
+     "sum-of-two-integers",
+     "single-number"
     ],
     "summary": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
     "title": "Bit manipulation"
@@ -288,7 +297,8 @@
      "longest-increasing-path-in-a-matrix",
      "distinct-subsequences",
      "edit-distance",
-     "burst-balloons"
+     "burst-balloons",
+     "regular-expression-matching"
     ],
     "summary": "Two indexes (two strings, a grid): dp[i][j] from its top, left and diagonal neighbours.",
     "title": "2-D dynamic programming"
@@ -299,7 +309,12 @@
      "spiral-matrix",
      "rotate-image",
      "set-matrix-zeroes",
-     "encode-and-decode-strings"
+     "encode-and-decode-strings",
+     "happy-number",
+     "plus-one",
+     "powx-n",
+     "multiply-strings",
+     "reverse-integer"
     ],
     "summary": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
     "title": "Simulation and in-place tricks"
@@ -466,7 +481,7 @@
     "id": "sheet-all",
     "problems": [],
     "summary": "Pattern and complexity for every problem, by category.",
-    "title": "All 135 problems at a glance"
+    "title": "All 150 problems at a glance"
    },
    {
     "id": "sheet-python",
@@ -486,7 +501,8 @@
      "valid-sudoku",
      "time-based-key-value-store",
      "copy-list-with-random-pointer",
-     "lru-cache"
+     "lru-cache",
+     "detect-squares"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -583,7 +599,8 @@
      "insert-interval",
      "non-overlapping-intervals",
      "meeting-rooms",
-     "meeting-rooms-ii"
+     "meeting-rooms-ii",
+     "minimum-interval-to-include-each-query"
     ],
     "summary": "Sort by start (or end), then compare each interval only with the last one kept.",
     "title": "Intervals"
@@ -595,7 +612,13 @@
      "best-time-to-buy-and-sell-stock",
      "maximum-subarray",
      "non-overlapping-intervals",
-     "task-scheduler"
+     "task-scheduler",
+     "jump-game-ii",
+     "gas-station",
+     "hand-of-straights",
+     "merge-triplets-to-form-target-triplet",
+     "partition-labels",
+     "valid-parenthesis-string"
     ],
     "summary": "Make the locally best choice at each step, when you can argue it never hurts.",
     "title": "Greedy"
@@ -607,7 +630,8 @@
      "counting-bits",
      "reverse-bits",
      "missing-number",
-     "sum-of-two-integers"
+     "sum-of-two-integers",
+     "single-number"
     ],
     "summary": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
     "title": "Bit manipulation"
@@ -759,7 +783,8 @@
      "longest-increasing-path-in-a-matrix",
      "distinct-subsequences",
      "edit-distance",
-     "burst-balloons"
+     "burst-balloons",
+     "regular-expression-matching"
     ],
     "summary": "Two indexes (two strings, a grid): dp[i][j] from its top, left and diagonal neighbours.",
     "title": "2-D dynamic programming"
@@ -770,7 +795,12 @@
      "spiral-matrix",
      "rotate-image",
      "set-matrix-zeroes",
-     "encode-and-decode-strings"
+     "encode-and-decode-strings",
+     "happy-number",
+     "plus-one",
+     "powx-n",
+     "multiply-strings",
+     "reverse-integer"
     ],
     "summary": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
     "title": "Simulation and in-place tricks"

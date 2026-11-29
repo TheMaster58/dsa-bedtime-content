@@ -1,0 +1,238 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given intervals `[left, right]` and a list of queries, return for each query the size (`right − left + 1`) of the smallest interval containing it, or −1 if none does.",
+   "type": "p"
+  },
+  {
+   "input": "intervals = [[1, 4], [2, 4], [3, 6], [4, 4]], queries = [2, 3, 4, 5]",
+   "output": "[3, 3, 1, 4]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Check every interval for every query: O(n · q).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Answer queries in sorted order, remembering their original positions. Then intervals *start* covering queries in sorted order too: push each interval once its left end ≤ q. A min-heap by size gives the smallest; lazily pop intervals whose right end < q, as they can't cover this or any later query.",
+   "title": "Offline sweep",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Answer the queries in increasing order. Sweep the intervals sorted by start: push every interval that has started into a min-heap keyed by size; pop the ones that have already ended.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "intervals by start",
+       "values": [
+        "[1,4]",
+        "[2,4]",
+        "[3,6]",
+        "[4,4]"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "queries, sorted",
+       "values": [
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Query 2: push [1,4], [2,4]. Smallest covering size: 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "size 3, ends 4",
+        "size 4, ends 4"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Query 3: push [3,6]. Smallest covering size: 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "size 3, ends 4",
+        "size 4, ends 4",
+        "size 4, ends 6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Query 4: push [4,4]. Smallest covering size: 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "size 1, ends 4",
+        "size 3, ends 4",
+        "size 4, ends 4",
+        "size 4, ends 6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Query 5: Pop 3 that ended before 5. Smallest covering size: 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "size 4, ends 6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\n\nclass Solution:\n    def minInterval(self, intervals: List[List[int]], queries: List[int]) -> List[int]:\n        intervals.sort()\n        heap = []  # (size, right end)\n        answer = {}\n        i = 0\n        for q in sorted(set(queries)):\n            while i < len(intervals) and intervals[i][0] <= q:\n                left, right = intervals[i]\n                heapq.heappush(heap, (right - left + 1, right))\n                i += 1\n            while heap and heap[0][1] < q:\n                heapq.heappop(heap)\n            answer[q] = heap[0][0] if heap else -1\n        return [answer[q] for q in queries]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 9,
+     "text": "Sorted, so intervals can be added once and never revisited."
+    },
+    {
+     "line": 14,
+     "text": "Ended before q: useless now and later."
+    },
+    {
+     "line": 17,
+     "text": "Back to the original query order."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n + q)",
+   "time": "O(n log n + q log q)",
+   "type": "complexity",
+   "why": "Sorting both lists; each interval is pushed and popped once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When queries don't have to be answered in order, sort them and sweep. Events plus a heap of \"active\" items is the usual combo.",
+   "title": "Pattern: offline queries",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Later queries are larger, so those intervals can't cover them either.",
+   "question": "Why is it safe to pop intervals that ended before q?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Interval",
+ "minutes": 5,
+ "patterns": [
+  "Heap",
+  "Sorting",
+  "Intervals"
+ ],
+ "schema": 2,
+ "signals": [
+  "smallest interval containing",
+  "queries"
+ ],
+ "slug": "minimum-interval-to-include-each-query",
+ "tagline": "Sort queries and intervals; a min-heap by size holds the live intervals.",
+ "title": "Minimum Interval to Include Each Query"
+}

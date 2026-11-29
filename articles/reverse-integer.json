@@ -1,0 +1,229 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Reverse the digits of a signed 32-bit integer `x`. If the result falls outside the 32-bit range [−2³¹, 2³¹ − 1], return 0.",
+   "type": "p"
+  },
+  {
+   "input": "x = 123",
+   "output": "321",
+   "type": "example"
+  },
+  {
+   "input": "x = -120",
+   "output": "-21",
+   "type": "example"
+  },
+  {
+   "explain": "9646324351 is too big",
+   "input": "x = 1534236469",
+   "output": "0",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "`x % 10` is the last digit and `x // 10` removes it. Building `result = result * 10 + digit` puts them in reverse order. Handle the sign separately (Python's % on negatives rounds differently), and check the range at the end.",
+   "title": "Digits come off the end",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Keep the sign aside (−) and work on 1230. Pop the last digit with % 10 and push it onto the result with × 10.",
+     "parts": [
+      {
+       "items": [
+        [
+         "x",
+         "1230"
+        ],
+        [
+         "result",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop 0: result = result × 10 + 0 = 0.",
+     "parts": [
+      {
+       "items": [
+        [
+         "x",
+         "123"
+        ],
+        [
+         "result",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 0,
+      "choices": [
+       "12",
+       "14",
+       "15",
+       "123"
+      ],
+      "question": "What is x after this step?"
+     },
+     "caption": "Pop 3: result = result × 10 + 3 = 3.",
+     "parts": [
+      {
+       "items": [
+        [
+         "x",
+         "12"
+        ],
+        [
+         "result",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop 2: result = result × 10 + 2 = 32.",
+     "parts": [
+      {
+       "items": [
+        [
+         "x",
+         "1"
+        ],
+        [
+         "result",
+         "32",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pop 1: result = result × 10 + 1 = 321.",
+     "parts": [
+      {
+       "items": [
+        [
+         "x",
+         "0"
+        ],
+        [
+         "result",
+         "321",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Put the sign back: -321. It fits in 32 bits, so return it (otherwise 0).",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "-321",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def reverse(self, x: int) -> int:\n        sign = -1 if x < 0 else 1\n        x = abs(x)\n        result = 0\n        while x:\n            result = result * 10 + x % 10\n            x //= 10\n        result *= sign\n        return result if -2**31 <= result <= 2**31 - 1 else 0",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Python's -7 % 10 is 3, so work on the positive value."
+    },
+    {
+     "line": 10,
+     "text": "Outside the 32-bit range → 0."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Check before multiplying: if `result > (2³¹ − 1) // 10` (or equal and the digit is too big), the next step would overflow.",
+   "title": "In a language with fixed-size integers",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(log x)",
+   "type": "complexity",
+   "why": "One step per digit."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "`% 10` and `// 10` pop digits from the right. Palindrome Number uses the same loop.",
+   "title": "Pattern: digit manipulation",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1: the trailing zero becomes a leading zero and disappears.",
+   "question": "Reverse of 10?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary",
+ "minutes": 5,
+ "patterns": [
+  "Math"
+ ],
+ "schema": 2,
+ "signals": [
+  "reverse digits",
+  "32-bit overflow returns 0"
+ ],
+ "slug": "reverse-integer",
+ "tagline": "Pop digits with % 10, push with × 10, and check the 32-bit range.",
+ "title": "Reverse Integer"
+}

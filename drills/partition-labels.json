@@ -1,0 +1,94 @@
+{
+ "bugs": [
+  {
+   "buggy": "start = end = 1",
+   "got": "[9]",
+   "input": "s = 'eccbbbbdec'",
+   "kind": "start-value",
+   "line": 5,
+   "want": "[10]",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "end = min(end, last[c])",
+   "got": "[1]",
+   "input": "s = 'eccbbbbdec'",
+   "kind": "min-max",
+   "line": 7,
+   "want": "[10]",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "if i != end:",
+   "got": "[9, 9, 8, 7, 6, 5, 4, 3, 2]",
+   "input": "s = 'eccbbbbdec'",
+   "kind": "comparison",
+   "line": 8,
+   "want": "[10]",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def partitionLabels(self, s: str) -> List[int]:\n        last = {c: i for i, c in enumerate(s)}\n        sizes = []\n        start = end = 0\n        for i, c in enumerate(s):\n            end = max(end, last[c])\n            if i == end:\n                sizes.append(end - start + 1)\n                start = i + 1\n        return sizes",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n²)",
+   "O(n)",
+   "O(n log n)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(1)",
+  "why": "Two passes; at most 26 letters in the map."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def partitionLabels(self, s: str) -> List[int]:",
+   "        last = {c: i for i, c in enumerate(s)}",
+   "        sizes = []",
+   "        start = end = 0",
+   "        for i, c in enumerate(s):",
+   "            end = max(end, last[c])",
+   "            if i == end:",
+   "                sizes.append(end - start + 1)",
+   "                start = i + 1",
+   "        return sizes"
+  ],
+  "groups": [
+   [
+    1,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "partition-labels",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Two pointers",
+   "Greedy",
+   "Stack",
+   "Linked list techniques"
+  ],
+  "lesson": "greedy",
+  "patterns": [
+   "Greedy",
+   "Intervals"
+  ],
+  "problem": [
+   {
+    "text": "Split string `s` into as many pieces as possible so that each letter appears in at most one piece. Return the sizes of the pieces.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"ababcbacadefegdehijhklij\"",
+    "output": "[9, 7, 8]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "each letter in at most one part",
+   "as many parts as possible"
+  ]
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Start with n and repeatedly replace it by the sum of the squares of its digits. n is **happy** if this reaches 1. Return whether it is.",
+   "type": "p"
+  },
+  {
+   "explain": "82 → 68 → 100 → 1",
+   "input": "n = 19",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "input": "n = 2",
+   "output": "false",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Numbers quickly shrink below a few hundred, so the sequence must eventually repeat: either it hits 1 (and stays there) or it cycles. Keep a set of numbers seen; a repeat means unhappy. Floyd's fast and slow pointers do it in O(1) space.",
+   "title": "It's cycle detection",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Replace the number by the sum of the squares of its digits, again and again. Either it reaches 1 (happy) or it loops forever. A set of numbers seen catches the loop.",
+     "parts": [
+      {
+       "items": [
+        [
+         "n",
+         "19"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1² + 9² = 82.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "seen",
+       "values": [
+        "19"
+       ]
+      },
+      {
+       "items": [
+        [
+         "n",
+         "82",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "8² + 2² = 68.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "seen",
+       "values": [
+        "19",
+        "82"
+       ]
+      },
+      {
+       "items": [
+        [
+         "n",
+         "68",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "6² + 8² = 100.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "seen",
+       "values": [
+        "19",
+        "82",
+        "68"
+       ]
+      },
+      {
+       "items": [
+        [
+         "n",
+         "100",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1² + 0² + 0² = 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "seen",
+       "values": [
+        "19",
+        "82",
+        "68",
+        "100"
+       ]
+      },
+      {
+       "items": [
+        [
+         "n",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Reached 1: happy.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        seen = set()\n        while n != 1 and n not in seen:\n            seen.add(n)\n            n = sum(int(d) ** 2 for d in str(n))\n        return n == 1",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Stop at 1 (happy) or at a repeat (a loop)."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(log n)",
+   "time": "O(log n)",
+   "type": "complexity",
+   "why": "After the first step the numbers stay small; the loop is short."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Iterating a function on a finite range must loop → a seen-set or Floyd's algorithm.",
+   "title": "Pattern: a function that must repeat",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Yes: 49 → 97 → 130 → 10 → 1.",
+   "question": "Is 7 happy?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Math",
+ "minutes": 5,
+ "patterns": [
+  "Cycle detection",
+  "Hash set"
+ ],
+ "schema": 2,
+ "signals": [
+  "sum of squares of digits",
+  "loops forever or reaches 1"
+ ],
+ "slug": "happy-number",
+ "tagline": "Repeat the digit-square sum; it reaches 1 or loops, so detect the loop.",
+ "title": "Happy Number"
+}

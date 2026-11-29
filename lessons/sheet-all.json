@@ -34,7 +34,9 @@
     "**Number of 1 Bits** · O(k) time · O(1) space · Bit manipulation",
     "**Counting Bits** · O(n) time · O(1) extra space · Bit manipulation, 1-D DP",
     "**Missing Number** · O(n) time · O(1) space · Math / XOR",
-    "**Reverse Bits** · O(1) time · O(1) space · Bit manipulation"
+    "**Reverse Bits** · O(1) time · O(1) space · Bit manipulation",
+    "**Single Number** · O(n) time · O(1) space · Bit manipulation",
+    "**Reverse Integer** · O(log x) time · O(1) space · Math"
    ],
    "type": "bullets"
   },
@@ -64,7 +66,8 @@
     "**Longest Increasing Path in a Matrix** · O(rows · cols) time · O(rows · cols) space · Memoised DFS, 2-D DP",
     "**Distinct Subsequences** · O(m · n) time · O(m · n) space · 2-D DP",
     "**Edit Distance** · O(m · n) time · O(m · n) space · 2-D DP",
-    "**Burst Balloons** · O(n³) time · O(n²) space · Interval DP"
+    "**Burst Balloons** · O(n³) time · O(n²) space · Interval DP",
+    "**Regular Expression Matching** · O(m · n) time · O(m · n) space · 2-D DP"
    ],
    "type": "bullets"
   },
@@ -107,7 +110,8 @@
     "**Merge Intervals** · O(n log n) time · O(n) space · Intervals, Sorting",
     "**Non-overlapping Intervals** · O(n log n) time · O(1) extra space · Intervals, Greedy",
     "**Meeting Rooms** · O(n log n) time · O(1) extra space · Intervals, Sorting",
-    "**Meeting Rooms II** · O(n log n) time · O(n) space · Intervals, Heap"
+    "**Meeting Rooms II** · O(n log n) time · O(n) space · Intervals, Heap",
+    "**Minimum Interval to Include Each Query** · O(n log n + q log q) time · O(n + q) space · Heap, Sorting, Intervals"
    ],
    "type": "bullets"
   },
@@ -273,18 +277,47 @@
     "**N-Queens** · O(n!) time · O(n) space · Backtracking"
    ],
    "type": "bullets"
+  },
+  {
+   "text": "Greedy",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Jump Game II** · O(n) time · O(1) space · Greedy, BFS levels",
+    "**Gas Station** · O(n) time · O(1) space · Greedy",
+    "**Hand of Straights** · O(n log n) time · O(n) space · Greedy, Hash map",
+    "**Merge Triplets to Form Target Triplet** · O(n) time · O(1) space · Greedy",
+    "**Partition Labels** · O(n) time · O(1) space · Greedy, Intervals",
+    "**Valid Parenthesis String** · O(n) time · O(1) space · Greedy"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Math",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Happy Number** · O(log n) time · O(log n) space · Cycle detection, Hash set",
+    "**Plus One** · O(n) time · O(1) extra space · Math, Carry",
+    "**Pow(x, n)** · O(log n) time · O(1) space · Math, Fast exponentiation",
+    "**Multiply Strings** · O(m · n) time · O(m + n) space · Math, Simulation",
+    "**Detect Squares** · O(n) per count time · O(n) space · Hash map, Design"
+   ],
+   "type": "bullets"
   }
  ],
  "category": "Cheat sheets",
- "minutes": 11,
+ "minutes": 12,
  "patterns": [
-  "All 135 problems at a glance"
+  "All 150 problems at a glance"
  ],
  "schema": 2,
  "signals": [
-  "All 135 problems at a glance"
+  "All 150 problems at a glance"
  ],
  "slug": "sheet-all",
  "tagline": "Pattern and complexity for every problem, by category.",
- "title": "All 135 problems at a glance"
+ "title": "All 150 problems at a glance"
 }

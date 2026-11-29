@@ -124,6 +124,10 @@
    "bytes": 6932,
    "sha256": "0ac5b6c9eb655a52ff61511fc2bd8a338d22233729ee1da8311b06a8a731b2d5"
   },
+  "articles/detect-squares.json": {
+   "bytes": 4881,
+   "sha256": "019d94814821513353201519df1acd1191475e5dc9ecbc03e631870ac1732c8f"
+  },
   "articles/diameter-of-binary-tree.json": {
    "bytes": 8592,
    "sha256": "e5825e2804e7cb8fabcd0b0c0d8035c82bd7011fba3c082a12d8f8520a38a8e8"
@@ -156,6 +160,10 @@
    "bytes": 7522,
    "sha256": "8185c9a1fd325155c0c8fd37bee0d1668bf8f98980839ae0a5e205c6d180f0c8"
   },
+  "articles/gas-station.json": {
+   "bytes": 6346,
+   "sha256": "febe553a108dfcea8b6287e043da424cc02548d7c595072871c08d481be70b6e"
+  },
   "articles/generate-parentheses.json": {
    "bytes": 9904,
    "sha256": "c526200466accf444dd6475fc34e46502cee6a1662582598c12145f57b1da6ff"
@@ -167,6 +175,14 @@
   "articles/group-anagrams.json": {
    "bytes": 7690,
    "sha256": "1a24d9aaf274f77b94564ff1042ea9da4674b919a12a60c1cfbbc8286b8c1d18"
+  },
+  "articles/hand-of-straights.json": {
+   "bytes": 5422,
+   "sha256": "857fce9eb600b786fd358e11ed89d513cea001654447e36ef97e8db00555c0a2"
+  },
+  "articles/happy-number.json": {
+   "bytes": 4152,
+   "sha256": "a214e7e91161c453b063751e5114016cc7f647899ecc0c85ecaf2bd82a3b4327"
   },
   "articles/house-robber-ii.json": {
    "bytes": 5012,
@@ -191,6 +207,10 @@
   "articles/invert-binary-tree.json": {
    "bytes": 4480,
    "sha256": "32ea589ece5361a52c85d72ada35d6c1127a785137394d2f6a13c6a3fe465fcb"
+  },
+  "articles/jump-game-ii.json": {
+   "bytes": 5180,
+   "sha256": "c25eb1e418848feafeb9db83a99adf20d71dd3879c8e736a6a72c1adb9e12955"
   },
   "articles/jump-game.json": {
    "bytes": 5936,
@@ -304,6 +324,10 @@
    "bytes": 15323,
    "sha256": "179ac4bb1c0b9b647ed92ead5a20d7bb231553916858b2f8e51113b91e9977e9"
   },
+  "articles/merge-triplets-to-form-target-triplet.json": {
+   "bytes": 4555,
+   "sha256": "8781055ad2018c501745682c418b892f4c9dbdfbcf6fd1d1331cb05f939ae2bc"
+  },
   "articles/merge-two-sorted-lists.json": {
    "bytes": 14403,
    "sha256": "7c2eaa9542700c37bdaeeff1a0fc4e28b71f07c61f60de73ca20bb19e95583ce"
@@ -320,6 +344,10 @@
    "bytes": 7668,
    "sha256": "e1b595cfc8e9d9bec52d5f028f5b48d0faaaf9914e7a06e7b6fc2bdffa2656c0"
   },
+  "articles/minimum-interval-to-include-each-query.json": {
+   "bytes": 5599,
+   "sha256": "d4fc7be40a20a57fcf10ddf610b9023eb2d0bfd730c81cb46f1cb7bf5736301b"
+  },
   "articles/minimum-window-substring.json": {
    "bytes": 14208,
    "sha256": "bce88873a941a8cf4a319f9d49f1784d8b86977189b8a97e942c99ccb6958ed7"
@@ -327,6 +355,10 @@
   "articles/missing-number.json": {
    "bytes": 6906,
    "sha256": "b078a4dda2595c1e83b801d2672fe9491cd036043803cdb0ab6611dcd960e64d"
+  },
+  "articles/multiply-strings.json": {
+   "bytes": 7857,
+   "sha256": "93de61ebac619238b5d325fc057e43881902e6bddc9e2a2db24021bd0316f71d"
   },
   "articles/n-queens.json": {
    "bytes": 13370,
@@ -368,6 +400,10 @@
    "bytes": 4822,
    "sha256": "05617c8257c8e69e94d5b9e76d577a3f17794783d1288c55750c4fe3fad5dbd0"
   },
+  "articles/partition-labels.json": {
+   "bytes": 10877,
+   "sha256": "9ea09231f6b78d32c79e843677808c5a7639574da8a8e2994f63876d5f91e767"
+  },
   "articles/permutation-in-string.json": {
    "bytes": 7817,
    "sha256": "2da7789e1b3cdb642ae5197d733588db3ac81fc5aeec49f37ce89bd0c85ac431"
@@ -375,6 +411,14 @@
   "articles/permutations.json": {
    "bytes": 10541,
    "sha256": "619943b3d49e8f2e1945268d7caea11e58905ce697875557a57958d794e2efde"
+  },
+  "articles/plus-one.json": {
+   "bytes": 3414,
+   "sha256": "1df3b1f46306838059ae18c3da828a9c7dfc09609fd2d5c499f7ccd73f2bdbce"
+  },
+  "articles/powx-n.json": {
+   "bytes": 5819,
+   "sha256": "0b9565e12ad7fe743d96465bf563b092a355254fe24e5a57dfd8a7ea303a1865"
   },
   "articles/product-of-array-except-self.json": {
    "bytes": 12348,
@@ -388,6 +432,10 @@
    "bytes": 9990,
    "sha256": "0bb63cd7b2952fb08bd0db1e663a5b06846677983244f304add240ae7f6b3de1"
   },
+  "articles/regular-expression-matching.json": {
+   "bytes": 8374,
+   "sha256": "5ee6904a403acba88d5cb002590348ec2f442470c0025dbd60d527aef50a7704"
+  },
   "articles/remove-nth-node-from-end-of-list.json": {
    "bytes": 11163,
    "sha256": "d28544ee6dcf989ed81f9b59ed2b4e0612fb0ad64a9cc1751e2812382f069d69"
@@ -399,6 +447,10 @@
   "articles/reverse-bits.json": {
    "bytes": 11735,
    "sha256": "7c58b275353e853b714522dbfbd0b36da8569147a3899ec996fbbf3681cfe411"
+  },
+  "articles/reverse-integer.json": {
+   "bytes": 4580,
+   "sha256": "4feec72c9a59080704a87ee00032a6022194b448f3f890dc2702173e8ed6e07f"
   },
   "articles/reverse-linked-list.json": {
    "bytes": 8680,
@@ -435,6 +487,10 @@
   "articles/set-matrix-zeroes.json": {
    "bytes": 10555,
    "sha256": "af34bc879e1850703f3a2b8412d001bbd4e86ca2d11983f02def041bc1af7779"
+  },
+  "articles/single-number.json": {
+   "bytes": 4899,
+   "sha256": "a1eb977b35d224551445d9eb2d3c3b83a04ef5ad0863dd08badf20443eacd881"
   },
   "articles/sliding-window-maximum.json": {
    "bytes": 9849,
@@ -512,6 +568,10 @@
    "bytes": 6890,
    "sha256": "cdab8687d296839a0f7d89ebea66ef3f4db9519777d9394b5ae339c2432f50e9"
   },
+  "articles/valid-parenthesis-string.json": {
+   "bytes": 5772,
+   "sha256": "aee111a971564e6f2d289b88ec00ca98b50b401d79f3b3e5aca2ed943d60d83d"
+  },
   "articles/valid-sudoku.json": {
    "bytes": 14911,
    "sha256": "14cabcae73b6995c43c3843390a77720ab1af3036bcfdb3dc755e777d9f644c2"
@@ -541,8 +601,8 @@
    "sha256": "a89567f1a500e7a33a7e9f0e1a102adb9aef489cf5906ac359c81f4b6aa807c1"
   },
   "courses.json": {
-   "bytes": 22225,
-   "sha256": "ac678f8d10e615def8cbc8b160a0f428e72a9164b1fc31b13cdf6cfcd5786724"
+   "bytes": 23027,
+   "sha256": "75f5a3dfe871c1a2a0c7186a037c7767056c7d01c6c5b98e21a24e0c030278ee"
   },
   "drills/3sum.json": {
    "bytes": 3487,
@@ -668,6 +728,10 @@
    "bytes": 4198,
    "sha256": "c80efece5ded80f45a6e8d701da442c64c68af0417fc6cd295f687dba6f84b4b"
   },
+  "drills/detect-squares.json": {
+   "bytes": 2564,
+   "sha256": "8d5ca72374e9aa2ebd528520062ec0e567acfd76d3ddaea43c66348e5e869971"
+  },
   "drills/diameter-of-binary-tree.json": {
    "bytes": 2550,
    "sha256": "6d9d3d4cf6e370cd35cae134573a6e791168fe847da46488ff10d617503b558f"
@@ -700,6 +764,10 @@
    "bytes": 2039,
    "sha256": "90831c193b07dd06b41e4acca23124f42074f3f42dd67dc3b0888f1a0a8b9485"
   },
+  "drills/gas-station.json": {
+   "bytes": 2409,
+   "sha256": "3e5569c471388a5dc4a411fc3c3c9dc02f40e101ef3563300de574c281e12f70"
+  },
   "drills/generate-parentheses.json": {
    "bytes": 2624,
    "sha256": "3f4a8d8f71dd6306810bc4862bf3d824c1818bf24d6bc2f2280f3a649d785985"
@@ -711,6 +779,14 @@
   "drills/group-anagrams.json": {
    "bytes": 1723,
    "sha256": "4311eccfa41d10d9f714947970048bc2c3dbfbeed587619ea9515c836df17a33"
+  },
+  "drills/hand-of-straights.json": {
+   "bytes": 2722,
+   "sha256": "7d30acee40c83aaa86f9099b9433b81567243dc07a0e420efd92e9ee3923b461"
+  },
+  "drills/happy-number.json": {
+   "bytes": 1898,
+   "sha256": "591d2b80de0986c6c3332ddfcd972504bcb29abb705c1fea7ce2eb7c6876c881"
   },
   "drills/house-robber-ii.json": {
    "bytes": 2377,
@@ -735,6 +811,10 @@
   "drills/invert-binary-tree.json": {
    "bytes": 1922,
    "sha256": "975463e5f296f2d936dfabdbe0a6fe0b2a88dff4ab31469b97f02ebb4062d09c"
+  },
+  "drills/jump-game-ii.json": {
+   "bytes": 2123,
+   "sha256": "81553caa79b5a0e37731adb1700f65376f99add78ef85191612f5d137d9ad5c3"
   },
   "drills/jump-game.json": {
    "bytes": 1977,
@@ -848,6 +928,10 @@
    "bytes": 1974,
    "sha256": "591d6fd43b4399b8ec12d833873f648007d97cf46a78aae365f2d4f029fa036c"
   },
+  "drills/merge-triplets-to-form-target-triplet.json": {
+   "bytes": 2603,
+   "sha256": "672ee428d9224782aec60574a390080a35a37ca5522542751497d4ae5163720b"
+  },
   "drills/merge-two-sorted-lists.json": {
    "bytes": 2619,
    "sha256": "1018aaf766d4c6df2c10872e6d4f2ba41b5f967d0da08c438703e3bad772decb"
@@ -864,6 +948,10 @@
    "bytes": 2324,
    "sha256": "7da02ca3a6c4c81bb3737fac267be2a3e252c2292ec80d91f12091413834fda9"
   },
+  "drills/minimum-interval-to-include-each-query.json": {
+   "bytes": 3247,
+   "sha256": "3dccca806595d2d422b0bfaa0ae99f6d8ec4138563eb631f6f9354c694011480"
+  },
   "drills/minimum-window-substring.json": {
    "bytes": 3419,
    "sha256": "bb33d38030291ca7b745840d4c6f99b0a9afa670d6cdf42d93076e87175266e9"
@@ -871,6 +959,10 @@
   "drills/missing-number.json": {
    "bytes": 1236,
    "sha256": "71f4a6aef3f6060a6f71e67e66b1b79c46d641fb766295863fafdec064dc3221"
+  },
+  "drills/multiply-strings.json": {
+   "bytes": 2536,
+   "sha256": "ec6d1d8bb42bbefbbf467286b7ae9f0ffcc5a5e47245479bbd0db94ac5bfab2b"
   },
   "drills/n-queens.json": {
    "bytes": 3235,
@@ -912,6 +1004,10 @@
    "bytes": 2505,
    "sha256": "596af36c4526dfcd5f05867cc88208f15ebbe35ee94054edf5bd6a314f348b22"
   },
+  "drills/partition-labels.json": {
+   "bytes": 2328,
+   "sha256": "2edf07b8d64a2936c10a2bdf6d349a74dae050f0f24ec7460921035e53390452"
+  },
   "drills/permutation-in-string.json": {
    "bytes": 2861,
    "sha256": "f02356711b888d1836d3aa601ca97e90cdfb074db08c72996afda4b2d4425b38"
@@ -919,6 +1015,14 @@
   "drills/permutations.json": {
    "bytes": 2282,
    "sha256": "435e7c1667ae6d73f66f8be69217788cacc9c63424dd2bb56bb509bca8f16a29"
+  },
+  "drills/plus-one.json": {
+   "bytes": 2204,
+   "sha256": "0de00653455d8c416a510849063d5d208d475f38c5c398ada4ecba549c7fa48a"
+  },
+  "drills/powx-n.json": {
+   "bytes": 1526,
+   "sha256": "f7d17bc9c6a7eb0bb9898752cf04905160a347dea7218315069376866ba343ad"
   },
   "drills/product-of-array-except-self.json": {
    "bytes": 2227,
@@ -932,6 +1036,10 @@
    "bytes": 2517,
    "sha256": "6f367410530b7feb0451985ac4d27d70529dd831a469cd8c2c897d85db8cbff8"
   },
+  "drills/regular-expression-matching.json": {
+   "bytes": 2663,
+   "sha256": "7704547814d33f01296808321dc3e91fa897aad227c40bb7483351ff0cdf327f"
+  },
   "drills/remove-nth-node-from-end-of-list.json": {
    "bytes": 2093,
    "sha256": "608169efdcd8a4c297f3b52b943afddef8f72520a573cc0ce4aae68271c2e88a"
@@ -943,6 +1051,10 @@
   "drills/reverse-bits.json": {
    "bytes": 1761,
    "sha256": "38a0be3686854f01e6d3cb51e233c73eddff49359a404a4915e58fb403ecc3f2"
+  },
+  "drills/reverse-integer.json": {
+   "bytes": 2113,
+   "sha256": "416e538f70414b09b4a42d7ccddf1404678b2edf0f6a310b06c1f5113d289e2c"
   },
   "drills/reverse-linked-list.json": {
    "bytes": 1394,
@@ -979,6 +1091,10 @@
   "drills/set-matrix-zeroes.json": {
    "bytes": 3450,
    "sha256": "288de5b29319a0bb9e0536c247f8912676995353e1c9a42aa7b980d83ab8d070"
+  },
+  "drills/single-number.json": {
+   "bytes": 1332,
+   "sha256": "5578197dc2261bee49ded36ffacacb5731cbae68beac4ffb9425407fd425696e"
   },
   "drills/sliding-window-maximum.json": {
    "bytes": 2647,
@@ -1056,6 +1172,10 @@
    "bytes": 2276,
    "sha256": "31f3a5a95ac0b5f43320d666de33b51cd685f2750fb48c4ebfc0137158848697"
   },
+  "drills/valid-parenthesis-string.json": {
+   "bytes": 2324,
+   "sha256": "81027710b3c1f91b989f97c36a4aa8ea5b9adb5472a6b0177a8d893dbbc9dc85"
+  },
   "drills/valid-sudoku.json": {
    "bytes": 2500,
    "sha256": "9c60b9f189cddc0460ad0dee16e75b3f57b8b049b76d8f8b1b0fab332d67935f"
@@ -1089,8 +1209,8 @@
    "sha256": "f85249a1c035ae6c4365d45e4c25fbb5d5e82deaa96226494129625e068768e2"
   },
   "index.json": {
-   "bytes": 71560,
-   "sha256": "425b4694abc20d817c31fe2354e1f8044fe0256042349715ace41f8c2f6ffb19"
+   "bytes": 74572,
+   "sha256": "c51dcb4274615e3836f853d1cfe9c1b484e02f9e7fe59f49ba84caa0b6bb97bb"
   },
   "lessons/backtracking.json": {
    "bytes": 16089,
@@ -1189,8 +1309,8 @@
    "sha256": "d2bfbd795cb0e46117dc5b2c3307c7e9dbc22d9596513e63814213b75bf5be0e"
   },
   "lessons/sheet-all.json": {
-   "bytes": 13586,
-   "sha256": "851910f2330597dc3e76672beb9658dde70409c356249cab80c2f3c3cc071f58"
+   "bytes": 14987,
+   "sha256": "0cfc420622e38c2a29112a3aced13e4630156c96ed33d3370a8321e8eec10689"
   },
   "lessons/sheet-backtracking.json": {
    "bytes": 2448,
@@ -1201,36 +1321,36 @@
    "sha256": "3358cbc96137a7931a543645ac39b2b3c55a6481895d990ebd8713c577f74ca8"
   },
   "lessons/sheet-bits.json": {
-   "bytes": 1383,
-   "sha256": "b23ef5adfcdea85e0bce56eec5e3a0c62824b8fe9cf62654af685e6edefdb985"
+   "bytes": 1435,
+   "sha256": "dd9fd9a9b32d59ef845748b9dd9b9cd720b2cf45c5d3118cbc251b63d6a34b06"
   },
   "lessons/sheet-dp-1d.json": {
    "bytes": 2258,
    "sha256": "c29dd9a211107c7a19386c87f717b1cc66973e22e8dc6b9049cd168cdb496ce4"
   },
   "lessons/sheet-dp-2d.json": {
-   "bytes": 1979,
-   "sha256": "b3586a23c6adf818200974dd8d042f6bc598ae00ac4933be5a708ede46033a24"
+   "bytes": 2055,
+   "sha256": "933b1f43c54206784f7d1486c372f8192059387a3644c1faf773b4c755dce535"
   },
   "lessons/sheet-graph-traversal.json": {
    "bytes": 2378,
    "sha256": "0aab31d897357f050e3e5ccc6ec3ae0ff18b851c589d259e6cb9d9b030d10cd6"
   },
   "lessons/sheet-greedy.json": {
-   "bytes": 1638,
-   "sha256": "1894b5343c9ce3451c69500c50448342dba054646123c8f6bc913b50a82acc97"
+   "bytes": 1995,
+   "sha256": "3c0a4cb9d8f65ffb76bdebe1b48ea51755b9dab6e429c1f17caf6b1e85615636"
   },
   "lessons/sheet-hash-map.json": {
-   "bytes": 2166,
-   "sha256": "dfccd6864e4233c639c20dd3a0a79b790a82683ca87dd5a910bd7611ce123db0"
+   "bytes": 2229,
+   "sha256": "e0bbb55d71268413dc58fe693790b537c0c5468ce195600986ae126367c63d22"
   },
   "lessons/sheet-heap.json": {
    "bytes": 2350,
    "sha256": "f3b2c8b48e697703d8f339c70b9c701f7792a94f9b2c87f1606afb64693620f7"
   },
   "lessons/sheet-intervals.json": {
-   "bytes": 1747,
-   "sha256": "ce32b0cf01b0cad610996ce790394014641ff9c8ff33cb0724e92b9010a5e868"
+   "bytes": 1844,
+   "sha256": "ff391b0bca257e80d13906286ae1b1aa47eedec44237787ecec75536cf321001"
   },
   "lessons/sheet-linked-list.json": {
    "bytes": 2126,
@@ -1245,8 +1365,8 @@
    "sha256": "50534bcee63352d94c745d2999384e98871eebe96ff668fb839dcb8ca81aa07f"
   },
   "lessons/sheet-simulation.json": {
-   "bytes": 1746,
-   "sha256": "007092943a93d45b3e9d6216132a3319bcc7ee310b309119fe9005cdd11b8d31"
+   "bytes": 2032,
+   "sha256": "d131d213959ee1cb79b032df14efd5b3c2cbf03891ab61e2d79e95adf88ca366"
   },
   "lessons/sheet-sliding-window.json": {
    "bytes": 2007,
@@ -1318,12 +1438,12 @@
   },
   "lists.json": {
    "bytes": 8846,
-   "sha256": "2d195afbd28122fc9baee388223a0b3af558cb1bea7e058adbd3561377f36f11"
+   "sha256": "09f88de1e7d869d162ba679a787d4704fe991bbaa98c87e9ef3bd2a647467caf"
   }
  },
  "flags": {},
- "hash": "0cfd0e7a98fee272",
+ "hash": "f8c4f52fbdcfa94d",
  "minApp": 2,
  "schema": 2,
- "version": 44
+ "version": 46
 }

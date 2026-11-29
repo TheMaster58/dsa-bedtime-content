@@ -1,0 +1,310 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Implement `pow(x, n)`: x raised to the integer power n, which may be negative or very large.",
+   "type": "p"
+  },
+  {
+   "input": "x = 2.0, n = 10",
+   "output": "1024.0",
+   "type": "example"
+  },
+  {
+   "input": "x = 2.0, n = -2",
+   "output": "0.25",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Multiply x by itself n times: O(n), too slow when n is in the billions.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "`x^n = (x²)^(n/2)` when n is even, and one extra `x` when it's odd. So each step squares x and halves n: O(log n). That's reading n's binary digits: multiply x^(2^k) into the result for each 1 bit. Negative n: compute with `1/x` and `−n`.",
+   "title": "Halve the exponent",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "x^13: write 13 in binary (1101). Square x at each step; multiply it into the result when the current bit is 1. About log₂ n steps instead of n.",
+     "parts": [
+      {
+       "items": [
+        [
+         "result",
+         "1"
+        ],
+        [
+         "x",
+         "2"
+        ],
+        [
+         "n",
+         "13"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "n = 13 (1101): lowest bit 1, so result × 2 = 2. Then square: x = 4, n = 6.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "bits of n",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "2",
+         "hot"
+        ],
+        [
+         "x",
+         "4"
+        ],
+        [
+         "n",
+         "6"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 3,
+      "choices": [
+       "4",
+       "14",
+       "15",
+       "16"
+      ],
+      "question": "What is x after this step?"
+     },
+     "caption": "n = 6 (110): lowest bit 0, skip. Then square: x = 16, n = 3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "bits of n",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "2",
+         "hot"
+        ],
+        [
+         "x",
+         "16"
+        ],
+        [
+         "n",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "n = 3 (11): lowest bit 1, so result × 16 = 32. Then square: x = 256, n = 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "bits of n",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "32",
+         "hot"
+        ],
+        [
+         "x",
+         "256"
+        ],
+        [
+         "n",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "256",
+       "65533",
+       "65536",
+       "65539"
+      ],
+      "question": "What is x after this step?"
+     },
+     "caption": "n = 1 (1): lowest bit 1, so result × 256 = 8192. Then square: x = 65536, n = 0.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "bits of n",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "8192",
+         "hot"
+        ],
+        [
+         "x",
+         "65536"
+        ],
+        [
+         "n",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "2^13 = 8192. For negative n, compute 1 / x^(−n).",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "8192",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def myPow(self, x: float, n: int) -> float:\n        if n < 0:\n            x, n = 1 / x, -n\n        result = 1.0\n        while n:\n            if n & 1:\n                result *= x\n            x *= x\n            n >>= 1\n        return result",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "x⁻ⁿ = (1/x)ⁿ."
+    },
+    {
+     "line": 7,
+     "text": "This bit of n is set: include the current power of x."
+    },
+    {
+     "line": 9,
+     "text": "x, x², x⁴, x⁸, …"
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(log n)",
+   "type": "complexity",
+   "why": "One step per bit of n."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Repeated squaring computes powers (and matrix powers, modular powers) in O(log n). Python's `pow(x, n, mod)` uses it.",
+   "title": "Pattern: binary exponentiation",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "About 10 squarings: 1024 = 2¹⁰.",
+   "question": "How many multiplications does x^1024 need?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Math",
+ "minutes": 5,
+ "patterns": [
+  "Math",
+  "Fast exponentiation"
+ ],
+ "schema": 2,
+ "signals": [
+  "x to the power n",
+  "n can be negative"
+ ],
+ "slug": "powx-n",
+ "tagline": "Fast power: square the base and halve the exponent.",
+ "title": "Pow(x, n)"
+}

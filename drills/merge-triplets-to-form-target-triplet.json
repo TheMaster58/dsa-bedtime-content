@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "if t[0] > target[0] or t[1] > target[1] and t[2] > target[2]:",
+   "got": "True",
+   "input": "triplets = [[2, 3, 2], [3, 4, 3]], target = [3, 4, 2]",
+   "kind": "logic",
+   "line": 5,
+   "want": "False",
+   "why": "`or` became `and`, so the condition is far too strict."
+  },
+  {
+   "buggy": "if t[i] != target[i]:",
+   "got": "False",
+   "input": "triplets = [[4, 2, 3]], target = [4, 2, 3]",
+   "kind": "comparison",
+   "line": 8,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return len(matched) != 3",
+   "got": "True",
+   "input": "triplets = [[3, 4, 5], [4, 5, 6]], target = [3, 2, 5]",
+   "kind": "comparison",
+   "line": 10,
+   "want": "False",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:\n        matched = set()\n        for t in triplets:\n            if t[0] > target[0] or t[1] > target[1] or t[2] > target[2]:\n                continue\n            for i in range(3):\n                if t[i] == target[i]:\n                    matched.add(i)\n        return len(matched) == 3",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n²)",
+   "O(n + m)",
+   "O(1)",
+   "O(n)"
+  ],
+  "space": "O(1)",
+  "why": "One look at each triplet."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:",
+   "        matched = set()",
+   "        for t in triplets:",
+   "            if t[0] > target[0] or t[1] > target[1] or t[2] > target[2]:\n                continue",
+   "            for i in range(3):",
+   "                if t[i] == target[i]:\n                    matched.add(i)",
+   "        return len(matched) == 3"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "merge-triplets-to-form-target-triplet",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Greedy",
+   "Simulation and in-place tricks",
+   "Graph BFS and DFS",
+   "2-D dynamic programming"
+  ],
+  "lesson": "greedy",
+  "patterns": [
+   "Greedy"
+  ],
+  "problem": [
+   {
+    "text": "Merging two triplets keeps the larger value in each of the three positions. Can you merge some of the given triplets (any number of times) to get exactly `target`?",
+    "type": "p"
+   },
+   {
+    "explain": "merge the first and the last",
+    "input": "triplets = [[2, 5, 3], [1, 8, 4], [1, 7, 5]], target = [2, 7, 5]",
+    "output": "true",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "merge takes the max per position",
+   "reach target triplet"
+  ]
+ }
+}

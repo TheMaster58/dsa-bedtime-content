@@ -2836,166 +2836,311 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 136,
   "leetcode": "https://leetcode.com/problems/regular-expression-matching/",
+  "patterns": [
+   "2-D DP"
+  ],
   "premium": false,
   "slug": "regular-expression-matching",
-  "tagline": "",
+  "tagline": "DP on suffixes: 'x*' means skip it, or eat one matching letter and stay.",
   "title": "Regular Expression Matching"
  },
  {
   "category": "Greedy",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 137,
   "leetcode": "https://leetcode.com/problems/jump-game-ii/",
+  "patterns": [
+   "Greedy",
+   "BFS levels"
+  ],
   "premium": false,
   "slug": "jump-game-ii",
-  "tagline": "",
+  "tagline": "BFS by windows: each jump's window ends where the last window could reach.",
   "title": "Jump Game II"
  },
  {
   "category": "Greedy",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 138,
   "leetcode": "https://leetcode.com/problems/gas-station/",
+  "patterns": [
+   "Greedy"
+  ],
   "premium": false,
   "slug": "gas-station",
-  "tagline": "",
+  "tagline": "If the total is enough, the answer is just past the last place the tank went negative.",
   "title": "Gas Station"
  },
  {
   "category": "Greedy",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 139,
   "leetcode": "https://leetcode.com/problems/hand-of-straights/",
+  "patterns": [
+   "Greedy",
+   "Hash map"
+  ],
   "premium": false,
   "slug": "hand-of-straights",
-  "tagline": "",
+  "tagline": "The smallest card must start a run; take runs from the smallest up.",
   "title": "Hand of Straights"
  },
  {
   "category": "Greedy",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 140,
   "leetcode": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/",
+  "patterns": [
+   "Greedy"
+  ],
   "premium": false,
   "slug": "merge-triplets-to-form-target-triplet",
-  "tagline": "",
+  "tagline": "Ignore triplets that overshoot; the rest must hit each target value.",
   "title": "Merge Triplets to Form Target Triplet"
  },
  {
   "category": "Greedy",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 141,
   "leetcode": "https://leetcode.com/problems/partition-labels/",
+  "patterns": [
+   "Greedy",
+   "Intervals"
+  ],
   "premium": false,
   "slug": "partition-labels",
-  "tagline": "",
+  "tagline": "Stretch each piece to the last appearance of every letter inside it.",
   "title": "Partition Labels"
  },
  {
   "category": "Greedy",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 142,
   "leetcode": "https://leetcode.com/problems/valid-parenthesis-string/",
+  "patterns": [
+   "Greedy"
+  ],
   "premium": false,
   "slug": "valid-parenthesis-string",
-  "tagline": "",
+  "tagline": "Track the range of possible open counts instead of one count.",
   "title": "Valid Parenthesis String"
  },
  {
   "category": "Interval",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 143,
   "leetcode": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
+  "patterns": [
+   "Heap",
+   "Sorting",
+   "Intervals"
+  ],
   "premium": false,
   "slug": "minimum-interval-to-include-each-query",
-  "tagline": "",
+  "tagline": "Sort queries and intervals; a min-heap by size holds the live intervals.",
   "title": "Minimum Interval to Include Each Query"
  },
  {
   "category": "Math",
   "difficulty": "Easy",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 144,
   "leetcode": "https://leetcode.com/problems/happy-number/",
+  "patterns": [
+   "Cycle detection",
+   "Hash set"
+  ],
   "premium": false,
   "slug": "happy-number",
-  "tagline": "",
+  "tagline": "Repeat the digit-square sum; it reaches 1 or loops, so detect the loop.",
   "title": "Happy Number"
  },
  {
   "category": "Math",
   "difficulty": "Easy",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 145,
   "leetcode": "https://leetcode.com/problems/plus-one/",
+  "patterns": [
+   "Math",
+   "Carry"
+  ],
   "premium": false,
   "slug": "plus-one",
-  "tagline": "",
+  "tagline": "From the right: 9s turn to 0 and carry; the first non-9 just goes up.",
   "title": "Plus One"
  },
  {
   "category": "Math",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 146,
   "leetcode": "https://leetcode.com/problems/powx-n/",
+  "patterns": [
+   "Math",
+   "Fast exponentiation"
+  ],
   "premium": false,
   "slug": "powx-n",
-  "tagline": "",
+  "tagline": "Fast power: square the base and halve the exponent.",
   "title": "Pow(x, n)"
  },
  {
   "category": "Math",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 147,
   "leetcode": "https://leetcode.com/problems/multiply-strings/",
+  "patterns": [
+   "Math",
+   "Simulation"
+  ],
   "premium": false,
   "slug": "multiply-strings",
-  "tagline": "",
+  "tagline": "Digit i × digit j adds into slots i + j and i + j + 1.",
   "title": "Multiply Strings"
  },
  {
   "category": "Math",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 148,
   "leetcode": "https://leetcode.com/problems/detect-squares/",
+  "patterns": [
+   "Hash map",
+   "Design"
+  ],
   "premium": false,
   "slug": "detect-squares",
-  "tagline": "",
+  "tagline": "Count points; for a query, try each point as the opposite corner of a square.",
   "title": "Detect Squares"
  },
  {
   "category": "Binary",
   "difficulty": "Easy",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 149,
   "leetcode": "https://leetcode.com/problems/single-number/",
+  "patterns": [
+   "Bit manipulation"
+  ],
   "premium": false,
   "slug": "single-number",
-  "tagline": "",
+  "tagline": "XOR everything: pairs cancel, the single one remains.",
   "title": "Single Number"
  },
  {
   "category": "Binary",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 150,
   "leetcode": "https://leetcode.com/problems/reverse-integer/",
+  "patterns": [
+   "Math"
+  ],
   "premium": false,
   "slug": "reverse-integer",
-  "tagline": "",
+  "tagline": "Pop digits with % 10, push with × 10, and check the 32-bit range.",
   "title": "Reverse Integer"
  }
 ]

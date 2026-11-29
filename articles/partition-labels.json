@@ -1,0 +1,621 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Split string `s` into as many pieces as possible so that each letter appears in at most one piece. Return the sizes of the pieces.",
+   "type": "p"
+  },
+  {
+   "input": "s = \"ababcbacadefegdehijhklij\"",
+   "output": "[9, 7, 8]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "If a piece contains a letter, it must reach that letter's last appearance. Walk left to right, extending `end` to the last index of each letter you see. When `i == end`, nothing in the piece appears later: cut there. Cutting as soon as possible gives the most pieces.",
+   "title": "A piece ends where its letters end",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A piece must contain every copy of each letter in it. Record the last index of every letter, then grow a piece until you reach the furthest last index of its letters.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c",
+        "a",
+        "d",
+        "e",
+        "f",
+        "e",
+        "g",
+        "d",
+        "e",
+        "h",
+        "i",
+        "j",
+        "h",
+        "k",
+        "l",
+        "i",
+        "j"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a",
+         "8"
+        ],
+        [
+         "b",
+         "5"
+        ],
+        [
+         "c",
+         "7"
+        ],
+        [
+         "d",
+         "14"
+        ],
+        [
+         "e",
+         "15"
+        ],
+        [
+         "f",
+         "11"
+        ],
+        [
+         "g",
+         "13"
+        ],
+        [
+         "h",
+         "19"
+        ],
+        [
+         "i",
+         "22"
+        ],
+        [
+         "j",
+         "23"
+        ],
+        [
+         "k",
+         "20"
+        ],
+        [
+         "l",
+         "21"
+        ]
+       ],
+       "kind": "map",
+       "label": "last index"
+      }
+     ]
+    },
+    {
+     "caption": "'a' at 0 appears last at 8: the piece must reach at least 8.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "window"
+       },
+       "values": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c",
+        "a",
+        "d",
+        "e",
+        "f",
+        "e",
+        "g",
+        "d",
+        "e",
+        "h",
+        "i",
+        "j",
+        "h",
+        "k",
+        "l",
+        "i",
+        "j"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At 8 we reached the end of every letter seen: cut. Piece of size 9.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good",
+        "6": "good",
+        "7": "good",
+        "8": "good"
+       },
+       "values": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c",
+        "a",
+        "d",
+        "e",
+        "f",
+        "e",
+        "g",
+        "d",
+        "e",
+        "h",
+        "i",
+        "j",
+        "h",
+        "k",
+        "l",
+        "i",
+        "j"
+       ]
+      },
+      {
+       "items": [
+        [
+         "sizes",
+         "[9]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'d' at 9 appears last at 14: the piece must reach at least 14.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "10": "window",
+        "11": "window",
+        "12": "window",
+        "13": "window",
+        "14": "window",
+        "9": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c",
+        "a",
+        "d",
+        "e",
+        "f",
+        "e",
+        "g",
+        "d",
+        "e",
+        "h",
+        "i",
+        "j",
+        "h",
+        "k",
+        "l",
+        "i",
+        "j"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'e' at 10 appears last at 15: the piece must reach at least 15.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "10": "active",
+        "11": "window",
+        "12": "window",
+        "13": "window",
+        "14": "window",
+        "15": "window",
+        "9": "window"
+       },
+       "values": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c",
+        "a",
+        "d",
+        "e",
+        "f",
+        "e",
+        "g",
+        "d",
+        "e",
+        "h",
+        "i",
+        "j",
+        "h",
+        "k",
+        "l",
+        "i",
+        "j"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At 15 we reached the end of every letter seen: cut. Piece of size 7.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "10": "good",
+        "11": "good",
+        "12": "good",
+        "13": "good",
+        "14": "good",
+        "15": "good",
+        "9": "good"
+       },
+       "values": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c",
+        "a",
+        "d",
+        "e",
+        "f",
+        "e",
+        "g",
+        "d",
+        "e",
+        "h",
+        "i",
+        "j",
+        "h",
+        "k",
+        "l",
+        "i",
+        "j"
+       ]
+      },
+      {
+       "items": [
+        [
+         "sizes",
+         "[9, 7]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'h' at 16 appears last at 19: the piece must reach at least 19.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "16": "active",
+        "17": "window",
+        "18": "window",
+        "19": "window"
+       },
+       "values": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c",
+        "a",
+        "d",
+        "e",
+        "f",
+        "e",
+        "g",
+        "d",
+        "e",
+        "h",
+        "i",
+        "j",
+        "h",
+        "k",
+        "l",
+        "i",
+        "j"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'i' at 17 appears last at 22: the piece must reach at least 22.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "16": "window",
+        "17": "active",
+        "18": "window",
+        "19": "window",
+        "20": "window",
+        "21": "window",
+        "22": "window"
+       },
+       "values": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c",
+        "a",
+        "d",
+        "e",
+        "f",
+        "e",
+        "g",
+        "d",
+        "e",
+        "h",
+        "i",
+        "j",
+        "h",
+        "k",
+        "l",
+        "i",
+        "j"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'j' at 18 appears last at 23: the piece must reach at least 23.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "16": "window",
+        "17": "window",
+        "18": "active",
+        "19": "window",
+        "20": "window",
+        "21": "window",
+        "22": "window",
+        "23": "window"
+       },
+       "values": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c",
+        "a",
+        "d",
+        "e",
+        "f",
+        "e",
+        "g",
+        "d",
+        "e",
+        "h",
+        "i",
+        "j",
+        "h",
+        "k",
+        "l",
+        "i",
+        "j"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At 23 we reached the end of every letter seen: cut. Piece of size 8.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "16": "good",
+        "17": "good",
+        "18": "good",
+        "19": "good",
+        "20": "good",
+        "21": "good",
+        "22": "good",
+        "23": "good"
+       },
+       "values": [
+        "a",
+        "b",
+        "a",
+        "b",
+        "c",
+        "b",
+        "a",
+        "c",
+        "a",
+        "d",
+        "e",
+        "f",
+        "e",
+        "g",
+        "d",
+        "e",
+        "h",
+        "i",
+        "j",
+        "h",
+        "k",
+        "l",
+        "i",
+        "j"
+       ]
+      },
+      {
+       "items": [
+        [
+         "sizes",
+         "[9, 7, 8]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def partitionLabels(self, s: str) -> List[int]:\n        last = {c: i for i, c in enumerate(s)}\n        sizes = []\n        start = end = 0\n        for i, c in enumerate(s):\n            end = max(end, last[c])\n            if i == end:\n                sizes.append(end - start + 1)\n                start = i + 1\n        return sizes",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Later indexes overwrite earlier ones: the last appearance wins."
+    },
+    {
+     "line": 8,
+     "text": "Every letter so far is finished: a safe cut."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Two passes; at most 26 letters in the map."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Each letter spans first..last appearance; the pieces are the merged intervals. Merge Intervals with the end-extending trick.",
+   "title": "Pattern: intervals in disguise",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[1, 1, 1]: no letter repeats.",
+   "question": "s = \"abc\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Greedy",
+ "minutes": 5,
+ "patterns": [
+  "Greedy",
+  "Intervals"
+ ],
+ "schema": 2,
+ "signals": [
+  "each letter in at most one part",
+  "as many parts as possible"
+ ],
+ "slug": "partition-labels",
+ "tagline": "Stretch each piece to the last appearance of every letter inside it.",
+ "title": "Partition Labels"
+}

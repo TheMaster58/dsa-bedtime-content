@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "total = 1",
+   "detail": "count([3, 4]) wrong after adding []",
+   "kind": "start-value",
+   "line": 9,
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "if abs(x - qx) != abs(y - qy) or x != qx:",
+   "detail": "count([1, 0]) wrong after adding [(0, 3), (1, 0), (0, 1), (4, 4), (1, 1), (0, 4), (2, 3), (0, 1)]",
+   "kind": "comparison",
+   "line": 11,
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "from collections import Counter\nclass DetectSquares:\n    def __init__(self):\n        self.points = Counter()\n    def add(self, point: List[int]) -> None:\n        self.points[tuple(point)] += 1\n    def count(self, point: List[int]) -> int:\n        qx, qy = point\n        total = 0\n        for (x, y), c in list(self.points.items()):\n            if abs(x - qx) != abs(y - qy) or x == qx:\n                continue\n            total += c * self.points[(x, qy)] * self.points[(qx, y)]\n        return total",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(k log n)",
+   "O(1)",
+   "O(log n)",
+   "O(n) per count"
+  ],
+  "space": "O(n)",
+  "why": "n = number of distinct points; add is O(1)."
+ },
+ "order": {
+  "chunks": [
+   "from collections import Counter",
+   "class DetectSquares:",
+   "    def __init__(self):\n        self.points = Counter()",
+   "    def add(self, point: List[int]) -> None:\n        self.points[tuple(point)] += 1",
+   "    def count(self, point: List[int]) -> int:",
+   "        qx, qy = point",
+   "        total = 0",
+   "        for (x, y), c in list(self.points.items()):",
+   "            if abs(x - qx) != abs(y - qy) or x == qx:\n                continue",
+   "            total += c * self.points[(x, qy)] * self.points[(qx, y)]",
+   "        return total"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "detect-squares",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Union-find",
+   "Tree DFS (and BSTs)",
+   "Hash maps and sets",
+   "Bit manipulation"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design `DetectSquares` with `add(point)` (duplicates allowed) and `count(point)`: the number of ways to pick three added points that form an axis-aligned square of positive area with the query point.",
+    "type": "p"
+   },
+   {
+    "input": "add (3,10), (11,2), (3,2); count (11,10)",
+    "output": "1",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "axis-aligned squares",
+   "count with duplicates"
+  ]
+ }
+}

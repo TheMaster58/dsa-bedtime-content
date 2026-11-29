@@ -1,0 +1,94 @@
+{
+ "bugs": [
+  {
+   "buggy": "result = 1",
+   "got": "1021",
+   "input": "x = 120",
+   "kind": "start-value",
+   "line": 5,
+   "want": "21",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "result = result * 10 - x % 10",
+   "got": "-21",
+   "input": "x = 120",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "21",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def reverse(self, x: int) -> int:\n        sign = -1 if x < 0 else 1\n        x = abs(x)\n        result = 0\n        while x:\n            result = result * 10 + x % 10\n            x //= 10\n        result *= sign\n        return result if -2**31 <= result <= 2**31 - 1 else 0",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n)",
+   "O(n · m)",
+   "O(log x)",
+   "O(k log n)"
+  ],
+  "space": "O(1)",
+  "why": "One step per digit."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def reverse(self, x: int) -> int:",
+   "        sign = -1 if x < 0 else 1",
+   "        x = abs(x)",
+   "        result = 0",
+   "        while x:",
+   "            result = result * 10 + x % 10",
+   "            x //= 10",
+   "        result *= sign",
+   "        return result if -2**31 <= result <= 2**31 - 1 else 0"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "reverse-integer",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Simulation and in-place tricks",
+   "Union-find",
+   "Linked list techniques",
+   "Tree BFS"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Math"
+  ],
+  "problem": [
+   {
+    "text": "Reverse the digits of a signed 32-bit integer `x`. If the result falls outside the 32-bit range [−2³¹, 2³¹ − 1], return 0.",
+    "type": "p"
+   },
+   {
+    "input": "x = 123",
+    "output": "321",
+    "type": "example"
+   },
+   {
+    "input": "x = -120",
+    "output": "-21",
+    "type": "example"
+   },
+   {
+    "explain": "9646324351 is too big",
+    "input": "x = 1534236469",
+    "output": "0",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "reverse digits",
+   "32-bit overflow returns 0"
+  ]
+ }
+}

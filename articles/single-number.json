@@ -1,0 +1,282 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Every number in `nums` appears twice except one. Find that one in O(n) time and O(1) extra space.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [4, 1, 2, 1, 2]",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "A set or Counter finds it in O(n) time but O(n) space.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "`a ^ a = 0`, `a ^ 0 = a`, and XOR doesn't care about order. So XOR-ing the whole list cancels every pair and leaves the single number.",
+   "title": "XOR cancels pairs",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "XOR has two useful rules: a ^ a = 0 and a ^ 0 = a, in any order. XOR everything: the pairs cancel.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "acc",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "0 ^ 4 = 4  (000 ^ 100 = 100).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "acc",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "4 ^ 1 = 5  (100 ^ 001 = 101).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "acc",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "5 ^ 2 = 7  (101 ^ 010 = 111).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "acc",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "7 ^ 1 = 6  (111 ^ 001 = 110).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "acc",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "6 ^ 2 = 4  (110 ^ 010 = 100).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "4",
+        "1",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "acc",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Everything paired cancelled; 4 is left.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def singleNumber(self, nums: List[int]) -> int:\n        acc = 0\n        for x in nums:\n            acc ^= x\n        return acc",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Pairs cancel to 0 wherever they appear."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass, one number."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "XOR finds the odd one out (Single Number, Missing Number) and swaps or toggles bits. `functools.reduce(operator.xor, nums)` is the one-liner.",
+   "title": "Pattern: XOR tricks",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Yes: XOR works on the bits of any integer.",
+   "question": "Does it work with negative numbers?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary",
+ "minutes": 5,
+ "patterns": [
+  "Bit manipulation"
+ ],
+ "schema": 2,
+ "signals": [
+  "every element appears twice except one",
+  "constant extra space"
+ ],
+ "slug": "single-number",
+ "tagline": "XOR everything: pairs cancel, the single one remains.",
+ "title": "Single Number"
+}

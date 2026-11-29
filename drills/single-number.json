@@ -1,0 +1,64 @@
+{
+ "bugs": [
+  {
+   "buggy": "acc = 1",
+   "got": "0",
+   "input": "nums = [1]",
+   "kind": "start-value",
+   "line": 3,
+   "want": "1",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  }
+ ],
+ "code": "class Solution:\n    def singleNumber(self, nums: List[int]) -> int:\n        acc = 0\n        for x in nums:\n            acc ^= x\n        return acc",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n log n)",
+   "O(n)",
+   "O(n³)",
+   "O(k log n)"
+  ],
+  "space": "O(1)",
+  "why": "One pass, one number."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def singleNumber(self, nums: List[int]) -> int:",
+   "        acc = 0",
+   "        for x in nums:\n            acc ^= x",
+   "        return acc"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "single-number",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Union-find",
+   "Hash maps and sets",
+   "Greedy",
+   "Bit manipulation"
+  ],
+  "lesson": "bits",
+  "patterns": [
+   "Bit manipulation"
+  ],
+  "problem": [
+   {
+    "text": "Every number in `nums` appears twice except one. Find that one in O(n) time and O(1) extra space.",
+    "type": "p"
+   },
+   {
+    "input": "nums = [4, 1, 2, 1, 2]",
+    "output": "4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "every element appears twice except one",
+   "constant extra space"
+  ]
+ }
+}

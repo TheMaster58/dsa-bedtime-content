@@ -36,7 +36,12 @@
     "**Spiral Matrix** · O(m × n) time · O(1) extra space",
     "**Rotate Image** · O(n²) time · O(1) space",
     "**Set Matrix Zeroes** · O(m × n) time · O(1) space",
-    "**Encode and Decode Strings** · O(n) time · O(n) space"
+    "**Encode and Decode Strings** · O(n) time · O(n) space",
+    "**Happy Number** · O(log n) time · O(log n) space",
+    "**Plus One** · O(n) time · O(1) extra space",
+    "**Pow(x, n)** · O(log n) time · O(1) space",
+    "**Multiply Strings** · O(m · n) time · O(m + n) space",
+    "**Reverse Integer** · O(log x) time · O(1) space"
    ],
    "type": "bullets"
   },

@@ -39,7 +39,8 @@
     "**Longest Increasing Path in a Matrix** · O(rows · cols) time · O(rows · cols) space",
     "**Distinct Subsequences** · O(m · n) time · O(m · n) space",
     "**Edit Distance** · O(m · n) time · O(m · n) space",
-    "**Burst Balloons** · O(n³) time · O(n²) space"
+    "**Burst Balloons** · O(n³) time · O(n²) space",
+    "**Regular Expression Matching** · O(m · n) time · O(m · n) space"
    ],
    "type": "bullets"
   },

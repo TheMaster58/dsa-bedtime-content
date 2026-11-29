@@ -1,0 +1,94 @@
+{
+ "bugs": [
+  {
+   "buggy": "return i != len(s)",
+   "got": "True",
+   "input": "s = 'aa', p = 'a'",
+   "kind": "comparison",
+   "line": 7,
+   "want": "False",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "if j < len(p) and p[j + 1] == \"*\":",
+   "got": "raises IndexError",
+   "input": "s = 'aa', p = 'a'",
+   "kind": "off-by-one",
+   "line": 9,
+   "want": "False",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "return first or dp(i + 1, j + 1)",
+   "got": "True",
+   "input": "s = 'aa', p = 'a'",
+   "kind": "logic",
+   "line": 11,
+   "want": "False",
+   "why": "`and` became `or`, so the condition is far too loose."
+  }
+ ],
+ "code": "from functools import cache\nclass Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        @cache\n        def dp(i, j):\n            if j == len(p):\n                return i == len(s)\n            first = i < len(s) and p[j] in (s[i], \".\")\n            if j + 1 < len(p) and p[j + 1] == \"*\":\n                return dp(i, j + 2) or (first and dp(i + 1, j))\n            return first and dp(i + 1, j + 1)\n        return dp(0, 0)",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(1)",
+   "O(m · n)",
+   "O(n · m)",
+   "O(n²)"
+  ],
+  "space": "O(m · n)",
+  "why": "Each (i, j) is solved once."
+ },
+ "order": {
+  "chunks": [
+   "from functools import cache",
+   "class Solution:",
+   "    def isMatch(self, s: str, p: str) -> bool:",
+   "        @cache",
+   "        def dp(i, j):",
+   "            if j == len(p):\n                return i == len(s)",
+   "            first = i < len(s) and p[j] in (s[i], \".\")",
+   "            if j + 1 < len(p) and p[j + 1] == \"*\":\n                return dp(i, j + 2) or (first and dp(i + 1, j))",
+   "            return first and dp(i + 1, j + 1)",
+   "        return dp(0, 0)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "regular-expression-matching",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Two pointers",
+   "2-D dynamic programming",
+   "Tree DFS (and BSTs)",
+   "Linked list techniques"
+  ],
+  "lesson": "dp-2d",
+  "patterns": [
+   "2-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Implement matching of a pattern `p` against the whole string `s`, where `.` matches any single letter and `x*` matches zero or more copies of the letter (or `.`) before it.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"aa\", p = \"a*\"",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "explain": "zero cs, two as, one b",
+    "input": "s = \"aab\", p = \"c*a*b\"",
+    "output": "true",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "'.' and '*'",
+   "match the entire string"
+  ]
+ }
+}

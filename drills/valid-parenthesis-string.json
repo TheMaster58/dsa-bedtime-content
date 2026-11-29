@@ -1,0 +1,93 @@
+{
+ "bugs": [
+  {
+   "buggy": "lo = hi = 1",
+   "got": "False",
+   "input": "s = '()'",
+   "kind": "start-value",
+   "line": 3,
+   "want": "True",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "if c != \"(\":",
+   "got": "False",
+   "input": "s = '()'",
+   "kind": "comparison",
+   "line": 5,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "lo, hi = lo, hi + 1",
+   "got": "True",
+   "input": "s = '*('",
+   "kind": "off-by-one",
+   "line": 6,
+   "want": "False",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        lo = hi = 0\n        for c in s:\n            if c == \"(\":\n                lo, hi = lo + 1, hi + 1\n            elif c == \")\":\n                lo, hi = lo - 1, hi - 1\n            else:\n                lo, hi = lo - 1, hi + 1\n            if hi < 0:\n                return False\n            lo = max(lo, 0)\n        return lo == 0",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(2ⁿ)",
+   "O(1)",
+   "O(n³)"
+  ],
+  "space": "O(1)",
+  "why": "Two counters."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def checkValidString(self, s: str) -> bool:",
+   "        lo = hi = 0",
+   "        for c in s:",
+   "            if c == \"(\":\n                lo, hi = lo + 1, hi + 1",
+   "            elif c == \")\":\n                lo, hi = lo - 1, hi - 1",
+   "            else:\n                lo, hi = lo - 1, hi + 1",
+   "            if hi < 0:\n                return False",
+   "            lo = max(lo, 0)",
+   "        return lo == 0"
+  ],
+  "groups": [
+   [
+    6,
+    7
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "valid-parenthesis-string",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "2-D dynamic programming",
+   "Binary search",
+   "Two pointers",
+   "Greedy"
+  ],
+  "lesson": "greedy",
+  "patterns": [
+   "Greedy"
+  ],
+  "problem": [
+   {
+    "text": "A string has `(`, `)` and `*`, where `*` can be `(`, `)` or empty. Return True if some choice makes the brackets valid.",
+    "type": "p"
+   },
+   {
+    "explain": "* becomes (",
+    "input": "s = \"(*))\"",
+    "output": "true",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "* can be (, ) or empty",
+   "valid parentheses"
+  ]
+ }
+}

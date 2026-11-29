@@ -1,0 +1,329 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Stations on a circle have `gas[i]` fuel, and driving from i to i + 1 costs `cost[i]`. With an empty tank, return the station to start from to drive all the way round once, or −1 if none works (the answer is unique if it exists).",
+   "type": "p"
+  },
+  {
+   "input": "gas = [1, 2, 3, 4, 5], cost = [3, 4, 5, 1, 2]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Try every start and simulate the full circle: O(n²).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "If total gas ≥ total cost, some start works. Drive from `start`; if the tank goes negative at i, every start between `start` and i would also fail at i, since each arrives there with no more fuel. So jump straight to `i + 1` with an empty tank.",
+   "title": "A failing stretch rules out its whole start range",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "gain[i] = gas[i] − cost[i]: what stopping at station i adds to the tank. If the total is negative, no start works. Otherwise, scan once.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gas",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "cost",
+       "values": [
+        "3",
+        "4",
+        "5",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "gain",
+       "values": [
+        "-2",
+        "-2",
+        "-2",
+        "3",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At 0 the tank goes to -2: starting at 0 fails. Restart at 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "marks": {
+        "0": "bad"
+       },
+       "values": [
+        "-2",
+        "-2",
+        "-2",
+        "3",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "start",
+         "1",
+         "hot"
+        ],
+        [
+         "tank",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At 1 the tank goes to -2: starting at 1 fails. Restart at 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "marks": {
+        "1": "bad"
+       },
+       "values": [
+        "-2",
+        "-2",
+        "-2",
+        "3",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "start",
+         "2",
+         "hot"
+        ],
+        [
+         "tank",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At 2 the tank goes to -2: starting at 2 fails. Restart at 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "-2",
+        "-2",
+        "-2",
+        "3",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "start",
+         "3",
+         "hot"
+        ],
+        [
+         "tank",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At 3 the tank is 3 ≥ 0. Keep going.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "-2",
+        "-2",
+        "-2",
+        "3",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "start",
+         "3"
+        ],
+        [
+         "tank",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At 4 the tank is 6 ≥ 0. Keep going.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "marks": {
+        "3": "good",
+        "4": "active"
+       },
+       "values": [
+        "-2",
+        "-2",
+        "-2",
+        "3",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "start",
+         "3"
+        ],
+        [
+         "tank",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The total is 0 ≥ 0, so the last start, 3, makes it round.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def canCompleteCircuit(self, gas: List[int], cost: List[int]) -> int:\n        if sum(gas) < sum(cost):\n            return -1\n        start = tank = 0\n        for i in range(len(gas)):\n            tank += gas[i] - cost[i]\n            if tank < 0:\n                start = i + 1\n                tank = 0\n        return start",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Not enough fuel overall: impossible from anywhere."
+    },
+    {
+     "line": 9,
+     "text": "Every start up to i fails at i, so try the next one."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When a running sum going negative means \"nothing up to here can be the start\", reset it and move on (Kadane's algorithm is the same idea).",
+   "title": "Pattern: greedy restart",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "If the total is ≥ 0 and the stretch after start is ≥ 0, the part before start is covered by the surplus.",
+   "question": "Why don't we have to check the wrap-around part?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Greedy",
+ "minutes": 5,
+ "patterns": [
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "circular route",
+  "starting station"
+ ],
+ "slug": "gas-station",
+ "tagline": "If the total is enough, the answer is just past the last place the tank went negative.",
+ "title": "Gas Station"
+}

@@ -37,7 +37,13 @@
     "**Best Time to Buy and Sell Stock** · O(n) time · O(1) space",
     "**Maximum Subarray** · O(n) time · O(1) space",
     "**Non-overlapping Intervals** · O(n log n) time · O(1) extra space",
-    "**Task Scheduler** · O(n) time · O(1) space"
+    "**Task Scheduler** · O(n) time · O(1) space",
+    "**Jump Game II** · O(n) time · O(1) space",
+    "**Gas Station** · O(n) time · O(1) space",
+    "**Hand of Straights** · O(n log n) time · O(n) space",
+    "**Merge Triplets to Form Target Triplet** · O(n) time · O(1) space",
+    "**Partition Labels** · O(n) time · O(1) space",
+    "**Valid Parenthesis String** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

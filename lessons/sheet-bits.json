@@ -38,7 +38,8 @@
     "**Counting Bits** · O(n) time · O(1) extra space",
     "**Reverse Bits** · O(1) time · O(1) space",
     "**Missing Number** · O(n) time · O(1) space",
-    "**Sum of Two Integers** · O(1) time · O(1) space"
+    "**Sum of Two Integers** · O(1) time · O(1) space",
+    "**Single Number** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   }

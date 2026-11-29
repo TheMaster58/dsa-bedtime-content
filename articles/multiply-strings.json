@@ -1,0 +1,418 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Multiply two non-negative integers given as strings and return the product as a string, without converting them to integers directly.",
+   "type": "p"
+  },
+  {
+   "input": "num1 = \"123\", num2 = \"456\"",
+   "output": "\"56088\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The product of an m-digit and an n-digit number has at most m + n digits. Multiplying `num1[i]` by `num2[j]` contributes to position `i + j + 1` (and its carry to `i + j`), counting from the left. Add every pair's product into that array, then strip leading zeros.",
+   "title": "Where each digit product goes",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Schoolbook multiplication. Digit a[i] × digit b[j] lands in positions i + j and i + j + 1 of a result with 3 + 2 slots.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num1",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num2",
+       "values": [
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 × 5 + 0 = 15: write 5 at 4, carry 1 to 3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num1",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num2",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "3": "compare",
+        "4": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "1",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 × 4 + 1 = 13: write 3 at 3, carry 1 to 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num1",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num2",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "2": "compare",
+        "3": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "3",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 × 5 + 3 = 13: write 3 at 3, carry 1 to 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num1",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num2",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "2": "compare",
+        "3": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "2",
+        "3",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2 × 4 + 2 = 10: write 0 at 2, carry 1 to 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num1",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num2",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "1": "compare",
+        "2": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "0",
+        "3",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 × 5 + 0 = 5: write 5 at 2, carry 0 to 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num1",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num2",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "1": "compare",
+        "2": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "5",
+        "3",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 × 4 + 1 = 5: write 5 at 1, carry 0 to 0.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num1",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "num2",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "4",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "0": "compare",
+        "1": "good"
+       },
+       "values": [
+        "0",
+        "5",
+        "5",
+        "3",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Strip leading zeros: 5535.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "5535",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        m, n = len(num1), len(num2)\n        res = [0] * (m + n)\n        for i in range(m - 1, -1, -1):\n            for j in range(n - 1, -1, -1):\n                p = int(num1[i]) * int(num2[j]) + res[i + j + 1]\n                res[i + j + 1] = p % 10\n                res[i + j] += p // 10\n        s = \"\".join(map(str, res)).lstrip(\"0\")\n        return s or \"0\"",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Big enough for any product."
+    },
+    {
+     "line": 7,
+     "text": "Add what's already in that slot."
+    },
+    {
+     "line": 11,
+     "text": "\"0\" × anything strips to empty: return \"0\"."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(m + n)",
+   "time": "O(m · n)",
+   "type": "complexity",
+   "why": "Every digit pair once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Arithmetic on digit strings or lists: work from the least significant end with carries (Add Strings, Add Two Numbers, Plus One).",
+   "title": "Pattern: big-number arithmetic",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "At most 5 digits (999 × 99 = 98901).",
+   "question": "How long can the product of a 3-digit and a 2-digit number be?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Math",
+ "minutes": 5,
+ "patterns": [
+  "Math",
+  "Simulation"
+ ],
+ "schema": 2,
+ "signals": [
+  "numbers as strings",
+  "no big-integer conversion"
+ ],
+ "slug": "multiply-strings",
+ "tagline": "Digit i × digit j adds into slots i + j and i + j + 1.",
+ "title": "Multiply Strings"
+}

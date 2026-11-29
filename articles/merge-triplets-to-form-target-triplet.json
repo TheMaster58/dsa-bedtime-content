@@ -1,0 +1,203 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Merging two triplets keeps the larger value in each of the three positions. Can you merge some of the given triplets (any number of times) to get exactly `target`?",
+   "type": "p"
+  },
+  {
+   "explain": "merge the first and the last",
+   "input": "triplets = [[2, 5, 3], [1, 8, 4], [1, 7, 5]], target = [2, 7, 5]",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Once a value above the target is merged in, it can't be undone, so skip any triplet with a value too big. Merging all the safe ones can only help. It works if, for each position, some safe triplet has exactly the target value there.",
+   "title": "Max never goes down",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Merging takes the max in each position, so a triplet with any value above the target ruins it. Target [2, 7, 5].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "triplets",
+       "values": [
+        "[2, 5, 3]",
+        "[1, 8, 4]",
+        "[1, 7, 5]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "[2, 5, 3] is safe. It matches the target in position(s) [0].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "triplets",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "[2, 5, 3]",
+        "[1, 8, 4]",
+        "[1, 7, 5]"
+       ]
+      },
+      {
+       "items": [
+        [
+         "matched",
+         "[0]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "[1, 8, 4] has a value above the target: never use it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "triplets",
+       "marks": {
+        "1": "bad"
+       },
+       "values": [
+        "[2, 5, 3]",
+        "[1, 8, 4]",
+        "[1, 7, 5]"
+       ]
+      },
+      {
+       "items": [
+        [
+         "matched",
+         "[0]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "[1, 7, 5] is safe. It matches the target in position(s) [1, 2].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "triplets",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "[2, 5, 3]",
+        "[1, 8, 4]",
+        "[1, 7, 5]"
+       ]
+      },
+      {
+       "items": [
+        [
+         "matched",
+         "[0, 1, 2]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Positions matched: [0, 1, 2]. All three → True.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:\n        matched = set()\n        for t in triplets:\n            if t[0] > target[0] or t[1] > target[1] or t[2] > target[2]:\n                continue\n            for i in range(3):\n                if t[i] == target[i]:\n                    matched.add(i)\n        return len(matched) == 3",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Overshooting in any position: unusable."
+    },
+    {
+     "line": 9,
+     "text": "This position can be made exactly right."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One look at each triplet."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When an operation can only increase things (max, OR), filter out anything that overshoots, then check what the rest can reach.",
+   "title": "Pattern: monotone operations",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "False: both have a middle value above 2.",
+   "question": "triplets = [[3, 4, 5], [4, 5, 6]], target = [3, 2, 5]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Greedy",
+ "minutes": 5,
+ "patterns": [
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "merge takes the max per position",
+  "reach target triplet"
+ ],
+ "slug": "merge-triplets-to-form-target-triplet",
+ "tagline": "Ignore triplets that overshoot; the rest must hit each target value.",
+ "title": "Merge Triplets to Form Target Triplet"
+}
