@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "if not head and not head.next:",
+   "got": "raises AttributeError",
+   "input": "head = []",
+   "kind": "logic",
+   "line": 3,
+   "want": "[]",
+   "why": "`or` became `and`, so the condition is far too strict."
+  },
+  {
+   "buggy": "while fast or fast.next:",
+   "got": "raises AttributeError",
+   "input": "head = [4, 2, 1, 3]",
+   "kind": "logic",
+   "line": 6,
+   "want": "[1, 2, 3, 4]",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "tail = tail",
+   "got": "[4]",
+   "input": "head = [4, 2, 1, 3]",
+   "kind": "pointer",
+   "line": 18,
+   "want": "[1, 2, 3, 4]",
+   "why": "The pointer no longer moves forward."
+  }
+ ],
+ "code": "class Solution:\n    def sortList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        if not head or not head.next:\n            return head\n        slow, fast = head, head.next\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n        right = slow.next\n        slow.next = None\n        a, b = self.sortList(head), self.sortList(right)\n        dummy = tail = ListNode()\n        while a and b:\n            if a.val <= b.val:\n                tail.next, a = a, a.next\n            else:\n                tail.next, b = b, b.next\n            tail = tail.next\n        tail.next = a or b\n        return dummy.next",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(log n)",
+   "O(n + m)",
+   "O(n²)",
+   "O(n log n)"
+  ],
+  "space": "O(log n)",
+  "why": "log n levels of splitting, O(n) merging per level; recursion depth log n."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def sortList(self, head: Optional[ListNode]) -> Optional[ListNode]:",
+   "        if not head or not head.next:\n            return head",
+   "        slow, fast = head, head.next",
+   "        while fast and fast.next:\n            slow = slow.next",
+   "            fast = fast.next.next",
+   "        right = slow.next\n        slow.next = None",
+   "        a, b = self.sortList(head), self.sortList(right)",
+   "        dummy = tail = ListNode()\n        while a and b:",
+   "            if a.val <= b.val:\n                tail.next, a = a, a.next",
+   "            else:\n                tail.next, b = b, b.next",
+   "            tail = tail.next",
+   "        tail.next = a or b\n        return dummy.next"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "sort-list",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Greedy",
+   "Linked list techniques",
+   "Intervals",
+   "1-D dynamic programming"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Merge sort",
+   "Linked list"
+  ],
+  "problem": [
+   {
+    "text": "Sort a linked list in ascending order. The follow-up asks for O(n log n) time and O(1) extra memory.",
+    "type": "p"
+   },
+   {
+    "input": "head = [4, 2, 1, 3]",
+    "output": "[1, 2, 3, 4]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "sort a linked list",
+   "O(n log n)"
+  ]
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "bugs": [
+  {
+   "buggy": "num = num * 10 - int(c)",
+   "got": "1",
+   "input": "s = '3+2*2'",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "7",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "if (not c.isdigit() and c != \" \") or i != len(s) - 1:",
+   "got": "raises ZeroDivisionError",
+   "input": "s = '3+2*2'",
+   "kind": "comparison",
+   "line": 8,
+   "want": "7",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "if op != \"+\":",
+   "got": "raises IndexError",
+   "input": "s = '3+2*2'",
+   "kind": "comparison",
+   "line": 9,
+   "want": "7",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def calculate(self, s: str) -> int:\n        stack = []\n        num, op = 0, \"+\"\n        for i, c in enumerate(s):\n            if c.isdigit():\n                num = num * 10 + int(c)\n            if (not c.isdigit() and c != \" \") or i == len(s) - 1:\n                if op == \"+\":\n                    stack.append(num)\n                elif op == \"-\":\n                    stack.append(-num)\n                elif op == \"*\":\n                    stack.append(stack.pop() * num)\n                else:\n                    stack.append(int(stack.pop() / num))\n                op, num = c, 0\n        return sum(stack)",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(1)",
+   "O(n · m)",
+   "O(n)",
+   "O(n²)"
+  ],
+  "space": "O(n)",
+  "why": "One pass; the stack holds the terms."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def calculate(self, s: str) -> int:",
+   "        stack = []",
+   "        num, op = 0, \"+\"",
+   "        for i, c in enumerate(s):",
+   "            if c.isdigit():\n                num = num * 10 + int(c)",
+   "            if (not c.isdigit() and c != \" \") or i == len(s) - 1:",
+   "                if op == \"+\":\n                    stack.append(num)",
+   "                elif op == \"-\":\n                    stack.append(-num)",
+   "                elif op == \"*\":\n                    stack.append(stack.pop() * num)",
+   "                else:\n                    stack.append(int(stack.pop() / num))",
+   "                op, num = c, 0",
+   "        return sum(stack)"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "basic-calculator-ii",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Graph BFS and DFS",
+   "Heaps and top-k",
+   "Stack",
+   "Tries"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Stack"
+  ],
+  "problem": [
+   {
+    "text": "Evaluate a string with non-negative integers, `+ − * /` and spaces (no brackets). Division truncates toward zero. Don't use `eval`.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"3+2*2\"",
+    "output": "7",
+    "type": "example"
+   },
+   {
+    "input": "s = \" 3+5 / 2 \"",
+    "output": "5",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "evaluate + − * /",
+   "no parentheses",
+   "truncate toward zero"
+  ]
+ }
+}

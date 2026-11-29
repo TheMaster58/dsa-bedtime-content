@@ -39,7 +39,8 @@
      "squares-of-a-sorted-array",
      "sort-colors",
      "next-permutation",
-     "rotate-array"
+     "rotate-array",
+     "3sum-closest"
     ],
     "summary": "Two indexes moving towards each other (or in step) replace a nested loop.",
     "title": "Two pointers"
@@ -52,7 +53,8 @@
      "minimum-window-substring",
      "best-time-to-buy-and-sell-stock",
      "permutation-in-string",
-     "sliding-window-maximum"
+     "sliding-window-maximum",
+     "find-all-anagrams-in-a-string"
     ],
     "summary": "Grow a window on the right, shrink it on the left, and never move backwards.",
     "title": "Sliding window"
@@ -62,7 +64,10 @@
     "problems": [
      "product-of-array-except-self",
      "maximum-subarray",
-     "trapping-rain-water"
+     "trapping-rain-water",
+     "contiguous-array",
+     "subarray-sum-equals-k",
+     "path-sum-iii"
     ],
     "summary": "Precompute running totals from the left (and right) so any range or \"everything except me\" is O(1).",
     "title": "Prefix and suffix"
@@ -78,7 +83,8 @@
      "koko-eating-bananas",
      "time-based-key-value-store",
      "median-of-two-sorted-arrays",
-     "first-bad-version"
+     "first-bad-version",
+     "find-k-closest-elements"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -94,7 +100,10 @@
      "car-fleet",
      "largest-rectangle-in-histogram",
      "implement-queue-using-stacks",
-     "backspace-string-compare"
+     "backspace-string-compare",
+     "decode-string",
+     "asteroid-collision",
+     "basic-calculator-ii"
     ],
     "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
     "title": "Stack"
@@ -117,7 +126,8 @@
      "middle-of-the-linked-list",
      "swap-nodes-in-pairs",
      "odd-even-linked-list",
-     "rotate-list"
+     "rotate-list",
+     "sort-list"
     ],
     "summary": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
     "title": "Linked list techniques"
@@ -148,7 +158,8 @@
      "hand-of-straights",
      "merge-triplets-to-form-target-triplet",
      "partition-labels",
-     "valid-parenthesis-string"
+     "valid-parenthesis-string",
+     "largest-number"
     ],
     "summary": "Make the locally best choice at each step, when you can argue it never hurts.",
     "title": "Greedy"
@@ -195,7 +206,9 @@
     "problems": [
      "binary-tree-level-order-traversal",
      "maximum-depth-of-binary-tree",
-     "binary-tree-right-side-view"
+     "binary-tree-right-side-view",
+     "maximum-width-of-binary-tree",
+     "binary-tree-zigzag-level-order-traversal"
     ],
     "summary": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
     "title": "Tree BFS"
@@ -215,7 +228,8 @@
      "design-twitter",
      "min-cost-to-connect-all-points",
      "network-delay-time",
-     "swim-in-rising-water"
+     "swim-in-rising-water",
+     "top-k-frequent-words"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -256,7 +270,8 @@
     "problems": [
      "course-schedule",
      "alien-dictionary",
-     "course-schedule-ii"
+     "course-schedule-ii",
+     "minimum-height-trees"
     ],
     "summary": "Order things with \"before\" rules by repeatedly taking whatever has nothing left before it.",
     "title": "Topological sort"
@@ -267,7 +282,8 @@
      "number-of-connected-components-in-an-undirected-graph",
      "graph-valid-tree",
      "longest-consecutive-sequence",
-     "redundant-connection"
+     "redundant-connection",
+     "accounts-merge"
     ],
     "summary": "Track groups that merge over time: find a node's group root, join two roots.",
     "title": "Union-find"
@@ -285,7 +301,8 @@
      "combination-sum-ii",
      "palindrome-partitioning",
      "letter-combinations-of-a-phone-number",
-     "n-queens"
+     "n-queens",
+     "path-sum-ii"
     ],
     "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
     "title": "Backtracking"
@@ -306,7 +323,8 @@
      "partition-equal-subset-sum",
      "best-time-to-buy-and-sell-stock-with-cooldown",
      "coin-change-ii",
-     "target-sum"
+     "target-sum",
+     "combination-sum-iv"
     ],
     "summary": "Define dp[i] in words, write it from smaller i, fill from small to large.",
     "title": "1-D dynamic programming"
@@ -321,7 +339,8 @@
      "distinct-subsequences",
      "edit-distance",
      "burst-balloons",
-     "regular-expression-matching"
+     "regular-expression-matching",
+     "maximal-square"
     ],
     "summary": "Two indexes (two strings, a grid): dp[i][j] from its top, left and diagonal neighbours.",
     "title": "2-D dynamic programming"
@@ -339,7 +358,8 @@
      "multiply-strings",
      "reverse-integer",
      "roman-to-integer",
-     "palindrome-number"
+     "palindrome-number",
+     "string-to-integer-atoi"
     ],
     "summary": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
     "title": "Simulation and in-place tricks"
@@ -506,7 +526,7 @@
     "id": "sheet-all",
     "problems": [],
     "summary": "Pattern and complexity for every problem, by category.",
-    "title": "All 175 problems at a glance"
+    "title": "All 195 problems at a glance"
    },
    {
     "id": "sheet-python",
@@ -550,7 +570,8 @@
      "squares-of-a-sorted-array",
      "sort-colors",
      "next-permutation",
-     "rotate-array"
+     "rotate-array",
+     "3sum-closest"
     ],
     "summary": "Two indexes moving towards each other (or in step) replace a nested loop.",
     "title": "Two pointers"
@@ -563,7 +584,8 @@
      "minimum-window-substring",
      "best-time-to-buy-and-sell-stock",
      "permutation-in-string",
-     "sliding-window-maximum"
+     "sliding-window-maximum",
+     "find-all-anagrams-in-a-string"
     ],
     "summary": "Grow a window on the right, shrink it on the left, and never move backwards.",
     "title": "Sliding window"
@@ -573,7 +595,10 @@
     "problems": [
      "product-of-array-except-self",
      "maximum-subarray",
-     "trapping-rain-water"
+     "trapping-rain-water",
+     "contiguous-array",
+     "subarray-sum-equals-k",
+     "path-sum-iii"
     ],
     "summary": "Precompute running totals from the left (and right) so any range or \"everything except me\" is O(1).",
     "title": "Prefix and suffix"
@@ -589,7 +614,8 @@
      "koko-eating-bananas",
      "time-based-key-value-store",
      "median-of-two-sorted-arrays",
-     "first-bad-version"
+     "first-bad-version",
+     "find-k-closest-elements"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -605,7 +631,10 @@
      "car-fleet",
      "largest-rectangle-in-histogram",
      "implement-queue-using-stacks",
-     "backspace-string-compare"
+     "backspace-string-compare",
+     "decode-string",
+     "asteroid-collision",
+     "basic-calculator-ii"
     ],
     "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
     "title": "Stack"
@@ -628,7 +657,8 @@
      "middle-of-the-linked-list",
      "swap-nodes-in-pairs",
      "odd-even-linked-list",
-     "rotate-list"
+     "rotate-list",
+     "sort-list"
     ],
     "summary": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
     "title": "Linked list techniques"
@@ -659,7 +689,8 @@
      "hand-of-straights",
      "merge-triplets-to-form-target-triplet",
      "partition-labels",
-     "valid-parenthesis-string"
+     "valid-parenthesis-string",
+     "largest-number"
     ],
     "summary": "Make the locally best choice at each step, when you can argue it never hurts.",
     "title": "Greedy"
@@ -706,7 +737,9 @@
     "problems": [
      "binary-tree-level-order-traversal",
      "maximum-depth-of-binary-tree",
-     "binary-tree-right-side-view"
+     "binary-tree-right-side-view",
+     "maximum-width-of-binary-tree",
+     "binary-tree-zigzag-level-order-traversal"
     ],
     "summary": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
     "title": "Tree BFS"
@@ -726,7 +759,8 @@
      "design-twitter",
      "min-cost-to-connect-all-points",
      "network-delay-time",
-     "swim-in-rising-water"
+     "swim-in-rising-water",
+     "top-k-frequent-words"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -767,7 +801,8 @@
     "problems": [
      "course-schedule",
      "alien-dictionary",
-     "course-schedule-ii"
+     "course-schedule-ii",
+     "minimum-height-trees"
     ],
     "summary": "Order things with \"before\" rules by repeatedly taking whatever has nothing left before it.",
     "title": "Topological sort"
@@ -778,7 +813,8 @@
      "number-of-connected-components-in-an-undirected-graph",
      "graph-valid-tree",
      "longest-consecutive-sequence",
-     "redundant-connection"
+     "redundant-connection",
+     "accounts-merge"
     ],
     "summary": "Track groups that merge over time: find a node's group root, join two roots.",
     "title": "Union-find"
@@ -796,7 +832,8 @@
      "combination-sum-ii",
      "palindrome-partitioning",
      "letter-combinations-of-a-phone-number",
-     "n-queens"
+     "n-queens",
+     "path-sum-ii"
     ],
     "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
     "title": "Backtracking"
@@ -817,7 +854,8 @@
      "partition-equal-subset-sum",
      "best-time-to-buy-and-sell-stock-with-cooldown",
      "coin-change-ii",
-     "target-sum"
+     "target-sum",
+     "combination-sum-iv"
     ],
     "summary": "Define dp[i] in words, write it from smaller i, fill from small to large.",
     "title": "1-D dynamic programming"
@@ -832,7 +870,8 @@
      "distinct-subsequences",
      "edit-distance",
      "burst-balloons",
-     "regular-expression-matching"
+     "regular-expression-matching",
+     "maximal-square"
     ],
     "summary": "Two indexes (two strings, a grid): dp[i][j] from its top, left and diagonal neighbours.",
     "title": "2-D dynamic programming"
@@ -850,7 +889,8 @@
      "multiply-strings",
      "reverse-integer",
      "roman-to-integer",
-     "palindrome-number"
+     "palindrome-number",
+     "string-to-integer-atoi"
     ],
     "summary": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
     "title": "Simulation and in-place tricks"

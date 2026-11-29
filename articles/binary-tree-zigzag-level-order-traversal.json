@@ -1,0 +1,270 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the values level by level, alternating direction: the first level left to right, the next right to left, and so on.",
+   "type": "p"
+  },
+  {
+   "input": "root = [3, 9, 20, null, null, 15, 7]",
+   "output": "[[3], [20, 9], [15, 7]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Do a normal BFS one level at a time. Children are always queued left then right; only the list you record for odd levels is reversed. (A deque that appends to either end avoids the reverse.)",
+   "title": "Don't change the traversal, change the output",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Normal level order, but every other level is read right to left. Collect a level, reverse it on odd levels.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "3",
+        "9",
+        "20",
+        "4",
+        "5",
+        "15",
+        "7",
+        null,
+        null,
+        "8",
+        null,
+        null,
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Level 0: left to right → [3].",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "4",
+        "5",
+        "15",
+        "7",
+        null,
+        null,
+        "8",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "[[3]]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Level 1: right to left → [20, 9].",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "active",
+        "2": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "4",
+        "5",
+        "15",
+        "7",
+        null,
+        null,
+        "8",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "[[3], [20, 9]]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Level 2: left to right → [4, 5, 15, 7].",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "3": "active",
+        "4": "active",
+        "5": "active",
+        "6": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "4",
+        "5",
+        "15",
+        "7",
+        null,
+        null,
+        "8",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "[[3], [20, 9], [4, 5, 15, 7]]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Level 3: right to left → [6, 8].",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "12": "active",
+        "9": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        "4",
+        "5",
+        "15",
+        "7",
+        null,
+        null,
+        "8",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "[[3], [20, 9], [4, 5, 15, 7], [6, 8]]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def zigzagLevelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        res = []\n        level = [root] if root else []\n        while level:\n            vals = [n.val for n in level]\n            res.append(vals if len(res) % 2 == 0 else vals[::-1])\n            level = [c for n in level for c in (n.left, n.right) if c]\n        return res",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 14,
+     "text": "len(res) is the level number."
+    },
+    {
+     "line": 15,
+     "text": "The next level, always left to right."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(w)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each node is visited once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Level Order, Right Side View, Zigzag and level averages are the same loop with a different thing recorded per level.",
+   "title": "Pattern: per-level BFS",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "No: only the recorded values are.",
+   "question": "Is the queue order reversed on odd levels?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree BFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "level order",
+  "alternate direction"
+ ],
+ "slug": "binary-tree-zigzag-level-order-traversal",
+ "tagline": "Level order, reversing every other level.",
+ "title": "Binary Tree Zigzag Level Order Traversal"
+}

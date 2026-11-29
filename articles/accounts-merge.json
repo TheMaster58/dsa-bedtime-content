@@ -1,0 +1,347 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Each account is a name followed by emails. Two accounts belong to the same person if they share at least one email (people with the same name may be different people). Merge them: return each person's name followed by all their emails in sorted order.",
+   "type": "p"
+  },
+  {
+   "input": "[[John, a, b], [John, c], [John, b, d], [Mary, m]]",
+   "output": "[[John, a, b, d], [John, c], [Mary, m]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Accounts are nodes; a shared email connects them. Connected groups are the people. Union-find builds the groups in one pass: map each email to the first account that had it, and union every later account containing it with that one. Then collect emails by root.",
+   "title": "Shared emails are edges",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Two accounts belong to the same person if they share any email. Union-find over the accounts: remember the first account each email was seen in, and join any later account with it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "accounts",
+       "values": [
+        "0: j@a j@b",
+        "1: j@c",
+        "2: j@b j@d",
+        "3: m@x"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "parent",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Account 0: all its emails are new.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "accounts",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "0: j@a j@b",
+        "1: j@c",
+        "2: j@b j@d",
+        "3: m@x"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "parent",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "j@a",
+         "0"
+        ],
+        [
+         "j@b",
+         "0"
+        ]
+       ],
+       "kind": "map",
+       "label": "email → first account"
+      }
+     ]
+    },
+    {
+     "caption": "Account 1: all its emails are new.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "accounts",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "0: j@a j@b",
+        "1: j@c",
+        "2: j@b j@d",
+        "3: m@x"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "parent",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "j@a",
+         "0"
+        ],
+        [
+         "j@b",
+         "0"
+        ],
+        [
+         "j@c",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "email → first account"
+      }
+     ]
+    },
+    {
+     "caption": "Account 2: j@b was in account 0: join 2 with it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "accounts",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "0: j@a j@b",
+        "1: j@c",
+        "2: j@b j@d",
+        "3: m@x"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "parent",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "j@a",
+         "0"
+        ],
+        [
+         "j@b",
+         "0"
+        ],
+        [
+         "j@c",
+         "1"
+        ],
+        [
+         "j@d",
+         "2"
+        ]
+       ],
+       "kind": "map",
+       "label": "email → first account"
+      }
+     ]
+    },
+    {
+     "caption": "Account 3: all its emails are new.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "accounts",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0: j@a j@b",
+        "1: j@c",
+        "2: j@b j@d",
+        "3: m@x"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "parent",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "0",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "j@a",
+         "0"
+        ],
+        [
+         "j@b",
+         "0"
+        ],
+        [
+         "j@c",
+         "1"
+        ],
+        [
+         "j@d",
+         "2"
+        ],
+        [
+         "m@x",
+         "3"
+        ]
+       ],
+       "kind": "map",
+       "label": "email → first account"
+      }
+     ]
+    },
+    {
+     "caption": "Group the emails by their account's root, sort each group, and put the name first.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "merged",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "John j@a j@b j@d",
+        "John j@c",
+        "Mary m@x"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import defaultdict\n\nclass Solution:\n    def accountsMerge(self, accounts: List[List[str]]) -> List[List[str]]:\n        parent = list(range(len(accounts)))\n\n        def find(x):\n            while parent[x] != x:\n                parent[x] = parent[parent[x]]\n                x = parent[x]\n            return x\n\n        owner = {}\n        for i, acc in enumerate(accounts):\n            for email in acc[1:]:\n                if email in owner:\n                    parent[find(i)] = find(owner[email])\n                else:\n                    owner[email] = i\n        groups = defaultdict(list)\n        for email, i in owner.items():\n            groups[find(i)].append(email)\n        return [[accounts[root][0]] + sorted(emails) for root, emails in groups.items()]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 19,
+     "text": "The first account that had this email."
+    },
+    {
+     "line": 17,
+     "text": "Same email → same person: join the groups."
+    },
+    {
+     "line": 22,
+     "text": "Each email goes to its group's root."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(E)",
+   "time": "O(E log E)",
+   "type": "complexity",
+   "why": "E = total emails; sorting the groups dominates, union-find is nearly O(1) per email."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Merge things that share anything\" → union-find over the things, with a map from key to the first owner. A DFS over an email graph works too.",
+   "title": "Pattern: grouping by shared keys",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Different people can share a name; only a shared email proves it's one person.",
+   "question": "Why not merge accounts with the same name?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Union-find",
+  "Hash map"
+ ],
+ "schema": 2,
+ "signals": [
+  "accounts sharing an email",
+  "merge",
+  "sorted emails"
+ ],
+ "slug": "accounts-merge",
+ "tagline": "Union-find: accounts sharing an email join one group.",
+ "title": "Accounts Merge"
+}

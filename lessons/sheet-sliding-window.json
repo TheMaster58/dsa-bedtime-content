@@ -38,7 +38,8 @@
     "**Minimum Window Substring** · O(|s| + |t|) time · O(k) space",
     "**Best Time to Buy and Sell Stock** · O(n) time · O(1) space",
     "**Permutation in String** · O(n) time · O(1) space",
-    "**Sliding Window Maximum** · O(n) time · O(k) space"
+    "**Sliding Window Maximum** · O(n) time · O(k) space",
+    "**Find All Anagrams in a String** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

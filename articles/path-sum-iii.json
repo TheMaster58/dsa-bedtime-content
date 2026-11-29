@@ -1,0 +1,316 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Count the paths in a binary tree whose values sum to `targetSum`. A path must go downward (parent to child) but can start and end at any node.",
+   "type": "p"
+  },
+  {
+   "input": "root = [10, 5, -3, 3, 2, null, 11, 3, -2, null, 1], targetSum = 8",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Start a DFS from every node and count downward paths: O(n²) on a long chain.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Along the path from the root, a downward path ending at the current node is the difference of two prefix sums. Keep a Counter of the prefix sums on the current path; at each node add `seen[sum − target]`. Remove the node's sum when the DFS returns, so other branches don't see it.",
+   "title": "Subarray Sum Equals K on every root path",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Like Subarray Sum Equals K, but on root-to-node paths: at each node, count earlier prefix sums on the path equal to current − 8. Undo the node's prefix when leaving it.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "10",
+        "5",
+        "-3",
+        "3",
+        "2",
+        null,
+        "11",
+        "3",
+        "-2",
+        null,
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "prefix sums on the path"
+      }
+     ]
+    },
+    {
+     "caption": "Node 3: path sum 18; 10 was seen 1 time above, so 1 path ending here sums to 8.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "3": "good"
+       },
+       "values": [
+        "10",
+        "5",
+        "-3",
+        "3",
+        "2",
+        null,
+        "11",
+        "3",
+        "-2",
+        null,
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "10",
+         "1"
+        ],
+        [
+         "15",
+         "1"
+        ]
+       ],
+       "hot": "10",
+       "kind": "map",
+       "label": "prefix sums on the path"
+      },
+      {
+       "items": [
+        [
+         "count",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Node 1: path sum 18; 10 was seen 1 time above, so 1 path ending here sums to 8.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "10": "good"
+       },
+       "values": [
+        "10",
+        "5",
+        "-3",
+        "3",
+        "2",
+        null,
+        "11",
+        "3",
+        "-2",
+        null,
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "10",
+         "1"
+        ],
+        [
+         "15",
+         "1"
+        ],
+        [
+         "17",
+         "1"
+        ]
+       ],
+       "hot": "10",
+       "kind": "map",
+       "label": "prefix sums on the path"
+      },
+      {
+       "items": [
+        [
+         "count",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Node 11: path sum 18; 10 was seen 1 time above, so 1 path ending here sums to 8.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "6": "good"
+       },
+       "values": [
+        "10",
+        "5",
+        "-3",
+        "3",
+        "2",
+        null,
+        "11",
+        "3",
+        "-2",
+        null,
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "7",
+         "1"
+        ],
+        [
+         "10",
+         "1"
+        ]
+       ],
+       "hot": "10",
+       "kind": "map",
+       "label": "prefix sums on the path"
+      },
+      {
+       "items": [
+        [
+         "count",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "3 paths in total.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nfrom collections import Counter\n\nclass Solution:\n    def pathSum(self, root: Optional[TreeNode], targetSum: int) -> int:\n        seen = Counter({0: 1})\n\n        def go(node, total):\n            if not node:\n                return 0\n            total += node.val\n            count = seen[total - targetSum]\n            seen[total] += 1\n            count += go(node.left, total) + go(node.right, total)\n            seen[total] -= 1\n            return count\n\n        return go(root, 0)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 18,
+     "text": "Paths ending here that start lower than some ancestor's prefix."
+    },
+    {
+     "line": 21,
+     "text": "Backtrack: this prefix isn't on other branches' paths."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each node once; the counter holds one path."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Array techniques work on root-to-node paths if you undo the state when the DFS returns.",
+   "title": "Pattern: prefix sums with backtracking",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "So paths that start at the root itself are counted.",
+   "question": "Why start with {0: 1}?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Prefix sums",
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "paths going downward",
+  "start anywhere",
+  "count paths with target sum"
+ ],
+ "slug": "path-sum-iii",
+ "tagline": "Prefix sums along the current root-to-node path, with undo on the way back.",
+ "title": "Path Sum III"
+}

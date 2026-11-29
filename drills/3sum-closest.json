@@ -1,0 +1,97 @@
+{
+ "bugs": [
+  {
+   "buggy": "l, r = i + 1, len(nums)",
+   "got": "raises IndexError",
+   "input": "nums = [0, 0, 0], target = 1",
+   "kind": "off-by-one",
+   "line": 6,
+   "want": "0",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "while l <= r:",
+   "got": "1",
+   "input": "nums = [-1, 2, 1, -4], target = 1",
+   "kind": "comparison",
+   "line": 7,
+   "want": "2",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "if abs(s + target) < abs(best - target):",
+   "got": "-1",
+   "input": "nums = [-1, 2, 1, -4], target = 1",
+   "kind": "arithmetic",
+   "line": 9,
+   "want": "2",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def threeSumClosest(self, nums: List[int], target: int) -> int:\n        nums.sort()\n        best = nums[0] + nums[1] + nums[2]\n        for i in range(len(nums) - 2):\n            l, r = i + 1, len(nums) - 1\n            while l < r:\n                s = nums[i] + nums[l] + nums[r]\n                if abs(s - target) < abs(best - target):\n                    best = s\n                if s < target:\n                    l += 1\n                elif s > target:\n                    r -= 1\n                else:\n                    return s\n        return best",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n²)",
+   "O(n³)",
+   "O(k log n)",
+   "O(1)"
+  ],
+  "space": "O(1) extra",
+  "why": "n starting points, each with a linear two-pointer scan."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def threeSumClosest(self, nums: List[int], target: int) -> int:",
+   "        nums.sort()",
+   "        best = nums[0] + nums[1] + nums[2]",
+   "        for i in range(len(nums) - 2):",
+   "            l, r = i + 1, len(nums) - 1",
+   "            while l < r:",
+   "                s = nums[i] + nums[l] + nums[r]",
+   "                if abs(s - target) < abs(best - target):\n                    best = s",
+   "                if s < target:\n                    l += 1",
+   "                elif s > target:\n                    r -= 1",
+   "                else:\n                    return s",
+   "        return best"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "3sum-closest",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Stack",
+   "Hash maps and sets",
+   "Greedy",
+   "Two pointers"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Two pointers",
+   "Sorting"
+  ],
+  "problem": [
+   {
+    "text": "Find three numbers in `nums` whose sum is closest to `target` and return that sum. Assume exactly one closest sum exists.",
+    "type": "p"
+   },
+   {
+    "explain": "-1 + 2 + 1",
+    "input": "nums = [-1, 2, 1, -4], target = 1",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "three numbers",
+   "sum closest to target"
+  ]
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Find three numbers in `nums` whose sum is closest to `target` and return that sum. Assume exactly one closest sum exists.",
+   "type": "p"
+  },
+  {
+   "explain": "-1 + 2 + 1",
+   "input": "nums = [-1, 2, 1, -4], target = 1",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Sort. For each first number, two pointers scan the rest: if the sum is below the target, only moving the left pointer up can bring it closer; if above, move the right pointer down. Record the best sum on the way; an exact match can return immediately.",
+   "title": "Same machine as 3Sum",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Sort, fix the first number, and move two pointers on the rest: too small → move left up, too big → move right down. Track the sum closest to 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "values": [
+        "-4",
+        "-1",
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "-4"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "-4 + -1 + 5 = 0, distance 1. Too small: l moves up.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "marks": {
+        "0": "active",
+        "1": "compare",
+        "4": "compare"
+       },
+       "pointers": {
+        "l": 1,
+        "r": 4
+       },
+       "values": [
+        "-4",
+        "-1",
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 0,
+      "choices": [
+       "l",
+       "r"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "-4 + 1 + 5 = 2, distance 1. Too big: r moves down.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "marks": {
+        "0": "active",
+        "2": "compare",
+        "4": "compare"
+       },
+       "pointers": {
+        "l": 2,
+        "r": 4
+       },
+       "values": [
+        "-4",
+        "-1",
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "-4 + 1 + 2 = -1, distance 2. Too small: l moves up.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "marks": {
+        "0": "active",
+        "2": "compare",
+        "3": "compare"
+       },
+       "pointers": {
+        "l": 2,
+        "r": 3
+       },
+       "values": [
+        "-4",
+        "-1",
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "-1 + 1 + 5 = 5, distance 4. Too big: r moves down.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "marks": {
+        "1": "active",
+        "2": "compare",
+        "4": "compare"
+       },
+       "pointers": {
+        "l": 2,
+        "r": 4
+       },
+       "values": [
+        "-4",
+        "-1",
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "l",
+       "r"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "-1 + 1 + 2 = 2, distance 1. Too big: r moves down.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "marks": {
+        "1": "active",
+        "2": "compare",
+        "3": "compare"
+       },
+       "pointers": {
+        "l": 2,
+        "r": 3
+       },
+       "values": [
+        "-4",
+        "-1",
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1 + 2 + 5 = 8, distance 7. Too big: r moves down.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "sorted",
+       "marks": {
+        "2": "active",
+        "3": "compare",
+        "4": "compare"
+       },
+       "pointers": {
+        "l": 3,
+        "r": 4
+       },
+       "values": [
+        "-4",
+        "-1",
+        "1",
+        "2",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Every pair has been squeezed. The closest sum is 0.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def threeSumClosest(self, nums: List[int], target: int) -> int:\n        nums.sort()\n        best = nums[0] + nums[1] + nums[2]\n        for i in range(len(nums) - 2):\n            l, r = i + 1, len(nums) - 1\n            while l < r:\n                s = nums[i] + nums[l] + nums[r]\n                if abs(s - target) < abs(best - target):\n                    best = s\n                if s < target:\n                    l += 1\n                elif s > target:\n                    r -= 1\n                else:\n                    return s\n        return best",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 9,
+     "text": "Closer than anything so far."
+    },
+    {
+     "line": 16,
+     "text": "Distance 0 can't be beaten."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1) extra",
+   "time": "O(n²)",
+   "type": "complexity",
+   "why": "n starting points, each with a linear two-pointer scan."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "2Sum II, 3Sum, 3Sum Closest and 4Sum all sort and squeeze from both ends.",
+   "title": "Pattern: sort + two pointers for k-sums",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Moving r down only makes the sum smaller still.",
+   "question": "Why can we skip moving r when the sum is too small?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Two Pointers",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers",
+  "Sorting"
+ ],
+ "schema": 2,
+ "signals": [
+  "three numbers",
+  "sum closest to target"
+ ],
+ "slug": "3sum-closest",
+ "tagline": "3Sum's sort + two pointers, tracking the closest sum.",
+ "title": "3Sum Closest"
+}

@@ -1,0 +1,92 @@
+{
+ "bugs": [
+  {
+   "buggy": "if node:",
+   "got": "raises AttributeError",
+   "input": "root = [], targetSum = 0",
+   "kind": "logic",
+   "line": 6,
+   "want": "0",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "count = seen[total + targetSum]",
+   "got": "0",
+   "input": "root = [10, 5, -3, 3, 2, None, 11, 3, -2, None, 1], targetSum = 8",
+   "kind": "arithmetic",
+   "line": 9,
+   "want": "3",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "count += go(node.right, total) + go(node.right, total)",
+   "got": "4",
+   "input": "root = [10, 5, -3, 3, 2, None, 11, 3, -2, None, 1], targetSum = 8",
+   "kind": "left-right",
+   "line": 11,
+   "want": "3",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  }
+ ],
+ "code": "from collections import Counter\nclass Solution:\n    def pathSum(self, root: Optional[TreeNode], targetSum: int) -> int:\n        seen = Counter({0: 1})\n        def go(node, total):\n            if not node:\n                return 0\n            total += node.val\n            count = seen[total - targetSum]\n            seen[total] += 1\n            count += go(node.left, total) + go(node.right, total)\n            seen[total] -= 1\n            return count\n        return go(root, 0)",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(1)",
+   "O(log n)",
+   "O(n)",
+   "O(n + m)"
+  ],
+  "space": "O(h)",
+  "why": "Each node once; the counter holds one path."
+ },
+ "order": {
+  "chunks": [
+   "from collections import Counter",
+   "class Solution:",
+   "    def pathSum(self, root: Optional[TreeNode], targetSum: int) -> int:",
+   "        seen = Counter({0: 1})",
+   "        def go(node, total):",
+   "            if not node:\n                return 0",
+   "            total += node.val",
+   "            count = seen[total - targetSum]",
+   "            seen[total] += 1",
+   "            count += go(node.left, total) + go(node.right, total)",
+   "            seen[total] -= 1\n            return count",
+   "        return go(root, 0)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "path-sum-iii",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Graph BFS and DFS",
+   "Prefix and suffix",
+   "Heaps and top-k",
+   "Bit manipulation"
+  ],
+  "lesson": "prefix-sums",
+  "patterns": [
+   "Prefix sums",
+   "Tree DFS"
+  ],
+  "problem": [
+   {
+    "text": "Count the paths in a binary tree whose values sum to `targetSum`. A path must go downward (parent to child) but can start and end at any node.",
+    "type": "p"
+   },
+   {
+    "input": "root = [10, 5, -3, 3, 2, null, 11, 3, -2, null, 1], targetSum = 8",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "paths going downward",
+   "start anywhere",
+   "count paths with target sum"
+  ]
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "bugs": [
+  {
+   "buggy": "if i > k:",
+   "got": "[0]",
+   "input": "s = 'abab', p = 'ab'",
+   "kind": "comparison",
+   "line": 13,
+   "want": "[0, 1, 2]",
+   "why": "`>=` became `>`, so the case where the two sides are equal is handled wrongly."
+  },
+  {
+   "buggy": "have[ord(s[i + k]) - 97] -= 1",
+   "got": "raises IndexError",
+   "input": "s = 'abab', p = 'ab'",
+   "kind": "arithmetic",
+   "line": 14,
+   "want": "[0, 1, 2]",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "res.append(i - k)",
+   "got": "[-1, 0, 1]",
+   "input": "s = 'abab', p = 'ab'",
+   "kind": "off-by-one",
+   "line": 16,
+   "want": "[0, 1, 2]",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def findAnagrams(self, s: str, p: str) -> List[int]:\n        k = len(p)\n        if k > len(s):\n            return []\n        need = [0] * 26\n        have = [0] * 26\n        for c in p:\n            need[ord(c) - 97] += 1\n        res = []\n        for i, c in enumerate(s):\n            have[ord(c) - 97] += 1\n            if i >= k:\n                have[ord(s[i - k]) - 97] -= 1\n            if have == need:\n                res.append(i - k + 1)\n        return res",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n · m)",
+   "O(n)",
+   "O(1)",
+   "O(n log n)"
+  ],
+  "space": "O(1)",
+  "why": "One pass; two arrays of 26."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def findAnagrams(self, s: str, p: str) -> List[int]:",
+   "        k = len(p)",
+   "        if k > len(s):\n            return []",
+   "        need = [0] * 26",
+   "        have = [0] * 26",
+   "        for c in p:\n            need[ord(c) - 97] += 1",
+   "        res = []",
+   "        for i, c in enumerate(s):",
+   "            have[ord(c) - 97] += 1",
+   "            if i >= k:\n                have[ord(s[i - k]) - 97] -= 1",
+   "            if have == need:\n                res.append(i - k + 1)",
+   "        return res"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "find-all-anagrams-in-a-string",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Sliding window",
+   "Simulation and in-place tricks",
+   "Intervals",
+   "Graph BFS and DFS"
+  ],
+  "lesson": "sliding-window",
+  "patterns": [
+   "Sliding window",
+   "Counting"
+  ],
+  "problem": [
+   {
+    "text": "Return the start indexes of every substring of `s` that is an anagram of `p` (same letters, any order).",
+    "type": "p"
+   },
+   {
+    "explain": "\"cba\" and \"bac\"",
+    "input": "s = \"cbaebabacd\", p = \"abc\"",
+    "output": "[0, 6]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "start indexes of anagrams of p"
+  ]
+ }
+}

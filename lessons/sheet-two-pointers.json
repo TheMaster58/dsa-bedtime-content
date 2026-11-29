@@ -46,7 +46,8 @@
     "**Squares of a Sorted Array** · O(n) time · O(n) space",
     "**Sort Colors** · O(n) time · O(1) space",
     "**Next Permutation** · O(n) time · O(1) space",
-    "**Rotate Array** · O(n) time · O(1) space"
+    "**Rotate Array** · O(n) time · O(1) space",
+    "**3Sum Closest** · O(n²) time · O(1) extra space"
    ],
    "type": "bullets"
   },

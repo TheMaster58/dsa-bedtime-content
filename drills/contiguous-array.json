@@ -1,0 +1,88 @@
+{
+ "bugs": [
+  {
+   "buggy": "balance = best = 1",
+   "got": "1",
+   "input": "nums = [0, 1]",
+   "kind": "start-value",
+   "line": 4,
+   "want": "2",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "best = min(best, i - first[balance])",
+   "got": "0",
+   "input": "nums = [0, 1]",
+   "kind": "min-max",
+   "line": 8,
+   "want": "2",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def findMaxLength(self, nums: List[int]) -> int:\n        first = {0: -1}\n        balance = best = 0\n        for i, x in enumerate(nums):\n            balance += 1 if x == 1 else -1\n            if balance in first:\n                best = max(best, i - first[balance])\n            else:\n                first[balance] = i\n        return best",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(1)",
+   "O(n log n)",
+   "O(n)",
+   "O(n + m)"
+  ],
+  "space": "O(n)",
+  "why": "One pass; at most n + 1 balances."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def findMaxLength(self, nums: List[int]) -> int:",
+   "        first = {0: -1}",
+   "        balance = best = 0",
+   "        for i, x in enumerate(nums):",
+   "            balance += 1 if x == 1 else -1",
+   "            if balance in first:\n                best = max(best, i - first[balance])",
+   "            else:\n                first[balance] = i",
+   "        return best"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "contiguous-array",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Tree BFS",
+   "Bit manipulation",
+   "Prefix and suffix"
+  ],
+  "lesson": "prefix-sums",
+  "patterns": [
+   "Prefix sums",
+   "Hash map"
+  ],
+  "problem": [
+   {
+    "text": "Given a binary list, return the length of the longest contiguous subarray with as many 0s as 1s.",
+    "type": "p"
+   },
+   {
+    "input": "nums = [0, 1, 0]",
+    "output": "2",
+    "type": "example"
+   },
+   {
+    "input": "nums = [0, 1, 1, 1, 1, 1, 0, 0, 0]",
+    "output": "6",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "equal number of 0 and 1",
+   "longest subarray"
+  ]
+ }
+}

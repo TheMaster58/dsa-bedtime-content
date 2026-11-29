@@ -1,0 +1,302 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Asteroids in a row move at the same speed: positive ones right, negative ones left; the size is the absolute value. When two meet, the smaller explodes (both if equal). Return what's left.",
+   "type": "p"
+  },
+  {
+   "input": "asteroids = [5, 10, -5]",
+   "output": "[5, 10]",
+   "type": "example"
+  },
+  {
+   "input": "asteroids = [10, 2, -5]",
+   "output": "[10]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Scan left to right and keep survivors on a stack. A right-mover just goes on. A left-mover collides with right-movers on top of the stack, one at a time, until it explodes, or it meets a left-mover (or nothing), in which case it survives too.",
+   "title": "Collisions happen at the top of a stack",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Positive = moving right, negative = moving left. Only a left-mover hitting right-movers before it collides, so keep survivors on a stack and resolve each new asteroid against the top.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "asteroids",
+       "values": [
+        "5",
+        "10",
+        "-5",
+        "8",
+        "-11",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "survivors",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "5: 5 survives.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "asteroids",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "5",
+        "10",
+        "-5",
+        "8",
+        "-11",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "survivors",
+       "values": [
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "10: 10 survives.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "asteroids",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "5",
+        "10",
+        "-5",
+        "8",
+        "-11",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "survivors",
+       "values": [
+        "5",
+        "10"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "-5: 10 destroys -5.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "asteroids",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "5",
+        "10",
+        "-5",
+        "8",
+        "-11",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "survivors",
+       "values": [
+        "5",
+        "10"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "8: 8 survives.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "asteroids",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "5",
+        "10",
+        "-5",
+        "8",
+        "-11",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "survivors",
+       "values": [
+        "5",
+        "10",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "-11: -11 destroys 8; -11 destroys 10; -11 destroys 5; -11 survives.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "asteroids",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "5",
+        "10",
+        "-5",
+        "8",
+        "-11",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "survivors",
+       "values": [
+        "-11"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3: 3 survives.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "asteroids",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "5",
+        "10",
+        "-5",
+        "8",
+        "-11",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "survivors",
+       "values": [
+        "-11",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Left: [-11, 3].",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "[-11, 3]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def asteroidCollision(self, asteroids: List[int]) -> List[int]:\n        stack = []\n        for a in asteroids:\n            alive = True\n            while alive and a < 0 and stack and stack[-1] > 0:\n                if stack[-1] < -a:\n                    stack.pop()\n                elif stack[-1] == -a:\n                    stack.pop()\n                    alive = False\n                else:\n                    alive = False\n            if alive:\n                stack.append(a)\n        return stack",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Only right-mover then left-mover collide."
+    },
+    {
+     "line": 9,
+     "text": "Same size: both explode."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each asteroid is pushed and popped at most once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Things that interact only with their nearest surviving neighbour (collisions, removing adjacent duplicates) → a stack.",
+   "title": "Pattern: stack simulation",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "No: -2 moves left and 1 moves right, away from each other.",
+   "question": "Do [-2, 1] collide?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "moving left and right",
+  "smaller one explodes"
+ ],
+ "slug": "asteroid-collision",
+ "tagline": "A stack of survivors; a left-mover smashes into right-movers on top.",
+ "title": "Asteroid Collision"
+}

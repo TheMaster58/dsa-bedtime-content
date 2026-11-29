@@ -1,0 +1,229 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a sorted list, return the `k` elements closest to `x`, in sorted order. On a tie in distance, the smaller element wins.",
+   "type": "p"
+  },
+  {
+   "input": "arr = [1, 2, 3, 4, 5], k = 4, x = 3",
+   "output": "[1, 2, 3, 4]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Sort by distance to x and take k, then sort again: O(n log n). Or shrink from both ends, dropping the farther end: O(n).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The answer is a contiguous window `arr[L:L + k]`. Compare the two candidates that differ between window L and window L + 1: `arr[L]` and `arr[L + k]`. If `arr[L + k]` is strictly closer, the window must start further right. That's monotone, so binary search L.",
+   "title": "Search for where the window starts",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "The answer is a window of 3 neighbours. Binary search its left edge L in [0, 5]: compare the element just outside on the right, a[L + k], with a[L].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "arr",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ]
+      },
+      {
+       "items": [
+        [
+         "x",
+         "5"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "L = 2: window [3, 4, 5]. x − a[2] = 2, a[5] − x = 1. The right side is closer: move right, lo = 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "arr",
+       "marks": {
+        "2": "compare",
+        "3": "window",
+        "4": "window",
+        "5": "compare"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "L = 4: window [5, 6, 7]. x − a[4] = 0, a[7] − x = 3. a[4] is at least as close: hi = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "arr",
+       "marks": {
+        "4": "compare",
+        "5": "window",
+        "6": "window",
+        "7": "compare"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "L = 3: window [4, 5, 6]. x − a[3] = 1, a[6] − x = 2. a[3] is at least as close: hi = 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "arr",
+       "marks": {
+        "3": "compare",
+        "4": "window",
+        "5": "window",
+        "6": "compare"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "L = 3: the answer is [4, 5, 6].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "arr",
+       "marks": {
+        "3": "good",
+        "4": "good",
+        "5": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def findClosestElements(self, arr: List[int], k: int, x: int) -> List[int]:\n        lo, hi = 0, len(arr) - k\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if x - arr[mid] > arr[mid + k] - x:\n                lo = mid + 1\n            else:\n                hi = mid\n        return arr[lo:lo + k]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "The window must fit inside the list."
+    },
+    {
+     "line": 6,
+     "text": "Strictly closer on the right: ties keep the smaller (left) element."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1) extra",
+   "time": "O(log(n − k) + k)",
+   "type": "complexity",
+   "why": "Binary search, then slicing k elements."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When the answer is a window, binary search its start by comparing the elements that enter and leave.",
+   "title": "Pattern: binary search on the answer's position",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Signed differences also handle x outside the window correctly; with abs and duplicates you can move the wrong way.",
+   "question": "Why not compare absolute distances |x − arr[mid]|?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary Search",
+ "minutes": 5,
+ "patterns": [
+  "Binary search",
+  "Sliding window"
+ ],
+ "schema": 2,
+ "signals": [
+  "k closest to x",
+  "sorted array"
+ ],
+ "slug": "find-k-closest-elements",
+ "tagline": "Binary search the window's left edge.",
+ "title": "Find K Closest Elements"
+}

@@ -1,0 +1,85 @@
+{
+ "bugs": [
+  {
+   "buggy": "for t in range(1, target):",
+   "got": "0",
+   "input": "nums = [1, 2, 3], target = 4",
+   "kind": "off-by-one",
+   "line": 4,
+   "want": "7",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if x < t:",
+   "got": "0",
+   "input": "nums = [1, 2, 3], target = 4",
+   "kind": "comparison",
+   "line": 6,
+   "want": "7",
+   "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+  },
+  {
+   "buggy": "dp[t] += dp[t + x]",
+   "got": "raises IndexError",
+   "input": "nums = [1, 2, 3], target = 4",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "7",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        dp = [1] + [0] * target\n        for t in range(1, target + 1):\n            for x in nums:\n                if x <= t:\n                    dp[t] += dp[t - x]\n        return dp[target]",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n³)",
+   "O(1)",
+   "O(target · n)",
+   "O(n · m)"
+  ],
+  "space": "O(target)",
+  "why": "Each amount looks at every number once."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:",
+   "        dp = [1] + [0] * target",
+   "        for t in range(1, target + 1):",
+   "            for x in nums:",
+   "                if x <= t:\n                    dp[t] += dp[t - x]",
+   "        return dp[target]"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "combination-sum-iv",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Bit manipulation",
+   "1-D dynamic programming",
+   "Linked list techniques"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "1-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Given distinct positive integers and a `target`, count the sequences of numbers (repeats allowed) that sum to the target. Different orders count as different sequences.",
+    "type": "p"
+   },
+   {
+    "explain": "1111, 112, 121, 211, 22, 13, 31",
+    "input": "nums = [1, 2, 3], target = 4",
+    "output": "7",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "number of ordered combinations",
+   "different sequences count separately"
+  ]
+ }
+}

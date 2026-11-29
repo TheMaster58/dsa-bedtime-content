@@ -40,7 +40,8 @@
     "**Distinct Subsequences** · O(m · n) time · O(m · n) space",
     "**Edit Distance** · O(m · n) time · O(m · n) space",
     "**Burst Balloons** · O(n³) time · O(n²) space",
-    "**Regular Expression Matching** · O(m · n) time · O(m · n) space"
+    "**Regular Expression Matching** · O(m · n) time · O(m · n) space",
+    "**Maximal Square** · O(rows · cols) time · O(rows · cols) space"
    ],
    "type": "bullets"
   },

@@ -1,0 +1,100 @@
+{
+ "bugs": [
+  {
+   "buggy": "alive = False",
+   "got": "[]",
+   "input": "asteroids = [10, 2, -5]",
+   "kind": "flag",
+   "line": 5,
+   "want": "[10]",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "while alive or a < 0 and stack and stack[-1] > 0:",
+   "got": "raises IndexError",
+   "input": "asteroids = [8, -8]",
+   "kind": "logic",
+   "line": 6,
+   "want": "[]",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "if stack[-1] <= -a:",
+   "got": "[-8]",
+   "input": "asteroids = [8, -8]",
+   "kind": "comparison",
+   "line": 7,
+   "want": "[]",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "class Solution:\n    def asteroidCollision(self, asteroids: List[int]) -> List[int]:\n        stack = []\n        for a in asteroids:\n            alive = True\n            while alive and a < 0 and stack and stack[-1] > 0:\n                if stack[-1] < -a:\n                    stack.pop()\n                elif stack[-1] == -a:\n                    stack.pop()\n                    alive = False\n                else:\n                    alive = False\n            if alive:\n                stack.append(a)\n        return stack",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n log n)",
+   "O(n · m)",
+   "O(n + m)"
+  ],
+  "space": "O(n)",
+  "why": "Each asteroid is pushed and popped at most once."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def asteroidCollision(self, asteroids: List[int]) -> List[int]:",
+   "        stack = []",
+   "        for a in asteroids:",
+   "            alive = True",
+   "            while alive and a < 0 and stack and stack[-1] > 0:",
+   "                if stack[-1] < -a:\n                    stack.pop()",
+   "                elif stack[-1] == -a:",
+   "                    stack.pop()",
+   "                    alive = False",
+   "                else:\n                    alive = False",
+   "            if alive:\n                stack.append(a)",
+   "        return stack"
+  ],
+  "groups": [
+   [
+    7,
+    8
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "asteroid-collision",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Bit manipulation",
+   "Hash maps and sets",
+   "Backtracking",
+   "Stack"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Stack"
+  ],
+  "problem": [
+   {
+    "text": "Asteroids in a row move at the same speed: positive ones right, negative ones left; the size is the absolute value. When two meet, the smaller explodes (both if equal). Return what's left.",
+    "type": "p"
+   },
+   {
+    "input": "asteroids = [5, 10, -5]",
+    "output": "[5, 10]",
+    "type": "example"
+   },
+   {
+    "input": "asteroids = [10, 2, -5]",
+    "output": "[10]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "moving left and right",
+   "smaller one explodes"
+  ]
+ }
+}

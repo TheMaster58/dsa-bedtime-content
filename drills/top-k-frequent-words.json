@@ -1,0 +1,57 @@
+{
+ "code": "import heapq\nfrom collections import Counter\nclass Solution:\n    def topKFrequent(self, words: List[str], k: int) -> List[str]:\n        count = Counter(words)\n        return heapq.nsmallest(k, count, key=lambda w: (-count[w], w))",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(k log n)",
+   "O(n log k)",
+   "O(log n)",
+   "O(n + m)"
+  ],
+  "space": "O(n)",
+  "why": "Counting is O(n); selecting k with a heap is O(n log k)."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "from collections import Counter",
+   "class Solution:",
+   "    def topKFrequent(self, words: List[str], k: int) -> List[str]:",
+   "        count = Counter(words)",
+   "        return heapq.nsmallest(k, count, key=lambda w: (-count[w], w))"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "top-k-frequent-words",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Tries",
+   "Backtracking",
+   "2-D dynamic programming",
+   "Heaps and top-k"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Heap",
+   "Sorting",
+   "Hash map"
+  ],
+  "problem": [
+   {
+    "text": "Return the `k` most frequent words, from most to least frequent. Words with the same count are ordered alphabetically.",
+    "type": "p"
+   },
+   {
+    "input": "words = [\"i\", \"love\", \"leetcode\", \"i\", \"love\", \"coding\"], k = 2",
+    "output": "[\"i\", \"love\"]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "k most frequent",
+   "ties alphabetical"
+  ]
+ }
+}

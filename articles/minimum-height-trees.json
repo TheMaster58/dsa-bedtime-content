@@ -1,0 +1,448 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A tree has `n` nodes (0 to n − 1) and `n − 1` undirected edges. Choosing any node as the root gives a rooted tree with some height. Return every root that gives the minimum height.",
+   "type": "p"
+  },
+  {
+   "input": "n = 4, edges = [[1, 0], [1, 2], [1, 3]]",
+   "output": "[1]",
+   "type": "example"
+  },
+  {
+   "input": "n = 6, edges = [[3, 0], [3, 1], [3, 2], [3, 4], [5, 4]]",
+   "output": "[3, 4]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "BFS from every node and measure the height: O(n²).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The height from a root is its distance to the farthest leaf, which is smallest in the middle of the longest path. Removing all leaves at once shortens every longest path by one at both ends, so the middle stays the middle. Repeat until at most two nodes are left: those are the answers (Kahn's algorithm with degree 1 instead of 0).",
+   "title": "Find the centre of the tree",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "The best roots are the middle of the longest path. Peel the tree like an onion: remove all leaves at once, again and again, until 1 or 2 nodes are left.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "5",
+         "6"
+        ]
+       ],
+       "height": 160,
+       "kind": "graph",
+       "label": "tree",
+       "marks": {
+        "0": "compare",
+        "4": "compare",
+        "6": "compare"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.3
+        },
+        {
+         "id": "1",
+         "x": 0.25,
+         "y": 0.3
+        },
+        {
+         "id": "2",
+         "x": 0.48,
+         "y": 0.45
+        },
+        {
+         "id": "3",
+         "x": 0.7,
+         "y": 0.3
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.3
+        },
+        {
+         "id": "5",
+         "x": 0.55,
+         "y": 0.85
+        },
+        {
+         "id": "6",
+         "x": 0.85,
+         "y": 0.85
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Remove the leaves [0, 4, 6]. 4 nodes left; the new leaves are [1, 3, 5].",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "5",
+         "6"
+        ]
+       ],
+       "height": 160,
+       "kind": "graph",
+       "label": "tree",
+       "marks": {
+        "0": "dim",
+        "1": "compare",
+        "3": "compare",
+        "4": "dim",
+        "5": "compare",
+        "6": "dim"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.3
+        },
+        {
+         "id": "1",
+         "x": 0.25,
+         "y": 0.3
+        },
+        {
+         "id": "2",
+         "x": 0.48,
+         "y": 0.45
+        },
+        {
+         "id": "3",
+         "x": 0.7,
+         "y": 0.3
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.3
+        },
+        {
+         "id": "5",
+         "x": 0.55,
+         "y": 0.85
+        },
+        {
+         "id": "6",
+         "x": 0.85,
+         "y": 0.85
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Remove the leaves [1, 3, 5]. 1 node left; the new leaves are [2].",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "5",
+         "6"
+        ]
+       ],
+       "height": 160,
+       "kind": "graph",
+       "label": "tree",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "compare",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim",
+        "6": "dim"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.3
+        },
+        {
+         "id": "1",
+         "x": 0.25,
+         "y": 0.3
+        },
+        {
+         "id": "2",
+         "x": 0.48,
+         "y": 0.45
+        },
+        {
+         "id": "3",
+         "x": 0.7,
+         "y": 0.3
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.3
+        },
+        {
+         "id": "5",
+         "x": 0.55,
+         "y": 0.85
+        },
+        {
+         "id": "6",
+         "x": 0.85,
+         "y": 0.85
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Only [2] remain: the roots of minimum height.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "5",
+         "6"
+        ]
+       ],
+       "height": 160,
+       "kind": "graph",
+       "label": "tree",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "good",
+        "3": "dim",
+        "4": "dim",
+        "5": "dim",
+        "6": "dim"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.3
+        },
+        {
+         "id": "1",
+         "x": 0.25,
+         "y": 0.3
+        },
+        {
+         "id": "2",
+         "x": 0.48,
+         "y": 0.45
+        },
+        {
+         "id": "3",
+         "x": 0.7,
+         "y": 0.3
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.3
+        },
+        {
+         "id": "5",
+         "x": 0.55,
+         "y": 0.85
+        },
+        {
+         "id": "6",
+         "x": 0.85,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "[2]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import defaultdict\n\nclass Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:\n        if n <= 2:\n            return list(range(n))\n        adj = defaultdict(set)\n        for a, b in edges:\n            adj[a].add(b)\n            adj[b].add(a)\n        leaves = [x for x in range(n) if len(adj[x]) == 1]\n        remaining = n\n        while remaining > 2:\n            remaining -= len(leaves)\n            new_leaves = []\n            for leaf in leaves:\n                nb = adj[leaf].pop()\n                adj[nb].remove(leaf)\n                if len(adj[nb]) == 1:\n                    new_leaves.append(nb)\n            leaves = new_leaves\n        return leaves",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "One or two nodes are all centres."
+    },
+    {
+     "line": 17,
+     "text": "A leaf has exactly one neighbour."
+    },
+    {
+     "line": 19,
+     "text": "That neighbour just became a leaf."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each node and edge is removed once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Removing nodes with degree 1 (or in-degree 0) layer by layer finds centres, orders, or cycles. A tree has at most two centres.",
+   "title": "Pattern: topological peeling",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "The centre of the longest path is one node (odd length) or two (even length).",
+   "question": "Why can there be at most two answers?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Topological sort",
+  "Graph BFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "root with minimum height",
+  "tree with n nodes"
+ ],
+ "slug": "minimum-height-trees",
+ "tagline": "Peel off leaves layer by layer; the last one or two nodes are the centres.",
+ "title": "Minimum Height Trees"
+}

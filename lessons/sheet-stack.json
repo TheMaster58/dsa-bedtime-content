@@ -41,7 +41,10 @@
     "**Car Fleet** · O(n log n) time · O(n) space",
     "**Largest Rectangle in Histogram** · O(n) time · O(n) space",
     "**Implement Queue using Stacks** · O(1) amortised time · O(n) space",
-    "**Backspace String Compare** · O(m + n) time · O(m + n) space"
+    "**Backspace String Compare** · O(m + n) time · O(m + n) space",
+    "**Decode String** · O(output length) time · O(output length) space",
+    "**Asteroid Collision** · O(n) time · O(n) space",
+    "**Basic Calculator** · O(n) time · O(n) space"
    ],
    "type": "bullets"
   },

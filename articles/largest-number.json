@@ -1,0 +1,195 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Arrange non-negative integers so that, written one after another, they form the largest number. Return it as a string.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [10, 2]",
+   "output": "\"210\"",
+   "type": "example"
+  },
+  {
+   "input": "nums = [3, 30, 34, 5, 9]",
+   "output": "\"9534330\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Ordinary sorting fails: 3 should come before 30 (330 > 303). For any two numbers, put a before b if the string `a + b` is bigger than `b + a`. This rule is consistent, so sorting with it gives the best order. If the result starts with 0, everything was 0: return \"0\".",
+   "title": "Compare by gluing",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Decide the order of two numbers a and b by which concatenation is bigger: a + b or b + a. Sorting with that rule gives the answer.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "3",
+        "30",
+        "34",
+        "5",
+        "9"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"3\" vs \"30\": 330 vs 303, so 3 goes first.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "two orders",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "330",
+        "303"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"3\" vs \"34\": 334 vs 343, so 34 goes first.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "two orders",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "334",
+        "343"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"9\" vs \"5\": 95 vs 59, so 9 goes first.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "two orders",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "95",
+        "59"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Sorted: ['9', '5', '34', '3', '30'] → \"9534330\".",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "9",
+        "5",
+        "34",
+        "3",
+        "30"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "9534330",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from functools import cmp_to_key\n\nclass Solution:\n    def largestNumber(self, nums: List[int]) -> str:\n        s = [str(x) for x in nums]\n\n        def order(a, b):\n            if a + b > b + a:\n                return -1\n            if a + b < b + a:\n                return 1\n            return 0\n\n        s.sort(key=cmp_to_key(order))\n        result = \"\".join(s)\n        return \"0\" if result[0] == \"0\" else result",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 8,
+     "text": "Same length strings, so string comparison is number comparison."
+    },
+    {
+     "line": 16,
+     "text": "[0, 0] → \"0\", not \"00\"."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n · d)",
+   "time": "O(n log n · d)",
+   "type": "complexity",
+   "why": "d = digits per number; each comparison builds two short strings."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When the best order depends on pairs, sort with a comparator (`functools.cmp_to_key`) and argue the rule is transitive.",
+   "title": "Pattern: custom comparator",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"0\".",
+   "question": "nums = [0, 0]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Greedy",
+ "minutes": 5,
+ "patterns": [
+  "Sorting",
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "arrange to form the largest number"
+ ],
+ "slug": "largest-number",
+ "tagline": "Sort by comparing a + b with b + a as strings.",
+ "title": "Largest Number"
+}

@@ -1,0 +1,63 @@
+{
+ "code": "from collections import defaultdict\nclass Solution:\n    def accountsMerge(self, accounts: List[List[str]]) -> List[List[str]]:\n        parent = list(range(len(accounts)))\n        def find(x):\n            while parent[x] != x:\n                parent[x] = parent[parent[x]]\n                x = parent[x]\n            return x\n        owner = {}\n        for i, acc in enumerate(accounts):\n            for email in acc[1:]:\n                if email in owner:\n                    parent[find(i)] = find(owner[email])\n                else:\n                    owner[email] = i\n        groups = defaultdict(list)\n        for email, i in owner.items():\n            groups[find(i)].append(email)\n        return [[accounts[root][0]] + sorted(emails) for root, emails in groups.items()]",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n²)",
+   "O(1)",
+   "O(n³)",
+   "O(E log E)"
+  ],
+  "space": "O(E)",
+  "why": "E = total emails; sorting the groups dominates, union-find is nearly O(1) per email."
+ },
+ "order": {
+  "chunks": [
+   "from collections import defaultdict",
+   "class Solution:\n    def accountsMerge(self, accounts: List[List[str]]) -> List[List[str]]:",
+   "        parent = list(range(len(accounts)))",
+   "        def find(x):\n            while parent[x] != x:",
+   "                parent[x] = parent[parent[x]]\n                x = parent[x]",
+   "            return x",
+   "        owner = {}\n        for i, acc in enumerate(accounts):\n            for email in acc[1:]:",
+   "                if email in owner:\n                    parent[find(i)] = find(owner[email])",
+   "                else:\n                    owner[email] = i",
+   "        groups = defaultdict(list)",
+   "        for email, i in owner.items():\n            groups[find(i)].append(email)",
+   "        return [[accounts[root][0]] + sorted(emails) for root, emails in groups.items()]"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "accounts-merge",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Linked list techniques",
+   "Union-find",
+   "Simulation and in-place tricks",
+   "Stack"
+  ],
+  "lesson": "union-find",
+  "patterns": [
+   "Union-find",
+   "Hash map"
+  ],
+  "problem": [
+   {
+    "text": "Each account is a name followed by emails. Two accounts belong to the same person if they share at least one email (people with the same name may be different people). Merge them: return each person's name followed by all their emails in sorted order.",
+    "type": "p"
+   },
+   {
+    "input": "[[John, a, b], [John, c], [John, b, d], [Mary, m]]",
+    "output": "[[John, a, b, d], [John, c], [Mary, m]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "accounts sharing an email",
+   "merge",
+   "sorted emails"
+  ]
+ }
+}

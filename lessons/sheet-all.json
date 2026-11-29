@@ -23,7 +23,9 @@
     "**Valid Sudoku** · O(1) time · O(1) space · Hash set",
     "**Majority Element** · O(n) time · O(1) space · Boyer–Moore voting",
     "**Next Permutation** · O(n) time · O(1) space · Array, Two pointers",
-    "**Rotate Array** · O(n) time · O(1) space · Array, Reversal"
+    "**Rotate Array** · O(n) time · O(1) space · Array, Reversal",
+    "**Contiguous Array** · O(n) time · O(n) space · Prefix sums, Hash map",
+    "**Subarray Sum Equals K** · O(n) time · O(n) space · Prefix sums, Hash map"
    ],
    "type": "bullets"
   },
@@ -71,7 +73,9 @@
     "**Distinct Subsequences** · O(m · n) time · O(m · n) space · 2-D DP",
     "**Edit Distance** · O(m · n) time · O(m · n) space · 2-D DP",
     "**Burst Balloons** · O(n³) time · O(n²) space · Interval DP",
-    "**Regular Expression Matching** · O(m · n) time · O(m · n) space · 2-D DP"
+    "**Regular Expression Matching** · O(m · n) time · O(m · n) space · 2-D DP",
+    "**Maximal Square** · O(rows · cols) time · O(rows · cols) space · 2-D DP",
+    "**Combination Sum IV** · O(target · n) time · O(target) space · 1-D DP"
    ],
    "type": "bullets"
   },
@@ -102,7 +106,9 @@
     "**Swim in Rising Water** · O(n² log n) time · O(n²) space · Dijkstra, Heap",
     "**Cheapest Flights Within K Stops** · O(k · E) time · O(n) space · Bellman-Ford",
     "**Flood Fill** · O(rows · cols) time · O(rows · cols) space · Graph DFS, Grid flood fill",
-    "**01 Matrix** · O(rows · cols) time · O(rows · cols) space · Graph BFS, Multi-source search"
+    "**01 Matrix** · O(rows · cols) time · O(rows · cols) space · Graph BFS, Multi-source search",
+    "**Accounts Merge** · O(E log E) time · O(E) space · Union-find, Hash map",
+    "**Minimum Height Trees** · O(n) time · O(n) space · Topological sort, Graph BFS"
    ],
    "type": "bullets"
   },
@@ -142,6 +148,7 @@
     "**Middle of the Linked List** · O(n) time · O(1) space · Fast and slow pointers",
     "**Swap Nodes in Pairs** · O(n) time · O(1) space · Linked list",
     "**Odd Even Linked List** · O(n) time · O(1) space · Linked list",
+    "**Sort List** · O(n log n) time · O(log n) space · Merge sort, Linked list",
     "**Rotate List** · O(n) time · O(1) space · Linked list"
    ],
    "type": "bullets"
@@ -177,7 +184,8 @@
     "**Encode and Decode Strings** · O(n) time · O(n) space · String design",
     "**Ransom Note** · O(m + n) time · O(1) space · Hash map, Counting",
     "**Longest Palindrome** · O(n) time · O(1) space · Counting, Greedy",
-    "**Longest Common Prefix** · O(total letters) time · O(1) space · String"
+    "**Longest Common Prefix** · O(total letters) time · O(1) space · String",
+    "**String to Integer (atoi)** · O(n) time · O(1) space · String, Parsing"
    ],
    "type": "bullets"
   },
@@ -207,7 +215,11 @@
     "**Count Good Nodes in Binary Tree** · O(n) time · O(h) space · Tree DFS",
     "**Symmetric Tree** · O(n) time · O(h) space · Tree DFS",
     "**Convert Sorted Array to Binary Search Tree** · O(n) time · O(log n) space · Divide and conquer, BST",
-    "**Lowest Common Ancestor of a Binary Tree** · O(n) time · O(h) space · Tree DFS"
+    "**Lowest Common Ancestor of a Binary Tree** · O(n) time · O(h) space · Tree DFS",
+    "**Path Sum II** · O(n²) time · O(n) space · Tree DFS, Backtracking",
+    "**Maximum Width of Binary Tree** · O(n) time · O(w) space · Tree BFS",
+    "**Binary Tree Zigzag Level Order Traversal** · O(n) time · O(w) space · Tree BFS",
+    "**Path Sum III** · O(n) time · O(h) space · Prefix sums, Tree DFS"
    ],
    "type": "bullets"
   },
@@ -224,7 +236,8 @@
     "**K Closest Points to Origin** · O(n log k) time · O(k) space · Heap",
     "**Kth Largest Element in an Array** · O(n log k) time · O(k) space · Heap, Quickselect",
     "**Task Scheduler** · O(n) time · O(1) space · Greedy, Counting",
-    "**Design Twitter** · O(f + 10 log f) per feed time · O(users + tweets + follows) space · Heap, Hash map, Design"
+    "**Design Twitter** · O(f + 10 log f) per feed time · O(users + tweets + follows) space · Heap, Hash map, Design",
+    "**Top K Frequent Words** · O(n log k) time · O(n) space · Heap, Sorting, Hash map"
    ],
    "type": "bullets"
   },
@@ -238,7 +251,8 @@
     "**Trapping Rain Water** · O(n) time · O(1) space · Two pointers, Prefix max",
     "**Move Zeroes** · O(n) time · O(1) space · Two pointers",
     "**Squares of a Sorted Array** · O(n) time · O(n) space · Two pointers",
-    "**Sort Colors** · O(n) time · O(1) space · Two pointers, Three-way partition"
+    "**Sort Colors** · O(n) time · O(1) space · Two pointers, Three-way partition",
+    "**3Sum Closest** · O(n²) time · O(1) extra space · Two pointers, Sorting"
    ],
    "type": "bullets"
   },
@@ -249,7 +263,8 @@
   {
    "items": [
     "**Permutation in String** · O(n) time · O(1) space · Sliding window, Letter counts",
-    "**Sliding Window Maximum** · O(n) time · O(k) space · Monotonic deque, Sliding window"
+    "**Sliding Window Maximum** · O(n) time · O(k) space · Monotonic deque, Sliding window",
+    "**Find All Anagrams in a String** · O(n) time · O(1) space · Sliding window, Counting"
    ],
    "type": "bullets"
   },
@@ -266,7 +281,10 @@
     "**Car Fleet** · O(n log n) time · O(n) space · Sorting, Stack",
     "**Largest Rectangle in Histogram** · O(n) time · O(n) space · Monotonic stack",
     "**Implement Queue using Stacks** · O(1) amortised time · O(n) space · Stack, Design",
-    "**Backspace String Compare** · O(m + n) time · O(m + n) space · Stack, Two pointers"
+    "**Backspace String Compare** · O(m + n) time · O(m + n) space · Stack, Two pointers",
+    "**Decode String** · O(output length) time · O(output length) space · Stack",
+    "**Asteroid Collision** · O(n) time · O(n) space · Stack",
+    "**Basic Calculator** · O(n) time · O(n) space · Stack"
    ],
    "type": "bullets"
   },
@@ -281,7 +299,8 @@
     "**Koko Eating Bananas** · O(n log m) time · O(1) space · Binary search on the answer",
     "**Time Based Key-Value Store** · O(1) set, O(log n) get time · O(n) space · Hash map, Binary search, Design",
     "**Median of Two Sorted Arrays** · O(log(min(m, n))) time · O(1) space · Binary search, Partition",
-    "**First Bad Version** · O(log n) time · O(1) space · Binary search"
+    "**First Bad Version** · O(log n) time · O(1) space · Binary search",
+    "**Find K Closest Elements** · O(log(n − k) + k) time · O(1) extra space · Binary search, Sliding window"
    ],
    "type": "bullets"
   },
@@ -312,7 +331,8 @@
     "**Hand of Straights** · O(n log n) time · O(n) space · Greedy, Hash map",
     "**Merge Triplets to Form Target Triplet** · O(n) time · O(1) space · Greedy",
     "**Partition Labels** · O(n) time · O(1) space · Greedy, Intervals",
-    "**Valid Parenthesis String** · O(n) time · O(1) space · Greedy"
+    "**Valid Parenthesis String** · O(n) time · O(1) space · Greedy",
+    "**Largest Number** · O(n log n · d) time · O(n · d) space · Sorting, Greedy"
    ],
    "type": "bullets"
   },
@@ -334,15 +354,15 @@
   }
  ],
  "category": "Cheat sheets",
- "minutes": 14,
+ "minutes": 15,
  "patterns": [
-  "All 175 problems at a glance"
+  "All 195 problems at a glance"
  ],
  "schema": 2,
  "signals": [
-  "All 175 problems at a glance"
+  "All 195 problems at a glance"
  ],
  "slug": "sheet-all",
  "tagline": "Pattern and complexity for every problem, by category.",
- "title": "All 175 problems at a glance"
+ "title": "All 195 problems at a glance"
 }

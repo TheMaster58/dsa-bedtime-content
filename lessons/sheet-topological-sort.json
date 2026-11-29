@@ -35,7 +35,8 @@
    "items": [
     "**Course Schedule** · O(V + E) time · O(V + E) space",
     "**Alien Dictionary** · O(C) time · O(1) space",
-    "**Course Schedule II** · O(V + E) time · O(V + E) space"
+    "**Course Schedule II** · O(V + E) time · O(V + E) space",
+    "**Minimum Height Trees** · O(n) time · O(n) space"
    ],
    "type": "bullets"
   },

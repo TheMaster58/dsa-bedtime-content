@@ -1,0 +1,94 @@
+{
+ "bugs": [
+  {
+   "buggy": "if a - b > b + a:",
+   "got": "raises TypeError",
+   "input": "nums = [0, 0]",
+   "kind": "arithmetic",
+   "line": 6,
+   "want": "'0'",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "if a - b < b + a:",
+   "got": "raises TypeError",
+   "input": "nums = [0, 0]",
+   "kind": "arithmetic",
+   "line": 8,
+   "want": "'0'",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "return \"0\" if result[0] != \"0\" else result",
+   "got": "'00'",
+   "input": "nums = [0, 0]",
+   "kind": "comparison",
+   "line": 13,
+   "want": "'0'",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "from functools import cmp_to_key\nclass Solution:\n    def largestNumber(self, nums: List[int]) -> str:\n        s = [str(x) for x in nums]\n        def order(a, b):\n            if a + b > b + a:\n                return -1\n            if a + b < b + a:\n                return 1\n            return 0\n        s.sort(key=cmp_to_key(order))\n        result = \"\".join(s)\n        return \"0\" if result[0] == \"0\" else result",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(2ⁿ)",
+   "O(n log n · d)",
+   "O(1)",
+   "O(n log n)"
+  ],
+  "space": "O(n · d)",
+  "why": "d = digits per number; each comparison builds two short strings."
+ },
+ "order": {
+  "chunks": [
+   "from functools import cmp_to_key",
+   "class Solution:",
+   "    def largestNumber(self, nums: List[int]) -> str:",
+   "        s = [str(x) for x in nums]",
+   "        def order(a, b):",
+   "            if a + b > b + a:\n                return -1",
+   "            if a + b < b + a:\n                return 1",
+   "            return 0",
+   "        s.sort(key=cmp_to_key(order))",
+   "        result = \"\".join(s)",
+   "        return \"0\" if result[0] == \"0\" else result"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "largest-number",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Greedy",
+   "Stack",
+   "Simulation and in-place tricks",
+   "Union-find"
+  ],
+  "lesson": "greedy",
+  "patterns": [
+   "Sorting",
+   "Greedy"
+  ],
+  "problem": [
+   {
+    "text": "Arrange non-negative integers so that, written one after another, they form the largest number. Return it as a string.",
+    "type": "p"
+   },
+   {
+    "input": "nums = [10, 2]",
+    "output": "\"210\"",
+    "type": "example"
+   },
+   {
+    "input": "nums = [3, 30, 34, 5, 9]",
+    "output": "\"9534330\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "arrange to form the largest number"
+  ]
+ }
+}

@@ -3557,23 +3557,43 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 171,
   "leetcode": "https://leetcode.com/problems/accounts-merge/",
+  "patterns": [
+   "Union-find",
+   "Hash map"
+  ],
   "premium": false,
   "slug": "accounts-merge",
-  "tagline": "",
+  "tagline": "Union-find: accounts sharing an email join one group.",
   "title": "Accounts Merge"
  },
  {
   "category": "String",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 172,
   "leetcode": "https://leetcode.com/problems/string-to-integer-atoi/",
+  "patterns": [
+   "String",
+   "Parsing"
+  ],
   "premium": false,
   "slug": "string-to-integer-atoi",
-  "tagline": "",
+  "tagline": "Spaces, sign, digits, clamp: four steps in order.",
   "title": "String to Integer (atoi)"
  },
  {
@@ -3600,34 +3620,65 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 174,
   "leetcode": "https://leetcode.com/problems/minimum-height-trees/",
+  "patterns": [
+   "Topological sort",
+   "Graph BFS"
+  ],
   "premium": false,
   "slug": "minimum-height-trees",
-  "tagline": "",
+  "tagline": "Peel off leaves layer by layer; the last one or two nodes are the centres.",
   "title": "Minimum Height Trees"
  },
  {
   "category": "Sliding Window",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 175,
   "leetcode": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+  "patterns": [
+   "Sliding window",
+   "Counting"
+  ],
   "premium": false,
   "slug": "find-all-anagrams-in-a-string",
-  "tagline": "",
+  "tagline": "Fixed-size sliding window with letter counts.",
   "title": "Find All Anagrams in a String"
  },
  {
   "category": "Heap",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 176,
   "leetcode": "https://leetcode.com/problems/top-k-frequent-words/",
+  "patterns": [
+   "Heap",
+   "Sorting",
+   "Hash map"
+  ],
   "premium": false,
   "slug": "top-k-frequent-words",
-  "tagline": "",
+  "tagline": "Count, then sort or heap by (−count, word).",
   "title": "Top K Frequent Words"
  },
  {
@@ -3664,12 +3715,22 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 179,
   "leetcode": "https://leetcode.com/problems/path-sum-ii/",
+  "patterns": [
+   "Tree DFS",
+   "Backtracking"
+  ],
   "premium": false,
   "slug": "path-sum-ii",
-  "tagline": "",
+  "tagline": "DFS with a path list: add on the way down, pop on the way back.",
   "title": "Path Sum II"
  },
  {
@@ -3716,56 +3777,104 @@
  {
   "category": "Stack",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 182,
   "leetcode": "https://leetcode.com/problems/decode-string/",
+  "patterns": [
+   "Stack"
+  ],
   "premium": false,
   "slug": "decode-string",
-  "tagline": "",
+  "tagline": "A stack of (text before, repeat count) for each open bracket.",
   "title": "Decode String"
  },
  {
   "category": "Arrays",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 183,
   "leetcode": "https://leetcode.com/problems/contiguous-array/",
+  "patterns": [
+   "Prefix sums",
+   "Hash map"
+  ],
   "premium": false,
   "slug": "contiguous-array",
-  "tagline": "",
+  "tagline": "Turn 0s into −1s; equal running balances mark a balanced run.",
   "title": "Contiguous Array"
  },
  {
   "category": "Binary Search",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 184,
   "leetcode": "https://leetcode.com/problems/find-k-closest-elements/",
+  "patterns": [
+   "Binary search",
+   "Sliding window"
+  ],
   "premium": false,
   "slug": "find-k-closest-elements",
-  "tagline": "",
+  "tagline": "Binary search the window's left edge.",
   "title": "Find K Closest Elements"
  },
  {
   "category": "Tree",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 185,
   "leetcode": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
+  "patterns": [
+   "Tree BFS"
+  ],
   "premium": false,
   "slug": "maximum-width-of-binary-tree",
-  "tagline": "",
+  "tagline": "BFS with heap-style positions; width = last − first + 1.",
   "title": "Maximum Width of Binary Tree"
  },
  {
   "category": "Linked List",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 186,
   "leetcode": "https://leetcode.com/problems/sort-list/",
+  "patterns": [
+   "Merge sort",
+   "Linked list"
+  ],
   "premium": false,
   "slug": "sort-list",
-  "tagline": "",
+  "tagline": "Merge sort: split with slow/fast pointers, merge by relinking.",
   "title": "Sort List"
  },
  {
@@ -3793,23 +3902,42 @@
  {
   "category": "Arrays",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 189,
   "leetcode": "https://leetcode.com/problems/subarray-sum-equals-k/",
+  "patterns": [
+   "Prefix sums",
+   "Hash map"
+  ],
   "premium": false,
   "slug": "subarray-sum-equals-k",
-  "tagline": "",
+  "tagline": "Count earlier prefix sums equal to current − k.",
   "title": "Subarray Sum Equals K"
  },
  {
   "category": "Stack",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 190,
   "leetcode": "https://leetcode.com/problems/asteroid-collision/",
+  "patterns": [
+   "Stack"
+  ],
   "premium": false,
   "slug": "asteroid-collision",
-  "tagline": "",
+  "tagline": "A stack of survivors; a left-mover smashes into right-movers on top.",
   "title": "Asteroid Collision"
  },
  {
@@ -3826,34 +3954,62 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 192,
   "leetcode": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+  "patterns": [
+   "Tree BFS"
+  ],
   "premium": false,
   "slug": "binary-tree-zigzag-level-order-traversal",
-  "tagline": "",
+  "tagline": "Level order, reversing every other level.",
   "title": "Binary Tree Zigzag Level Order Traversal"
  },
  {
   "category": "Greedy",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 193,
   "leetcode": "https://leetcode.com/problems/largest-number/",
+  "patterns": [
+   "Sorting",
+   "Greedy"
+  ],
   "premium": false,
   "slug": "largest-number",
-  "tagline": "",
+  "tagline": "Sort by comparing a + b with b + a as strings.",
   "title": "Largest Number"
  },
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 194,
   "leetcode": "https://leetcode.com/problems/maximal-square/",
+  "patterns": [
+   "2-D DP"
+  ],
   "premium": false,
   "slug": "maximal-square",
-  "tagline": "",
+  "tagline": "dp = 1 + min(up, left, diagonal) at each 1.",
   "title": "Maximal Square"
  },
  {
@@ -3870,23 +4026,43 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 196,
   "leetcode": "https://leetcode.com/problems/path-sum-iii/",
+  "patterns": [
+   "Prefix sums",
+   "Tree DFS"
+  ],
   "premium": false,
   "slug": "path-sum-iii",
-  "tagline": "",
+  "tagline": "Prefix sums along the current root-to-node path, with undo on the way back.",
   "title": "Path Sum III"
  },
  {
   "category": "Two Pointers",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 197,
   "leetcode": "https://leetcode.com/problems/3sum-closest/",
+  "patterns": [
+   "Two pointers",
+   "Sorting"
+  ],
   "premium": false,
   "slug": "3sum-closest",
-  "tagline": "",
+  "tagline": "3Sum's sort + two pointers, tracking the closest sum.",
   "title": "3Sum Closest"
  },
  {
@@ -3912,12 +4088,21 @@
  {
   "category": "Stack",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 199,
   "leetcode": "https://leetcode.com/problems/basic-calculator-ii/",
+  "patterns": [
+   "Stack"
+  ],
   "premium": false,
   "slug": "basic-calculator-ii",
-  "tagline": "",
+  "tagline": "Stack of terms: + and − push, × and ÷ fold into the top.",
   "title": "Basic Calculator"
  },
  {
@@ -3934,12 +4119,21 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 201,
   "leetcode": "https://leetcode.com/problems/combination-sum-iv/",
+  "patterns": [
+   "1-D DP"
+  ],
   "premium": false,
   "slug": "combination-sum-iv",
-  "tagline": "",
+  "tagline": "Counting ordered sequences: amounts in the outer loop.",
   "title": "Combination Sum IV"
  },
  {

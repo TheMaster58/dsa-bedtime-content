@@ -1,0 +1,440 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Decode a string where `k[text]` means `text` repeated k times. Brackets can nest; k is a positive integer.",
+   "type": "p"
+  },
+  {
+   "input": "s = \"3[a]2[bc]\"",
+   "output": "\"aaabcbc\"",
+   "type": "example"
+  },
+  {
+   "input": "s = \"3[a2[c]]\"",
+   "output": "\"accaccacc\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Inner brackets finish first. On `[`, push the text built so far and the number just read, then start an empty piece. On `]`, pop them: the new text is `before + piece * k`. Digits can be several characters long, so build the number digit by digit.",
+   "title": "Nesting means a stack",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A stack remembers what came before each '['. On '[' push (text so far, repeat count) and start fresh; on ']' pop and attach the repeated text.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "3",
+        "[",
+        "a",
+        "2",
+        "[",
+        "c",
+        "]",
+        "]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Digit: repeat count 3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "3",
+        "[",
+        "a",
+        "2",
+        "[",
+        "c",
+        "]",
+        "]"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "current",
+         "\"\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'[': push (\"\", 3); start a new piece.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "3",
+        "[",
+        "a",
+        "2",
+        "[",
+        "c",
+        "]",
+        "]"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": [
+        "(\"\", 3)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "current",
+         "\"\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Letter 'a': piece is now \"a\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "3",
+        "[",
+        "a",
+        "2",
+        "[",
+        "c",
+        "]",
+        "]"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": [
+        "(\"\", 3)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "current",
+         "\"a\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Digit: repeat count 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "3",
+        "[",
+        "a",
+        "2",
+        "[",
+        "c",
+        "]",
+        "]"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": [
+        "(\"\", 3)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "current",
+         "\"a\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'[': push (\"a\", 2); start a new piece.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "3",
+        "[",
+        "a",
+        "2",
+        "[",
+        "c",
+        "]",
+        "]"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": [
+        "(\"\", 3)",
+        "(\"a\", 2)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "current",
+         "\"\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Letter 'c': piece is now \"c\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "3",
+        "[",
+        "a",
+        "2",
+        "[",
+        "c",
+        "]",
+        "]"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": [
+        "(\"\", 3)",
+        "(\"a\", 2)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "current",
+         "\"c\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "']': pop (\"a\", 2): \"a\" + 2 × \"c\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "6": "active"
+       },
+       "values": [
+        "3",
+        "[",
+        "a",
+        "2",
+        "[",
+        "c",
+        "]",
+        "]"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": [
+        "(\"\", 3)"
+       ]
+      },
+      {
+       "items": [
+        [
+         "current",
+         "\"acc\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "']': pop (\"\", 3): \"\" + 3 × \"acc\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "7": "active"
+       },
+       "values": [
+        "3",
+        "[",
+        "a",
+        "2",
+        "[",
+        "c",
+        "]",
+        "]"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "current",
+         "\"accaccacc\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def decodeString(self, s: str) -> str:\n        stack = []\n        cur, num = \"\", 0\n        for c in s:\n            if c.isdigit():\n                num = num * 10 + int(c)\n            elif c == \"[\":\n                stack.append((cur, num))\n                cur, num = \"\", 0\n            elif c == \"]\":\n                before, k = stack.pop()\n                cur = before + cur * k\n            else:\n                cur += c\n        return cur",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Counts like 12 have several digits."
+    },
+    {
+     "line": 9,
+     "text": "Save the outer context."
+    },
+    {
+     "line": 13,
+     "text": "Close the bracket: repeat and attach."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(output length)",
+   "time": "O(output length)",
+   "type": "complexity",
+   "why": "Each output character is built a constant number of times per nesting level."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Brackets, nested expressions and nested lists → push the outer state on open, combine on close (Basic Calculator too).",
+   "title": "Pattern: stack for nested structure",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"abcabccdcdcdef\".",
+   "question": "s = \"2[abc]3[cd]ef\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "k[encoded]",
+  "nested brackets"
+ ],
+ "slug": "decode-string",
+ "tagline": "A stack of (text before, repeat count) for each open bracket.",
+ "title": "Decode String"
+}

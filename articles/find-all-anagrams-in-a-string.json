@@ -1,0 +1,430 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the start indexes of every substring of `s` that is an anagram of `p` (same letters, any order).",
+   "type": "p"
+  },
+  {
+   "explain": "\"cba\" and \"bac\"",
+   "input": "s = \"cbaebabacd\", p = \"abc\"",
+   "output": "[0, 6]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Every candidate has length `len(p)`. Slide a window of that size: add the letter that enters, remove the letter that leaves, and compare the two count tables (26 letters, so O(1) per step). Same idea as Permutation in String, but collect every match.",
+   "title": "Update counts, don't recount",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Slide a window of length 3 over s and compare its letter counts with p's.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "c",
+        "b",
+        "a",
+        "e",
+        "b",
+        "a",
+        "b",
+        "a",
+        "c",
+        "d"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "p counts"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"cba\" at 0: same counts, an anagram!",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "c",
+        "b",
+        "a",
+        "e",
+        "b",
+        "a",
+        "b",
+        "a",
+        "c",
+        "d"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "[0]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"bae\" at 1: counts differ.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "window",
+        "2": "window",
+        "3": "window"
+       },
+       "values": [
+        "c",
+        "b",
+        "a",
+        "e",
+        "b",
+        "a",
+        "b",
+        "a",
+        "c",
+        "d"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "[0]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"aeb\" at 2: counts differ.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "4": "window"
+       },
+       "values": [
+        "c",
+        "b",
+        "a",
+        "e",
+        "b",
+        "a",
+        "b",
+        "a",
+        "c",
+        "d"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "[0]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"eba\" at 3: counts differ.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "window",
+        "4": "window",
+        "5": "window"
+       },
+       "values": [
+        "c",
+        "b",
+        "a",
+        "e",
+        "b",
+        "a",
+        "b",
+        "a",
+        "c",
+        "d"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "[0]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"bab\" at 4: counts differ.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "4": "window",
+        "5": "window",
+        "6": "window"
+       },
+       "values": [
+        "c",
+        "b",
+        "a",
+        "e",
+        "b",
+        "a",
+        "b",
+        "a",
+        "c",
+        "d"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "[0]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"aba\" at 5: counts differ.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "5": "window",
+        "6": "window",
+        "7": "window"
+       },
+       "values": [
+        "c",
+        "b",
+        "a",
+        "e",
+        "b",
+        "a",
+        "b",
+        "a",
+        "c",
+        "d"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "[0]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"bac\" at 6: same counts, an anagram!",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "6": "good",
+        "7": "good",
+        "8": "good"
+       },
+       "values": [
+        "c",
+        "b",
+        "a",
+        "e",
+        "b",
+        "a",
+        "b",
+        "a",
+        "c",
+        "d"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "[0, 6]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"acd\" at 7: counts differ.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "7": "window",
+        "8": "window",
+        "9": "window"
+       },
+       "values": [
+        "c",
+        "b",
+        "a",
+        "e",
+        "b",
+        "a",
+        "b",
+        "a",
+        "c",
+        "d"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "[0, 6]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def findAnagrams(self, s: str, p: str) -> List[int]:\n        k = len(p)\n        if k > len(s):\n            return []\n        need = [0] * 26\n        have = [0] * 26\n        for c in p:\n            need[ord(c) - 97] += 1\n        res = []\n        for i, c in enumerate(s):\n            have[ord(c) - 97] += 1\n            if i >= k:\n                have[ord(s[i - k]) - 97] -= 1\n            if have == need:\n                res.append(i - k + 1)\n        return res",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 14,
+     "text": "The letter k places back leaves the window."
+    },
+    {
+     "line": 15,
+     "text": "Comparing two 26-number lists is O(1)."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass; two arrays of 26."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Anagram or permutation of a pattern inside a text → sliding window of the pattern's length with a count table.",
+   "title": "Pattern: fixed-size window + counts",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[0, 1, 2].",
+   "question": "s = \"abab\", p = \"ab\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Sliding Window",
+ "minutes": 5,
+ "patterns": [
+  "Sliding window",
+  "Counting"
+ ],
+ "schema": 2,
+ "signals": [
+  "start indexes of anagrams of p"
+ ],
+ "slug": "find-all-anagrams-in-a-string",
+ "tagline": "Fixed-size sliding window with letter counts.",
+ "title": "Find All Anagrams in a String"
+}

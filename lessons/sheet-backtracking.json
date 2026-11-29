@@ -43,7 +43,8 @@
     "**Combination Sum II** · O(2ⁿ · n) time · O(n) space",
     "**Palindrome Partitioning** · O(n · 2ⁿ) time · O(n) space",
     "**Letter Combinations of a Phone Number** · O(n · 4ⁿ) time · O(n · 4ⁿ) space",
-    "**N-Queens** · O(n!) time · O(n) space"
+    "**N-Queens** · O(n!) time · O(n) space",
+    "**Path Sum II** · O(n²) time · O(n) space"
    ],
    "type": "bullets"
   },

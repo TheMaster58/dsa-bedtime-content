@@ -1,0 +1,358 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return every root-to-leaf path whose node values add up to `targetSum`, each as a list of values.",
+   "type": "p"
+  },
+  {
+   "input": "root = [5, 4, 8, 11, null, 13, 4, 7, 2, null, null, 5, 1], targetSum = 22",
+   "output": "[[5, 4, 11, 2], [5, 8, 4, 5]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Carry the path and the remaining sum down a DFS. Append the node before recursing and pop it after, so the one list always holds the current path. At a leaf whose remaining sum is 0, save a copy.",
+   "title": "Backtracking on a tree",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Walk every root-to-leaf path, keeping the current path and its sum. At a leaf with sum 22, record a copy of the path.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "5",
+        "4",
+        "8",
+        "11",
+        null,
+        "13",
+        "4",
+        "7",
+        "2",
+        null,
+        null,
+        null,
+        null,
+        "5",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "target",
+         "22"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Leaf 7: path [5, 4, 11, 7] sums to 27.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "3": "window",
+        "7": "window"
+       },
+       "values": [
+        "5",
+        "4",
+        "8",
+        "11",
+        null,
+        "13",
+        "4",
+        "7",
+        "2",
+        null,
+        null,
+        null,
+        null,
+        "5",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Leaf 2: path [5, 4, 11, 2] sums to 22: record it.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "3": "good",
+        "8": "good"
+       },
+       "values": [
+        "5",
+        "4",
+        "8",
+        "11",
+        null,
+        "13",
+        "4",
+        "7",
+        "2",
+        null,
+        null,
+        null,
+        null,
+        "5",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Leaf 13: path [5, 8, 13] sums to 26.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "window",
+        "2": "window",
+        "5": "window"
+       },
+       "values": [
+        "5",
+        "4",
+        "8",
+        "11",
+        null,
+        "13",
+        "4",
+        "7",
+        "2",
+        null,
+        null,
+        null,
+        null,
+        "5",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Leaf 5: path [5, 8, 4, 5] sums to 22: record it.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "13": "good",
+        "2": "good",
+        "6": "good"
+       },
+       "values": [
+        "5",
+        "4",
+        "8",
+        "11",
+        null,
+        "13",
+        "4",
+        "7",
+        "2",
+        null,
+        null,
+        null,
+        null,
+        "5",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Leaf 1: path [5, 8, 4, 1] sums to 18.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "window",
+        "14": "window",
+        "2": "window",
+        "6": "window"
+       },
+       "values": [
+        "5",
+        "4",
+        "8",
+        "11",
+        null,
+        "13",
+        "4",
+        "7",
+        "2",
+        null,
+        null,
+        null,
+        null,
+        "5",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Answer: [[5, 4, 11, 2], [5, 8, 4, 5]].",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def pathSum(self, root: Optional[TreeNode], targetSum: int) -> List[List[int]]:\n        res, path = [], []\n\n        def go(node, remain):\n            if not node:\n                return\n            path.append(node.val)\n            remain -= node.val\n            if not node.left and not node.right and remain == 0:\n                res.append(path[:])\n            go(node.left, remain)\n            go(node.right, remain)\n            path.pop()\n\n        go(root, targetSum)\n        return res",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 17,
+     "text": "Only leaves end a path."
+    },
+    {
+     "line": 18,
+     "text": "A copy: the path keeps changing."
+    },
+    {
+     "line": 21,
+     "text": "Backtrack before returning to the parent."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n²)",
+   "type": "complexity",
+   "why": "Each node is visited once, but copying paths can cost O(n) each."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Append, recurse, pop. Binary Tree Paths and Sum Root to Leaf use it too.",
+   "title": "Pattern: path tracking in a tree",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Yes, so you can't stop early when the sum passes the target.",
+   "question": "Can node values be negative?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS",
+  "Backtracking"
+ ],
+ "schema": 2,
+ "signals": [
+  "root-to-leaf paths",
+  "sum equals target",
+  "return the paths"
+ ],
+ "slug": "path-sum-ii",
+ "tagline": "DFS with a path list: add on the way down, pop on the way back.",
+ "title": "Path Sum II"
+}

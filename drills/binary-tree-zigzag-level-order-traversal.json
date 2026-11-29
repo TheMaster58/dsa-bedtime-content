@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "res.append(vals if len(res) % 2 != 0 else vals[::-1])",
+   "got": "[[3], [9, 20], [7, 15]]",
+   "input": "root = [3, 9, 20, None, None, 15, 7]",
+   "kind": "comparison",
+   "line": 7,
+   "want": "[[3], [20, 9], [15, 7]]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "level = [c for n in level for c in (n.right, n.right) if c]",
+   "got": "[[3], [20, 20], [7, 7, 7, 7]]",
+   "input": "root = [3, 9, 20, None, None, 15, 7]",
+   "kind": "left-right",
+   "line": 8,
+   "want": "[[3], [20, 9], [15, 7]]",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  }
+ ],
+ "code": "class Solution:\n    def zigzagLevelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        res = []\n        level = [root] if root else []\n        while level:\n            vals = [n.val for n in level]\n            res.append(vals if len(res) % 2 == 0 else vals[::-1])\n            level = [c for n in level for c in (n.left, n.right) if c]\n        return res",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(2ⁿ)",
+   "O(n · m)",
+   "O(n + m)"
+  ],
+  "space": "O(w)",
+  "why": "Each node is visited once."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def zigzagLevelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:",
+   "        res = []",
+   "        level = [root] if root else []",
+   "        while level:",
+   "            vals = [n.val for n in level]",
+   "            res.append(vals if len(res) % 2 == 0 else vals[::-1])",
+   "            level = [c for n in level for c in (n.left, n.right) if c]",
+   "        return res"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "binary-tree-zigzag-level-order-traversal",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Tree BFS",
+   "Hash maps and sets",
+   "Linked list techniques",
+   "Sliding window"
+  ],
+  "lesson": "tree-bfs",
+  "patterns": [
+   "Tree BFS"
+  ],
+  "problem": [
+   {
+    "text": "Return the values level by level, alternating direction: the first level left to right, the next right to left, and so on.",
+    "type": "p"
+   },
+   {
+    "input": "root = [3, 9, 20, null, null, 15, 7]",
+    "output": "[[3], [20, 9], [15, 7]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "level order",
+   "alternate direction"
+  ]
+ }
+}

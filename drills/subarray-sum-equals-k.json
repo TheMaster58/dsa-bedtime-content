@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "total = count = 1",
+   "got": "3",
+   "input": "nums = [1, 1, 1], k = 2",
+   "kind": "start-value",
+   "line": 5,
+   "want": "2",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "count += seen[total + k]",
+   "got": "0",
+   "input": "nums = [1, 1, 1], k = 2",
+   "kind": "arithmetic",
+   "line": 8,
+   "want": "2",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "from collections import Counter\nclass Solution:\n    def subarraySum(self, nums: List[int], k: int) -> int:\n        seen = Counter({0: 1})\n        total = count = 0\n        for x in nums:\n            total += x\n            count += seen[total - k]\n            seen[total] += 1\n        return count",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n + m)",
+   "O(log n)",
+   "O(1)"
+  ],
+  "space": "O(n)",
+  "why": "One pass and a map of prefix sums."
+ },
+ "order": {
+  "chunks": [
+   "from collections import Counter",
+   "class Solution:",
+   "    def subarraySum(self, nums: List[int], k: int) -> int:",
+   "        seen = Counter({0: 1})",
+   "        total = count = 0",
+   "        for x in nums:",
+   "            total += x",
+   "            count += seen[total - k]",
+   "            seen[total] += 1",
+   "        return count"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "subarray-sum-equals-k",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "2-D dynamic programming",
+   "Linked list techniques",
+   "Prefix and suffix",
+   "Topological sort"
+  ],
+  "lesson": "prefix-sums",
+  "patterns": [
+   "Prefix sums",
+   "Hash map"
+  ],
+  "problem": [
+   {
+    "text": "Return the number of contiguous subarrays of `nums` that sum to `k`. Numbers can be negative.",
+    "type": "p"
+   },
+   {
+    "input": "nums = [1, 1, 1], k = 2",
+    "output": "2",
+    "type": "example"
+   },
+   {
+    "explain": "[1, 2] and [3]",
+    "input": "nums = [1, 2, 3], k = 3",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "number of subarrays summing to k",
+   "negative numbers"
+  ]
+ }
+}

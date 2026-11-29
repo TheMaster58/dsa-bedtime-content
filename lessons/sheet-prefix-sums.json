@@ -35,7 +35,10 @@
    "items": [
     "**Product of Array Except Self** · O(n) time · O(1) extra space",
     "**Maximum Subarray** · O(n) time · O(1) space",
-    "**Trapping Rain Water** · O(n) time · O(1) space"
+    "**Trapping Rain Water** · O(n) time · O(1) space",
+    "**Contiguous Array** · O(n) time · O(n) space",
+    "**Subarray Sum Equals K** · O(n) time · O(n) space",
+    "**Path Sum III** · O(n) time · O(h) space"
    ],
    "type": "bullets"
   },

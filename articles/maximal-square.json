@@ -1,0 +1,513 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "In a grid of `\"0\"` and `\"1\"`, find the largest square made only of 1s and return its area.",
+   "type": "p"
+  },
+  {
+   "explain": "a 2 × 2 square",
+   "input": "the 4 × 5 grid in the animation",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "For every cell, try growing a square from it and check every cell: O((rows · cols)²).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A square of side s ending at (r, c) needs squares of side s − 1 ending just above, just left and diagonally above-left. So `dp[r][c] = 1 + min(dp[r−1][c], dp[r][c−1], dp[r−1][c−1])` for a 1, and 0 for a 0. The answer is the largest side, squared.",
+   "title": "Three squares limit the fourth",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "dp[r][c] = side of the largest all-1 square whose bottom-right corner is (r, c). It's 1 + the smallest of the squares above, to the left and diagonally above-left.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "rows": [
+        [
+         "1",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Row 0 done. Biggest so far: side 1.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "rows": [
+        [
+         "1",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "0,0": "active",
+        "0,2": "active"
+       },
+       "rows": [
+        [
+         "1",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "best side",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Row 1 done. Biggest so far: side 1.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "rows": [
+        [
+         "1",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "1,0": "active",
+        "1,2": "active",
+        "1,3": "active",
+        "1,4": "active"
+       },
+       "rows": [
+        [
+         "1",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "best side",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Row 2 done. Biggest so far: side 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "rows": [
+        [
+         "1",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "2,0": "active",
+        "2,1": "active",
+        "2,2": "active",
+        "2,3": "active",
+        "2,4": "active"
+       },
+       "rows": [
+        [
+         "1",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "2",
+         "2"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "best side",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Row 3 done. Biggest so far: side 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "rows": [
+        [
+         "1",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "kind": "grid",
+       "label": "dp",
+       "marks": {
+        "3,0": "active",
+        "3,3": "active"
+       },
+       "rows": [
+        [
+         "1",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1",
+         "1"
+        ],
+        [
+         "1",
+         "1",
+         "1",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "0",
+         "0",
+         "1",
+         "0"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "best side",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The largest square has side 2, area 4.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def maximalSquare(self, matrix: List[List[str]]) -> int:\n        rows, cols = len(matrix), len(matrix[0])\n        dp = [[0] * (cols + 1) for _ in range(rows + 1)]\n        best = 0\n        for r in range(1, rows + 1):\n            for c in range(1, cols + 1):\n                if matrix[r - 1][c - 1] == \"1\":\n                    dp[r][c] = 1 + min(dp[r - 1][c], dp[r][c - 1], dp[r - 1][c - 1])\n                    best = max(best, dp[r][c])\n        return best * best",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "An extra zero row and column remove the edge cases."
+    },
+    {
+     "line": 9,
+     "text": "Limited by the smallest of the three neighbours."
+    },
+    {
+     "line": 11,
+     "text": "Area, not side."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(rows · cols)",
+   "time": "O(rows · cols)",
+   "type": "complexity",
+   "why": "One pass; one row of dp is enough for O(cols)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Squares and paths in a grid build on up, left and diagonal. Count Square Submatrices sums the same dp values.",
+   "title": "Pattern: grid DP from three neighbours",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "All three smaller squares must exist; the smallest one is the bottleneck.",
+   "question": "Why the minimum and not the maximum?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "2-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "largest square of 1s",
+  "area"
+ ],
+ "slug": "maximal-square",
+ "tagline": "dp = 1 + min(up, left, diagonal) at each 1.",
+ "title": "Maximal Square"
+}

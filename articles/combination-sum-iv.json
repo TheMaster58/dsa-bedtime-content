@@ -1,0 +1,258 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given distinct positive integers and a `target`, count the sequences of numbers (repeats allowed) that sum to the target. Different orders count as different sequences.",
+   "type": "p"
+  },
+  {
+   "explain": "1111, 112, 121, 211, 22, 13, 31",
+   "input": "nums = [1, 2, 3], target = 4",
+   "output": "7",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Every sequence summing to t ends with some x; what comes before sums to t − x. So `dp[t] = Σ dp[t − x]`, with `dp[0] = 1`. With the amount in the outer loop every order is counted, unlike Coin Change II, which puts the coins outside to count combinations.",
+   "title": "Fix the last number",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Here different orders count separately (1+2 and 2+1 are two). dp[t] = number of sequences summing to t = sum of dp[t − x] over the last number x.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[1] = dp[0] = 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "compare",
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[2] = dp[1] + dp[0] = 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "2",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[3] = dp[2] + dp[1] + dp[0] = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "compare",
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "2",
+        "4",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "dp[4] = dp[3] + dp[2] + dp[1] = 7.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "dp",
+       "marks": {
+        "1": "compare",
+        "2": "compare",
+        "3": "compare",
+        "4": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "2",
+        "4",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "7 ordered sequences.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        dp = [1] + [0] * target\n        for t in range(1, target + 1):\n            for x in nums:\n                if x <= t:\n                    dp[t] += dp[t - x]\n        return dp[target]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Amount outside, numbers inside → orderings."
+    },
+    {
+     "line": 7,
+     "text": "Sequences ending with x."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(target)",
+   "time": "O(target · n)",
+   "type": "complexity",
+   "why": "Each amount looks at every number once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Items outside → combinations (Coin Change II); amount outside → permutations (this, Climbing Stairs with any step sizes).",
+   "title": "Pattern: loop order decides what's counted",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0.",
+   "question": "nums = [9], target = 3?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "1-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "number of ordered combinations",
+  "different sequences count separately"
+ ],
+ "slug": "combination-sum-iv",
+ "tagline": "Counting ordered sequences: amounts in the outer loop.",
+ "title": "Combination Sum IV"
+}

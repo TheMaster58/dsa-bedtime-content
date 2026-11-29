@@ -1,0 +1,78 @@
+{
+ "bugs": [
+  {
+   "buggy": "while remaining >= 2:",
+   "got": "raises KeyError",
+   "input": "n = 6, edges = [[3, 0], [3, 1], [3, 2], [3, 4], [5, 4]]",
+   "kind": "comparison",
+   "line": 12,
+   "want": "[3, 4]",
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "from collections import defaultdict\nclass Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:\n        if n <= 2:\n            return list(range(n))\n        adj = defaultdict(set)\n        for a, b in edges:\n            adj[a].add(b)\n            adj[b].add(a)\n        leaves = [x for x in range(n) if len(adj[x]) == 1]\n        remaining = n\n        while remaining > 2:\n            remaining -= len(leaves)\n            new_leaves = []\n            for leaf in leaves:\n                nb = adj[leaf].pop()\n                adj[nb].remove(leaf)\n                if len(adj[nb]) == 1:\n                    new_leaves.append(nb)\n            leaves = new_leaves\n        return leaves",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(2ⁿ)",
+   "O(n)",
+   "O(k log n)",
+   "O(n · m)"
+  ],
+  "space": "O(n)",
+  "why": "Each node and edge is removed once."
+ },
+ "order": {
+  "chunks": [
+   "from collections import defaultdict",
+   "class Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:",
+   "        if n <= 2:\n            return list(range(n))",
+   "        adj = defaultdict(set)\n        for a, b in edges:",
+   "            adj[a].add(b)\n            adj[b].add(a)",
+   "        leaves = [x for x in range(n) if len(adj[x]) == 1]",
+   "        remaining = n\n        while remaining > 2:\n            remaining -= len(leaves)",
+   "            new_leaves = []\n            for leaf in leaves:",
+   "                nb = adj[leaf].pop()\n                adj[nb].remove(leaf)",
+   "                if len(adj[nb]) == 1:\n                    new_leaves.append(nb)",
+   "            leaves = new_leaves",
+   "        return leaves"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "minimum-height-trees",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Heaps and top-k",
+   "Sliding window",
+   "Tries",
+   "Topological sort"
+  ],
+  "lesson": "topological-sort",
+  "patterns": [
+   "Topological sort",
+   "Graph BFS"
+  ],
+  "problem": [
+   {
+    "text": "A tree has `n` nodes (0 to n − 1) and `n − 1` undirected edges. Choosing any node as the root gives a rooted tree with some height. Return every root that gives the minimum height.",
+    "type": "p"
+   },
+   {
+    "input": "n = 4, edges = [[1, 0], [1, 2], [1, 3]]",
+    "output": "[1]",
+    "type": "example"
+   },
+   {
+    "input": "n = 6, edges = [[3, 0], [3, 1], [3, 2], [3, 4], [5, 4]]",
+    "output": "[3, 4]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "root with minimum height",
+   "tree with n nodes"
+  ]
+ }
+}

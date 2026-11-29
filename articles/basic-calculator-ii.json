@@ -1,0 +1,305 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Evaluate a string with non-negative integers, `+ − * /` and spaces (no brackets). Division truncates toward zero. Don't use `eval`.",
+   "type": "p"
+  },
+  {
+   "input": "s = \"3+2*2\"",
+   "output": "7",
+   "type": "example"
+  },
+  {
+   "input": "s = \" 3+5 / 2 \"",
+   "output": "5",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Read numbers, remembering the operator *before* each one. After + or −, push the number (negated for −): it's a separate term. After * or /, pop the last term, combine, push back. Multiplication thus happens before the additions, which are summed at the end.",
+   "title": "Precedence with one stack",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Keep a stack of terms to add at the end. + and − push a new term; × and ÷ combine immediately with the last term, because they bind tighter.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "3",
+        "+",
+        "2",
+        "*",
+        "2",
+        "-",
+        "8",
+        "/",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "terms",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Number 3 after '+': push 3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "3",
+        "+",
+        "2",
+        "*",
+        "2",
+        "-",
+        "8",
+        "/",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "terms",
+       "values": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Number 2 after '+': push 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "3",
+        "+",
+        "2",
+        "*",
+        "2",
+        "-",
+        "8",
+        "/",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "terms",
+       "values": [
+        "3",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Number 2 after '×': last term 2 × 2 = 4.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "3",
+        "+",
+        "2",
+        "*",
+        "2",
+        "-",
+        "8",
+        "/",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "terms",
+       "values": [
+        "3",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Number 8 after '−': push -8.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "6": "active"
+       },
+       "values": [
+        "3",
+        "+",
+        "2",
+        "*",
+        "2",
+        "-",
+        "8",
+        "/",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "terms",
+       "values": [
+        "3",
+        "4",
+        "-8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Number 3 after '÷': last term -8 ÷ 3 = -2 (rounded toward zero).",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "8": "active"
+       },
+       "values": [
+        "3",
+        "+",
+        "2",
+        "*",
+        "2",
+        "-",
+        "8",
+        "/",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "terms",
+       "values": [
+        "3",
+        "4",
+        "-2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add the terms: 3 + 4 − 2 = 5.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def calculate(self, s: str) -> int:\n        stack = []\n        num, op = 0, \"+\"\n        for i, c in enumerate(s):\n            if c.isdigit():\n                num = num * 10 + int(c)\n            if (not c.isdigit() and c != \" \") or i == len(s) - 1:\n                if op == \"+\":\n                    stack.append(num)\n                elif op == \"-\":\n                    stack.append(-num)\n                elif op == \"*\":\n                    stack.append(stack.pop() * num)\n                else:\n                    stack.append(int(stack.pop() / num))\n                op, num = c, 0\n        return sum(stack)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Pretend the expression starts with +."
+    },
+    {
+     "line": 8,
+     "text": "The last number has no operator after it, so flush at the end."
+    },
+    {
+     "line": 16,
+     "text": "int() truncates toward zero; // would round −3/2 down to −2."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass; the stack holds the terms."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Precedence without brackets → stack of terms. With brackets, push the running result and sign on '(' (Basic Calculator).",
+   "title": "Pattern: expression evaluation",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "13: 3/2 = 1.",
+   "question": "\"14-3/2\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "evaluate + − * /",
+  "no parentheses",
+  "truncate toward zero"
+ ],
+ "slug": "basic-calculator-ii",
+ "tagline": "Stack of terms: + and − push, × and ÷ fold into the top.",
+ "title": "Basic Calculator"
+}

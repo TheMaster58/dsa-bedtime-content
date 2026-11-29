@@ -1,0 +1,457 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the number of contiguous subarrays of `nums` that sum to `k`. Numbers can be negative.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [1, 1, 1], k = 2",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "explain": "[1, 2] and [3]",
+   "input": "nums = [1, 2, 3], k = 3",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Try every start and extend: O(n²). A sliding window doesn't work because negative numbers break the \"grow to increase\" rule.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The sum of `nums[i..j]` is `prefix[j] − prefix[i−1]`. For it to be k, we need an earlier prefix equal to `prefix[j] − k`. Keep a Counter of prefix sums seen so far (starting with 0 once) and add how many match at each step.",
+   "title": "Differences of prefix sums",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A subarray i..j sums to 3 when prefix[j] − prefix[i − 1] = 3. So at each j, count how many earlier prefix sums equal prefix[j] − 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "prefix sum → times seen"
+      }
+     ]
+    },
+    {
+     "caption": "Prefix 1: we need earlier prefix -2, seen 0 times. Count 0.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "1"
+        ]
+       ],
+       "hot": "-2",
+       "kind": "map",
+       "label": "prefix sum → times seen"
+      },
+      {
+       "items": [
+        [
+         "count",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Prefix 3: we need earlier prefix 0, seen 1 time. Count 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "1"
+        ],
+        [
+         "3",
+         "1"
+        ]
+       ],
+       "hot": "0",
+       "kind": "map",
+       "label": "prefix sum → times seen"
+      },
+      {
+       "items": [
+        [
+         "count",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Prefix 4: we need earlier prefix 1, seen 1 time. Count 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "1"
+        ],
+        [
+         "3",
+         "1"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "hot": "1",
+       "kind": "map",
+       "label": "prefix sum → times seen"
+      },
+      {
+       "items": [
+        [
+         "count",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Prefix 3: we need earlier prefix 0, seen 1 time. Count 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "1"
+        ],
+        [
+         "3",
+         "2"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "hot": "0",
+       "kind": "map",
+       "label": "prefix sum → times seen"
+      },
+      {
+       "items": [
+        [
+         "count",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Prefix 5: we need earlier prefix 2, seen 0 times. Count 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "1"
+        ],
+        [
+         "3",
+         "2"
+        ],
+        [
+         "4",
+         "1"
+        ],
+        [
+         "5",
+         "1"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "prefix sum → times seen"
+      },
+      {
+       "items": [
+        [
+         "count",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Prefix 8: we need earlier prefix 5, seen 1 time. Count 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "1",
+        "-1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "1"
+        ],
+        [
+         "3",
+         "2"
+        ],
+        [
+         "4",
+         "1"
+        ],
+        [
+         "5",
+         "1"
+        ],
+        [
+         "8",
+         "1"
+        ]
+       ],
+       "hot": "5",
+       "kind": "map",
+       "label": "prefix sum → times seen"
+      },
+      {
+       "items": [
+        [
+         "count",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import Counter\n\nclass Solution:\n    def subarraySum(self, nums: List[int], k: int) -> int:\n        seen = Counter({0: 1})\n        total = count = 0\n        for x in nums:\n            total += x\n            count += seen[total - k]\n            seen[total] += 1\n        return count",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "The empty prefix: subarrays starting at index 0."
+    },
+    {
+     "line": 9,
+     "text": "Every earlier matching prefix starts one valid subarray."
+    },
+    {
+     "line": 10,
+     "text": "Record after counting, so a subarray is never empty."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass and a map of prefix sums."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Counting subarrays with a target sum (or divisible by k, or balanced) → prefix sums and a map of earlier prefixes.",
+   "title": "Pattern: prefix sums + hash map",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "With negative numbers, growing the window can shrink the sum.",
+   "question": "Why doesn't a sliding window work here?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Prefix sums",
+  "Hash map"
+ ],
+ "schema": 2,
+ "signals": [
+  "number of subarrays summing to k",
+  "negative numbers"
+ ],
+ "slug": "subarray-sum-equals-k",
+ "tagline": "Count earlier prefix sums equal to current − k.",
+ "title": "Subarray Sum Equals K"
+}

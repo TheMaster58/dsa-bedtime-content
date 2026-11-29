@@ -1,0 +1,562 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a binary list, return the length of the longest contiguous subarray with as many 0s as 1s.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [0, 1, 0]",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "input": "nums = [0, 1, 1, 1, 1, 1, 0, 0, 0]",
+   "output": "6",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Count zeros and ones for every subarray: O(n²).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Replace 0 with −1. A balanced subarray then sums to 0, which means the running sum (prefix sum) is the same at its two ends. Store the **first** index of each running sum; when it repeats, the gap is a candidate. Start with sum 0 at index −1.",
+   "title": "Equal counts = sum zero",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Count 1 as +1 and 0 as −1. A run with equal 0s and 1s has total 0, so it lies between two places with the same running balance. Remember where each balance first appeared.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "0",
+         "-1"
+        ]
+       ],
+       "kind": "map",
+       "label": "balance → first index"
+      }
+     ]
+    },
+    {
+     "caption": "Balance -1 is new: remember index 0.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-1",
+         "0"
+        ],
+        [
+         "0",
+         "-1"
+        ]
+       ],
+       "hot": "-1",
+       "kind": "map",
+       "label": "balance → first index"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Balance 0 was seen at -1: indexes 0..1 are balanced, length 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-1",
+         "0"
+        ],
+        [
+         "0",
+         "-1"
+        ]
+       ],
+       "hot": "0",
+       "kind": "map",
+       "label": "balance → first index"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Balance 1 is new: remember index 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-1",
+         "0"
+        ],
+        [
+         "0",
+         "-1"
+        ],
+        [
+         "1",
+         "2"
+        ]
+       ],
+       "hot": "1",
+       "kind": "map",
+       "label": "balance → first index"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Balance 0 was seen at -1: indexes 0..3 are balanced, length 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-1",
+         "0"
+        ],
+        [
+         "0",
+         "-1"
+        ],
+        [
+         "1",
+         "2"
+        ]
+       ],
+       "hot": "0",
+       "kind": "map",
+       "label": "balance → first index"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Balance 1 was seen at 2: indexes 3..4 are balanced, length 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-1",
+         "0"
+        ],
+        [
+         "0",
+         "-1"
+        ],
+        [
+         "1",
+         "2"
+        ]
+       ],
+       "hot": "1",
+       "kind": "map",
+       "label": "balance → first index"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Balance 2 is new: remember index 5.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-1",
+         "0"
+        ],
+        [
+         "0",
+         "-1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "5"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "balance → first index"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Balance 3 is new: remember index 6.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "6": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-1",
+         "0"
+        ],
+        [
+         "0",
+         "-1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "3",
+         "6"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "balance → first index"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Balance 2 was seen at 5: indexes 6..7 are balanced, length 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "6": "good",
+        "7": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "-1",
+         "0"
+        ],
+        [
+         "0",
+         "-1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "5"
+        ],
+        [
+         "3",
+         "6"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "balance → first index"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def findMaxLength(self, nums: List[int]) -> int:\n        first = {0: -1}\n        balance = best = 0\n        for i, x in enumerate(nums):\n            balance += 1 if x == 1 else -1\n            if balance in first:\n                best = max(best, i - first[balance])\n            else:\n                first[balance] = i\n        return best",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Balance 0 before the start lets runs begin at index 0."
+    },
+    {
+     "line": 10,
+     "text": "Keep only the first index: it gives the longest run."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass; at most n + 1 balances."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Longest/number of subarrays with sum k\" → prefix sums and a map of earlier prefix values (Subarray Sum Equals K counts them instead).",
+   "title": "Pattern: prefix sum + hash map",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "The earliest start gives the longest subarray ending at i.",
+   "question": "Why store the first index and never update it?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Prefix sums",
+  "Hash map"
+ ],
+ "schema": 2,
+ "signals": [
+  "equal number of 0 and 1",
+  "longest subarray"
+ ],
+ "slug": "contiguous-array",
+ "tagline": "Turn 0s into −1s; equal running balances mark a balanced run.",
+ "title": "Contiguous Array"
+}
