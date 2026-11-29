@@ -1,0 +1,710 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "There are `numCourses` courses. `prerequisites[i] = [a, b]` means you must take b before a. Return `True` if you can finish every course.",
+   "type": "p"
+  },
+  {
+   "explain": "0 needs 1 and 1 needs 0: a cycle.",
+   "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+   "output": "False",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Draw an arrow from each prerequisite to the course that needs it. You can finish everything exactly when this directed graph has **no cycle**. Kahn's algorithm finds out: keep taking courses whose prerequisites are all done. If a cycle exists, its courses never reach zero unmet prerequisites, and you get stuck early.",
+   "title": "It's cycle detection",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "An arrow a → b means \"take a before b\". Count each course's unmet prerequisites (its *in-degree*). Courses with 0 can be taken now.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "courses",
+       "marks": {
+        "0": "compare"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.35,
+         "y": 0.12
+        },
+        {
+         "id": "2",
+         "x": 0.35,
+         "y": 0.88
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "unmet prerequisites",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "ready queue",
+       "values": [
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take course **0**. Its follow-ups lose one prerequisite; 1, 2 now have none left and join the queue.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "0-1": "good",
+        "0-2": "good"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "courses",
+       "marks": {
+        "0": "active",
+        "1": "compare",
+        "2": "compare"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.35,
+         "y": 0.12
+        },
+        {
+         "id": "2",
+         "x": 0.35,
+         "y": 0.88
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "unmet prerequisites",
+       "marks": {
+        "1": "active",
+        "2": "active"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "ready queue",
+       "values": [
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take course **1**. Its follow-ups lose one prerequisite.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "1-3": "good"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "courses",
+       "marks": {
+        "0": "good",
+        "1": "active",
+        "2": "compare"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.35,
+         "y": 0.12
+        },
+        {
+         "id": "2",
+         "x": 0.35,
+         "y": 0.88
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "unmet prerequisites",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "ready queue",
+       "values": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take course **2**. Its follow-ups lose one prerequisite; 3 now has none left and joins the queue.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "2-3": "good"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "courses",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "active",
+        "3": "compare"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.35,
+         "y": 0.12
+        },
+        {
+         "id": "2",
+         "x": 0.35,
+         "y": 0.88
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "unmet prerequisites",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "ready queue",
+       "values": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take course **3**. Its follow-ups lose one prerequisite; 4 now has none left and joins the queue.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "3-4": "good"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "courses",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "active",
+        "4": "compare"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.35,
+         "y": 0.12
+        },
+        {
+         "id": "2",
+         "x": 0.35,
+         "y": 0.88
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "unmet prerequisites",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "ready queue",
+       "values": [
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take course **4**. Its follow-ups lose one prerequisite.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "courses",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.35,
+         "y": 0.12
+        },
+        {
+         "id": "2",
+         "x": 0.35,
+         "y": 0.88
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "unmet prerequisites",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "ready queue",
+       "values": [
+        "empty"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "All 5 courses taken (order [0, 1, 2, 3, 4]), so there's no cycle: **True**.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "courses",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.05,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.35,
+         "y": 0.12
+        },
+        {
+         "id": "2",
+         "x": 0.35,
+         "y": 0.88
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.95,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\nclass Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        after = [[] for _ in range(numCourses)]\n        indegree = [0] * numCourses\n        for course, pre in prerequisites:\n            after[pre].append(course)\n            indegree[course] += 1\n        queue = deque(c for c in range(numCourses) if indegree[c] == 0)\n        taken = 0\n        while queue:\n            c = queue.popleft()\n            taken += 1\n            for nxt in after[c]:\n                indegree[nxt] -= 1\n                if indegree[nxt] == 0:\n                    queue.append(nxt)\n        return taken == numCourses",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 8,
+     "text": "Edge pre → course: finishing pre helps course."
+    },
+    {
+     "line": 10,
+     "text": "Courses with nothing left to wait for."
+    },
+    {
+     "line": 19,
+     "text": "Anything not taken is stuck in (or behind) a cycle."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Colour nodes white (unvisited), grey (on the current DFS path) and black (done). Reaching a grey node means you've looped back into your own path: a cycle.",
+   "title": "The DFS version",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(V + E)",
+   "time": "O(V + E)",
+   "type": "complexity",
+   "why": "Each course and prerequisite is handled once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Do X before Y\" problems are directed graphs. Kahn's algorithm both orders them (Course Schedule II, Alien Dictionary) and detects cycles.",
+   "title": "Dependencies → topological sort",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "True: take 0, then 1, then 2.",
+   "question": "numCourses = 3, prerequisites = [[1,0],[2,1]]?",
+   "type": "quiz"
+  },
+  {
+   "answer": "Append each course to a list as you take it (Course Schedule II).",
+   "question": "How would you return the order instead?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Topological sort"
+ ],
+ "schema": 2,
+ "signals": [
+  "prerequisites",
+  "finish all courses"
+ ],
+ "slug": "course-schedule",
+ "tagline": "Repeatedly take a course with no unmet prerequisites; if you get stuck before taking them all, there's a cycle.",
+ "title": "Course Schedule"
+}

@@ -1,0 +1,627 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given `n` nodes and a list of undirected `edges`, return the number of **connected components** (groups of nodes linked together directly or indirectly).",
+   "type": "p"
+  },
+  {
+   "input": "n = 5, edges = [[0,1],[1,2],[3,4]]",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Begin with n components, one per node. An edge between two nodes that are already connected changes nothing. An edge between different components merges them: one fewer. Union-find tracks which component each node is in.",
+   "title": "Count merges",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Start with 6 separate groups, one per node. Each edge that joins two **different** groups merges them: one fewer component.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "graph",
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.08,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.2
+        },
+        {
+         "id": "2",
+         "x": 0.24,
+         "y": 0.85
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.92,
+         "y": 0.2
+        },
+        {
+         "id": "5",
+         "x": 0.92,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "parent",
+       "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "components",
+         "6"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Edge 0–1: different groups. Merge them (point 0 at 1). Components: **5**.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "0-1": "good"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "graph",
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.08,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.2
+        },
+        {
+         "id": "2",
+         "x": 0.24,
+         "y": 0.85
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.92,
+         "y": 0.2
+        },
+        {
+         "id": "5",
+         "x": 0.92,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "parent",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "components",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Edge 1–2: different groups. Merge them (point 1 at 2). Components: **4**.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "0-1": "good",
+        "1-2": "good"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "graph",
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.08,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.2
+        },
+        {
+         "id": "2",
+         "x": 0.24,
+         "y": 0.85
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.92,
+         "y": 0.2
+        },
+        {
+         "id": "5",
+         "x": 0.92,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "parent",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "components",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Edge 0–2: already in the same group. No change.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "0-1": "good",
+        "0-2": "dim",
+        "1-2": "good"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "graph",
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.08,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.2
+        },
+        {
+         "id": "2",
+         "x": 0.24,
+         "y": 0.85
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.92,
+         "y": 0.2
+        },
+        {
+         "id": "5",
+         "x": 0.92,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "parent",
+       "values": [
+        "2",
+        "2",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "components",
+         "4"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Edge 3–4: different groups. Merge them (point 3 at 4). Components: **3**.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "0-1": "good",
+        "1-2": "good",
+        "3-4": "good"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "graph",
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.08,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.2
+        },
+        {
+         "id": "2",
+         "x": 0.24,
+         "y": 0.85
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.92,
+         "y": 0.2
+        },
+        {
+         "id": "5",
+         "x": 0.92,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "parent",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "2",
+        "2",
+        "2",
+        "4",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "components",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "All edges done: **3** components ({0,1,2}, {3,4}, {5}).",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 170,
+       "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "compare",
+        "4": "compare",
+        "5": "window"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.08,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.2
+        },
+        {
+         "id": "2",
+         "x": 0.24,
+         "y": 0.85
+        },
+        {
+         "id": "3",
+         "x": 0.65,
+         "y": 0.5
+        },
+        {
+         "id": "4",
+         "x": 0.92,
+         "y": 0.2
+        },
+        {
+         "id": "5",
+         "x": 0.92,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "style": "tip",
+   "text": "Every node points to a parent; a node that points to itself is the representative (root) of its group. `find(x)` follows parents up to the root, and *path compression* re-points nodes closer to the root on the way. `union(a, b)` joins two groups by pointing one root at the other. Two nodes are connected exactly when they have the same root.",
+   "title": "Union-find in one paragraph",
+   "type": "callout"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:\n        parent = list(range(n))\n\n        def find(x):\n            while parent[x] != x:\n                parent[x] = parent[parent[x]]\n                x = parent[x]\n            return x\n\n        components = n\n        for a, b in edges:\n            ra, rb = find(a), find(b)\n            if ra != rb:\n                parent[ra] = rb\n                components -= 1\n        return components",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "Every node starts as its own component."
+    },
+    {
+     "line": 14,
+     "text": "Only an edge between different groups reduces the count."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Build an adjacency list and count how many times a fresh search starts, exactly like Number of Islands. Union-find shines when edges arrive one at a time.",
+   "title": "BFS/DFS works too",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n + E · α(n))",
+   "type": "complexity",
+   "why": "One find per edge end, almost constant each."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Use it when you need to merge groups and ask \"same group?\" quickly: components, cycle detection, Accounts Merge, Kruskal's MST.",
+   "title": "Union-find = dynamic grouping",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "3. Every node is alone.",
+   "question": "n = 3, edges = []?",
+   "type": "quiz"
+  },
+  {
+   "answer": "Without it, find can walk long chains, making it O(n) per call in the worst case.",
+   "question": "Why use path compression?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Union-find"
+ ],
+ "schema": 2,
+ "signals": [
+  "number of connected components"
+ ],
+ "slug": "number-of-connected-components-in-an-undirected-graph",
+ "tagline": "Start with n groups; every edge that joins two different groups merges them and removes one.",
+ "title": "Number of Connected Components in an Undirected Graph"
+}

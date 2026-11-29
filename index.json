@@ -396,96 +396,123 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "hasArticle": true,
   "id": 27,
   "leetcode": "https://leetcode.com/problems/clone-graph/",
+  "patterns": [
+   "Graph DFS",
+   "Hash map"
+  ],
   "premium": false,
   "slug": "clone-graph",
-  "tagline": "",
+  "tagline": "DFS through the graph, keeping a map from each original node to its copy so every node is copied exactly once.",
   "title": "Clone Graph",
   "video": "https://youtu.be/mQeF6bN8hMk"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "hasArticle": true,
   "id": 28,
   "leetcode": "https://leetcode.com/problems/course-schedule/",
+  "patterns": [
+   "Topological sort"
+  ],
   "premium": false,
   "slug": "course-schedule",
-  "tagline": "",
+  "tagline": "Repeatedly take a course with no unmet prerequisites; if you get stuck before taking them all, there's a cycle.",
   "title": "Course Schedule",
   "video": "https://youtu.be/EgI5nU9etnU"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "hasArticle": true,
   "id": 29,
   "leetcode": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+  "patterns": [
+   "Graph BFS",
+   "Multi-source search"
+  ],
   "premium": false,
   "slug": "pacific-atlantic-water-flow",
-  "tagline": "",
+  "tagline": "Climb uphill from each ocean's edges; the cells both oceans reach are the answer.",
   "title": "Pacific Atlantic Water Flow",
   "video": "https://youtu.be/s-VkcjHqkGI"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "hasArticle": true,
   "id": 30,
   "leetcode": "https://leetcode.com/problems/number-of-islands/",
+  "patterns": [
+   "Graph BFS",
+   "Grid flood fill"
+  ],
   "premium": false,
   "slug": "number-of-islands",
-  "tagline": "",
+  "tagline": "Every unvisited piece of land starts a new island; flood-fill it so it's counted once.",
   "title": "Number of Islands",
   "video": "https://youtu.be/pV2kpPD66nE"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "hasArticle": true,
   "id": 31,
   "leetcode": "https://leetcode.com/problems/longest-consecutive-sequence/",
+  "patterns": [
+   "Hash set"
+  ],
   "premium": false,
   "slug": "longest-consecutive-sequence",
-  "tagline": "",
+  "tagline": "Only count upwards from numbers whose predecessor is missing, so each run is walked once.",
   "title": "Longest Consecutive Sequence",
   "video": "https://youtu.be/P6RZZMu_maU"
  },
  {
   "category": "Graph",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "hasArticle": true,
   "id": 32,
   "leetcode": "https://leetcode.com/problems/alien-dictionary/",
+  "patterns": [
+   "Topological sort"
+  ],
   "premium": true,
   "slug": "alien-dictionary",
-  "tagline": "",
+  "tagline": "Each pair of neighbouring words gives one 'comes before' rule; a topological sort of the letters is the alphabet.",
   "title": "Alien Dictionary",
   "video": "https://youtu.be/6kTZYvNNyps"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "hasArticle": true,
   "id": 33,
   "leetcode": "https://leetcode.com/problems/graph-valid-tree/",
+  "patterns": [
+   "Union-find"
+  ],
   "premium": true,
   "slug": "graph-valid-tree",
-  "tagline": "",
+  "tagline": "A tree has exactly n - 1 edges and no cycle; union-find spots the edge that would close a cycle.",
   "title": "Graph Valid Tree",
   "video": "https://youtu.be/bXsUuownnoQ"
  },
  {
   "category": "Graph",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "hasArticle": true,
   "id": 34,
   "leetcode": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+  "patterns": [
+   "Union-find"
+  ],
   "premium": true,
   "slug": "number-of-connected-components-in-an-undirected-graph",
-  "tagline": "",
+  "tagline": "Start with n groups; every edge that joins two different groups merges them and removes one.",
   "title": "Number of Connected Components in an Undirected Graph",
   "video": "https://youtu.be/8f1XPm4WOUc"
  },

@@ -1,0 +1,1153 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a node of a connected undirected graph, return a **deep copy** of the whole graph. Each node has a value and a list of neighbours.",
+   "type": "p"
+  },
+  {
+   "input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
+   "output": "a new graph with the same shape",
+   "type": "example"
+  },
+  {
+   "text": "Why it's tricky",
+   "type": "heading"
+  },
+  {
+   "text": "Graphs have cycles: 1 → 2 → 3 → 4 → 1. A naive recursive copy would copy node 1 again when it comes back around, forever. And a node with two neighbours must have *one* copy that both point to.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Keep a dict `copies` from original node to its copy. Before copying a node, look it up: if a copy exists, reuse it. Put the copy in the dict **before** copying its neighbours, so a cycle that leads back finds it there.",
+   "title": "Remember what you've copied",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Copy every node and every edge. A dictionary maps each original node to its copy, so a node reached twice is copied once.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "original",
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [],
+       "height": 150,
+       "kind": "graph",
+       "label": "copy",
+       "nodes": []
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "copies (original → copy)"
+      }
+     ]
+    },
+    {
+     "caption": "Node 1 has no copy yet: make 1' and record it in the map, then copy its neighbours 2 and 4.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "original",
+       "marks": {
+        "1": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [],
+       "height": 150,
+       "kind": "graph",
+       "label": "copy",
+       "marks": {
+        "1": "good"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        }
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "1'"
+        ]
+       ],
+       "hot": "1",
+       "kind": "map",
+       "label": "copies (original → copy)"
+      }
+     ]
+    },
+    {
+     "caption": "Node 2 has no copy yet: make 2' and record it in the map, then copy its neighbours 1 and 3.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "original",
+       "marks": {
+        "1": "good",
+        "2": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [],
+       "height": 150,
+       "kind": "graph",
+       "label": "copy",
+       "marks": {
+        "1": "good",
+        "2": "good"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        }
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "1'"
+        ],
+        [
+         "2",
+         "2'"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "copies (original → copy)"
+      }
+     ]
+    },
+    {
+     "caption": "Link 2' to 1'. 1' already existed, so it came straight from the map.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "original",
+       "marks": {
+        "1": "good",
+        "2": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [
+        [
+         "2",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "copy",
+       "marks": {
+        "1": "good",
+        "2": "good"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        }
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "1'"
+        ],
+        [
+         "2",
+         "2'"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "copies (original → copy)"
+      }
+     ]
+    },
+    {
+     "caption": "Node 3 has no copy yet: make 3' and record it in the map, then copy its neighbours 2 and 4.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "original",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [
+        [
+         "2",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "copy",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "1'"
+        ],
+        [
+         "2",
+         "2'"
+        ],
+        [
+         "3",
+         "3'"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "copies (original → copy)"
+      }
+     ]
+    },
+    {
+     "caption": "Link 3' to 2'. 2' already existed, so it came straight from the map.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "original",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [
+        [
+         "2",
+         "1"
+        ],
+        [
+         "3",
+         "2"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "copy",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "1'"
+        ],
+        [
+         "2",
+         "2'"
+        ],
+        [
+         "3",
+         "3'"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "copies (original → copy)"
+      }
+     ]
+    },
+    {
+     "caption": "Node 4 has no copy yet: make 4' and record it in the map, then copy its neighbours 1 and 3.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "original",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [
+        [
+         "2",
+         "1"
+        ],
+        [
+         "3",
+         "2"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "copy",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "1'"
+        ],
+        [
+         "2",
+         "2'"
+        ],
+        [
+         "3",
+         "3'"
+        ],
+        [
+         "4",
+         "4'"
+        ]
+       ],
+       "hot": "4",
+       "kind": "map",
+       "label": "copies (original → copy)"
+      }
+     ]
+    },
+    {
+     "caption": "Link 4' to 1'. 1' already existed, so it came straight from the map.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "original",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [
+        [
+         "2",
+         "1"
+        ],
+        [
+         "3",
+         "2"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "copy",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "1'"
+        ],
+        [
+         "2",
+         "2'"
+        ],
+        [
+         "3",
+         "3'"
+        ],
+        [
+         "4",
+         "4'"
+        ]
+       ],
+       "hot": "4",
+       "kind": "map",
+       "label": "copies (original → copy)"
+      }
+     ]
+    },
+    {
+     "caption": "Link 4' to 3'. 3' already existed, so it came straight from the map.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "original",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "active"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [
+        [
+         "2",
+         "1"
+        ],
+        [
+         "3",
+         "2"
+        ],
+        [
+         "4",
+         "1"
+        ],
+        [
+         "4",
+         "3"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "copy",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "1'"
+        ],
+        [
+         "2",
+         "2'"
+        ],
+        [
+         "3",
+         "3'"
+        ],
+        [
+         "4",
+         "4'"
+        ]
+       ],
+       "hot": "4",
+       "kind": "map",
+       "label": "copies (original → copy)"
+      }
+     ]
+    },
+    {
+     "caption": "Every node and edge has a copy, and the copy shares nothing with the original. Return the copy of node 1.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "original",
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "3",
+         "4"
+        ],
+        [
+         "4",
+         "1"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "copy",
+       "marks": {
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "nodes": [
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.15
+        },
+        {
+         "id": "2",
+         "x": 0.85,
+         "y": 0.15
+        },
+        {
+         "id": "3",
+         "x": 0.85,
+         "y": 0.85
+        },
+        {
+         "id": "4",
+         "x": 0.15,
+         "y": 0.85
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class Node:\n#     def __init__(self, val=0, neighbors=None):\n#         self.val = val\n#         self.neighbors = neighbors if neighbors is not None else []\n\nclass Solution:\n    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:\n        if not node:\n            return None\n        copies = {}\n\n        def clone(n):\n            if n in copies:\n                return copies[n]\n            copy = Node(n.val)\n            copies[n] = copy          # record BEFORE recursing\n            for nb in n.neighbors:\n                copy.neighbors.append(clone(nb))\n            return copy\n\n        return clone(node)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 14,
+     "text": "Already copied (maybe we're coming back around a cycle): reuse it."
+    },
+    {
+     "line": 17,
+     "text": "Recorded before visiting neighbours, so cycles stop here."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(V)",
+   "time": "O(V + E)",
+   "type": "complexity",
+   "why": "Each node is copied once and each edge followed once (twice, being undirected)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Any graph walk needs a visited set; when you're building something per node, make it a dict to the thing you built. Copy List with Random Pointer is the same trick.",
+   "title": "Visited map = cycle protection",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "A neighbour can lead straight back to this node. If it isn't in the map yet, it gets copied again, and again, forever.",
+   "question": "Why must the map entry be added before recursing into neighbours?",
+   "type": "quiz"
+  },
+  {
+   "answer": "Yes: create a copy when a node is first discovered, and link copies as you pop nodes.",
+   "question": "Could you use BFS instead?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph DFS",
+  "Hash map"
+ ],
+ "schema": 2,
+ "signals": [
+  "deep copy",
+  "connected undirected graph"
+ ],
+ "slug": "clone-graph",
+ "tagline": "DFS through the graph, keeping a map from each original node to its copy so every node is copied exactly once.",
+ "title": "Clone Graph"
+}

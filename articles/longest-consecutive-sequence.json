@@ -1,0 +1,357 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given an unsorted array, return the length of the longest run of **consecutive integers** (like 1, 2, 3, 4) that can be formed from its values, in **O(n)** time.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [100,4,200,1,3,2]",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Sort, then scan for runs: O(n log n). The problem asks for O(n), which rules out sorting.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "With a set, \"is x + 1 here?\" is O(1). Counting up from every number would re-walk the same runs (O(n²) on [1..n]). So only count from numbers where x - 1 is **not** in the set: those are run starts. Each number then gets walked over once in total.",
+   "title": "Only start at the beginning of a run",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Put everything in a set for O(1) lookups. Only start counting from a number whose **predecessor is missing**: that's the start of a run.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "100",
+        "4",
+        "200",
+        "1",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "100: 99 isn't in the set, so a run starts here. Count up: 100, length **1**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "100",
+        "4",
+        "200",
+        "1",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "4: 3 is in the set, so 4 is in the middle of a run. Skip it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "dim"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "100",
+        "4",
+        "200",
+        "1",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "200: 199 isn't in the set, so a run starts here. Count up: 200, length **1**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "100",
+        "4",
+        "200",
+        "1",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1: 0 isn't in the set, so a run starts here. Count up: 1 → 2 → 3 → 4, length **4**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "good",
+        "3": "active",
+        "4": "good",
+        "5": "good"
+       },
+       "pointers": {
+        "i": 3
+       },
+       "values": [
+        "100",
+        "4",
+        "200",
+        "1",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "3: 2 is in the set, so 3 is in the middle of a run. Skip it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "dim"
+       },
+       "pointers": {
+        "i": 4
+       },
+       "values": [
+        "100",
+        "4",
+        "200",
+        "1",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "2: 1 is in the set, so 2 is in the middle of a run. Skip it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "5": "dim"
+       },
+       "pointers": {
+        "i": 5
+       },
+       "values": [
+        "100",
+        "4",
+        "200",
+        "1",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "4"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Longest run: **4** (1, 2, 3, 4).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "100",
+        "4",
+        "200",
+        "1",
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        s = set(nums)\n        best = 0\n        for n in s:\n            if n - 1 not in s:           # n starts a run\n                length = 1\n                while n + length in s:\n                    length += 1\n                best = max(best, length)\n        return best",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Looping over the set also skips duplicate values."
+    },
+    {
+     "line": 6,
+     "text": "The check that keeps it O(n): runs are only counted from their start."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Building the set is O(n); the inner while visits each number at most once overall."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When a nested loop would re-scan the same stretch from every starting point, find a test for \"is this a real start?\" and skip the rest. That turns O(n²) into O(n).",
+   "title": "Count from the start only",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "2. Duplicates don't extend a run: -1, 0.",
+   "question": "[0, 0, -1]?",
+   "type": "quiz"
+  },
+  {
+   "answer": "Each number links to n - 1 and n + 1; runs are connected components. Union-find also works, but the set trick is simpler.",
+   "question": "Why is it a graph problem?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Hash set"
+ ],
+ "schema": 2,
+ "signals": [
+  "longest consecutive elements",
+  "O(n) time"
+ ],
+ "slug": "longest-consecutive-sequence",
+ "tagline": "Only count upwards from numbers whose predecessor is missing, so each run is walked once.",
+ "title": "Longest Consecutive Sequence"
+}

@@ -1,0 +1,392 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a grid of '1' (land) and '0' (water), count the **islands**: groups of land connected up, down, left or right.",
+   "type": "p"
+  },
+  {
+   "input": "grid = [[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"1\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"1\",\"1\"]]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Walk over every cell. When you hit land you haven't visited, you've found a new island: add 1, then visit (flood-fill) every land cell connected to it with BFS or DFS. Those cells are now visited and won't start another island.",
+   "title": "Count starts, flood the rest",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Scan the grid. Each time you meet unvisited land, that's a new island: flood-fill all the land connected to it so it isn't counted again.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "window",
+        "0,1": "window",
+        "1,0": "window",
+        "1,1": "window",
+        "2,2": "window",
+        "3,3": "window",
+        "3,4": "window"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "islands",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Land at (0, 0) is new: island #1. Flood-fill marks its 4 cells as visited.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "active",
+        "0,1": "active",
+        "1,0": "active",
+        "1,1": "active",
+        "2,2": "window",
+        "3,3": "window",
+        "3,4": "window"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "islands",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Land at (2, 2) is new: island #2. Flood-fill marks its 1 cell as visited.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "1,0": "good",
+        "1,1": "good",
+        "2,2": "active",
+        "3,3": "window",
+        "3,4": "window"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "islands",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Land at (3, 3) is new: island #3. Flood-fill marks its 2 cells as visited.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "1,0": "good",
+        "1,1": "good",
+        "2,2": "good",
+        "3,3": "active",
+        "3,4": "active"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "islands",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Scan finished: **3** islands.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "1,0": "good",
+        "1,1": "good",
+        "2,2": "good",
+        "3,3": "good",
+        "3,4": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1",
+         "1"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\nclass Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n        islands = 0\n        for r in range(rows):\n            for c in range(cols):\n                if grid[r][c] != '1':\n                    continue\n                islands += 1                 # a new island\n                grid[r][c] = '0'             # sink it as we visit\n                queue = deque([(r, c)])\n                while queue:\n                    a, b = queue.popleft()\n                    for na, nb in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):\n                        if 0 <= na < rows and 0 <= nb < cols and grid[na][nb] == '1':\n                            grid[na][nb] = '0'\n                            queue.append((na, nb))\n        return islands",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "Unvisited land can only be the start of a new island."
+    },
+    {
+     "line": 12,
+     "text": "Turning visited land into water means no separate visited set (it does change the input)."
+    },
+    {
+     "line": 18,
+     "text": "Mark when adding to the queue, not when popping, so no cell is queued twice."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(min(m, n))",
+   "time": "O(m · n)",
+   "type": "complexity",
+   "why": "Every cell is looked at a constant number of times. The BFS queue stays around the width of the island's frontier."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Grids are graphs whose edges are the 4 neighbours. \"Count the groups\" = count how many times a fresh flood-fill starts. Max Area of Island and Surrounded Regions are variations.",
+   "title": "Connected components on a grid",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "No, only up, down, left and right.",
+   "question": "Do diagonal cells join islands here?",
+   "type": "quiz"
+  },
+  {
+   "answer": "Keep a separate `seen` set of visited cells instead of sinking land.",
+   "question": "What if you mustn't modify the grid?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS",
+  "Grid flood fill"
+ ],
+ "schema": 2,
+ "signals": [
+  "number of islands",
+  "connected horizontally or vertically"
+ ],
+ "slug": "number-of-islands",
+ "tagline": "Every unvisited piece of land starts a new island; flood-fill it so it's counted once.",
+ "title": "Number of Islands"
+}

@@ -1,0 +1,807 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "An alien language uses English letters in an unknown order. You get a list of words **sorted** in that language. Return a string of its letters in a valid order, or \"\" if the list is inconsistent. Any valid order is accepted.",
+   "type": "p"
+  },
+  {
+   "input": "words = [\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]",
+   "output": "\"wertf\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Compare each word with the next. Their first differing letters x and y tell you x comes before y (later letters tell you nothing). That's an edge x → y. With all edges found, a topological sort (Kahn's algorithm, as in Course Schedule) gives the alphabet, and a cycle means no order exists.",
+   "title": "Sorted pairs give edges",
+   "type": "callout"
+  },
+  {
+   "style": "warning",
+   "text": "If a word is followed by its own prefix, like \"abc\" then \"ab\", no alphabet can sort them: return \"\" straight away.",
+   "title": "The prefix trap",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "The words are already sorted in the alien order. Compare each neighbouring pair: the **first letter that differs** tells you which letter comes first.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "values": [
+        "wrt",
+        "wrf",
+        "er",
+        "ett",
+        "rftt"
+       ]
+      },
+      {
+       "directed": true,
+       "edges": [],
+       "height": 150,
+       "kind": "graph",
+       "label": "letters",
+       "nodes": [
+        {
+         "id": "e",
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "id": "f",
+         "x": 0.95,
+         "y": 0.75
+        },
+        {
+         "id": "r",
+         "x": 0.55,
+         "y": 0.5
+        },
+        {
+         "id": "t",
+         "x": 0.8,
+         "y": 0.15
+        },
+        {
+         "id": "w",
+         "x": 0.05,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"wrt\" before \"wrf\": first difference is t vs f, so **t comes before f**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "0": "active",
+        "1": "active"
+       },
+       "values": [
+        "wrt",
+        "wrf",
+        "er",
+        "ett",
+        "rftt"
+       ]
+      },
+      {
+       "directed": true,
+       "edgeMarks": {
+        "t-f": "active"
+       },
+       "edges": [
+        [
+         "t",
+         "f"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "letters",
+       "nodes": [
+        {
+         "id": "e",
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "id": "f",
+         "x": 0.95,
+         "y": 0.75
+        },
+        {
+         "id": "r",
+         "x": 0.55,
+         "y": 0.5
+        },
+        {
+         "id": "t",
+         "x": 0.8,
+         "y": 0.15
+        },
+        {
+         "id": "w",
+         "x": 0.05,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"wrf\" before \"er\": first difference is w vs e, so **w comes before e**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "1": "active",
+        "2": "active"
+       },
+       "values": [
+        "wrt",
+        "wrf",
+        "er",
+        "ett",
+        "rftt"
+       ]
+      },
+      {
+       "directed": true,
+       "edgeMarks": {
+        "w-e": "active"
+       },
+       "edges": [
+        [
+         "t",
+         "f"
+        ],
+        [
+         "w",
+         "e"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "letters",
+       "nodes": [
+        {
+         "id": "e",
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "id": "f",
+         "x": 0.95,
+         "y": 0.75
+        },
+        {
+         "id": "r",
+         "x": 0.55,
+         "y": 0.5
+        },
+        {
+         "id": "t",
+         "x": 0.8,
+         "y": 0.15
+        },
+        {
+         "id": "w",
+         "x": 0.05,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"er\" before \"ett\": first difference is r vs t, so **r comes before t**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "2": "active",
+        "3": "active"
+       },
+       "values": [
+        "wrt",
+        "wrf",
+        "er",
+        "ett",
+        "rftt"
+       ]
+      },
+      {
+       "directed": true,
+       "edgeMarks": {
+        "r-t": "active"
+       },
+       "edges": [
+        [
+         "t",
+         "f"
+        ],
+        [
+         "w",
+         "e"
+        ],
+        [
+         "r",
+         "t"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "letters",
+       "nodes": [
+        {
+         "id": "e",
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "id": "f",
+         "x": 0.95,
+         "y": 0.75
+        },
+        {
+         "id": "r",
+         "x": 0.55,
+         "y": 0.5
+        },
+        {
+         "id": "t",
+         "x": 0.8,
+         "y": 0.15
+        },
+        {
+         "id": "w",
+         "x": 0.05,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"ett\" before \"rftt\": first difference is e vs r, so **e comes before r**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "3": "active",
+        "4": "active"
+       },
+       "values": [
+        "wrt",
+        "wrf",
+        "er",
+        "ett",
+        "rftt"
+       ]
+      },
+      {
+       "directed": true,
+       "edgeMarks": {
+        "e-r": "active"
+       },
+       "edges": [
+        [
+         "t",
+         "f"
+        ],
+        [
+         "w",
+         "e"
+        ],
+        [
+         "r",
+         "t"
+        ],
+        [
+         "e",
+         "r"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "letters",
+       "nodes": [
+        {
+         "id": "e",
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "id": "f",
+         "x": 0.95,
+         "y": 0.75
+        },
+        {
+         "id": "r",
+         "x": 0.55,
+         "y": 0.5
+        },
+        {
+         "id": "t",
+         "x": 0.8,
+         "y": 0.15
+        },
+        {
+         "id": "w",
+         "x": 0.05,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Topological sort: **w** has no letters left before it. Order so far: w.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order",
+       "values": [
+        "w"
+       ]
+      },
+      {
+       "directed": true,
+       "edges": [
+        [
+         "t",
+         "f"
+        ],
+        [
+         "w",
+         "e"
+        ],
+        [
+         "r",
+         "t"
+        ],
+        [
+         "e",
+         "r"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "letters",
+       "marks": {
+        "w": "active"
+       },
+       "nodes": [
+        {
+         "id": "e",
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "id": "f",
+         "x": 0.95,
+         "y": 0.75
+        },
+        {
+         "id": "r",
+         "x": 0.55,
+         "y": 0.5
+        },
+        {
+         "id": "t",
+         "x": 0.8,
+         "y": 0.15
+        },
+        {
+         "id": "w",
+         "x": 0.05,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Topological sort: **e** has no letters left before it. Order so far: we.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order",
+       "values": [
+        "w",
+        "e"
+       ]
+      },
+      {
+       "directed": true,
+       "edges": [
+        [
+         "t",
+         "f"
+        ],
+        [
+         "w",
+         "e"
+        ],
+        [
+         "r",
+         "t"
+        ],
+        [
+         "e",
+         "r"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "letters",
+       "marks": {
+        "e": "active",
+        "w": "good"
+       },
+       "nodes": [
+        {
+         "id": "e",
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "id": "f",
+         "x": 0.95,
+         "y": 0.75
+        },
+        {
+         "id": "r",
+         "x": 0.55,
+         "y": 0.5
+        },
+        {
+         "id": "t",
+         "x": 0.8,
+         "y": 0.15
+        },
+        {
+         "id": "w",
+         "x": 0.05,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Topological sort: **r** has no letters left before it. Order so far: wer.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order",
+       "values": [
+        "w",
+        "e",
+        "r"
+       ]
+      },
+      {
+       "directed": true,
+       "edges": [
+        [
+         "t",
+         "f"
+        ],
+        [
+         "w",
+         "e"
+        ],
+        [
+         "r",
+         "t"
+        ],
+        [
+         "e",
+         "r"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "letters",
+       "marks": {
+        "e": "good",
+        "r": "active",
+        "w": "good"
+       },
+       "nodes": [
+        {
+         "id": "e",
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "id": "f",
+         "x": 0.95,
+         "y": 0.75
+        },
+        {
+         "id": "r",
+         "x": 0.55,
+         "y": 0.5
+        },
+        {
+         "id": "t",
+         "x": 0.8,
+         "y": 0.15
+        },
+        {
+         "id": "w",
+         "x": 0.05,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Topological sort: **t** has no letters left before it. Order so far: wert.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order",
+       "values": [
+        "w",
+        "e",
+        "r",
+        "t"
+       ]
+      },
+      {
+       "directed": true,
+       "edges": [
+        [
+         "t",
+         "f"
+        ],
+        [
+         "w",
+         "e"
+        ],
+        [
+         "r",
+         "t"
+        ],
+        [
+         "e",
+         "r"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "letters",
+       "marks": {
+        "e": "good",
+        "r": "good",
+        "t": "active",
+        "w": "good"
+       },
+       "nodes": [
+        {
+         "id": "e",
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "id": "f",
+         "x": 0.95,
+         "y": 0.75
+        },
+        {
+         "id": "r",
+         "x": 0.55,
+         "y": 0.5
+        },
+        {
+         "id": "t",
+         "x": 0.8,
+         "y": 0.15
+        },
+        {
+         "id": "w",
+         "x": 0.05,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Topological sort: **f** has no letters left before it. Order so far: wertf.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order",
+       "values": [
+        "w",
+        "e",
+        "r",
+        "t",
+        "f"
+       ]
+      },
+      {
+       "directed": true,
+       "edges": [
+        [
+         "t",
+         "f"
+        ],
+        [
+         "w",
+         "e"
+        ],
+        [
+         "r",
+         "t"
+        ],
+        [
+         "e",
+         "r"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "letters",
+       "marks": {
+        "e": "good",
+        "f": "active",
+        "r": "good",
+        "t": "good",
+        "w": "good"
+       },
+       "nodes": [
+        {
+         "id": "e",
+         "x": 0.3,
+         "y": 0.5
+        },
+        {
+         "id": "f",
+         "x": 0.95,
+         "y": 0.75
+        },
+        {
+         "id": "r",
+         "x": 0.55,
+         "y": 0.5
+        },
+        {
+         "id": "t",
+         "x": 0.8,
+         "y": 0.15
+        },
+        {
+         "id": "w",
+         "x": 0.05,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Every letter placed: **\"wertf\"**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "w",
+        "e",
+        "r",
+        "t",
+        "f"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\nclass Solution:\n    def alienOrder(self, words: List[str]) -> str:\n        adj = {ch: set() for w in words for ch in w}\n        indegree = {ch: 0 for ch in adj}\n        for a, b in zip(words, words[1:]):\n            for x, y in zip(a, b):\n                if x != y:\n                    if y not in adj[x]:\n                        adj[x].add(y)\n                        indegree[y] += 1\n                    break\n            else:                      # no difference found\n                if len(a) > len(b):    # \"abc\" before \"ab\"\n                    return \"\"\n        queue = deque(ch for ch in indegree if indegree[ch] == 0)\n        order = []\n        while queue:\n            ch = queue.popleft()\n            order.append(ch)\n            for nxt in adj[ch]:\n                indegree[nxt] -= 1\n                if indegree[nxt] == 0:\n                    queue.append(nxt)\n        return \"\".join(order) if len(order) == len(indegree) else \"\"",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Every letter that appears gets a node, even with no rules."
+    },
+    {
+     "line": 10,
+     "text": "The same rule can appear twice; count it once."
+    },
+    {
+     "line": 14,
+     "text": "for-else: runs only if the loop didn't break, i.e. one word is a prefix of the other."
+    },
+    {
+     "line": 26,
+     "text": "Letters left out are stuck in a cycle: the rules contradict each other."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(C)",
+   "type": "complexity",
+   "why": "C = total characters across all words. At most 26 letters and 26² edges."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Adjacent pairs in a sorted list give \"before\" edges. Turn rules into a directed graph and topologically sort it.",
+   "title": "Sorted list → ordering rules",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"\". It says z < x and x < z: a cycle.",
+   "question": "[\"z\",\"x\",\"z\"]?",
+   "type": "quiz"
+  },
+  {
+   "answer": "\"\". A word can't come before its own prefix.",
+   "question": "[\"abc\",\"ab\"]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Topological sort"
+ ],
+ "schema": 2,
+ "signals": [
+  "sorted in the alien language",
+  "order of letters"
+ ],
+ "slug": "alien-dictionary",
+ "tagline": "Each pair of neighbouring words gives one 'comes before' rule; a topological sort of the letters is the alphabet.",
+ "title": "Alien Dictionary"
+}
