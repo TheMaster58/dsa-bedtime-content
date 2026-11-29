@@ -103,6 +103,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 3,
+      "choices": [
+       "index 0",
+       "index 1",
+       "index 3",
+       "index 4"
+      ],
+      "question": "Where does l jump to?"
+     },
      "caption": "m = 5 (1). The left half 0…1 is sorted, and 0 fits inside it, so go **left**: r = 4.",
      "parts": [
       {

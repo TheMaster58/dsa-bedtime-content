@@ -1,0 +1,97 @@
+{
+ "bugs": [
+  {
+   "buggy": "if s[0] != '0':",
+   "got": "0",
+   "input": "s = '12'",
+   "kind": "comparison",
+   "line": 3,
+   "want": "2",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "cur = 1",
+   "got": "3",
+   "input": "s = '12'",
+   "kind": "start-value",
+   "line": 7,
+   "want": "2",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "if 10 <= int(s[i - 1:i]) <= 26:",
+   "got": "1",
+   "input": "s = '12'",
+   "kind": "off-by-one",
+   "line": 10,
+   "want": "2",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def numDecodings(self, s: str) -> int:\n        if s[0] == '0':\n            return 0\n        prev2, prev1 = 1, 1\n        for i in range(1, len(s)):\n            cur = 0\n            if s[i] != '0':\n                cur += prev1\n            if 10 <= int(s[i - 1:i + 1]) <= 26:\n                cur += prev2\n            prev2, prev1 = prev1, cur\n        return prev1",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n log n)",
+   "O(2ⁿ)",
+   "O(n³)",
+   "O(n)"
+  ],
+  "space": "O(1)",
+  "why": "One pass, two running values."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def numDecodings(self, s: str) -> int:",
+   "        if s[0] == '0':\n            return 0",
+   "        prev2, prev1 = 1, 1",
+   "        for i in range(1, len(s)):",
+   "            cur = 0",
+   "            if s[i] != '0':\n                cur += prev1",
+   "            if 10 <= int(s[i - 1:i + 1]) <= 26:\n                cur += prev2",
+   "            prev2, prev1 = prev1, cur",
+   "        return prev1"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "decode-ways",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Prefix and suffix",
+   "Binary search",
+   "1-D dynamic programming",
+   "Greedy"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "1-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Letters are encoded as numbers: A = 1, B = 2, …, Z = 26. Given a digit string `s`, return how many ways it can be decoded. \"06\" is not valid, and 0 alone is not a letter.",
+    "type": "p"
+   },
+   {
+    "explain": "\"BZ\" (2 26), \"VF\" (22 6), \"BBF\" (2 2 6).",
+    "input": "s = \"226\"",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "number of ways to decode",
+   "A = 1 … Z = 26"
+  ]
+ }
+}

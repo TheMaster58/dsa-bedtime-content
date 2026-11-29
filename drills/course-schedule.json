@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "queue = deque(c for c in range(numCourses) if indegree[c] != 0)",
+   "got": "False",
+   "input": "numCourses = 2, prerequisites = [[1, 0]]",
+   "kind": "comparison",
+   "line": 9,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "taken = 1",
+   "got": "False",
+   "input": "numCourses = 2, prerequisites = [[1, 0]]",
+   "kind": "start-value",
+   "line": 10,
+   "want": "True",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "taken += 2",
+   "got": "False",
+   "input": "numCourses = 2, prerequisites = [[1, 0]]",
+   "kind": "step",
+   "line": 13,
+   "want": "True",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  }
+ ],
+ "code": "from collections import deque\nclass Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        after = [[] for _ in range(numCourses)]\n        indegree = [0] * numCourses\n        for course, pre in prerequisites:\n            after[pre].append(course)\n            indegree[course] += 1\n        queue = deque(c for c in range(numCourses) if indegree[c] == 0)\n        taken = 0\n        while queue:\n            c = queue.popleft()\n            taken += 1\n            for nxt in after[c]:\n                indegree[nxt] -= 1\n                if indegree[nxt] == 0:\n                    queue.append(nxt)\n        return taken == numCourses",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n²)",
+   "O(n · m)",
+   "O(V + E)",
+   "O(n log n)"
+  ],
+  "space": "O(V + E)",
+  "why": "Each course and prerequisite is handled once."
+ },
+ "order": {
+  "chunks": [
+   "from collections import deque",
+   "class Solution:",
+   "    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:",
+   "        after = [[] for _ in range(numCourses)]",
+   "        indegree = [0] * numCourses\n        for course, pre in prerequisites:",
+   "            after[pre].append(course)\n            indegree[course] += 1",
+   "        queue = deque(c for c in range(numCourses) if indegree[c] == 0)",
+   "        taken = 0\n        while queue:",
+   "            c = queue.popleft()\n            taken += 1",
+   "            for nxt in after[c]:\n                indegree[nxt] -= 1",
+   "                if indegree[nxt] == 0:\n                    queue.append(nxt)",
+   "        return taken == numCourses"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "course-schedule",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Topological sort",
+   "Sliding window",
+   "Union-find",
+   "Intervals"
+  ],
+  "lesson": "topological-sort",
+  "patterns": [
+   "Topological sort"
+  ],
+  "problem": [
+   {
+    "text": "There are `numCourses` courses. `prerequisites[i] = [a, b]` means you must take b before a. Return `True` if you can finish every course.",
+    "type": "p"
+   },
+   {
+    "explain": "0 needs 1 and 1 needs 0: a cycle.",
+    "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+    "output": "False",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "prerequisites",
+   "finish all courses"
+  ]
+ }
+}

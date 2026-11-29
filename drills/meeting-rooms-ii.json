@@ -1,0 +1,74 @@
+{
+ "bugs": [
+  {
+   "buggy": "if ends or ends[0] <= start:",
+   "got": "raises IndexError",
+   "input": "intervals = [[7, 10], [2, 4]]",
+   "kind": "logic",
+   "line": 7,
+   "want": "1",
+   "why": "`and` became `or`, so the condition is far too loose."
+  }
+ ],
+ "code": "import heapq\nclass Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        intervals.sort()\n        ends = []\n        for start, end in intervals:\n            if ends and ends[0] <= start:\n                heapq.heapreplace(ends, end)\n            else:\n                heapq.heappush(ends, end)\n        return len(ends)",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n³)",
+   "O(n)",
+   "O(n log n)",
+   "O(1)"
+  ],
+  "space": "O(n)",
+  "why": "Sorting plus n heap operations; the heap can hold n rooms."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "class Solution:",
+   "    def minMeetingRooms(self, intervals: List[List[int]]) -> int:",
+   "        intervals.sort()",
+   "        ends = []",
+   "        for start, end in intervals:",
+   "            if ends and ends[0] <= start:\n                heapq.heapreplace(ends, end)",
+   "            else:\n                heapq.heappush(ends, end)",
+   "        return len(ends)"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "meeting-rooms-ii",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Tree BFS",
+   "Stack",
+   "1-D dynamic programming",
+   "Intervals"
+  ],
+  "lesson": "intervals",
+  "patterns": [
+   "Intervals",
+   "Heap"
+  ],
+  "problem": [
+   {
+    "text": "Given meeting times `[start, end]`, return the **minimum number of rooms** needed so every meeting has a room. A room is free again the moment its meeting ends.",
+    "type": "p"
+   },
+   {
+    "input": "intervals = [[0,30],[5,10],[15,20]]",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "minimum number of conference rooms"
+  ]
+ }
+}

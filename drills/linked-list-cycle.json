@@ -1,0 +1,90 @@
+{
+ "bugs": [
+  {
+   "buggy": "while fast or fast.next:",
+   "got": "raises AttributeError",
+   "input": "[], -1",
+   "kind": "logic",
+   "line": 4,
+   "want": "False",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "return False",
+   "got": "False",
+   "input": "[1, 2], 0",
+   "kind": "flag",
+   "line": 8,
+   "want": "True",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "return True",
+   "got": "True",
+   "input": "[], -1",
+   "kind": "return",
+   "line": 9,
+   "want": "False",
+   "why": "The function returns the opposite answer here."
+  }
+ ],
+ "code": "class Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:\n                return True\n        return False",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n³)",
+   "O(log n)",
+   "O(n²)"
+  ],
+  "space": "O(1)",
+  "why": "Before the cycle, slow takes at most n steps; inside it, fast closes the gap by one node per step. Two pointers, no set."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:",
+   "        slow = fast = head",
+   "        while fast and fast.next:",
+   "            slow = slow.next",
+   "            fast = fast.next.next",
+   "            if slow is fast:\n                return True",
+   "        return False"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "linked-list-cycle",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Tree BFS",
+   "Greedy",
+   "Linked list techniques",
+   "Two pointers"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Fast & slow pointers"
+  ],
+  "problem": [
+   {
+    "text": "Return `True` if the linked list has a **cycle**: following `next` from the head eventually revisits a node. Can you do it with O(1) memory?",
+    "type": "p"
+   },
+   {
+    "input": "1 → 2 → 3 → 4 → 5 → 6 → (back to 3)",
+    "output": "True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "cycle in the linked list",
+   "O(1) memory"
+  ]
+ }
+}

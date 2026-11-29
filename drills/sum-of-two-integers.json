@@ -1,0 +1,70 @@
+{
+ "bugs": [
+  {
+   "buggy": "return a if a < 0x80000000 else a + 0x100000000",
+   "got": "8589934580",
+   "input": "a = -5, b = -7",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "-12",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        MASK = 0xFFFFFFFF\n        a, b = a & MASK, b & MASK\n        while b:\n            a, b = (a ^ b) & MASK, ((a & b) << 1) & MASK\n        return a if a < 0x80000000 else a - 0x100000000",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(k log n)",
+   "O(n)",
+   "O(n log n)",
+   "O(1)"
+  ],
+  "space": "O(1)",
+  "why": "The carry moves at least one place left per round, so there are at most 32 rounds."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def getSum(self, a: int, b: int) -> int:",
+   "        MASK = 0xFFFFFFFF",
+   "        a, b = a & MASK, b & MASK",
+   "        while b:\n            a, b = (a ^ b) & MASK, ((a & b) << 1) & MASK",
+   "        return a if a < 0x80000000 else a - 0x100000000"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "sum-of-two-integers",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Heaps and top-k",
+   "Two pointers",
+   "Hash maps and sets",
+   "Bit manipulation"
+  ],
+  "lesson": "bits",
+  "patterns": [
+   "Bit manipulation"
+  ],
+  "problem": [
+   {
+    "text": "Return the sum of two integers `a` and `b` **without using `+` or `-`**. The numbers can be negative and fit in 32 bits.",
+    "type": "p"
+   },
+   {
+    "input": "a = 5, b = 3",
+    "output": "8",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "without using + or -",
+   "sum of two integers"
+  ]
+ }
+}

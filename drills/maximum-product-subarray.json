@@ -1,0 +1,94 @@
+{
+ "bugs": [
+  {
+   "buggy": "cur_max = min(candidates)",
+   "got": "4",
+   "input": "nums = [2, 3, -2, 4, -1]",
+   "kind": "min-max",
+   "line": 7,
+   "want": "48",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "cur_min = max(candidates)",
+   "got": "6",
+   "input": "nums = [2, 3, -2, 4, -1]",
+   "kind": "min-max",
+   "line": 8,
+   "want": "48",
+   "why": "`min` became `max`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "res = min(res, cur_max)",
+   "got": "-2",
+   "input": "nums = [-2, 0, -1]",
+   "kind": "min-max",
+   "line": 9,
+   "want": "0",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        res = max(nums)\n        cur_max, cur_min = 1, 1\n        for x in nums:\n            candidates = (x, x * cur_max, x * cur_min)\n            cur_max = max(candidates)\n            cur_min = min(candidates)\n            res = max(res, cur_max)\n        return res",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n³)",
+   "O(2ⁿ)",
+   "O(n)",
+   "O(n · m)"
+  ],
+  "space": "O(1)",
+  "why": "One pass, three variables."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:",
+   "        res = max(nums)",
+   "        cur_max, cur_min = 1, 1",
+   "        for x in nums:",
+   "            candidates = (x, x * cur_max, x * cur_min)",
+   "            cur_max = max(candidates)",
+   "            cur_min = min(candidates)",
+   "            res = max(res, cur_max)",
+   "        return res"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "maximum-product-subarray",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Intervals",
+   "1-D dynamic programming",
+   "Union-find",
+   "Heaps and top-k"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "Kadane / 1-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Find the contiguous stretch of `nums` with the largest **product**, and return that product.",
+    "type": "p"
+   },
+   {
+    "explain": "The whole array: 2 × 3 × -2 × 4 × -1 = 48. The two negatives cancel.",
+    "input": "nums = [2, 3, -2, 4, -1]",
+    "output": "48",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "contiguous subarray",
+   "largest product",
+   "negative numbers"
+  ]
+ }
+}

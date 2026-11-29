@@ -1,0 +1,95 @@
+{
+ "bugs": [
+  {
+   "buggy": "if root:",
+   "got": "raises AttributeError",
+   "input": "root = []",
+   "kind": "logic",
+   "line": 4,
+   "want": "[]",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "node = queue.pop()",
+   "got": "[[3], [20, 7], [15, 9]]",
+   "input": "root = [3, 9, 20, None, None, 15, 7]",
+   "kind": "order",
+   "line": 10,
+   "want": "[[3], [9, 20], [15, 7]]",
+   "why": "`popleft()` became `pop()`, so the queue behaves like a stack."
+  },
+  {
+   "buggy": "queue.append(node.right)",
+   "got": "[[3], [20, 20], [7, 7, 7, 7]]",
+   "input": "root = [3, 9, 20, None, None, 15, 7]",
+   "kind": "left-right",
+   "line": 13,
+   "want": "[[3], [9, 20], [15, 7]]",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  }
+ ],
+ "code": "from collections import deque\nclass Solution:\n    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        if not root:\n            return []\n        res, queue = [], deque([root])\n        while queue:\n            level = []\n            for _ in range(len(queue)):\n                node = queue.popleft()\n                level.append(node.val)\n                if node.left:\n                    queue.append(node.left)\n                if node.right:\n                    queue.append(node.right)\n            res.append(level)\n        return res",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(1)",
+   "O(n + m)",
+   "O(k log n)"
+  ],
+  "space": "O(w)",
+  "why": "Each node enters and leaves the queue once; w is the widest level (up to n/2)."
+ },
+ "order": {
+  "chunks": [
+   "from collections import deque",
+   "class Solution:",
+   "    def levelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:",
+   "        if not root:\n            return []",
+   "        res, queue = [], deque([root])",
+   "        while queue:\n            level = []",
+   "            for _ in range(len(queue)):",
+   "                node = queue.popleft()\n                level.append(node.val)",
+   "                if node.left:\n                    queue.append(node.left)",
+   "                if node.right:\n                    queue.append(node.right)",
+   "            res.append(level)",
+   "        return res"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "binary-tree-level-order-traversal",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Two pointers",
+   "Greedy",
+   "Tree BFS"
+  ],
+  "lesson": "tree-bfs",
+  "patterns": [
+   "Tree BFS"
+  ],
+  "problem": [
+   {
+    "text": "Return the values of a binary tree **level by level**, left to right: a list of lists, one per level.",
+    "type": "p"
+   },
+   {
+    "input": "root = [3,9,20,null,null,15,7]",
+    "output": "[[3],[9,20],[15,7]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "level by level",
+   "left to right"
+  ]
+ }
+}

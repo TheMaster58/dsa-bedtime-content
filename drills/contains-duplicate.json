@@ -1,0 +1,75 @@
+{
+ "bugs": [
+  {
+   "buggy": "return False",
+   "got": "False",
+   "input": "nums = [4, 1, 7, 3, 1, 9]",
+   "kind": "flag",
+   "line": 6,
+   "want": "True",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "return True",
+   "got": "True",
+   "input": "nums = []",
+   "kind": "return",
+   "line": 8,
+   "want": "False",
+   "why": "The function returns the opposite answer here."
+  }
+ ],
+ "code": "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        seen = set()\n        for x in nums:\n            if x in seen:\n                return True\n            seen.add(x)\n        return False",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n + m)",
+   "O(n²)",
+   "O(log n)"
+  ],
+  "space": "O(n)",
+  "why": "Each element is checked and inserted once. In the worst case (no duplicates) the set ends up holding all n values."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:",
+   "        seen = set()",
+   "        for x in nums:",
+   "            if x in seen:\n                return True",
+   "            seen.add(x)",
+   "        return False"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "contains-duplicate",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Union-find",
+   "Heaps and top-k",
+   "Hash maps and sets",
+   "Bit manipulation"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash set"
+  ],
+  "problem": [
+   {
+    "text": "Given a list `nums`, return `True` if any value appears **at least twice**, and `False` if every value is distinct.",
+    "type": "p"
+   },
+   {
+    "explain": "1 appears at index 1 and index 4.",
+    "input": "nums = [4, 1, 7, 3, 1, 9]",
+    "output": "True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "any value appears at least twice"
+  ]
+ }
+}

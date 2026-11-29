@@ -1,0 +1,94 @@
+{
+ "bugs": [
+  {
+   "buggy": "while False:",
+   "got": "None",
+   "input": "root = [3, 1, 4, None, 2], k = 1",
+   "kind": "flag",
+   "line": 4,
+   "want": "1",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "node = node.right",
+   "got": "4",
+   "input": "root = [3, 1, 4, None, 2], k = 1",
+   "kind": "left-right",
+   "line": 7,
+   "want": "1",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  },
+  {
+   "buggy": "if k != 0:",
+   "got": "2",
+   "input": "root = [3, 1, 4, None, 2], k = 1",
+   "kind": "comparison",
+   "line": 10,
+   "want": "1",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:\n        stack, node = [], root\n        while True:\n            while node:\n                stack.append(node)\n                node = node.left\n            node = stack.pop()\n            k -= 1\n            if k == 0:\n                return node.val\n            node = node.right",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(h + k)",
+   "O(n log n)",
+   "O(n)",
+   "O(n³)"
+  ],
+  "space": "O(h)",
+  "why": "Go down once, then k pops. The stack never holds more than the height."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def kthSmallest(self, root: Optional[TreeNode], k: int) -> int:",
+   "        stack, node = [], root",
+   "        while True:",
+   "            while node:",
+   "                stack.append(node)",
+   "                node = node.left",
+   "            node = stack.pop()",
+   "            k -= 1",
+   "            if k == 0:\n                return node.val",
+   "            node = node.right"
+  ],
+  "groups": [
+   [
+    6,
+    7
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "kth-smallest-element-in-a-bst",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Greedy",
+   "Hash maps and sets",
+   "Two pointers"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "BST",
+   "In-order traversal"
+  ],
+  "problem": [
+   {
+    "text": "Return the **k-th smallest** value in a binary search tree (k starts at 1).",
+    "type": "p"
+   },
+   {
+    "input": "root = [3,1,4,null,2], k = 1",
+    "output": "1",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "kth smallest",
+   "BST"
+  ]
+ }
+}

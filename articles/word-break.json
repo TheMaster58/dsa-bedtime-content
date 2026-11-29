@@ -139,6 +139,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "index 1",
+       "index 4",
+       "index 6",
+       "index 7"
+      ],
+      "question": "Where does i jump to?"
+     },
      "caption": "dp[4]: no word ends here after a valid split, so dp[4] stays False.",
      "parts": [
       {
@@ -257,6 +267,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "index 5",
+       "index 7",
+       "index 8",
+       "index 11"
+      ],
+      "question": "Where does i jump to?"
+     },
      "caption": "dp[8]: dp[5] is True and \"pen\" is a word, so the first 8 letters split cleanly. dp[8] = **True**.",
      "parts": [
       {

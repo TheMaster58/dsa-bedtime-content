@@ -1,0 +1,98 @@
+{
+ "bugs": [
+  {
+   "buggy": "if len(edges) != n:",
+   "got": "False",
+   "input": "n = 1, edges = []",
+   "kind": "off-by-one",
+   "line": 3,
+   "want": "True",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if ra != rb:",
+   "got": "False",
+   "input": "n = 5, edges = [[0, 1], [0, 2], [0, 3], [1, 4]]",
+   "kind": "comparison",
+   "line": 13,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return False",
+   "got": "False",
+   "input": "n = 1, edges = []",
+   "kind": "return",
+   "line": 16,
+   "want": "True",
+   "why": "The function returns the opposite answer here."
+  }
+ ],
+ "code": "class Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:\n        if len(edges) != n - 1:\n            return False\n        parent = list(range(n))\n        def find(x):\n            while parent[x] != x:\n                parent[x] = parent[parent[x]]\n                x = parent[x]\n            return x\n        for a, b in edges:\n            ra, rb = find(a), find(b)\n            if ra == rb:\n                return False\n            parent[ra] = rb\n        return True",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n + m)",
+   "O(n · α(n))",
+   "O(log n)",
+   "O(n³)"
+  ],
+  "space": "O(n)",
+  "why": "α is the inverse Ackermann function: at most 4 for any realistic n."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:",
+   "        if len(edges) != n - 1:\n            return False",
+   "        parent = list(range(n))\n        def find(x):",
+   "            while parent[x] != x:",
+   "                parent[x] = parent[parent[x]]",
+   "                x = parent[x]",
+   "            return x",
+   "        for a, b in edges:",
+   "            ra, rb = find(a), find(b)",
+   "            if ra == rb:\n                return False",
+   "            parent[ra] = rb",
+   "        return True"
+  ],
+  "groups": [
+   [
+    4,
+    5
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "graph-valid-tree",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Union-find",
+   "Tree BFS",
+   "Simulation and in-place tricks",
+   "Greedy"
+  ],
+  "lesson": "union-find",
+  "patterns": [
+   "Union-find"
+  ],
+  "problem": [
+   {
+    "text": "Given `n` nodes labelled 0..n-1 and a list of undirected `edges`, return `True` if they form a valid **tree**: connected, with no cycles.",
+    "type": "p"
+   },
+   {
+    "input": "n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]",
+    "output": "True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "edges form a valid tree"
+  ]
+ }
+}

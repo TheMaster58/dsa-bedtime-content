@@ -1,0 +1,90 @@
+{
+ "bugs": [
+  {
+   "buggy": "top, bottom = 0, len(matrix)",
+   "got": "raises IndexError",
+   "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+   "kind": "off-by-one",
+   "line": 4,
+   "want": "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "while top < bottom and left <= right:",
+   "got": "[1, 2, 3, 6, 9, 8, 7, 4]",
+   "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+   "kind": "comparison",
+   "line": 6,
+   "want": "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+   "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+  },
+  {
+   "buggy": "for c in range(left, right - 1):",
+   "got": "[1, 6, 9, 8, 7, 4]",
+   "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:\n        res = []\n        top, bottom = 0, len(matrix) - 1\n        left, right = 0, len(matrix[0]) - 1\n        while top <= bottom and left <= right:\n            for c in range(left, right + 1):\n                res.append(matrix[top][c])\n            top += 1\n            for r in range(top, bottom + 1):\n                res.append(matrix[r][right])\n            right -= 1\n            if top <= bottom:\n                for c in range(right, left - 1, -1):\n                    res.append(matrix[bottom][c])\n                bottom -= 1\n            if left <= right:\n                for r in range(bottom, top - 1, -1):\n                    res.append(matrix[r][left])\n                left += 1\n        return res",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(m × n)",
+   "O(k log n)",
+   "O(n log n)",
+   "O(n)"
+  ],
+  "space": "O(1) extra",
+  "why": "Each cell is read once; the output doesn't count."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:",
+   "        res = []\n        top, bottom = 0, len(matrix) - 1",
+   "        left, right = 0, len(matrix[0]) - 1\n        while top <= bottom and left <= right:",
+   "            for c in range(left, right + 1):\n                res.append(matrix[top][c])\n            top += 1",
+   "            for r in range(top, bottom + 1):\n                res.append(matrix[r][right])",
+   "            right -= 1\n            if top <= bottom:",
+   "                for c in range(right, left - 1, -1):\n                    res.append(matrix[bottom][c])",
+   "                bottom -= 1",
+   "            if left <= right:",
+   "                for r in range(bottom, top - 1, -1):\n                    res.append(matrix[r][left])",
+   "                left += 1",
+   "        return res"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "spiral-matrix",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Simulation and in-place tricks",
+   "Prefix and suffix",
+   "Two pointers",
+   "Heaps and top-k"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Matrix",
+   "Simulation"
+  ],
+  "problem": [
+   {
+    "text": "Return all elements of an `m × n` matrix in **spiral order**: along the top, down the right, back along the bottom, up the left, then the same for the next ring inside.",
+    "type": "p"
+   },
+   {
+    "input": "matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]",
+    "output": "[1,2,3,4,8,12,11,10,9,5,6,7]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "spiral order"
+  ]
+ }
+}

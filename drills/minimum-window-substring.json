@@ -1,0 +1,99 @@
+{
+ "bugs": [
+  {
+   "buggy": "best_len, best_l = 0, 0",
+   "got": "''",
+   "input": "s = 'a', t = 'a'",
+   "kind": "start-value",
+   "line": 7,
+   "want": "'a'",
+   "why": "The starting value should be infinity; `0` beats every real answer."
+  },
+  {
+   "buggy": "window[ch] = window.get(ch, 0)",
+   "got": "''",
+   "input": "s = 'a', t = 'a'",
+   "kind": "off-by-one",
+   "line": 10,
+   "want": "'a'",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if ch in need and window[ch] != need[ch]:",
+   "got": "''",
+   "input": "s = 'a', t = 'a'",
+   "kind": "comparison",
+   "line": 11,
+   "want": "'a'",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "from collections import Counter\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        need = Counter(t)\n        window = {}\n        have, required = 0, len(need)\n        best_len, best_l = float('inf'), 0\n        left = 0\n        for right, ch in enumerate(s):\n            window[ch] = window.get(ch, 0) + 1\n            if ch in need and window[ch] == need[ch]:\n                have += 1\n            while have == required:\n                if right - left + 1 < best_len:\n                    best_len, best_l = right - left + 1, left\n                out = s[left]\n                window[out] -= 1\n                if out in need and window[out] < need[out]:\n                    have -= 1\n                left += 1\n        return \"\" if best_len == float('inf') else s[best_l:best_l + best_len]",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(k log n)",
+   "O(n + m)",
+   "O(n)",
+   "O(|s| + |t|)"
+  ],
+  "space": "O(k)",
+  "why": "Each index enters and leaves the window once; counting t is O(|t|). k is the number of distinct characters."
+ },
+ "order": {
+  "chunks": [
+   "from collections import Counter",
+   "class Solution:\n    def minWindow(self, s: str, t: str) -> str:",
+   "        need = Counter(t)\n        window = {}",
+   "        have, required = 0, len(need)\n        best_len, best_l = float('inf'), 0",
+   "        left = 0\n        for right, ch in enumerate(s):\n            window[ch] = window.get(ch, 0) + 1",
+   "            if ch in need and window[ch] == need[ch]:\n                have += 1",
+   "            while have == required:",
+   "                if right - left + 1 < best_len:\n                    best_len, best_l = right - left + 1, left",
+   "                out = s[left]\n                window[out] -= 1",
+   "                if out in need and window[out] < need[out]:\n                    have -= 1",
+   "                left += 1",
+   "        return \"\" if best_len == float('inf') else s[best_l:best_l + best_len]"
+  ],
+  "groups": [
+   [
+    7,
+    8
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "minimum-window-substring",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Tree BFS",
+   "Sliding window",
+   "Stack",
+   "Greedy"
+  ],
+  "lesson": "sliding-window",
+  "patterns": [
+   "Sliding window"
+  ],
+  "problem": [
+   {
+    "text": "Given strings `s` and `t`, return the **shortest substring** of `s` that contains every character of `t`, counting duplicates. Return \"\" if there is none.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+    "output": "\"BANC\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "minimum window",
+   "contains every character of t"
+  ]
+ }
+}

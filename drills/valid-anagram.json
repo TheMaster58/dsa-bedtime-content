@@ -1,0 +1,95 @@
+{
+ "bugs": [
+  {
+   "buggy": "return True",
+   "got": "True",
+   "input": "s = 'a', t = 'ab'",
+   "kind": "return",
+   "line": 4,
+   "want": "False",
+   "why": "The function returns the opposite answer here."
+  },
+  {
+   "buggy": "count[a] = count.get(a, 0)",
+   "got": "False",
+   "input": "s = 'anagram', t = 'nagaram'",
+   "kind": "off-by-one",
+   "line": 7,
+   "want": "True",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "return all(v != 0 for v in count.values())",
+   "got": "False",
+   "input": "s = 'anagram', t = 'nagaram'",
+   "kind": "comparison",
+   "line": 9,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:\n        if len(s) != len(t):\n            return False\n        count = {}\n        for a, b in zip(s, t):\n            count[a] = count.get(a, 0) + 1\n            count[b] = count.get(b, 0) - 1\n        return all(v == 0 for v in count.values())",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(2ⁿ)",
+   "O(n log n)",
+   "O(k log n)",
+   "O(n)"
+  ],
+  "space": "O(1)",
+  "why": "At most 26 different letters for lowercase input, so the dict stays small."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:",
+   "        if len(s) != len(t):\n            return False",
+   "        count = {}",
+   "        for a, b in zip(s, t):",
+   "            count[a] = count.get(a, 0) + 1",
+   "            count[b] = count.get(b, 0) - 1",
+   "        return all(v == 0 for v in count.values())"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "valid-anagram",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "1-D dynamic programming",
+   "Simulation and in-place tricks",
+   "Graph BFS and DFS",
+   "Hash maps and sets"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map",
+   "Counting"
+  ],
+  "problem": [
+   {
+    "text": "Return `True` if `t` is an **anagram** of `s`: the same letters, each used the same number of times, in any order.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"anagram\", t = \"nagaram\"",
+    "output": "True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "anagram",
+   "same letters"
+  ]
+ }
+}

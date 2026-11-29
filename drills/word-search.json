@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "return False",
+   "got": "False",
+   "input": "board = [['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']], word = 'SEE'",
+   "kind": "return",
+   "line": 6,
+   "want": "True",
+   "why": "The function returns the opposite answer here."
+  },
+  {
+   "buggy": "if (r < 0 or c < 0 or r > rows or c >= cols",
+   "got": "raises IndexError",
+   "input": "board = [['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']], word = 'SEE'",
+   "kind": "comparison",
+   "line": 7,
+   "want": "True",
+   "why": "`>=` became `>`, so the case where the two sides are equal is handled wrongly."
+  },
+  {
+   "buggy": "found = (dfs(r, c, i + 1) or dfs(r - 1, c, i + 1) or",
+   "got": "False",
+   "input": "board = [['A', 'B', 'C', 'E'], ['S', 'F', 'C', 'S'], ['A', 'D', 'E', 'E']], word = 'SEE'",
+   "kind": "off-by-one",
+   "line": 11,
+   "want": "True",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        rows, cols = len(board), len(board[0])\n        def dfs(r, c, i):\n            if i == len(word):\n                return True\n            if (r < 0 or c < 0 or r >= rows or c >= cols\n                    or board[r][c] != word[i]):\n                return False\n            board[r][c] = '#'\n            found = (dfs(r + 1, c, i + 1) or dfs(r - 1, c, i + 1) or\n                     dfs(r, c + 1, i + 1) or dfs(r, c - 1, i + 1))\n            board[r][c] = word[i]\n            return found\n        for r in range(rows):\n            for c in range(cols):\n                if dfs(r, c, 0):\n                    return True\n        return False",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(log n)",
+   "O(2ⁿ)",
+   "O(n²)",
+   "O(m · n · 4^L)"
+  ],
+  "space": "O(L)",
+  "why": "Up to m × n starting cells; each search branches up to 4 ways (really 3 after the first step) for L letters. The recursion is L deep."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:",
+   "        rows, cols = len(board), len(board[0])\n        def dfs(r, c, i):",
+   "            if i == len(word):\n                return True",
+   "            if (r < 0 or c < 0 or r >= rows or c >= cols",
+   "                    or board[r][c] != word[i]):",
+   "                return False",
+   "            board[r][c] = '#'\n            found = (dfs(r + 1, c, i + 1) or dfs(r - 1, c, i + 1) or",
+   "                     dfs(r, c + 1, i + 1) or dfs(r, c - 1, i + 1))",
+   "            board[r][c] = word[i]\n            return found",
+   "        for r in range(rows):\n            for c in range(cols):",
+   "                if dfs(r, c, 0):\n                    return True",
+   "        return False"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "word-search",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Union-find",
+   "Heaps and top-k",
+   "Backtracking",
+   "Hash maps and sets"
+  ],
+  "lesson": "backtracking",
+  "patterns": [
+   "Backtracking",
+   "Grid DFS"
+  ],
+  "problem": [
+   {
+    "text": "Given a grid of letters and a `word`, return `True` if the word can be spelled by moving between **adjacent** cells (up, down, left, right). A cell can't be used twice in the same word.",
+    "type": "p"
+   },
+   {
+    "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"",
+    "output": "True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "adjacent cells",
+   "same cell may not be used more than once"
+  ]
+ }
+}

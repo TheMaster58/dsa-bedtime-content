@@ -1,0 +1,87 @@
+{
+ "bugs": [
+  {
+   "buggy": "while l >= 0 and r <= len(s) and s[l] == s[r]:",
+   "got": "raises IndexError",
+   "input": "s = 'a'",
+   "kind": "comparison",
+   "line": 4,
+   "want": "'a'",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "if r + l > best_r - best_l:",
+   "got": "''",
+   "input": "s = 'a'",
+   "kind": "arithmetic",
+   "line": 10,
+   "want": "'a'",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "return s[best_l:best_r]",
+   "got": "''",
+   "input": "s = 'a'",
+   "kind": "off-by-one",
+   "line": 12,
+   "want": "'a'",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        def expand(l, r):\n            while l >= 0 and r < len(s) and s[l] == s[r]:\n                l, r = l - 1, r + 1\n            return l + 1, r - 1\n        best_l, best_r = 0, 0\n        for i in range(len(s)):\n            for l, r in (expand(i, i), expand(i, i + 1)):\n                if r - l > best_r - best_l:\n                    best_l, best_r = l, r\n        return s[best_l:best_r + 1]",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n)",
+   "O(log n)",
+   "O(n²)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(1)",
+  "why": "2n - 1 centres, each expanding at most n/2 steps."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def longestPalindrome(self, s: str) -> str:",
+   "        def expand(l, r):",
+   "            while l >= 0 and r < len(s) and s[l] == s[r]:\n                l, r = l - 1, r + 1",
+   "            return l + 1, r - 1",
+   "        best_l, best_r = 0, 0",
+   "        for i in range(len(s)):",
+   "            for l, r in (expand(i, i), expand(i, i + 1)):",
+   "                if r - l > best_r - best_l:\n                    best_l, best_r = l, r",
+   "        return s[best_l:best_r + 1]"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "longest-palindromic-substring",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Two pointers",
+   "Greedy",
+   "2-D dynamic programming"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Expand around centre"
+  ],
+  "problem": [
+   {
+    "text": "Return the longest **palindromic substring** of `s`.",
+    "type": "p"
+   },
+   {
+    "explain": "\"aba\" is also a correct answer.",
+    "input": "s = \"babad\"",
+    "output": "\"bab\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "longest palindromic substring"
+  ]
+ }
+}

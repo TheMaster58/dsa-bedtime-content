@@ -1,0 +1,96 @@
+{
+ "bugs": [
+  {
+   "buggy": "if nums[i] >= 0:",
+   "got": "[]",
+   "input": "nums = [0, 0, 0, 0]",
+   "kind": "comparison",
+   "line": 6,
+   "want": "[(0, 0, 0)]",
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "if i > 0 or nums[i] == nums[i - 1]:",
+   "got": "[]",
+   "input": "nums = [0, 0, 0, 0]",
+   "kind": "logic",
+   "line": 8,
+   "want": "[(0, 0, 0)]",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "l, r = i + 1, len(nums)",
+   "got": "raises IndexError",
+   "input": "nums = [0, 0, 0, 0]",
+   "kind": "off-by-one",
+   "line": 10,
+   "want": "[(0, 0, 0)]",
+   "why": "A `- 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        res = []\n        for i in range(len(nums)):\n            if nums[i] > 0:\n                break\n            if i > 0 and nums[i] == nums[i - 1]:\n                continue\n            l, r = i + 1, len(nums) - 1\n            while l < r:\n                s = nums[i] + nums[l] + nums[r]\n                if s < 0:\n                    l += 1\n                elif s > 0:\n                    r -= 1\n                else:\n                    res.append([nums[i], nums[l], nums[r]])\n                    l += 1\n                    r -= 1\n                    while l < r and nums[l] == nums[l - 1]:\n                        l += 1\n        return res",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(log n)",
+   "O(n + m)",
+   "O(n · m)",
+   "O(n²)"
+  ],
+  "space": "O(1) extra",
+  "why": "For each of n fixed numbers, the two pointers sweep the rest once. Sorting adds O(n log n), which is smaller. (Python's sort uses some memory internally, but we add nothing big ourselves.)"
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:",
+   "        nums.sort()\n        res = []\n        for i in range(len(nums)):",
+   "            if nums[i] > 0:\n                break",
+   "            if i > 0 and nums[i] == nums[i - 1]:\n                continue",
+   "            l, r = i + 1, len(nums) - 1\n            while l < r:",
+   "                s = nums[i] + nums[l] + nums[r]",
+   "                if s < 0:\n                    l += 1",
+   "                elif s > 0:\n                    r -= 1\n                else:",
+   "                    res.append([nums[i], nums[l], nums[r]])",
+   "                    l += 1\n                    r -= 1",
+   "                    while l < r and nums[l] == nums[l - 1]:\n                        l += 1",
+   "        return res"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "3sum",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Two pointers",
+   "Tree DFS (and BSTs)",
+   "Greedy",
+   "Bit manipulation"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Sort + two pointers"
+  ],
+  "problem": [
+   {
+    "text": "Return every **unique** triple `[a, b, c]` from `nums` (at three different positions) where `a + b + c == 0`. The output must not contain the same triple twice.",
+    "type": "p"
+   },
+   {
+    "explain": "[-1, 0, 1] can be built two ways (with either -1), but it's listed once.",
+    "input": "nums = [-1, 0, 1, 2, -1, -4]",
+    "output": "[[-1, -1, 2], [-1, 0, 1]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "triplets that sum to zero",
+   "no duplicate triplets"
+  ]
+ }
+}

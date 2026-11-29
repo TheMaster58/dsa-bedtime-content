@@ -172,6 +172,14 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
      "caption": "Width 6 × height min(8, 3) = **18**. (best stays 49) The shorter wall is 3, so move **R** inward.",
      "parts": [
       {
@@ -310,6 +318,14 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
      "caption": "Width 3 × height min(8, 5) = **15**. (best stays 49) The shorter wall is 5, so move **R** inward.",
      "parts": [
       {

@@ -1,0 +1,74 @@
+{
+ "bugs": [
+  {
+   "buggy": "root.right, root.right = (self.invertTree(root.right),",
+   "got": "[4, 2, 2, 1, 1, 1, 1]",
+   "input": "root = [4, 2, 7, 1, 3, 6, 9]",
+   "kind": "left-right",
+   "line": 4,
+   "want": "[4, 7, 2, 9, 6, 3, 1]",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  },
+  {
+   "buggy": "self.invertTree(root.right))",
+   "got": "[4, 7, 7, 9, 9, 9, 9]",
+   "input": "root = [4, 2, 7, 1, 3, 6, 9]",
+   "kind": "left-right",
+   "line": 5,
+   "want": "[4, 7, 2, 9, 6, 3, 1]",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  }
+ ],
+ "code": "class Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        if root:\n            root.left, root.right = (self.invertTree(root.right),\n                                     self.invertTree(root.left))\n        return root",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n · m)",
+   "O(n)",
+   "O(n log n)",
+   "O(k log n)"
+  ],
+  "space": "O(h)",
+  "why": "Each node is visited once."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:",
+   "        if root:",
+   "            root.left, root.right = (self.invertTree(root.right),",
+   "                                     self.invertTree(root.left))",
+   "        return root"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "invert-binary-tree",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Binary search",
+   "Intervals",
+   "Backtracking"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "Tree DFS"
+  ],
+  "problem": [
+   {
+    "text": "Invert a binary tree: produce its mirror image, where every node's left and right children are swapped.",
+    "type": "p"
+   },
+   {
+    "input": "root = [4,2,7,1,3,6,9]",
+    "output": "[4,7,2,9,6,3,1]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "invert",
+   "mirror"
+  ]
+ }
+}

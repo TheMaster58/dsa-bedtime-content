@@ -165,6 +165,14 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
      "caption": "R = 2: **w** is already in the window. Drop letters from the left until it isn't.",
      "parts": [
       {
@@ -308,6 +316,14 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
      "caption": "R = 4: window **wke** (length 3). Best so far: 3.",
      "parts": [
       {

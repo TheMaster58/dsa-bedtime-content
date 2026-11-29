@@ -112,6 +112,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "4",
+       "6",
+       "7",
+       "8"
+      ],
+      "question": "What is res after this step?"
+     },
      "caption": "x = **3**. Options: 3 alone, 3×hi = 6, 3×lo = 6. New hi = **6**, lo = **3**.",
      "parts": [
       {
@@ -195,6 +205,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "-49",
+       "-48",
+       "-47",
+       "-12"
+      ],
+      "question": "What is lo after this step?"
+     },
      "caption": "x = **4**. Options: 4 alone, 4×hi = -8, 4×lo = -48. New hi = **4**, lo = **-48**.",
      "parts": [
       {

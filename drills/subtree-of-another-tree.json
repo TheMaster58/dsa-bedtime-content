@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "if a or not b:",
+   "got": "False",
+   "input": "root = [3, 4, 5, 1, 2], subRoot = [4, 1, 2]",
+   "kind": "logic",
+   "line": 4,
+   "want": "True",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "return a.val != b.val and same(a.left, b.left) and same(a.right, b.right)",
+   "got": "False",
+   "input": "root = [3, 4, 5, 1, 2], subRoot = [4, 1, 2]",
+   "kind": "comparison",
+   "line": 6,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return same(node, subRoot) or dfs(node.right) or dfs(node.right)",
+   "got": "False",
+   "input": "root = [3, 4, 5, 1, 2], subRoot = [4, 1, 2]",
+   "kind": "left-right",
+   "line": 10,
+   "want": "True",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  }
+ ],
+ "code": "class Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        def same(a, b):\n            if not a or not b:\n                return a is b\n            return a.val == b.val and same(a.left, b.left) and same(a.right, b.right)\n        def dfs(node):\n            if not node:\n                return False\n            return same(node, subRoot) or dfs(node.left) or dfs(node.right)\n        return dfs(root)",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(m · n)",
+   "O(log n)",
+   "O(k log n)",
+   "O(n)"
+  ],
+  "space": "O(h)",
+  "why": "Up to m nodes of root, each compared against n nodes of subRoot. (Serializing both trees and searching for one string in the other gets O(m + n).)"
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:",
+   "        def same(a, b):",
+   "            if not a or not b:\n                return a is b",
+   "            return a.val == b.val and same(a.left, b.left) and same(a.right, b.right)",
+   "        def dfs(node):",
+   "            if not node:\n                return False",
+   "            return same(node, subRoot) or dfs(node.left) or dfs(node.right)",
+   "        return dfs(root)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "subtree-of-another-tree",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Stack",
+   "Binary search",
+   "Simulation and in-place tricks",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "Tree DFS"
+  ],
+  "problem": [
+   {
+    "text": "Return `True` if `subRoot` appears in `root` as a **subtree**: some node of root together with *all* of its descendants is identical to subRoot.",
+    "type": "p"
+   },
+   {
+    "input": "root = [3,4,5,1,2], subRoot = [4,1,2]",
+    "output": "True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "subtree",
+   "same structure and node values"
+  ]
+ }
+}

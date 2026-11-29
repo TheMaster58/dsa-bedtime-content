@@ -1,0 +1,58 @@
+{
+ "code": "from collections import defaultdict\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        groups = defaultdict(list)\n        for word in strs:\n            count = [0] * 26\n            for ch in word:\n                count[ord(ch) - ord('a')] += 1\n            groups[tuple(count)].append(word)\n        return list(groups.values())",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n · k)",
+   "O(1)",
+   "O(n + m)",
+   "O(log n)"
+  ],
+  "space": "O(n · k)",
+  "why": "n words of length up to k: counting letters is O(k) per word. Storing all words is O(n · k)."
+ },
+ "order": {
+  "chunks": [
+   "from collections import defaultdict",
+   "class Solution:",
+   "    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:",
+   "        groups = defaultdict(list)",
+   "        for word in strs:",
+   "            count = [0] * 26",
+   "            for ch in word:\n                count[ord(ch) - ord('a')] += 1",
+   "            groups[tuple(count)].append(word)",
+   "        return list(groups.values())"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "group-anagrams",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Greedy",
+   "Backtracking",
+   "Union-find",
+   "Hash maps and sets"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map",
+   "Canonical key"
+  ],
+  "problem": [
+   {
+    "text": "Group a list of words so that anagrams end up together. Return the groups in any order.",
+    "type": "p"
+   },
+   {
+    "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+    "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "group the anagrams together"
+  ]
+ }
+}

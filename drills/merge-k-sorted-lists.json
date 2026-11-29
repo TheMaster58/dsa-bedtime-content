@@ -1,0 +1,70 @@
+{
+ "code": "import heapq\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        heap = [(node.val, i, node) for i, node in enumerate(lists) if node]\n        heapq.heapify(heap)\n        dummy = tail = ListNode()\n        while heap:\n            _, i, node = heapq.heappop(heap)\n            tail.next = tail = node\n            if node.next:\n                heapq.heappush(heap, (node.next.val, i, node.next))\n        return dummy.next",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n³)",
+   "O(N log k)",
+   "O(n · m)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(k)",
+  "why": "Each of the N nodes is pushed and popped once, and the heap never holds more than k entries."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "class Solution:",
+   "    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:",
+   "        heap = [(node.val, i, node) for i, node in enumerate(lists) if node]",
+   "        heapq.heapify(heap)",
+   "        dummy = tail = ListNode()",
+   "        while heap:",
+   "            _, i, node = heapq.heappop(heap)",
+   "            tail.next = tail = node",
+   "            if node.next:\n                heapq.heappush(heap, (node.next.val, i, node.next))",
+   "        return dummy.next"
+  ],
+  "groups": [
+   [
+    4,
+    5
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "merge-k-sorted-lists",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "2-D dynamic programming",
+   "Heaps and top-k",
+   "Prefix and suffix",
+   "Greedy"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Heap",
+   "K-way merge"
+  ],
+  "problem": [
+   {
+    "text": "You're given `k` sorted linked lists. Merge them into one sorted list and return it.",
+    "type": "p"
+   },
+   {
+    "input": "lists = [1→4→5, 1→3→4, 2→6]",
+    "output": "1→1→2→3→4→4→5→6",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "k sorted linked lists",
+   "merge into one"
+  ]
+ }
+}

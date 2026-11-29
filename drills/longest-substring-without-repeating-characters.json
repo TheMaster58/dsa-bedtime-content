@@ -1,0 +1,98 @@
+{
+ "bugs": [
+  {
+   "buggy": "left = best = 1",
+   "got": "1",
+   "input": "s = ''",
+   "kind": "start-value",
+   "line": 4,
+   "want": "0",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "left += 2",
+   "got": "raises IndexError",
+   "input": "s = 'bbbbb'",
+   "kind": "step",
+   "line": 8,
+   "want": "1",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  },
+  {
+   "buggy": "best = max(best, right - left)",
+   "got": "0",
+   "input": "s = 'bbbbb'",
+   "kind": "off-by-one",
+   "line": 10,
+   "want": "1",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        seen = set()\n        left = best = 0\n        for right, ch in enumerate(s):\n            while ch in seen:\n                seen.remove(s[left])\n                left += 1\n            seen.add(ch)\n            best = max(best, right - left + 1)\n        return best",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(2ⁿ)",
+   "O(log n)",
+   "O(n)",
+   "O(n · m)"
+  ],
+  "space": "O(k)",
+  "why": "Each character enters and leaves the set at most once. k is the alphabet size (the set never holds more distinct letters than that)."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:",
+   "        seen = set()",
+   "        left = best = 0",
+   "        for right, ch in enumerate(s):",
+   "            while ch in seen:",
+   "                seen.remove(s[left])",
+   "                left += 1",
+   "            seen.add(ch)",
+   "            best = max(best, right - left + 1)",
+   "        return best"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "longest-substring-without-repeating-characters",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Stack",
+   "Sliding window",
+   "Binary search"
+  ],
+  "lesson": "sliding-window",
+  "patterns": [
+   "Sliding window"
+  ],
+  "problem": [
+   {
+    "text": "Return the length of the longest **substring** of `s` (a contiguous piece) with no repeated characters.",
+    "type": "p"
+   },
+   {
+    "explain": "\"wke\". Note \"pwke\" is a subsequence, not a substring.",
+    "input": "s = \"pwwkew\"",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "longest substring",
+   "without repeating characters"
+  ]
+ }
+}

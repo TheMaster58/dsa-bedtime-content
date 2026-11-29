@@ -1,0 +1,82 @@
+{
+ "bugs": [
+  {
+   "buggy": "if p and not q:",
+   "got": "False",
+   "input": "p = [], q = []",
+   "kind": "logic",
+   "line": 3,
+   "want": "True",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "return False",
+   "got": "False",
+   "input": "p = [], q = []",
+   "kind": "return",
+   "line": 4,
+   "want": "True",
+   "why": "The function returns the opposite answer here."
+  },
+  {
+   "buggy": "return self.isSameTree(p.right, q.left) and self.isSameTree(p.right, q.right)",
+   "got": "False",
+   "input": "p = [1, 2, 3], q = [1, 2, 3]",
+   "kind": "left-right",
+   "line": 7,
+   "want": "True",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  }
+ ],
+ "code": "class Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:\n        if not p and not q:\n            return True\n        if not p or not q or p.val != q.val:\n            return False\n        return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n + m)",
+   "O(n³)",
+   "O(n · m)",
+   "O(n)"
+  ],
+  "space": "O(h)",
+  "why": "Each pair of nodes is compared once; recursion depth is the height."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:",
+   "        if not p and not q:\n            return True",
+   "        if not p or not q or p.val != q.val:\n            return False",
+   "        return self.isSameTree(p.left, q.left) and self.isSameTree(p.right, q.right)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "same-tree",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Intervals",
+   "Tree DFS (and BSTs)",
+   "Greedy",
+   "Prefix and suffix"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "Tree DFS"
+  ],
+  "problem": [
+   {
+    "text": "Return `True` if two binary trees `p` and `q` have the same shape and the same values in the same places.",
+    "type": "p"
+   },
+   {
+    "input": "p = [1,2,3], q = [1,2,3]",
+    "output": "True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "structurally identical",
+   "same values"
+  ]
+ }
+}

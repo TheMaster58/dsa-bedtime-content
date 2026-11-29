@@ -1,0 +1,90 @@
+{
+ "bugs": [
+  {
+   "buggy": "if y in adj[x]:",
+   "got": "'zx'",
+   "input": "words = ['z', 'x', 'z']",
+   "kind": "logic",
+   "line": 9,
+   "want": "['z', 'x', 'z']",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "queue = deque(ch for ch in indegree if indegree[ch] != 0)",
+   "got": "''",
+   "input": "words = ['wrt', 'wrf', 'er', 'ett', 'rftt']",
+   "kind": "comparison",
+   "line": 16,
+   "want": "['wrt', 'wrf', 'er', 'ett', 'rftt']",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "if indegree[nxt] != 0:",
+   "got": "''",
+   "input": "words = ['wrt', 'wrf', 'er', 'ett', 'rftt']",
+   "kind": "comparison",
+   "line": 23,
+   "want": "['wrt', 'wrf', 'er', 'ett', 'rftt']",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "from collections import deque\nclass Solution:\n    def alienOrder(self, words: List[str]) -> str:\n        adj = {ch: set() for w in words for ch in w}\n        indegree = {ch: 0 for ch in adj}\n        for a, b in zip(words, words[1:]):\n            for x, y in zip(a, b):\n                if x != y:\n                    if y not in adj[x]:\n                        adj[x].add(y)\n                        indegree[y] += 1\n                    break\n            else:\n                if len(a) > len(b):\n                    return \"\"\n        queue = deque(ch for ch in indegree if indegree[ch] == 0)\n        order = []\n        while queue:\n            ch = queue.popleft()\n            order.append(ch)\n            for nxt in adj[ch]:\n                indegree[nxt] -= 1\n                if indegree[nxt] == 0:\n                    queue.append(nxt)\n        return \"\".join(order) if len(order) == len(indegree) else \"\"",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(2ⁿ)",
+   "O(log n)",
+   "O(C)",
+   "O(k log n)"
+  ],
+  "space": "O(1)",
+  "why": "C = total characters across all words. At most 26 letters and 26² edges."
+ },
+ "order": {
+  "chunks": [
+   "from collections import deque",
+   "class Solution:\n    def alienOrder(self, words: List[str]) -> str:\n        adj = {ch: set() for w in words for ch in w}",
+   "        indegree = {ch: 0 for ch in adj}\n        for a, b in zip(words, words[1:]):",
+   "            for x, y in zip(a, b):\n                if x != y:",
+   "                    if y not in adj[x]:\n                        adj[x].add(y)\n                        indegree[y] += 1",
+   "                    break",
+   "            else:\n                if len(a) > len(b):\n                    return \"\"",
+   "        queue = deque(ch for ch in indegree if indegree[ch] == 0)",
+   "        order = []\n        while queue:\n            ch = queue.popleft()",
+   "            order.append(ch)\n            for nxt in adj[ch]:\n                indegree[nxt] -= 1",
+   "                if indegree[nxt] == 0:\n                    queue.append(nxt)",
+   "        return \"\".join(order) if len(order) == len(indegree) else \"\""
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "alien-dictionary",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Topological sort",
+   "Union-find",
+   "Heaps and top-k",
+   "Tree BFS"
+  ],
+  "lesson": "topological-sort",
+  "patterns": [
+   "Topological sort"
+  ],
+  "problem": [
+   {
+    "text": "An alien language uses English letters in an unknown order. You get a list of words **sorted** in that language. Return a string of its letters in a valid order, or \"\" if the list is inconsistent. Any valid order is accepted.",
+    "type": "p"
+   },
+   {
+    "input": "words = [\"wrt\",\"wrf\",\"er\",\"ett\",\"rftt\"]",
+    "output": "\"wertf\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "sorted in the alien language",
+   "order of letters"
+  ]
+ }
+}

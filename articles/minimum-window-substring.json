@@ -163,6 +163,14 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
      "caption": "R = 5 ('C'): that covers 'C'. have = 3/3.",
      "parts": [
       {
@@ -422,6 +430,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 3,
+      "choices": [
+       "index 9",
+       "index 10",
+       "index 11",
+       "index 12"
+      ],
+      "question": "Where does R jump to?"
+     },
      "caption": "R = 12 ('C'): that covers 'C'. have = 3/3.",
      "parts": [
       {

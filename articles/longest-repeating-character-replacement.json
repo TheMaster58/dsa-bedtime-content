@@ -223,6 +223,14 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
      "caption": "R = 3: window **AABA** needs 1 change. Best: 4.",
      "parts": [
       {
@@ -453,6 +461,14 @@
      ]
     },
     {
+     "ask": {
+      "answer": 0,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
      "caption": "R = 5: window **BABB** needs 1 change. Best: 4.",
      "parts": [
       {

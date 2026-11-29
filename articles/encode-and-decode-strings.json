@@ -200,6 +200,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "index 0",
+       "index 2",
+       "index 4",
+       "index 6"
+      ],
+      "question": "Where does i jump to?"
+     },
      "caption": "Decode: read digits up to the first '#' from i = 4: length **3**. Take the next 3 characters as-is: 'a#b', even if they contain '#'.",
      "parts": [
       {

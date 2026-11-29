@@ -1,0 +1,83 @@
+{
+ "bugs": [
+  {
+   "buggy": "if len(self.large) >= len(self.small):",
+   "detail": "after [-4, 2] findMedian() = 2.0, expected -1.0",
+   "kind": "comparison",
+   "line": 9,
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "if len(self.small) >= len(self.large):",
+   "detail": "after [-4, 2] findMedian() = -4.0, expected -1.0",
+   "kind": "comparison",
+   "line": 12,
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "import heapq\nclass MedianFinder:\n    def __init__(self):\n        self.small = []\n        self.large = []\n    def addNum(self, num: int) -> None:\n        heapq.heappush(self.small, -num)\n        heapq.heappush(self.large, -heapq.heappop(self.small))\n        if len(self.large) > len(self.small):\n            heapq.heappush(self.small, -heapq.heappop(self.large))\n    def findMedian(self) -> float:\n        if len(self.small) > len(self.large):\n            return float(-self.small[0])\n        return (-self.small[0] + self.large[0]) / 2",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(2ⁿ)",
+   "O(log n) add, O(1) median",
+   "O(n · m)",
+   "O(1)"
+  ],
+  "space": "O(n)",
+  "why": "A few heap pushes and pops per add; the median reads two tops."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "class MedianFinder:",
+   "    def __init__(self):",
+   "        self.small = []",
+   "        self.large = []",
+   "    def addNum(self, num: int) -> None:",
+   "        heapq.heappush(self.small, -num)",
+   "        heapq.heappush(self.large, -heapq.heappop(self.small))",
+   "        if len(self.large) > len(self.small):\n            heapq.heappush(self.small, -heapq.heappop(self.large))",
+   "    def findMedian(self) -> float:",
+   "        if len(self.small) > len(self.large):\n            return float(-self.small[0])",
+   "        return (-self.small[0] + self.large[0]) / 2"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "find-median-from-data-stream",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Topological sort",
+   "Sliding window",
+   "Heaps and top-k"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Two heaps"
+  ],
+  "problem": [
+   {
+    "text": "Design `MedianFinder` with `addNum(num)`, which adds a number from a stream, and `findMedian()`, which returns the median of everything added so far (the average of the middle two for an even count).",
+    "type": "p"
+   },
+   {
+    "input": "addNum(1), addNum(2), findMedian(), addNum(3), findMedian()",
+    "output": "1.5, 2.0",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "median",
+   "data stream",
+   "addNum / findMedian"
+  ]
+ }
+}

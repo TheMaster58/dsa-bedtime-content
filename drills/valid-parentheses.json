@@ -1,0 +1,92 @@
+{
+ "bugs": [
+  {
+   "buggy": "if not stack and stack[-1] != pairs[ch]:",
+   "got": "raises IndexError",
+   "input": "s = ')'",
+   "kind": "logic",
+   "line": 7,
+   "want": "False",
+   "why": "`or` became `and`, so the condition is far too strict."
+  },
+  {
+   "buggy": "return True",
+   "got": "True",
+   "input": "s = ')'",
+   "kind": "return",
+   "line": 8,
+   "want": "False",
+   "why": "The function returns the opposite answer here."
+  },
+  {
+   "buggy": "return stack",
+   "got": "[]",
+   "input": "s = '()'",
+   "kind": "logic",
+   "line": 12,
+   "want": "True",
+   "why": "A `not` went missing, so the test is inverted."
+  }
+ ],
+ "code": "class Solution:\n    def isValid(self, s: str) -> bool:\n        pairs = {')': '(', ']': '[', '}': '{'}\n        stack = []\n        for ch in s:\n            if ch in pairs:\n                if not stack or stack[-1] != pairs[ch]:\n                    return False\n                stack.pop()\n            else:\n                stack.append(ch)\n        return not stack",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n log n)",
+   "O(n · m)",
+   "O(n)",
+   "O(n²)"
+  ],
+  "space": "O(n)",
+  "why": "One pass; the stack can hold up to n openers."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isValid(self, s: str) -> bool:",
+   "        pairs = {')': '(', ']': '[', '}': '{'}",
+   "        stack = []",
+   "        for ch in s:",
+   "            if ch in pairs:",
+   "                if not stack or stack[-1] != pairs[ch]:\n                    return False",
+   "                stack.pop()",
+   "            else:\n                stack.append(ch)",
+   "        return not stack"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "valid-parentheses",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Graph BFS and DFS",
+   "Intervals",
+   "Stack",
+   "Topological sort"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Stack"
+  ],
+  "problem": [
+   {
+    "text": "Given a string of `()[]{}`, return `True` if every bracket is closed by the same type of bracket, in the right order.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"([]{})\"",
+    "output": "True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "open brackets closed by the same type",
+   "correct order"
+  ]
+ }
+}

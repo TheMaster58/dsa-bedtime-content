@@ -110,6 +110,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "-1",
+       "1",
+       "2",
+       "7"
+      ],
+      "question": "What is min after this step?"
+     },
      "caption": "Day 1: price **1** is cheaper than 7. New best buy day. Any future sale is better measured from here.",
      "parts": [
       {

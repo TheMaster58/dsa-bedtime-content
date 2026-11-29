@@ -119,6 +119,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "3",
+       "8",
+       "9",
+       "10"
+      ],
+      "question": "What is x after this step?"
+     },
      "caption": "Index 1: **8** needs a partner of **2**. Not in `seen` yet, so remember `8 → 1` and move on.",
      "parts": [
       {
@@ -234,6 +244,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "4",
+       "9",
+       "11",
+       "14"
+      ],
+      "question": "What is x after this step?"
+     },
      "caption": "Index 3: **11** needs a partner of **-1**. Not in `seen` yet, so remember `11 → 3` and move on.",
      "parts": [
       {

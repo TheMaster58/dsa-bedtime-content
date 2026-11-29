@@ -1,0 +1,78 @@
+{
+ "bugs": [
+  {
+   "buggy": "if node:",
+   "detail": "raises AttributeError",
+   "kind": "logic",
+   "line": 3,
+   "why": "A `not` went missing, so the test is inverted."
+  }
+ ],
+ "code": "class Solution:\n    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:\n        if not node:\n            return None\n        copies = {}\n        def clone(n):\n            if n in copies:\n                return copies[n]\n            copy = Node(n.val)\n            copies[n] = copy\n            for nb in n.neighbors:\n                copy.neighbors.append(clone(nb))\n            return copy\n        return clone(node)",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(V + E)",
+   "O(n²)",
+   "O(n³)",
+   "O(k log n)"
+  ],
+  "space": "O(V)",
+  "why": "Each node is copied once and each edge followed once (twice, being undirected)."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:",
+   "        if not node:\n            return None",
+   "        copies = {}",
+   "        def clone(n):",
+   "            if n in copies:\n                return copies[n]",
+   "            copy = Node(n.val)",
+   "            copies[n] = copy",
+   "            for nb in n.neighbors:\n                copy.neighbors.append(clone(nb))",
+   "            return copy",
+   "        return clone(node)"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "clone-graph",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Bit manipulation",
+   "Backtracking",
+   "Graph BFS and DFS",
+   "Union-find"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph DFS",
+   "Hash map"
+  ],
+  "problem": [
+   {
+    "text": "Given a node of a connected undirected graph, return a **deep copy** of the whole graph. Each node has a value and a list of neighbours.",
+    "type": "p"
+   },
+   {
+    "input": "adjList = [[2,4],[1,3],[2,4],[1,3]]",
+    "output": "a new graph with the same shape",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "deep copy",
+   "connected undirected graph"
+  ]
+ }
+}

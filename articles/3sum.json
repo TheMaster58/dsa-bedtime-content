@@ -181,6 +181,15 @@
      ]
     },
     {
+     "ask": {
+      "answer": 0,
+      "choices": [
+       "L",
+       "R",
+       "i"
+      ],
+      "question": "Which pointer moves next?"
+     },
      "caption": "L = 3, R = 5: -4 + 0 + 2 = **-2**, too small. Move **L right** to pick a bigger number.",
      "parts": [
       {
@@ -263,6 +272,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 0,
+      "choices": [
+       "index 2",
+       "index 3",
+       "index 4",
+       "index 5"
+      ],
+      "question": "Where does L jump to?"
+     },
      "caption": "Fix **nums[1] = -1**. Now find two numbers in the rest that sum to **1**, using pointers at both ends.",
      "parts": [
       {

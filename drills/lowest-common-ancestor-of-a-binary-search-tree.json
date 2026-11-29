@@ -1,0 +1,85 @@
+{
+ "bugs": [
+  {
+   "buggy": "if p.val < node.val or q.val < node.val:",
+   "got": "2",
+   "input": "root = [6, 2, 8, 0, 4, 7, 9, None, None, 3, 5], p = 2, q = 8",
+   "kind": "logic",
+   "line": 6,
+   "want": "6",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "node = node.right",
+   "got": "raises AttributeError",
+   "input": "root = [6, 2, 8, 0, 4, 7, 9, None, None, 3, 5], p = 2, q = 4",
+   "kind": "left-right",
+   "line": 7,
+   "want": "2",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  },
+  {
+   "buggy": "elif p.val >= node.val and q.val > node.val:",
+   "got": "4",
+   "input": "root = [6, 2, 8, 0, 4, 7, 9, None, None, 3, 5], p = 2, q = 4",
+   "kind": "comparison",
+   "line": 8,
+   "want": "2",
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "class Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode',\n                             q: 'TreeNode') -> 'TreeNode':\n        node = root\n        while node:\n            if p.val < node.val and q.val < node.val:\n                node = node.left\n            elif p.val > node.val and q.val > node.val:\n                node = node.right\n            else:\n                return node",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(log n)",
+   "O(h)",
+   "O(n log n)",
+   "O(k log n)"
+  ],
+  "space": "O(1)",
+  "why": "One path from the root downwards, no recursion."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode',",
+   "                             q: 'TreeNode') -> 'TreeNode':",
+   "        node = root",
+   "        while node:",
+   "            if p.val < node.val and q.val < node.val:\n                node = node.left",
+   "            elif p.val > node.val and q.val > node.val:\n                node = node.right",
+   "            else:\n                return node"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Union-find",
+   "Tree DFS (and BSTs)",
+   "Tries",
+   "Simulation and in-place tricks"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "BST"
+  ],
+  "problem": [
+   {
+    "text": "Given a BST and two of its nodes `p` and `q`, return their **lowest common ancestor**: the deepest node that has both as descendants (a node counts as its own descendant).",
+    "type": "p"
+   },
+   {
+    "input": "root = [6,2,8,0,4,7,9,null,null,3,5], p = 2, q = 8",
+    "output": "6",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "lowest common ancestor",
+   "BST"
+  ]
+ }
+}

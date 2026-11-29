@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "prev2, prev1 = prev1, min(prev1, prev2 + x)",
+   "got": "0",
+   "input": "nums = [2, 3, 2]",
+   "kind": "min-max",
+   "line": 6,
+   "want": "3",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "if len(nums) != 1:",
+   "got": "0",
+   "input": "nums = [5]",
+   "kind": "comparison",
+   "line": 8,
+   "want": "5",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return min(line(nums[1:]), line(nums[:-1]))",
+   "got": "3",
+   "input": "nums = [1, 2, 3, 1]",
+   "kind": "min-max",
+   "line": 10,
+   "want": "4",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        def line(houses):\n            prev2, prev1 = 0, 0\n            for x in houses:\n                prev2, prev1 = prev1, max(prev1, prev2 + x)\n            return prev1\n        if len(nums) == 1:\n            return nums[0]\n        return max(line(nums[1:]), line(nums[:-1]))",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n³)",
+   "O(n)",
+   "O(k log n)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(n)",
+  "why": "Two linear passes. The slices copy the list (O(n) space); passing start and end indexes instead would make it O(1)."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def rob(self, nums: List[int]) -> int:",
+   "        def line(houses):",
+   "            prev2, prev1 = 0, 0",
+   "            for x in houses:\n                prev2, prev1 = prev1, max(prev1, prev2 + x)",
+   "            return prev1",
+   "        if len(nums) == 1:\n            return nums[0]",
+   "        return max(line(nums[1:]), line(nums[:-1]))"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "house-robber-ii",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Intervals",
+   "Binary search",
+   "1-D dynamic programming",
+   "Heaps and top-k"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "1-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Same as House Robber, but the houses stand in a **circle**: the first and last houses are neighbours too.",
+    "type": "p"
+   },
+   {
+    "explain": "Rob houses 0 and 2: 2 + 9. Houses 0, 2 and 4 would rob two neighbours (4 and 0).",
+    "input": "nums = [2, 7, 9, 3, 1]",
+    "output": "11",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "houses arranged in a circle",
+   "adjacent houses"
+  ]
+ }
+}

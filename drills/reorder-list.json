@@ -1,0 +1,87 @@
+{
+ "bugs": [
+  {
+   "buggy": "while fast or fast.next:",
+   "got": "raises AttributeError",
+   "input": "head = [1]",
+   "kind": "logic",
+   "line": 4,
+   "want": "[1]",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "slow, fast = slow.next, fast.next",
+   "got": "[1, 5, 2, 3, 4]",
+   "input": "head = [1, 2, 3, 4, 5]",
+   "kind": "pointer",
+   "line": 5,
+   "want": "[1, 5, 2, 4, 3]",
+   "why": "`.next.next` became `.next`: the pointer moves one step instead of two."
+  }
+ ],
+ "code": "class Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        slow, fast = head, head.next\n        while fast and fast.next:\n            slow, fast = slow.next, fast.next.next\n        second, slow.next = slow.next, None\n        prev = None\n        while second:\n            nxt = second.next\n            second.next = prev\n            prev, second = second, nxt\n        first, second = head, prev\n        while second:\n            tmp1, tmp2 = first.next, second.next\n            first.next = second\n            second.next = tmp1\n            first, second = tmp1, tmp2",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(k log n)",
+   "O(n + m)",
+   "O(n)",
+   "O(log n)"
+  ],
+  "space": "O(1)",
+  "why": "Three linear passes and a handful of pointers."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:",
+   "        slow, fast = head, head.next",
+   "        while fast and fast.next:\n            slow, fast = slow.next, fast.next.next",
+   "        second, slow.next = slow.next, None",
+   "        prev = None\n        while second:",
+   "            nxt = second.next\n            second.next = prev",
+   "            prev, second = second, nxt",
+   "        first, second = head, prev\n        while second:",
+   "            tmp1, tmp2 = first.next, second.next",
+   "            first.next = second",
+   "            second.next = tmp1",
+   "            first, second = tmp1, tmp2"
+  ],
+  "groups": [
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "reorder-list",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Binary search",
+   "Backtracking",
+   "Linked list techniques",
+   "2-D dynamic programming"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Fast & slow pointers",
+   "Linked list"
+  ],
+  "problem": [
+   {
+    "text": "Reorder the list L0 → L1 → … → Ln into L0 → Ln → L1 → Ln-1 → L2 → … **in place** (change the links, not the values).",
+    "type": "p"
+   },
+   {
+    "input": "1 → 2 → 3 → 4 → 5",
+    "output": "1 → 5 → 2 → 4 → 3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "L0 → Ln → L1 → Ln-1",
+   "in place"
+  ]
+ }
+}

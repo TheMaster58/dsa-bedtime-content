@@ -1,0 +1,92 @@
+{
+ "bugs": [
+  {
+   "buggy": "l, r = 0, len(s)",
+   "got": "raises IndexError",
+   "input": "s = ' '",
+   "kind": "off-by-one",
+   "line": 3,
+   "want": "True",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "while l < r or not s[l].isalnum():",
+   "got": "True",
+   "input": "s = '0P'",
+   "kind": "logic",
+   "line": 5,
+   "want": "False",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "return False",
+   "got": "False",
+   "input": "s = ' '",
+   "kind": "return",
+   "line": 12,
+   "want": "True",
+   "why": "The function returns the opposite answer here."
+  }
+ ],
+ "code": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        l, r = 0, len(s) - 1\n        while l < r:\n            while l < r and not s[l].isalnum():\n                l += 1\n            while l < r and not s[r].isalnum():\n                r -= 1\n            if s[l].lower() != s[r].lower():\n                return False\n            l, r = l + 1, r - 1\n        return True",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n³)",
+   "O(n²)",
+   "O(1)",
+   "O(n)"
+  ],
+  "space": "O(1)",
+  "why": "Each character is visited at most once by one of the pointers."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isPalindrome(self, s: str) -> bool:",
+   "        l, r = 0, len(s) - 1",
+   "        while l < r:",
+   "            while l < r and not s[l].isalnum():\n                l += 1",
+   "            while l < r and not s[r].isalnum():\n                r -= 1",
+   "            if s[l].lower() != s[r].lower():\n                return False",
+   "            l, r = l + 1, r - 1",
+   "        return True"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "valid-palindrome",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Backtracking",
+   "Two pointers",
+   "2-D dynamic programming",
+   "Prefix and suffix"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Two pointers"
+  ],
+  "problem": [
+   {
+    "text": "A phrase is a palindrome if, after **lower-casing** it and **removing everything except letters and digits**, it reads the same forwards and backwards. Return `True` if `s` is one.",
+    "type": "p"
+   },
+   {
+    "explain": "\"amanaplanacanalpanama\".",
+    "input": "s = \"A man, a plan, a canal: Panama\"",
+    "output": "True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "alphanumeric characters",
+   "reads the same forward and backward"
+  ]
+ }
+}

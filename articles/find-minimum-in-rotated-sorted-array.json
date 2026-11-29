@@ -113,6 +113,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 3,
+      "choices": [
+       "index 0",
+       "index 1",
+       "index 3",
+       "index 4"
+      ],
+      "question": "Where does l jump to?"
+     },
      "caption": "m = 5: nums[m] = **1** ≤ nums[r] = 2. So m..r is sorted with no drop. The min is **at m or left of it**. Set r = 5.",
      "parts": [
       {

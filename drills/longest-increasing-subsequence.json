@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "if nums[j] <= nums[i]:",
+   "got": "4",
+   "input": "nums = [7, 7, 7, 7]",
+   "kind": "comparison",
+   "line": 6,
+   "want": "1",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "dp[i] = max(dp[i], dp[j])",
+   "got": "1",
+   "input": "nums = [0, 1, 0, 3, 2, 3]",
+   "kind": "off-by-one",
+   "line": 7,
+   "want": "4",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "return min(dp)",
+   "got": "1",
+   "input": "nums = [0, 1, 0, 3, 2, 3]",
+   "kind": "min-max",
+   "line": 8,
+   "want": "4",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        dp = [1] * len(nums)\n        for i in range(len(nums)):\n            for j in range(i):\n                if nums[j] < nums[i]:\n                    dp[i] = max(dp[i], dp[j] + 1)\n        return max(dp)",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(k log n)",
+   "O(n · m)",
+   "O(n)",
+   "O(n²)"
+  ],
+  "space": "O(n)",
+  "why": "Each i looks back at every earlier j."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:",
+   "        dp = [1] * len(nums)",
+   "        for i in range(len(nums)):",
+   "            for j in range(i):",
+   "                if nums[j] < nums[i]:\n                    dp[i] = max(dp[i], dp[j] + 1)",
+   "        return max(dp)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "longest-increasing-subsequence",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Two pointers",
+   "1-D dynamic programming",
+   "Tree BFS",
+   "Topological sort"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "1-D DP",
+   "Binary search"
+  ],
+  "problem": [
+   {
+    "text": "Return the length of the longest **strictly increasing subsequence** of `nums`. A subsequence keeps the original order but may skip elements.",
+    "type": "p"
+   },
+   {
+    "explain": "For example 2, 3, 7, 18.",
+    "input": "nums = [10, 9, 2, 5, 3, 7, 101, 18]",
+    "output": "4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "strictly increasing subsequence",
+   "longest"
+  ]
+ }
+}

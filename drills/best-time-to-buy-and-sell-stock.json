@@ -1,0 +1,96 @@
+{
+ "bugs": [
+  {
+   "buggy": "min_price = 0",
+   "got": "1",
+   "input": "prices = [1]",
+   "kind": "start-value",
+   "line": 3,
+   "want": "0",
+   "why": "The starting value should be infinity; `0` beats every real answer."
+  },
+  {
+   "buggy": "min_price = max(min_price, p)",
+   "got": "0",
+   "input": "prices = [7, 1, 5, 3, 6, 4]",
+   "kind": "min-max",
+   "line": 6,
+   "want": "5",
+   "why": "`min` became `max`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "best = max(best, p + min_price)",
+   "got": "2",
+   "input": "prices = [1]",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "0",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        min_price = float('inf')\n        best = 0\n        for p in prices:\n            min_price = min(min_price, p)\n            best = max(best, p - min_price)\n        return best",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(log n)",
+   "O(k log n)",
+   "O(n)",
+   "O(1)"
+  ],
+  "space": "O(1)",
+  "why": "One pass, and we only keep two numbers no matter how long the list is."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:",
+   "        min_price = float('inf')",
+   "        best = 0",
+   "        for p in prices:",
+   "            min_price = min(min_price, p)",
+   "            best = max(best, p - min_price)",
+   "        return best"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    4,
+    5
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "best-time-to-buy-and-sell-stock",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Stack",
+   "Binary search",
+   "Backtracking",
+   "Greedy"
+  ],
+  "lesson": "greedy",
+  "patterns": [
+   "Running minimum",
+   "Greedy"
+  ],
+  "problem": [
+   {
+    "text": "`prices[i]` is a stock's price on day `i`. You may buy once and sell once, and the sale must come **after** the purchase. Return the biggest profit you can make, or `0` if no trade makes money.",
+    "type": "p"
+   },
+   {
+    "explain": "Buy on day 1 at 1, sell on day 4 at 6. Profit 6 - 1 = 5.",
+    "input": "prices = [7, 1, 5, 3, 6, 4]",
+    "output": "5",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "buy once and sell once later",
+   "maximum profit"
+  ]
+ }
+}

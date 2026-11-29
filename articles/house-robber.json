@@ -112,6 +112,16 @@
      ]
     },
     {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "0",
+       "1",
+       "2",
+       "5"
+      ],
+      "question": "What is skip after this step?"
+     },
      "caption": "House 1 has 7. Rob it: 0 + 7 = 7. Skip it: 2. best[1] = **7**.",
      "parts": [
       {

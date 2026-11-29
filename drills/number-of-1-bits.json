@@ -1,0 +1,81 @@
+{
+ "bugs": [
+  {
+   "buggy": "count = 1",
+   "got": "4",
+   "input": "n = 11",
+   "kind": "start-value",
+   "line": 3,
+   "want": "3",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "count += 2",
+   "got": "6",
+   "input": "n = 11",
+   "kind": "step",
+   "line": 6,
+   "want": "3",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  }
+ ],
+ "code": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        count = 0\n        while n:\n            n &= n - 1\n            count += 1\n        return count",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(k)",
+   "O(n)",
+   "O(n log n)",
+   "O(n + m)"
+  ],
+  "space": "O(1)",
+  "why": "k is the number of 1 bits, at most 32. The space is a single counter."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def hammingWeight(self, n: int) -> int:",
+   "        count = 0",
+   "        while n:",
+   "            n &= n - 1",
+   "            count += 1",
+   "        return count"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "number-of-1-bits",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Bit manipulation",
+   "Tries",
+   "2-D dynamic programming"
+  ],
+  "lesson": "bits",
+  "patterns": [
+   "Bit manipulation"
+  ],
+  "problem": [
+   {
+    "text": "Given a positive integer `n`, return how many **1 bits** its binary form has (also called its *Hamming weight*).",
+    "type": "p"
+   },
+   {
+    "explain": "11 in binary is 1011, which has three 1s.",
+    "input": "n = 11",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "number of 1 bits",
+   "Hamming weight"
+  ]
+ }
+}

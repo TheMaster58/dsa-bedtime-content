@@ -1,0 +1,87 @@
+{
+ "bugs": [
+  {
+   "buggy": "INF = amount",
+   "got": "-1",
+   "input": "coins = [1], amount = 0",
+   "kind": "off-by-one",
+   "line": 3,
+   "want": "0",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "for a in range(1, amount - 1):",
+   "got": "-1",
+   "input": "coins = [1, 3, 4], amount = 6",
+   "kind": "arithmetic",
+   "line": 5,
+   "want": "2",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "dp[a] = max(dp[a], dp[a - c] + 1)",
+   "got": "5",
+   "input": "coins = [2], amount = 3",
+   "kind": "min-max",
+   "line": 8,
+   "want": "-1",
+   "why": "`min` became `max`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        INF = amount + 1\n        dp = [0] + [INF] * amount\n        for a in range(1, amount + 1):\n            for c in coins:\n                if c <= a:\n                    dp[a] = min(dp[a], dp[a - c] + 1)\n        return dp[amount] if dp[amount] != INF else -1",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(1)",
+   "O(amount × coins)",
+   "O(n²)",
+   "O(n log n)"
+  ],
+  "space": "O(amount)",
+  "why": "For each amount we try each coin once."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:",
+   "        INF = amount + 1",
+   "        dp = [0] + [INF] * amount",
+   "        for a in range(1, amount + 1):",
+   "            for c in coins:",
+   "                if c <= a:\n                    dp[a] = min(dp[a], dp[a - c] + 1)",
+   "        return dp[amount] if dp[amount] != INF else -1"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "coin-change",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Graph BFS and DFS",
+   "Tree DFS (and BSTs)",
+   "Heaps and top-k",
+   "1-D dynamic programming"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "1-D DP",
+   "Unbounded knapsack"
+  ],
+  "problem": [
+   {
+    "text": "Given coin values `coins` (unlimited of each) and an `amount`, return the **fewest coins** that add up to exactly that amount, or `-1` if it can't be done.",
+    "type": "p"
+   },
+   {
+    "explain": "3 + 3.",
+    "input": "coins = [1, 3, 4], amount = 6",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "fewest number of coins",
+   "infinite number of each coin"
+  ]
+ }
+}

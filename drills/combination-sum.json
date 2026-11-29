@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "if remain != 0:",
+   "got": "[[]]",
+   "input": "candidates = [2], target = 1",
+   "kind": "comparison",
+   "line": 6,
+   "want": "[]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "if c >= remain:",
+   "got": "[]",
+   "input": "candidates = [2, 3, 6, 7], target = 7",
+   "kind": "comparison",
+   "line": 11,
+   "want": "[(2, 2, 3), (7,)]",
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "dfs(i, remain + c)",
+   "got": "raises RecursionError (it never stops recursing)",
+   "input": "candidates = [2, 3, 6, 7], target = 7",
+   "kind": "arithmetic",
+   "line": 14,
+   "want": "[(2, 2, 3), (7,)]",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:\n        candidates.sort()\n        res, path = [], []\n        def dfs(start, remain):\n            if remain == 0:\n                res.append(path[:])\n                return\n            for i in range(start, len(candidates)):\n                c = candidates[i]\n                if c > remain:\n                    break\n                path.append(c)\n                dfs(i, remain - c)\n                path.pop()\n        dfs(0, target)\n        return res",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(2ⁿ)",
+   "O(n)",
+   "O(n^(t/m))",
+   "O(n log n)"
+  ],
+  "space": "O(t/m)",
+  "why": "Roughly: n choices at each level, and the depth is at most target / smallest candidate (t/m). The recursion stack and path are that deep. Exponential, but pruning helps a lot in practice."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:",
+   "        candidates.sort()\n        res, path = [], []",
+   "        def dfs(start, remain):",
+   "            if remain == 0:",
+   "                res.append(path[:])\n                return",
+   "            for i in range(start, len(candidates)):",
+   "                c = candidates[i]",
+   "                if c > remain:\n                    break",
+   "                path.append(c)",
+   "                dfs(i, remain - c)",
+   "                path.pop()",
+   "        dfs(0, target)\n        return res"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "combination-sum",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Heaps and top-k",
+   "Two pointers",
+   "Binary search",
+   "Backtracking"
+  ],
+  "lesson": "backtracking",
+  "patterns": [
+   "Backtracking"
+  ],
+  "problem": [
+   {
+    "text": "Given **distinct** positive `candidates` and a `target`, return every unique combination that sums to target. Each number may be used any number of times. [2, 2, 3] and [3, 2, 2] count as the same combination.",
+    "type": "p"
+   },
+   {
+    "input": "candidates = [2, 3, 6, 7], target = 7",
+    "output": "[[2, 2, 3], [7]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "all unique combinations",
+   "sum to target",
+   "same number may be chosen unlimited times"
+  ]
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "bugs": [
+  {
+   "buggy": "while i <= len(s):",
+   "detail": "raises ValueError",
+   "kind": "comparison",
+   "line": 6,
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "res.append(s[j - 1:j + 1 + length])",
+   "detail": "decode(encode([''])) gave ['0#']",
+   "kind": "arithmetic",
+   "line": 9,
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "i = j + length",
+   "detail": "raises ValueError",
+   "kind": "off-by-one",
+   "line": 10,
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Codec:\n    def encode(self, strs: List[str]) -> str:\n        return \"\".join(f\"{len(s)}#{s}\" for s in strs)\n    def decode(self, s: str) -> List[str]:\n        res, i = [], 0\n        while i < len(s):\n            j = s.index('#', i)\n            length = int(s[i:j])\n            res.append(s[j + 1:j + 1 + length])\n            i = j + 1 + length\n        return res",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(2ⁿ)",
+   "O(n + m)",
+   "O(n · m)",
+   "O(n)"
+  ],
+  "space": "O(n)",
+  "why": "n = total characters. Each is written and read once."
+ },
+ "order": {
+  "chunks": [
+   "class Codec:\n    def encode(self, strs: List[str]) -> str:",
+   "        return \"\".join(f\"{len(s)}#{s}\" for s in strs)",
+   "    def decode(self, s: str) -> List[str]:",
+   "        res, i = [], 0",
+   "        while i < len(s):",
+   "            j = s.index('#', i)",
+   "            length = int(s[i:j])",
+   "            res.append(s[j + 1:j + 1 + length])",
+   "            i = j + 1 + length",
+   "        return res"
+  ],
+  "groups": [
+   [
+    7,
+    8
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "encode-and-decode-strings",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Simulation and in-place tricks",
+   "2-D dynamic programming",
+   "1-D dynamic programming",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "String design"
+  ],
+  "problem": [
+   {
+    "text": "Design `encode`, which turns a list of strings into one string, and `decode`, which turns it back. The strings may contain **any** characters, including whatever separator you'd like to use.",
+    "type": "p"
+   },
+   {
+    "input": "[\"hi\", \"a#b\", \"\"]",
+    "output": "\"2#hi3#a#b0#\" and back",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "encode a list of strings",
+   "decode back"
+  ]
+ }
+}

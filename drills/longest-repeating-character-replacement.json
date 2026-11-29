@@ -1,0 +1,96 @@
+{
+ "bugs": [
+  {
+   "buggy": "left = best = max_freq = 1",
+   "got": "3",
+   "input": "s = 'ABAB', k = 2",
+   "kind": "start-value",
+   "line": 4,
+   "want": "4",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "count[ch] = count.get(ch, 0)",
+   "got": "2",
+   "input": "s = 'ABAB', k = 2",
+   "kind": "off-by-one",
+   "line": 6,
+   "want": "4",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "max_freq = min(max_freq, count[ch])",
+   "got": "2",
+   "input": "s = 'ABAB', k = 2",
+   "kind": "min-max",
+   "line": 7,
+   "want": "4",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        count = {}\n        left = best = max_freq = 0\n        for right, ch in enumerate(s):\n            count[ch] = count.get(ch, 0) + 1\n            max_freq = max(max_freq, count[ch])\n            while (right - left + 1) - max_freq > k:\n                count[s[left]] -= 1\n                left += 1\n            best = max(best, right - left + 1)\n        return best",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n²)",
+   "O(1)",
+   "O(n log n)",
+   "O(n)"
+  ],
+  "space": "O(26)",
+  "why": "Both pointers only move forward; counts for at most 26 letters."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:",
+   "        count = {}",
+   "        left = best = max_freq = 0",
+   "        for right, ch in enumerate(s):",
+   "            count[ch] = count.get(ch, 0) + 1",
+   "            max_freq = max(max_freq, count[ch])",
+   "            while (right - left + 1) - max_freq > k:",
+   "                count[s[left]] -= 1",
+   "                left += 1",
+   "            best = max(best, right - left + 1)",
+   "        return best"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "longest-repeating-character-replacement",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Heaps and top-k",
+   "Backtracking",
+   "Sliding window",
+   "Simulation and in-place tricks"
+  ],
+  "lesson": "sliding-window",
+  "patterns": [
+   "Sliding window"
+  ],
+  "problem": [
+   {
+    "text": "You may replace up to `k` characters of the uppercase string `s`. Return the length of the longest substring that can be made of one repeated letter.",
+    "type": "p"
+   },
+   {
+    "explain": "Change the B in \"AABA\" to A → \"AAAA\".",
+    "input": "s = \"AABABBA\", k = 1",
+    "output": "4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "replace at most k characters",
+   "longest substring",
+   "same letter"
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "bugs": [
+  {
+   "buggy": "node.end = False",
+   "detail": "search('c') wrong with words ['abaa', 'acb', 'b', 'baa', 'c', 'caab', 'ccbc']",
+   "kind": "flag",
+   "line": 12,
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "return node is not None or node.end",
+   "detail": "raises AttributeError",
+   "kind": "logic",
+   "line": 22,
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "return self._walk(prefix) is None",
+   "detail": "startsWith('ac') wrong with words ['bb', 'bccc', 'ccac']",
+   "kind": "logic",
+   "line": 24,
+   "why": "A `not` went missing, so the test is inverted."
+  }
+ ],
+ "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.end = False\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.end = True\n    def _walk(self, s: str):\n        node = self.root\n        for ch in s:\n            node = node.children.get(ch)\n            if node is None:\n                return None\n        return node\n    def search(self, word: str) -> bool:\n        node = self._walk(word)\n        return node is not None and node.end\n    def startsWith(self, prefix: str) -> bool:\n        return self._walk(prefix) is not None",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n³)",
+   "O(L) per call",
+   "O(1)",
+   "O(n²)"
+  ],
+  "space": "O(total letters)",
+  "why": "L is the length of the word or prefix."
+ },
+ "order": {
+  "chunks": [
+   "class TrieNode:\n    def __init__(self):",
+   "        self.children = {}\n        self.end = False",
+   "class Trie:\n    def __init__(self):\n        self.root = TrieNode()",
+   "    def insert(self, word: str) -> None:\n        node = self.root",
+   "        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())",
+   "        node.end = True",
+   "    def _walk(self, s: str):\n        node = self.root\n        for ch in s:",
+   "            node = node.children.get(ch)\n            if node is None:\n                return None",
+   "        return node",
+   "    def search(self, word: str) -> bool:\n        node = self._walk(word)",
+   "        return node is not None and node.end",
+   "    def startsWith(self, prefix: str) -> bool:\n        return self._walk(prefix) is not None"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "implement-trie-prefix-tree",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Tries",
+   "Sliding window",
+   "Tree BFS",
+   "Linked list techniques"
+  ],
+  "lesson": "trie",
+  "patterns": [
+   "Trie"
+  ],
+  "problem": [
+   {
+    "text": "Implement a **trie** (prefix tree) with `insert(word)`, `search(word)` (is this exact word stored?) and `startsWith(prefix)` (does any stored word start with it?).",
+    "type": "p"
+   },
+   {
+    "input": "insert(\"apple\"), search(\"apple\"), search(\"app\"), startsWith(\"app\")",
+    "output": "True, False, True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "insert, search, startsWith",
+   "prefix"
+  ]
+ }
+}

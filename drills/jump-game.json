@@ -1,0 +1,84 @@
+{
+ "bugs": [
+  {
+   "buggy": "goal = len(nums)",
+   "got": "False",
+   "input": "nums = [0]",
+   "kind": "off-by-one",
+   "line": 3,
+   "want": "True",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if i - nums[i] >= goal:",
+   "got": "False",
+   "input": "nums = [2, 3, 1, 1, 4]",
+   "kind": "arithmetic",
+   "line": 5,
+   "want": "True",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "return goal != 0",
+   "got": "False",
+   "input": "nums = [0]",
+   "kind": "comparison",
+   "line": 7,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def canJump(self, nums: List[int]) -> bool:\n        goal = len(nums) - 1\n        for i in range(len(nums) - 2, -1, -1):\n            if i + nums[i] >= goal:\n                goal = i\n        return goal == 0",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n²)",
+   "O(k log n)",
+   "O(n)",
+   "O(1)"
+  ],
+  "space": "O(1)",
+  "why": "One backward pass with one variable."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def canJump(self, nums: List[int]) -> bool:",
+   "        goal = len(nums) - 1",
+   "        for i in range(len(nums) - 2, -1, -1):",
+   "            if i + nums[i] >= goal:\n                goal = i",
+   "        return goal == 0"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "jump-game",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Bit manipulation",
+   "Union-find",
+   "Heaps and top-k",
+   "Greedy"
+  ],
+  "lesson": "greedy",
+  "patterns": [
+   "Greedy"
+  ],
+  "problem": [
+   {
+    "text": "You start at index 0 of `nums`. From index i you can jump **up to** `nums[i]` steps forward. Return `True` if you can reach the last index.",
+    "type": "p"
+   },
+   {
+    "explain": "0 → 1 → 4.",
+    "input": "nums = [2, 3, 1, 1, 4]",
+    "output": "True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "maximum jump length",
+   "reach the last index"
+  ]
+ }
+}

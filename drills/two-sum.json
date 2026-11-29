@@ -1,0 +1,69 @@
+{
+ "bugs": [
+  {
+   "buggy": "need = target + x",
+   "got": "[]",
+   "input": "nums = [3, 3], target = 6",
+   "kind": "arithmetic",
+   "line": 5,
+   "want": "[0, 1]",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        seen = {}\n        for i, x in enumerate(nums):\n            need = target - x\n            if need in seen:\n                return [seen[need], i]\n            seen[x] = i\n        return []",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n²)",
+   "O(n³)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(n)",
+  "why": "One pass through the list, and each dict lookup and insert is O(1) on average. The dict can hold up to n entries. We traded memory for speed, which is the classic hash-map trade."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:",
+   "        seen = {}",
+   "        for i, x in enumerate(nums):",
+   "            need = target - x",
+   "            if need in seen:\n                return [seen[need], i]",
+   "            seen[x] = i",
+   "        return []"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "two-sum",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Hash maps and sets",
+   "Heaps and top-k",
+   "Tree DFS (and BSTs)",
+   "Stack"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map"
+  ],
+  "problem": [
+   {
+    "text": "You get a list of numbers `nums` and a number `target`. Return the **positions of the two numbers** that add up to `target`. There is always exactly one answer, and you can't use the same element twice.",
+    "type": "p"
+   },
+   {
+    "explain": "nums[2] + nums[4] = 4 + 6 = 10",
+    "input": "nums = [3, 8, 4, 11, 6], target = 10",
+    "output": "[2, 4]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "return the indices of two numbers",
+   "add up to target",
+   "exactly one solution"
+  ]
+ }
+}

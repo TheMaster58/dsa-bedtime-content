@@ -1,0 +1,104 @@
+{
+ "bugs": [
+  {
+   "buggy": "buckets = [[] for _ in range(len(nums))]",
+   "got": "raises IndexError",
+   "input": "nums = [1], k = 1",
+   "kind": "off-by-one",
+   "line": 5,
+   "want": "[1]",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "for c in range(len(buckets), 0, -1):",
+   "got": "raises IndexError",
+   "input": "nums = [1], k = 1",
+   "kind": "off-by-one",
+   "line": 9,
+   "want": "[1]",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if len(res) != k:",
+   "got": "[1]",
+   "input": "nums = [1, 1, 1, 2, 2, 3], k = 2",
+   "kind": "comparison",
+   "line": 12,
+   "want": "[1, 2]",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "from collections import Counter\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = Counter(nums)\n        buckets = [[] for _ in range(len(nums) + 1)]\n        for num, c in count.items():\n            buckets[c].append(num)\n        res = []\n        for c in range(len(buckets) - 1, 0, -1):\n            for num in buckets[c]:\n                res.append(num)\n                if len(res) == k:\n                    return res\n        return res",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n²)",
+   "O(n log n)",
+   "O(n)",
+   "O(k log n)"
+  ],
+  "space": "O(n)",
+  "why": "Counting, filling buckets and reading them are each O(n)."
+ },
+ "order": {
+  "chunks": [
+   "from collections import Counter",
+   "class Solution:",
+   "    def topKFrequent(self, nums: List[int], k: int) -> List[int]:",
+   "        count = Counter(nums)",
+   "        buckets = [[] for _ in range(len(nums) + 1)]",
+   "        for num, c in count.items():\n            buckets[c].append(num)",
+   "        res = []",
+   "        for c in range(len(buckets) - 1, 0, -1):",
+   "            for num in buckets[c]:",
+   "                res.append(num)",
+   "                if len(res) == k:\n                    return res",
+   "        return res"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "top-k-frequent-elements",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "2-D dynamic programming",
+   "Heaps and top-k",
+   "Tries",
+   "Simulation and in-place tricks"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Heap",
+   "Bucket sort"
+  ],
+  "problem": [
+   {
+    "text": "Return the `k` most frequent numbers in `nums`, in any order. The answer is guaranteed to be unique. The follow-up asks for better than O(n log n).",
+    "type": "p"
+   },
+   {
+    "input": "nums = [1,1,1,2,2,3], k = 2",
+    "output": "[1, 2]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "k most frequent elements",
+   "better than O(n log n)"
+  ]
+ }
+}

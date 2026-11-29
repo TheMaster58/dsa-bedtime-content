@@ -1,0 +1,69 @@
+{
+ "code": "class Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:\n        parent = list(range(n))\n        def find(x):\n            while parent[x] != x:\n                parent[x] = parent[parent[x]]\n                x = parent[x]\n            return x\n        components = n\n        for a, b in edges:\n            ra, rb = find(a), find(b)\n            if ra != rb:\n                parent[ra] = rb\n                components -= 1\n        return components",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(1)",
+   "O(n²)",
+   "O(n + E · α(n))",
+   "O(k log n)"
+  ],
+  "space": "O(n)",
+  "why": "One find per edge end, almost constant each."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:",
+   "        parent = list(range(n))\n        def find(x):",
+   "            while parent[x] != x:",
+   "                parent[x] = parent[parent[x]]",
+   "                x = parent[x]",
+   "            return x",
+   "        components = n\n        for a, b in edges:",
+   "            ra, rb = find(a), find(b)",
+   "            if ra != rb:",
+   "                parent[ra] = rb",
+   "                components -= 1",
+   "        return components"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "number-of-connected-components-in-an-undirected-graph",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Tree BFS",
+   "Union-find",
+   "1-D dynamic programming",
+   "Backtracking"
+  ],
+  "lesson": "union-find",
+  "patterns": [
+   "Union-find"
+  ],
+  "problem": [
+   {
+    "text": "Given `n` nodes and a list of undirected `edges`, return the number of **connected components** (groups of nodes linked together directly or indirectly).",
+    "type": "p"
+   },
+   {
+    "input": "n = 5, edges = [[0,1],[1,2],[3,4]]",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "number of connected components"
+  ]
+ }
+}

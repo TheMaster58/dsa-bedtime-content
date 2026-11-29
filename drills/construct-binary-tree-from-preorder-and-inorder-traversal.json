@@ -1,0 +1,100 @@
+{
+ "bugs": [
+  {
+   "buggy": "if lo >= hi:",
+   "got": "[]",
+   "input": "preorder = [-1], inorder = [-1]",
+   "kind": "comparison",
+   "line": 6,
+   "want": "[-1]",
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "node.left = build(lo, mid)",
+   "got": "raises StopIteration",
+   "input": "preorder = [-1], inorder = [-1]",
+   "kind": "off-by-one",
+   "line": 11,
+   "want": "[-1]",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "node.right = build(mid - 1, hi)",
+   "got": "raises StopIteration",
+   "input": "preorder = [-1], inorder = [-1]",
+   "kind": "arithmetic",
+   "line": 12,
+   "want": "[-1]",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        index = {v: i for i, v in enumerate(inorder)}\n        pre = iter(preorder)\n        def build(lo, hi):\n            if lo > hi:\n                return None\n            val = next(pre)\n            node = TreeNode(val)\n            mid = index[val]\n            node.left = build(lo, mid - 1)\n            node.right = build(mid + 1, hi)\n            return node\n        return build(0, len(inorder) - 1)",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n + m)",
+   "O(2ⁿ)",
+   "O(n · m)"
+  ],
+  "space": "O(n)",
+  "why": "Each value is placed once; the index map holds n entries."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:",
+   "        index = {v: i for i, v in enumerate(inorder)}",
+   "        pre = iter(preorder)",
+   "        def build(lo, hi):",
+   "            if lo > hi:\n                return None",
+   "            val = next(pre)",
+   "            node = TreeNode(val)",
+   "            mid = index[val]",
+   "            node.left = build(lo, mid - 1)",
+   "            node.right = build(mid + 1, hi)",
+   "            return node",
+   "        return build(0, len(inorder) - 1)"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Tree BFS",
+   "Tries",
+   "1-D dynamic programming"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "Tree DFS",
+   "Hash map"
+  ],
+  "problem": [
+   {
+    "text": "Given the **pre-order** and **in-order** traversals of a binary tree with unique values, rebuild the tree.",
+    "type": "p"
+   },
+   {
+    "input": "preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]",
+    "output": "[3,9,20,null,null,15,7]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "preorder and inorder",
+   "construct the tree"
+  ]
+ }
+}

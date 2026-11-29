@@ -2,6 +2,12 @@
  {
   "category": "Arrays",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 1,
   "leetcode": "https://leetcode.com/problems/two-sum/",
@@ -17,6 +23,12 @@
  {
   "category": "Arrays",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 2,
   "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
@@ -33,6 +45,12 @@
  {
   "category": "Arrays",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 3,
   "leetcode": "https://leetcode.com/problems/contains-duplicate/",
@@ -48,6 +66,12 @@
  {
   "category": "Arrays",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 4,
   "leetcode": "https://leetcode.com/problems/product-of-array-except-self/",
@@ -63,6 +87,12 @@
  {
   "category": "Arrays",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 5,
   "leetcode": "https://leetcode.com/problems/maximum-subarray/",
@@ -78,6 +108,12 @@
  {
   "category": "Arrays",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 6,
   "leetcode": "https://leetcode.com/problems/maximum-product-subarray/",
@@ -93,6 +129,12 @@
  {
   "category": "Arrays",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 7,
   "leetcode": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
@@ -108,6 +150,12 @@
  {
   "category": "Arrays",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 8,
   "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
@@ -123,6 +171,12 @@
  {
   "category": "Arrays",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 9,
   "leetcode": "https://leetcode.com/problems/3sum/",
@@ -138,6 +192,12 @@
  {
   "category": "Arrays",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 10,
   "leetcode": "https://leetcode.com/problems/container-with-most-water/",
@@ -153,6 +213,12 @@
  {
   "category": "Binary",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 11,
   "leetcode": "https://leetcode.com/problems/sum-of-two-integers/",
@@ -168,6 +234,12 @@
  {
   "category": "Binary",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 12,
   "leetcode": "https://leetcode.com/problems/number-of-1-bits/",
@@ -183,6 +255,12 @@
  {
   "category": "Binary",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 13,
   "leetcode": "https://leetcode.com/problems/counting-bits/",
@@ -199,6 +277,12 @@
  {
   "category": "Binary",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": false,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 14,
   "leetcode": "https://leetcode.com/problems/missing-number/",
@@ -214,6 +298,12 @@
  {
   "category": "Binary",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 15,
   "leetcode": "https://leetcode.com/problems/reverse-bits/",
@@ -229,6 +319,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 16,
   "leetcode": "https://leetcode.com/problems/climbing-stairs/",
@@ -244,6 +340,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 17,
   "leetcode": "https://leetcode.com/problems/coin-change/",
@@ -260,6 +362,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 18,
   "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/",
@@ -276,6 +384,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 19,
   "leetcode": "https://leetcode.com/problems/longest-common-subsequence/",
@@ -291,6 +405,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 20,
   "leetcode": "https://leetcode.com/problems/word-break/",
@@ -306,6 +426,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 21,
   "leetcode": "https://leetcode.com/problems/combination-sum/",
@@ -321,6 +447,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 22,
   "leetcode": "https://leetcode.com/problems/house-robber/",
@@ -336,6 +468,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 23,
   "leetcode": "https://leetcode.com/problems/house-robber-ii/",
@@ -351,6 +489,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 24,
   "leetcode": "https://leetcode.com/problems/decode-ways/",
@@ -366,6 +510,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 25,
   "leetcode": "https://leetcode.com/problems/unique-paths/",
@@ -381,6 +531,12 @@
  {
   "category": "Dynamic Programming",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 26,
   "leetcode": "https://leetcode.com/problems/jump-game/",
@@ -396,6 +552,12 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 27,
   "leetcode": "https://leetcode.com/problems/clone-graph/",
@@ -412,6 +574,12 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 28,
   "leetcode": "https://leetcode.com/problems/course-schedule/",
@@ -427,6 +595,12 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 29,
   "leetcode": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
@@ -443,6 +617,12 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 30,
   "leetcode": "https://leetcode.com/problems/number-of-islands/",
@@ -459,6 +639,12 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 31,
   "leetcode": "https://leetcode.com/problems/longest-consecutive-sequence/",
@@ -474,6 +660,12 @@
  {
   "category": "Graph",
   "difficulty": "Hard",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 32,
   "leetcode": "https://leetcode.com/problems/alien-dictionary/",
@@ -489,6 +681,12 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 33,
   "leetcode": "https://leetcode.com/problems/graph-valid-tree/",
@@ -504,6 +702,12 @@
  {
   "category": "Graph",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 34,
   "leetcode": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
@@ -519,6 +723,12 @@
  {
   "category": "Interval",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 35,
   "leetcode": "https://leetcode.com/problems/insert-interval/",
@@ -534,6 +744,12 @@
  {
   "category": "Interval",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 36,
   "leetcode": "https://leetcode.com/problems/merge-intervals/",
@@ -550,6 +766,12 @@
  {
   "category": "Interval",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 37,
   "leetcode": "https://leetcode.com/problems/non-overlapping-intervals/",
@@ -566,6 +788,12 @@
  {
   "category": "Interval",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 38,
   "leetcode": "https://leetcode.com/problems/meeting-rooms/",
@@ -582,6 +810,12 @@
  {
   "category": "Interval",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 39,
   "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/",
@@ -598,6 +832,12 @@
  {
   "category": "Linked List",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 40,
   "leetcode": "https://leetcode.com/problems/reverse-linked-list/",
@@ -613,6 +853,12 @@
  {
   "category": "Linked List",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 41,
   "leetcode": "https://leetcode.com/problems/linked-list-cycle/",
@@ -628,6 +874,12 @@
  {
   "category": "Linked List",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 42,
   "leetcode": "https://leetcode.com/problems/merge-two-sorted-lists/",
@@ -644,6 +896,12 @@
  {
   "category": "Linked List",
   "difficulty": "Hard",
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 43,
   "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/",
@@ -660,6 +918,12 @@
  {
   "category": "Linked List",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 44,
   "leetcode": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
@@ -675,6 +939,12 @@
  {
   "category": "Linked List",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 45,
   "leetcode": "https://leetcode.com/problems/reorder-list/",
@@ -691,6 +961,12 @@
  {
   "category": "Matrix",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 46,
   "leetcode": "https://leetcode.com/problems/set-matrix-zeroes/",
@@ -707,6 +983,12 @@
  {
   "category": "Matrix",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 47,
   "leetcode": "https://leetcode.com/problems/spiral-matrix/",
@@ -723,6 +1005,12 @@
  {
   "category": "Matrix",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 48,
   "leetcode": "https://leetcode.com/problems/rotate-image/",
@@ -738,6 +1026,12 @@
  {
   "category": "Matrix",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 49,
   "leetcode": "https://leetcode.com/problems/word-search/",
@@ -754,6 +1048,12 @@
  {
   "category": "String",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 50,
   "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
@@ -769,6 +1069,12 @@
  {
   "category": "String",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 51,
   "leetcode": "https://leetcode.com/problems/longest-repeating-character-replacement/",
@@ -784,6 +1090,12 @@
  {
   "category": "String",
   "difficulty": "Hard",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 52,
   "leetcode": "https://leetcode.com/problems/minimum-window-substring/",
@@ -799,6 +1111,12 @@
  {
   "category": "String",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 53,
   "leetcode": "https://leetcode.com/problems/valid-anagram/",
@@ -815,6 +1133,12 @@
  {
   "category": "String",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 54,
   "leetcode": "https://leetcode.com/problems/group-anagrams/",
@@ -831,6 +1155,12 @@
  {
   "category": "String",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 55,
   "leetcode": "https://leetcode.com/problems/valid-parentheses/",
@@ -846,6 +1176,12 @@
  {
   "category": "String",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 56,
   "leetcode": "https://leetcode.com/problems/valid-palindrome/",
@@ -861,6 +1197,12 @@
  {
   "category": "String",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 57,
   "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/",
@@ -876,6 +1218,12 @@
  {
   "category": "String",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 58,
   "leetcode": "https://leetcode.com/problems/palindromic-substrings/",
@@ -891,6 +1239,12 @@
  {
   "category": "String",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 59,
   "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/",
@@ -906,6 +1260,12 @@
  {
   "category": "Tree",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": false,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 60,
   "leetcode": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
@@ -921,6 +1281,12 @@
  {
   "category": "Tree",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 61,
   "leetcode": "https://leetcode.com/problems/same-tree/",
@@ -936,6 +1302,12 @@
  {
   "category": "Tree",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 62,
   "leetcode": "https://leetcode.com/problems/invert-binary-tree/",
@@ -951,6 +1323,12 @@
  {
   "category": "Tree",
   "difficulty": "Hard",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 63,
   "leetcode": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
@@ -967,6 +1345,12 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 64,
   "leetcode": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
@@ -982,6 +1366,12 @@
  {
   "category": "Tree",
   "difficulty": "Hard",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 65,
   "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
@@ -998,6 +1388,12 @@
  {
   "category": "Tree",
   "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 66,
   "leetcode": "https://leetcode.com/problems/subtree-of-another-tree/",
@@ -1013,6 +1409,12 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 67,
   "leetcode": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
@@ -1029,6 +1431,12 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 68,
   "leetcode": "https://leetcode.com/problems/validate-binary-search-tree/",
@@ -1045,6 +1453,12 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 69,
   "leetcode": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
@@ -1061,6 +1475,12 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 70,
   "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
@@ -1076,6 +1496,12 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 71,
   "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/",
@@ -1091,6 +1517,12 @@
  {
   "category": "Tree",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 72,
   "leetcode": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
@@ -1107,6 +1539,12 @@
  {
   "category": "Tree",
   "difficulty": "Hard",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 73,
   "leetcode": "https://leetcode.com/problems/word-search-ii/",
@@ -1123,6 +1561,12 @@
  {
   "category": "Heap",
   "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 74,
   "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/",
@@ -1139,6 +1583,12 @@
  {
   "category": "Heap",
   "difficulty": "Hard",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
   "hasArticle": true,
   "id": 75,
   "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/",

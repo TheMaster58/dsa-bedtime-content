@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "islands = 1",
+   "got": "2",
+   "input": "grid = [['1', '1', '1'], ['0', '1', '0'], ['1', '1', '1']]",
+   "kind": "start-value",
+   "line": 5,
+   "want": "1",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "islands += 2",
+   "got": "2",
+   "input": "grid = [['1', '1', '1'], ['0', '1', '0'], ['1', '1', '1']]",
+   "kind": "step",
+   "line": 10,
+   "want": "1",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  },
+  {
+   "buggy": "for na, nb in ((a, b), (a - 1, b), (a, b + 1), (a, b - 1)):",
+   "got": "3",
+   "input": "grid = [['1', '1', '1'], ['0', '1', '0'], ['1', '1', '1']]",
+   "kind": "off-by-one",
+   "line": 15,
+   "want": "1",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "from collections import deque\nclass Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n        islands = 0\n        for r in range(rows):\n            for c in range(cols):\n                if grid[r][c] != '1':\n                    continue\n                islands += 1\n                grid[r][c] = '0'\n                queue = deque([(r, c)])\n                while queue:\n                    a, b = queue.popleft()\n                    for na, nb in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):\n                        if 0 <= na < rows and 0 <= nb < cols and grid[na][nb] == '1':\n                            grid[na][nb] = '0'\n                            queue.append((na, nb))\n        return islands",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(1)",
+   "O(m · n)",
+   "O(n³)",
+   "O(n + m)"
+  ],
+  "space": "O(min(m, n))",
+  "why": "Every cell is looked at a constant number of times. The BFS queue stays around the width of the island's frontier."
+ },
+ "order": {
+  "chunks": [
+   "from collections import deque",
+   "class Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:",
+   "        rows, cols = len(grid), len(grid[0])",
+   "        islands = 0\n        for r in range(rows):\n            for c in range(cols):",
+   "                if grid[r][c] != '1':\n                    continue",
+   "                islands += 1\n                grid[r][c] = '0'",
+   "                queue = deque([(r, c)])\n                while queue:",
+   "                    a, b = queue.popleft()",
+   "                    for na, nb in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):",
+   "                        if 0 <= na < rows and 0 <= nb < cols and grid[na][nb] == '1':",
+   "                            grid[na][nb] = '0'\n                            queue.append((na, nb))",
+   "        return islands"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "number-of-islands",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Greedy",
+   "Linked list techniques",
+   "Two pointers",
+   "Graph BFS and DFS"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph BFS",
+   "Grid flood fill"
+  ],
+  "problem": [
+   {
+    "text": "Given a grid of '1' (land) and '0' (water), count the **islands**: groups of land connected up, down, left or right.",
+    "type": "p"
+   },
+   {
+    "input": "grid = [[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"1\",\"1\",\"0\",\"0\",\"0\"],[\"0\",\"0\",\"1\",\"0\",\"0\"],[\"0\",\"0\",\"0\",\"1\",\"1\"]]",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "number of islands",
+   "connected horizontally or vertically"
+  ]
+ }
+}

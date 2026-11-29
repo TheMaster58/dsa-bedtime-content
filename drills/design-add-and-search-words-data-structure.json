@@ -1,0 +1,85 @@
+{
+ "bugs": [
+  {
+   "buggy": "if ch != '.':",
+   "detail": "search('bb') wrong with words ['ca']",
+   "kind": "comparison",
+   "line": 14,
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return any(dfs(child, i - 1)",
+   "detail": "raises IndexError",
+   "kind": "arithmetic",
+   "line": 15,
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "return ch in node or dfs(node[ch], i + 1)",
+   "detail": "raises KeyError",
+   "kind": "logic",
+   "line": 17,
+   "why": "`and` became `or`, so the condition is far too loose."
+  }
+ ],
+ "code": "class WordDictionary:\n    def __init__(self):\n        self.root = {}\n    def addWord(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node['$'] = True\n    def search(self, word: str) -> bool:\n        def dfs(node, i):\n            if i == len(word):\n                return '$' in node\n            ch = word[i]\n            if ch == '.':\n                return any(dfs(child, i + 1)\n                           for key, child in node.items() if key != '$')\n            return ch in node and dfs(node[ch], i + 1)\n        return dfs(self.root, 0)",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n · m)",
+   "O(L) add; O(26^d · L) search",
+   "O(n + m)",
+   "O(n²)"
+  ],
+  "space": "O(total letters)",
+  "why": "Without dots a search is O(L). Each dot can branch up to 26 ways (d = number of dots), though real tries are much sparser."
+ },
+ "order": {
+  "chunks": [
+   "class WordDictionary:\n    def __init__(self):",
+   "        self.root = {}",
+   "    def addWord(self, word: str) -> None:\n        node = self.root",
+   "        for ch in word:\n            node = node.setdefault(ch, {})",
+   "        node['$'] = True",
+   "    def search(self, word: str) -> bool:\n        def dfs(node, i):",
+   "            if i == len(word):\n                return '$' in node",
+   "            ch = word[i]\n            if ch == '.':",
+   "                return any(dfs(child, i + 1)",
+   "                           for key, child in node.items() if key != '$')",
+   "            return ch in node and dfs(node[ch], i + 1)",
+   "        return dfs(self.root, 0)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "design-add-and-search-words-data-structure",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Tries",
+   "Two pointers",
+   "1-D dynamic programming",
+   "Tree BFS"
+  ],
+  "lesson": "trie",
+  "patterns": [
+   "Trie",
+   "DFS"
+  ],
+  "problem": [
+   {
+    "text": "Design `WordDictionary` with `addWord(word)` and `search(word)`, where the search word may contain **'.'**, which matches any single letter.",
+    "type": "p"
+   },
+   {
+    "input": "addWord(\"bad\"), addWord(\"dad\"), addWord(\"mad\"), search(\"pad\"), search(\".ad\"), search(\"b..\")",
+    "output": "False, True, True",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "'.' matches any letter",
+   "addWord / search"
+  ]
+ }
+}

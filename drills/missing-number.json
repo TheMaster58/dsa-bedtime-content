@@ -1,0 +1,55 @@
+{
+ "bugs": [
+  {
+   "buggy": "return n * (n) // 2 - sum(nums)",
+   "got": "1",
+   "input": "nums = [0, 1]",
+   "kind": "off-by-one",
+   "line": 4,
+   "want": "2",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        n = len(nums)\n        return n * (n + 1) // 2 - sum(nums)",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(k log n)",
+   "O(n)",
+   "O(1)",
+   "O(n + m)"
+  ],
+  "space": "O(1)",
+  "why": "One pass to sum. Python ints can't overflow, so the sum is safe."
+ },
+ "slug": "missing-number",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "2-D dynamic programming",
+   "Tree DFS (and BSTs)",
+   "Bit manipulation",
+   "Simulation and in-place tricks"
+  ],
+  "lesson": "bits",
+  "patterns": [
+   "Math / XOR"
+  ],
+  "problem": [
+   {
+    "text": "`nums` holds `n` distinct numbers taken from the range `0..n`, so exactly one number in that range is missing. Return it, in O(n) time and O(1) extra space.",
+    "type": "p"
+   },
+   {
+    "input": "nums = [3, 0, 1]",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "distinct numbers in the range 0..n",
+   "one is missing",
+   "O(1) extra space"
+  ]
+ }
+}

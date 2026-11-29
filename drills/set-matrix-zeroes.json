@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "first_row_zero = any(matrix[0][c] != 0 for c in range(cols))",
+   "got": "[[0, 0, 0], [0, 0, 0], [1, 0, 1]]",
+   "input": "matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]",
+   "kind": "comparison",
+   "line": 4,
+   "want": "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "matrix[0][c] = 1",
+   "got": "[[1, 1, 1], [0, 0, 0], [1, 1, 1]]",
+   "input": "matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]",
+   "kind": "start-value",
+   "line": 8,
+   "want": "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "if matrix[0][c] == 0 and matrix[r][0] == 0:",
+   "got": "[[1, 0, 1], [0, 0, 1], [1, 1, 1]]",
+   "input": "matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]",
+   "kind": "logic",
+   "line": 12,
+   "want": "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]",
+   "why": "`or` became `and`, so the condition is far too strict."
+  }
+ ],
+ "code": "class Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:\n        rows, cols = len(matrix), len(matrix[0])\n        first_row_zero = any(matrix[0][c] == 0 for c in range(cols))\n        for r in range(1, rows):\n            for c in range(cols):\n                if matrix[r][c] == 0:\n                    matrix[0][c] = 0\n                    matrix[r][0] = 0\n        for r in range(1, rows):\n            for c in range(1, cols):\n                if matrix[0][c] == 0 or matrix[r][0] == 0:\n                    matrix[r][c] = 0\n        if matrix[0][0] == 0:\n            for r in range(rows):\n                matrix[r][0] = 0\n        if first_row_zero:\n            for c in range(cols):\n                matrix[0][c] = 0",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(m × n)",
+   "O(k log n)",
+   "O(n²)",
+   "O(n + m)"
+  ],
+  "space": "O(1)",
+  "why": "A few passes over the matrix and one boolean."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:",
+   "        rows, cols = len(matrix), len(matrix[0])",
+   "        first_row_zero = any(matrix[0][c] == 0 for c in range(cols))",
+   "        for r in range(1, rows):\n            for c in range(cols):",
+   "                if matrix[r][c] == 0:",
+   "                    matrix[0][c] = 0\n                    matrix[r][0] = 0",
+   "        for r in range(1, rows):\n            for c in range(1, cols):",
+   "                if matrix[0][c] == 0 or matrix[r][0] == 0:\n                    matrix[r][c] = 0",
+   "        if matrix[0][0] == 0:",
+   "            for r in range(rows):\n                matrix[r][0] = 0",
+   "        if first_row_zero:",
+   "            for c in range(cols):\n                matrix[0][c] = 0"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "set-matrix-zeroes",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Greedy",
+   "Two pointers",
+   "Backtracking",
+   "Simulation and in-place tricks"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Matrix",
+   "In-place markers"
+  ],
+  "problem": [
+   {
+    "text": "If a cell of an `m × n` matrix is 0, set its **entire row and column** to 0. Do it **in place**. The follow-up asks for O(1) extra space.",
+    "type": "p"
+   },
+   {
+    "input": "matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]",
+    "output": "[[0,0,0,0],[0,4,5,0],[0,3,1,0]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "set its entire row and column to 0",
+   "in place"
+  ]
+ }
+}

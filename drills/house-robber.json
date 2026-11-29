@@ -1,0 +1,65 @@
+{
+ "bugs": [
+  {
+   "buggy": "prev2, prev1 = prev1, min(prev1, prev2 + x)",
+   "got": "0",
+   "input": "nums = [1, 2, 3, 1]",
+   "kind": "min-max",
+   "line": 5,
+   "want": "4",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        prev2, prev1 = 0, 0\n        for x in nums:\n            prev2, prev1 = prev1, max(prev1, prev2 + x)\n        return prev1",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n · m)",
+   "O(2ⁿ)",
+   "O(n²)",
+   "O(n)"
+  ],
+  "space": "O(1)",
+  "why": "One pass, two variables."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def rob(self, nums: List[int]) -> int:",
+   "        prev2, prev1 = 0, 0",
+   "        for x in nums:\n            prev2, prev1 = prev1, max(prev1, prev2 + x)",
+   "        return prev1"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "house-robber",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Backtracking",
+   "1-D dynamic programming",
+   "Simulation and in-place tricks",
+   "Hash maps and sets"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "1-D DP"
+  ],
+  "problem": [
+   {
+    "text": "Houses in a row hold `nums[i]` money. Robbing two **adjacent** houses sets off the alarm. Return the most money you can take.",
+    "type": "p"
+   },
+   {
+    "explain": "Rob houses 0, 2 and 4: 2 + 9 + 1.",
+    "input": "nums = [2, 7, 9, 3, 1]",
+    "output": "12",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "adjacent houses",
+   "maximum amount"
+  ]
+ }
+}

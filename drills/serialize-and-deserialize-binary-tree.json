@@ -1,0 +1,85 @@
+{
+ "bugs": [
+  {
+   "buggy": "if node:",
+   "detail": "round trip of [21, 9, 49, None, None, 15, 7, 25, -26] gave []",
+   "kind": "logic",
+   "line": 5,
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "dfs(node.left)",
+   "detail": "round trip of [21, 9, 49, None, None, 15, 7, 25, -26] gave [21, 9, 9]",
+   "kind": "left-right",
+   "line": 10,
+   "why": "`.right` became `.left`: it follows the wrong child."
+  },
+  {
+   "buggy": "if token != \"N\":",
+   "detail": "round trip of [21, 9, 49, None, None, 15, 7, 25, -26] gave []",
+   "kind": "comparison",
+   "line": 17,
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Codec:\n    def serialize(self, root: Optional[TreeNode]) -> str:\n        out = []\n        def dfs(node):\n            if not node:\n                out.append(\"N\")\n                return\n            out.append(str(node.val))\n            dfs(node.left)\n            dfs(node.right)\n        dfs(root)\n        return \",\".join(out)\n    def deserialize(self, data: str) -> Optional[TreeNode]:\n        tokens = iter(data.split(\",\"))\n        def build():\n            token = next(tokens)\n            if token == \"N\":\n                return None\n            node = TreeNode(int(token))\n            node.left = build()\n            node.right = build()\n            return node\n        return build()",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(log n)",
+   "O(n²)",
+   "O(1)"
+  ],
+  "space": "O(n)",
+  "why": "Each node (and each empty child) is written and read once."
+ },
+ "order": {
+  "chunks": [
+   "class Codec:\n    def serialize(self, root: Optional[TreeNode]) -> str:",
+   "        out = []\n        def dfs(node):\n            if not node:",
+   "                out.append(\"N\")\n                return",
+   "            out.append(str(node.val))\n            dfs(node.left)\n            dfs(node.right)",
+   "        dfs(root)\n        return \",\".join(out)",
+   "    def deserialize(self, data: str) -> Optional[TreeNode]:",
+   "        tokens = iter(data.split(\",\"))",
+   "        def build():\n            token = next(tokens)",
+   "            if token == \"N\":\n                return None",
+   "            node = TreeNode(int(token))\n            node.left = build()",
+   "            node.right = build()\n            return node",
+   "        return build()"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "serialize-and-deserialize-binary-tree",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Union-find",
+   "Prefix and suffix",
+   "Topological sort"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "Tree DFS",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design `serialize(root)`, which turns a binary tree into a string, and `deserialize(data)`, which rebuilds the identical tree from that string.",
+    "type": "p"
+   },
+   {
+    "input": "root = [1,2,3,null,null,4,5]",
+    "output": "any string that rebuilds the same tree",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "serialize",
+   "deserialize"
+  ]
+ }
+}

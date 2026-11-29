@@ -1,0 +1,76 @@
+{
+ "bugs": [
+  {
+   "buggy": "right = right",
+   "got": "raises AttributeError",
+   "input": "head = [1], n = 1",
+   "kind": "pointer",
+   "line": 6,
+   "want": "[]",
+   "why": "The pointer no longer moves forward."
+  },
+  {
+   "buggy": "left.next = left.next",
+   "got": "[1]",
+   "input": "head = [1], n = 1",
+   "kind": "pointer",
+   "line": 9,
+   "want": "[]",
+   "why": "`.next.next` became `.next`: the pointer moves one step instead of two."
+  }
+ ],
+ "code": "class Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        left, right = dummy, head\n        for _ in range(n):\n            right = right.next\n        while right:\n            left, right = left.next, right.next\n        left.next = left.next.next\n        return dummy.next",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(2ⁿ)",
+   "O(L)",
+   "O(1)",
+   "O(n log n)"
+  ],
+  "space": "O(1)",
+  "why": "A single pass over the L nodes."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:",
+   "        dummy = ListNode(0, head)",
+   "        left, right = dummy, head",
+   "        for _ in range(n):\n            right = right.next",
+   "        while right:\n            left, right = left.next, right.next",
+   "        left.next = left.next.next",
+   "        return dummy.next"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "remove-nth-node-from-end-of-list",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Graph BFS and DFS",
+   "Linked list techniques",
+   "Sliding window",
+   "2-D dynamic programming"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Two pointers"
+  ],
+  "problem": [
+   {
+    "text": "Remove the **n-th node from the end** of a linked list and return its head. Try to do it in one pass.",
+    "type": "p"
+   },
+   {
+    "input": "head = 1 → 2 → 3 → 4 → 5, n = 2",
+    "output": "1 → 2 → 3 → 5",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "n-th node from the end",
+   "one pass"
+  ]
+ }
+}
