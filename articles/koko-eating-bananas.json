@@ -1,0 +1,431 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Koko has piles of bananas and `h` hours. Each hour she picks one pile and eats up to `k` bananas from it (if the pile has fewer, she finishes it and waits out the hour). Return the smallest whole speed `k` that lets her finish every pile within `h` hours.",
+   "type": "p"
+  },
+  {
+   "input": "piles = [3, 6, 7, 11], h = 8",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Try k = 1, 2, 3, … until it works. Each try costs O(n) and the answer can be as large as the biggest pile, so it's O(n · max).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "If speed `k` finishes in time, every faster speed does too. That makes \"does k work?\" a yes/no question that flips once: false, false, …, true, true. Binary search finds the first true between 1 and `max(piles)`.",
+   "title": "Search over speeds, not over the piles",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Koko has 8 hours. Try a speed k (bananas per hour): each pile takes ceil(pile / k) hours. Search k between 1 and the biggest pile, 11.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "piles",
+       "values": [
+        "3",
+        "6",
+        "7",
+        "11"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "speed k",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "k = 6: 1 + 1 + 2 + 2 = 6 hours ≤ 8. Fast enough, so try slower: hi = 6.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "piles",
+       "values": [
+        "3",
+        "6",
+        "7",
+        "11"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "speed k",
+       "marks": {
+        "5": "good"
+       },
+       "pointers": {
+        "hi": 10,
+        "lo": 0
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ]
+      },
+      {
+       "items": [
+        [
+         "k",
+         "6",
+         "hot"
+        ],
+        [
+         "hours",
+         "6"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 0,
+      "choices": [
+       "hi",
+       "lo"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "k = 3: 1 + 2 + 3 + 4 = 10 hours > 8. Too slow: lo = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "piles",
+       "values": [
+        "3",
+        "6",
+        "7",
+        "11"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "speed k",
+       "marks": {
+        "10": "dim",
+        "2": "bad",
+        "6": "dim",
+        "7": "dim",
+        "8": "dim",
+        "9": "dim"
+       },
+       "pointers": {
+        "hi": 5,
+        "lo": 0
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ]
+      },
+      {
+       "items": [
+        [
+         "k",
+         "3",
+         "hot"
+        ],
+        [
+         "hours",
+         "10"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "k = 5: 1 + 2 + 2 + 3 = 8 hours ≤ 8. Fast enough, so try slower: hi = 5.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "piles",
+       "values": [
+        "3",
+        "6",
+        "7",
+        "11"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "speed k",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "10": "dim",
+        "2": "dim",
+        "4": "good",
+        "6": "dim",
+        "7": "dim",
+        "8": "dim",
+        "9": "dim"
+       },
+       "pointers": {
+        "hi": 5,
+        "lo": 3
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ]
+      },
+      {
+       "items": [
+        [
+         "k",
+         "5",
+         "hot"
+        ],
+        [
+         "hours",
+         "8"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 0,
+      "choices": [
+       "hi",
+       "lo"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "k = 4: 1 + 2 + 2 + 3 = 8 hours ≤ 8. Fast enough, so try slower: hi = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "piles",
+       "values": [
+        "3",
+        "6",
+        "7",
+        "11"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "speed k",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "10": "dim",
+        "2": "dim",
+        "3": "good",
+        "5": "dim",
+        "6": "dim",
+        "7": "dim",
+        "8": "dim",
+        "9": "dim"
+       },
+       "pointers": {
+        "hi": 4,
+        "lo": 3
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ]
+      },
+      {
+       "items": [
+        [
+         "k",
+         "4",
+         "hot"
+        ],
+        [
+         "hours",
+         "8"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "lo = hi = 4: the slowest speed that finishes in time.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "speed k",
+       "marks": {
+        "3": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "The approach",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Search `lo = 1`, `hi = max(piles)` (eating the biggest pile in an hour always works).",
+    "For `mid`, total hours = sum of `ceil(pile / mid)`.",
+    "If that's ≤ h, `mid` works: keep it with `hi = mid`. Otherwise `lo = mid + 1`.",
+    "When `lo == hi`, that's the answer."
+   ],
+   "type": "steps"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        lo, hi = 1, max(piles)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            hours = sum((p + mid - 1) // mid for p in piles)\n            if hours <= h:\n                hi = mid\n            else:\n                lo = mid + 1\n        return lo",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Ceiling division with integers. `math.ceil(p / mid)` works too."
+    },
+    {
+     "line": 8,
+     "text": "mid works, so it might be the answer: keep it in range."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n log m)",
+   "type": "complexity",
+   "why": "log m guesses (m = the biggest pile), each summing n piles."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Smallest x such that …\" where bigger x always works → binary search over x with a check function. Shipping capacity, splitting an array, and minimum days problems all use it.",
+   "title": "Pattern: binary search on the answer",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "8: ceil(30 / 8) = 4 hours, while k = 7 needs 5.",
+   "question": "piles = [30], h = 4. What's k?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary Search",
+ "minutes": 5,
+ "patterns": [
+  "Binary search on the answer"
+ ],
+ "schema": 2,
+ "signals": [
+  "smallest speed",
+  "finish within h hours"
+ ],
+ "slug": "koko-eating-bananas",
+ "tagline": "Binary search on the answer: faster always finishes sooner.",
+ "title": "Koko Eating Bananas"
+}

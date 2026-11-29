@@ -1,0 +1,443 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "`heights` lists the heights of bars of width 1 in a histogram. Return the area of the largest rectangle that fits inside it.",
+   "type": "p"
+  },
+  {
+   "explain": "height 5 across the bars 5 and 6",
+   "input": "heights = [2, 1, 5, 6, 2, 3]",
+   "output": "10",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "For every bar, spread left and right while the bars are at least as tall, and compute height × width. That's O(n²).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The biggest rectangle using bar i's full height stretches until a lower bar on each side. Keep a stack of bars with increasing heights. When a lower bar arrives, every taller bar on the stack has found its right edge; its left edge is where it *started*. Pop and measure. A 0 at the end flushes the rest.",
+   "title": "Each bar's best rectangle is bounded by the first lower bars",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Keep a stack of bars with increasing heights. When a lower bar arrives, the taller bars on the stack can't stretch any further right: pop them and measure their rectangles.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "heights",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack (start:height)",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Height 2 is not lower than the top: push it, starting at index 0.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "heights",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack (start:height)",
+       "values": [
+        "0:2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Height 1 is lower: pop height 2 from 0 (width 1, area 2). The new bar can stretch back to index 0.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "heights",
+       "marks": {
+        "0": "window"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack (start:height)",
+       "values": [
+        "0:1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Height 5 is not lower than the top: push it, starting at index 2.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "heights",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack (start:height)",
+       "values": [
+        "0:1",
+        "2:5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Height 6 is not lower than the top: push it, starting at index 3.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "heights",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack (start:height)",
+       "values": [
+        "0:1",
+        "2:5",
+        "3:6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Height 2 is lower: pop height 6 from 3 (width 1, area 6), height 5 from 2 (width 2, area 10). The new bar can stretch back to index 2.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "heights",
+       "marks": {
+        "2": "window",
+        "3": "window"
+       },
+       "pointers": {
+        "i": 4
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack (start:height)",
+       "values": [
+        "0:1",
+        "2:2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "10",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Height 3 is not lower than the top: push it, starting at index 5.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "heights",
+       "marks": {
+        "5": "active"
+       },
+       "pointers": {
+        "i": 5
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack (start:height)",
+       "values": [
+        "0:1",
+        "2:2",
+        "5:3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "10",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Height 0 (a sentinel at the end) is lower: pop height 3 from 5 (width 1, area 3), height 2 from 2 (width 4, area 8), height 1 from 0 (width 6, area 6).",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "heights",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window"
+       },
+       "pointers": {
+        "i": 5
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "6",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack (start:height)",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "best",
+         "10",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "The approach",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Walk the bars with a 0 added at the end. Keep a stack of (start index, height).",
+    "For bar `i` of height `h`: while the top is taller than `h`, pop it, and measure `height × (i - start)`. The new bar's start becomes the popped bar's start.",
+    "Push (start, h)."
+   ],
+   "type": "steps"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        st = []  # (start index, height), heights increasing\n        best = 0\n        for i, h in enumerate(heights + [0]):\n            start = i\n            while st and st[-1][1] > h:\n                s, hh = st.pop()\n                best = max(best, hh * (i - s))\n                start = s\n            st.append((start, h))\n        return best",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "A final 0 is lower than every bar, so it pops everything left on the stack."
+    },
+    {
+     "line": 10,
+     "text": "The new, lower bar can stretch back to where the popped taller bar started."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each bar is pushed and popped once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"How far can each item extend until something smaller/larger?\" → monotonic stack. This one comes up again in Maximal Rectangle (row by row on a grid).",
+   "title": "Pattern: monotonic stack for spans",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "4: either the bar of 4 alone, or height 2 across both (also 4).",
+   "question": "Largest rectangle in [2, 4]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Monotonic stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "largest rectangle",
+  "bars of width 1"
+ ],
+ "slug": "largest-rectangle-in-histogram",
+ "tagline": "A bar's rectangle ends where the first lower bar appears; a stack finds it.",
+ "title": "Largest Rectangle in Histogram"
+}

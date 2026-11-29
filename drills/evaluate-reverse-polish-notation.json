@@ -1,0 +1,96 @@
+{
+ "bugs": [
+  {
+   "buggy": "if t != \"+\":",
+   "got": "5",
+   "input": "tokens = ['7', '-2', '/']",
+   "kind": "comparison",
+   "line": 8,
+   "want": "-3",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "st.append(a - b)",
+   "got": "3",
+   "input": "tokens = ['2', '1', '+', '3', '*']",
+   "kind": "arithmetic",
+   "line": 9,
+   "want": "9",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "elif t != \"-\":",
+   "got": "9",
+   "input": "tokens = ['7', '-2', '/']",
+   "kind": "comparison",
+   "line": 10,
+   "want": "-3",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        st = []\n        for t in tokens:\n            if t in (\"+\", \"-\", \"*\", \"/\"):\n                b = st.pop()\n                a = st.pop()\n                if t == \"+\":\n                    st.append(a + b)\n                elif t == \"-\":\n                    st.append(a - b)\n                elif t == \"*\":\n                    st.append(a * b)\n                else:\n                    st.append(int(a / b))\n            else:\n                st.append(int(t))\n        return st[0]",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(k log n)",
+   "O(log n)",
+   "O(n)",
+   "O(n + m)"
+  ],
+  "space": "O(n)",
+  "why": "One push or pop per token; the stack can hold up to about n/2 numbers."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:",
+   "        st = []",
+   "        for t in tokens:",
+   "            if t in (\"+\", \"-\", \"*\", \"/\"):",
+   "                b = st.pop()",
+   "                a = st.pop()",
+   "                if t == \"+\":\n                    st.append(a + b)",
+   "                elif t == \"-\":\n                    st.append(a - b)",
+   "                elif t == \"*\":\n                    st.append(a * b)",
+   "                else:\n                    st.append(int(a / b))",
+   "            else:\n                st.append(int(t))",
+   "        return st[0]"
+  ],
+  "groups": [
+   [
+    7,
+    8
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "evaluate-reverse-polish-notation",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Binary search",
+   "1-D dynamic programming",
+   "Tree DFS (and BSTs)",
+   "Stack"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Stack"
+  ],
+  "problem": [
+   {
+    "text": "You get an arithmetic expression in Reverse Polish notation as a list of tokens: integers and the operators `+ - * /`. Each operator applies to the two values before it. Division truncates towards zero. Return the value.",
+    "type": "p"
+   },
+   {
+    "explain": "(4 + 13 / 5) × 2 = (4 + 2) × 2",
+    "input": "tokens = [\"4\", \"13\", \"5\", \"/\", \"+\", \"2\", \"*\"]",
+    "output": "12",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "operator after its operands",
+   "postfix expression"
+  ]
+ }
+}

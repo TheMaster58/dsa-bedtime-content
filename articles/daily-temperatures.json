@@ -1,0 +1,599 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given daily temperatures, return for each day how many days you'd wait for a warmer temperature, or 0 if it never comes.",
+   "type": "p"
+  },
+  {
+   "input": "temperatures = [73, 74, 75, 71, 69, 72, 76, 73]",
+   "output": "[1, 1, 4, 2, 1, 1, 0, 0]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "For each day, scan forward until something warmer: O(n²) in the worst case (a long cooling streak).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Walk forward keeping a stack of days that haven't found a warmer day yet. A new day that's warmer than the top settles that day (and maybe several below it). Because settled days are popped, the stack always goes from warmer at the bottom to colder at the top: a **monotonic stack**.",
+   "title": "Answer days when their warmer day shows up",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Keep a stack of days still waiting for a warmer day. Their temperatures go down from bottom to top.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "temperatures",
+       "values": [
+        "73",
+        "74",
+        "75",
+        "71",
+        "69",
+        "72",
+        "76",
+        "73"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "answer",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "waiting (day:temp)",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Day 0 is 73°. Not warmer than the top of the stack, so it waits too.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "temperatures",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "73",
+        "74",
+        "75",
+        "71",
+        "69",
+        "72",
+        "76",
+        "73"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "answer",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "waiting (day:temp)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "0:73"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 1 is 74°. Warmer than day 0 (73°, waited 1).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "temperatures",
+       "marks": {
+        "0": "good",
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "73",
+        "74",
+        "75",
+        "71",
+        "69",
+        "72",
+        "76",
+        "73"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "answer",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "waiting (day:temp)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1:74"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 2 is 75°. Warmer than day 1 (74°, waited 1).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "temperatures",
+       "marks": {
+        "1": "good",
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "73",
+        "74",
+        "75",
+        "71",
+        "69",
+        "72",
+        "76",
+        "73"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "answer",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "waiting (day:temp)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "2:75"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 3 is 71°. Not warmer than the top of the stack, so it waits too.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "temperatures",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
+       "values": [
+        "73",
+        "74",
+        "75",
+        "71",
+        "69",
+        "72",
+        "76",
+        "73"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "answer",
+       "values": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "waiting (day:temp)",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "2:75",
+        "3:71"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 4 is 69°. Not warmer than the top of the stack, so it waits too.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "temperatures",
+       "marks": {
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       },
+       "values": [
+        "73",
+        "74",
+        "75",
+        "71",
+        "69",
+        "72",
+        "76",
+        "73"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "answer",
+       "values": [
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "waiting (day:temp)",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "2:75",
+        "3:71",
+        "4:69"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 5 is 72°. Warmer than day 4 (69°, waited 1), day 3 (71°, waited 2).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "temperatures",
+       "marks": {
+        "3": "good",
+        "4": "good",
+        "5": "active"
+       },
+       "pointers": {
+        "i": 5
+       },
+       "values": [
+        "73",
+        "74",
+        "75",
+        "71",
+        "69",
+        "72",
+        "76",
+        "73"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "answer",
+       "marks": {
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "1",
+        "1",
+        "0",
+        "2",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "waiting (day:temp)",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "2:75",
+        "5:72"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 6 is 76°. Warmer than day 5 (72°, waited 1), day 2 (75°, waited 4).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "temperatures",
+       "marks": {
+        "2": "good",
+        "5": "good",
+        "6": "active"
+       },
+       "pointers": {
+        "i": 6
+       },
+       "values": [
+        "73",
+        "74",
+        "75",
+        "71",
+        "69",
+        "72",
+        "76",
+        "73"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "answer",
+       "marks": {
+        "2": "good",
+        "5": "good"
+       },
+       "values": [
+        "1",
+        "1",
+        "4",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "waiting (day:temp)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "6:76"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Day 7 is 73°. Not warmer than the top of the stack, so it waits too.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "temperatures",
+       "marks": {
+        "7": "active"
+       },
+       "pointers": {
+        "i": 7
+       },
+       "values": [
+        "73",
+        "74",
+        "75",
+        "71",
+        "69",
+        "72",
+        "76",
+        "73"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "answer",
+       "values": [
+        "1",
+        "1",
+        "4",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "waiting (day:temp)",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "6:76",
+        "7:73"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Days still on the stack never get warmer: their answer stays 0.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "answer",
+       "marks": {
+        "6": "dim",
+        "7": "dim"
+       },
+       "values": [
+        "1",
+        "1",
+        "4",
+        "2",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "waiting (day:temp)",
+       "values": [
+        "6:76",
+        "7:73"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "The approach",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Fill `answer` with zeros; start an empty stack of indexes.",
+    "For each day `i`: while the stack's top day is colder than today, pop it and set `answer[top] = i - top`.",
+    "Push `i`."
+   ],
+   "type": "steps"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        ans = [0] * len(temperatures)\n        st = []  # indexes, temperatures decreasing\n        for i, t in enumerate(temperatures):\n            while st and temperatures[st[-1]] < t:\n                j = st.pop()\n                ans[j] = i - j\n            st.append(i)\n        return ans",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Strictly warmer only: an equal day doesn't count."
+    },
+    {
+     "line": 8,
+     "text": "Store indexes on the stack, so the wait is a subtraction."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each day is pushed once and popped at most once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"For each item, find the next bigger one to its right\" → monotonic stack, popping whatever the new item beats.",
+   "title": "Pattern: next greater element",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[2, 1, 0]: equal temperatures don't count as warmer.",
+   "question": "What's the answer for [30, 30, 31]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Monotonic stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "days until a warmer day",
+  "next greater element"
+ ],
+ "slug": "daily-temperatures",
+ "tagline": "A stack of days still waiting for something warmer.",
+ "title": "Daily Temperatures"
+}

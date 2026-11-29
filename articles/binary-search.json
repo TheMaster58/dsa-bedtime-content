@@ -1,0 +1,227 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a sorted list of distinct integers `nums` and a `target`, return the target's index, or -1 if it isn't there. It must run in O(log n).",
+   "type": "p"
+  },
+  {
+   "input": "nums = [-1, 0, 3, 5, 9, 12, 15], target = 9",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Compare with the middle element. Because the list is sorted, if the middle is too small, everything to its left is too small as well, so the target can only be on the right (and vice versa). Each step halves the range: about 20 steps for a million numbers.",
+   "title": "One comparison discards half",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Look for 9 in a sorted list. Keep a range [lo, hi] where it could be.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "pointers": {
+        "hi": 6,
+        "lo": 0
+       },
+       "values": [
+        "-1",
+        "0",
+        "3",
+        "5",
+        "9",
+        "12",
+        "15"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[3] = 5 < 9: the answer is to the right. lo = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "compare"
+       },
+       "pointers": {
+        "hi": 6,
+        "lo": 0,
+        "mid": 3
+       },
+       "values": [
+        "-1",
+        "0",
+        "3",
+        "5",
+        "9",
+        "12",
+        "15"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "index 0",
+       "index 2",
+       "index 4",
+       "index 6"
+      ],
+      "question": "Where does lo jump to?"
+     },
+     "caption": "nums[5] = 12 > 9: the answer is to the left. hi = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "5": "compare"
+       },
+       "pointers": {
+        "hi": 6,
+        "lo": 4,
+        "mid": 5
+       },
+       "values": [
+        "-1",
+        "0",
+        "3",
+        "5",
+        "9",
+        "12",
+        "15"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[4] = 9. Found it at index 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "good",
+        "5": "dim",
+        "6": "dim"
+       },
+       "pointers": {
+        "hi": 4,
+        "lo": 4,
+        "mid": 4
+       },
+       "values": [
+        "-1",
+        "0",
+        "3",
+        "5",
+        "9",
+        "12",
+        "15"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "The approach",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Set `lo = 0`, `hi = len(nums) - 1`.",
+    "While `lo <= hi`: `mid = (lo + hi) // 2`.",
+    "Equal → return `mid`. Too small → `lo = mid + 1`. Too big → `hi = mid - 1`.",
+    "If the range empties, return -1."
+   ],
+   "type": "steps"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] < target:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return -1",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "`<=` because a one-element range [lo, lo] still needs checking."
+    },
+    {
+     "line": 9,
+     "text": "`+ 1` because mid is already ruled out; without it the loop can get stuck."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(log n)",
+   "type": "complexity",
+   "why": "The range halves every step."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Inclusive range `[lo, hi]`, `while lo <= hi`, move past `mid` with `± 1`. Python's `bisect` module does the same; in an interview, writing it by hand is expected at least once.",
+   "title": "Pattern: binary search template",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "`/` gives a float in Python, and list indexes must be ints. Use `//`.",
+   "question": "Why not `mid = (lo + hi) / 2`?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary Search",
+ "minutes": 5,
+ "patterns": [
+  "Binary search"
+ ],
+ "schema": 2,
+ "signals": [
+  "sorted list",
+  "O(log n)",
+  "find the index"
+ ],
+ "slug": "binary-search",
+ "tagline": "Halve the range each step by comparing with the middle.",
+ "title": "Binary Search"
+}

@@ -1,0 +1,93 @@
+{
+ "bugs": [
+  {
+   "buggy": "if len(path) != 2 * n:",
+   "got": "['']",
+   "input": "n = 1",
+   "kind": "comparison",
+   "line": 5,
+   "want": "['()']",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "go(path + \"(\", opened, closed)",
+   "got": "['((']",
+   "input": "n = 1",
+   "kind": "off-by-one",
+   "line": 9,
+   "want": "['()']",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "go(path + \")\", opened, closed - 1)",
+   "got": "['(())', '()()', '())(', '()))']",
+   "input": "n = 2",
+   "kind": "arithmetic",
+   "line": 11,
+   "want": "['(())', '()()']",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        res = []\n        def go(path, opened, closed):\n            if len(path) == 2 * n:\n                res.append(path)\n                return\n            if opened < n:\n                go(path + \"(\", opened + 1, closed)\n            if closed < opened:\n                go(path + \")\", opened, closed + 1)\n        go(\"\", 0, 0)\n        return res",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(4ⁿ / √n)",
+   "O(1)",
+   "O(log n)",
+   "O(n)"
+  ],
+  "space": "O(n)",
+  "why": "The number of valid strings is the n-th Catalan number, about 4ⁿ / (n√n), and each takes O(n) to build. The recursion is 2n deep."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def generateParenthesis(self, n: int) -> List[str]:",
+   "        res = []",
+   "        def go(path, opened, closed):",
+   "            if len(path) == 2 * n:",
+   "                res.append(path)",
+   "                return",
+   "            if opened < n:\n                go(path + \"(\", opened + 1, closed)",
+   "            if closed < opened:\n                go(path + \")\", opened, closed + 1)",
+   "        go(\"\", 0, 0)",
+   "        return res"
+  ],
+  "groups": [
+   [
+    6,
+    7
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "generate-parentheses",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Backtracking",
+   "Hash maps and sets",
+   "Sliding window",
+   "Greedy"
+  ],
+  "lesson": "backtracking",
+  "patterns": [
+   "Backtracking"
+  ],
+  "problem": [
+   {
+    "text": "Given `n`, return every string of `n` pairs of brackets that is well-formed (every \"(\" closed in the right order). Any order is fine.",
+    "type": "p"
+   },
+   {
+    "input": "n = 3",
+    "output": "[\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "all well-formed strings",
+   "n pairs of brackets"
+  ]
+ }
+}

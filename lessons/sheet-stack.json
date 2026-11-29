@@ -34,7 +34,12 @@
   {
    "items": [
     "**Valid Parentheses** · O(n) time · O(n) space",
-    "**Kth Smallest Element in a BST** · O(h + k) time · O(h) space"
+    "**Kth Smallest Element in a BST** · O(h + k) time · O(h) space",
+    "**Min Stack** · O(1) per operation time · O(n) space",
+    "**Evaluate Reverse Polish Notation** · O(n) time · O(n) space",
+    "**Daily Temperatures** · O(n) time · O(n) space",
+    "**Car Fleet** · O(n log n) time · O(n) space",
+    "**Largest Rectangle in Histogram** · O(n) time · O(n) space"
    ],
    "type": "bullets"
   },

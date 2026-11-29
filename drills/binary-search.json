@@ -1,0 +1,87 @@
+{
+ "bugs": [
+  {
+   "buggy": "lo, hi = 0, len(nums)",
+   "got": "raises IndexError",
+   "input": "nums = [1], target = 4",
+   "kind": "off-by-one",
+   "line": 3,
+   "want": "-1",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "while lo < hi:",
+   "got": "-1",
+   "input": "nums = [5], target = 5",
+   "kind": "comparison",
+   "line": 4,
+   "want": "0",
+   "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+  },
+  {
+   "buggy": "if nums[mid] != target:",
+   "got": "-1",
+   "input": "nums = [5], target = 5",
+   "kind": "comparison",
+   "line": 6,
+   "want": "0",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] < target:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return -1",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n)",
+   "O(log n)",
+   "O(n log n)",
+   "O(k log n)"
+  ],
+  "space": "O(1)",
+  "why": "The range halves every step."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def search(self, nums: List[int], target: int) -> int:",
+   "        lo, hi = 0, len(nums) - 1",
+   "        while lo <= hi:",
+   "            mid = (lo + hi) // 2",
+   "            if nums[mid] == target:\n                return mid",
+   "            if nums[mid] < target:\n                lo = mid + 1",
+   "            else:\n                hi = mid - 1",
+   "        return -1"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "binary-search",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Stack",
+   "Two pointers",
+   "Heaps and top-k",
+   "Binary search"
+  ],
+  "lesson": "binary-search",
+  "patterns": [
+   "Binary search"
+  ],
+  "problem": [
+   {
+    "text": "Given a sorted list of distinct integers `nums` and a `target`, return the target's index, or -1 if it isn't there. It must run in O(log n).",
+    "type": "p"
+   },
+   {
+    "input": "nums = [-1, 0, 3, 5, 9, 12, 15], target = 9",
+    "output": "4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "sorted list",
+   "O(log n)",
+   "find the index"
+  ]
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "bugs": [
+  {
+   "buggy": "return self.values[key][i] if i else \"\"",
+   "detail": "raises IndexError",
+   "kind": "off-by-one",
+   "line": 12,
+   "why": "A `- 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "from bisect import bisect_right\nfrom collections import defaultdict\nclass TimeMap:\n    def __init__(self):\n        self.times = defaultdict(list)\n        self.values = defaultdict(list)\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        self.times[key].append(timestamp)\n        self.values[key].append(value)\n    def get(self, key: str, timestamp: int) -> str:\n        i = bisect_right(self.times[key], timestamp)\n        return self.values[key][i - 1] if i else \"\"",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(1) set, O(log n) get",
+   "O(k log n)",
+   "O(n)",
+   "O(n · m)"
+  ],
+  "space": "O(n)",
+  "why": "n = number of `set` calls for that key."
+ },
+ "order": {
+  "chunks": [
+   "from bisect import bisect_right",
+   "from collections import defaultdict",
+   "class TimeMap:",
+   "    def __init__(self):",
+   "        self.times = defaultdict(list)",
+   "        self.values = defaultdict(list)",
+   "    def set(self, key: str, value: str, timestamp: int) -> None:",
+   "        self.times[key].append(timestamp)",
+   "        self.values[key].append(value)",
+   "    def get(self, key: str, timestamp: int) -> str:",
+   "        i = bisect_right(self.times[key], timestamp)",
+   "        return self.values[key][i - 1] if i else \"\""
+  ],
+  "groups": [
+   [
+    4,
+    5
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "time-based-key-value-store",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Heaps and top-k",
+   "Binary search",
+   "Bit manipulation",
+   "Prefix and suffix"
+  ],
+  "lesson": "binary-search",
+  "patterns": [
+   "Hash map",
+   "Binary search",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design `TimeMap` with `set(key, value, timestamp)` and `get(key, timestamp)`. `get` returns the value set for `key` at the largest timestamp **less than or equal to** the one asked for, or \"\" if there's none. Timestamps passed to `set` are strictly increasing.",
+    "type": "p"
+   },
+   {
+    "input": "set(\"lamp\", \"off\", 1), set(\"lamp\", \"on\", 4), get(\"lamp\", 5)",
+    "output": "\"on\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "value at or before a timestamp",
+   "timestamps increase"
+  ]
+ }
+}

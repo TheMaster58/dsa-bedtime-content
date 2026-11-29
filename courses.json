@@ -11,7 +11,9 @@
      "valid-anagram",
      "group-anagrams",
      "longest-consecutive-sequence",
-     "top-k-frequent-elements"
+     "top-k-frequent-elements",
+     "valid-sudoku",
+     "time-based-key-value-store"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -24,7 +26,9 @@
      "container-with-most-water",
      "longest-palindromic-substring",
      "palindromic-substrings",
-     "remove-nth-node-from-end-of-list"
+     "remove-nth-node-from-end-of-list",
+     "two-sum-ii-input-array-is-sorted",
+     "trapping-rain-water"
     ],
     "summary": "Two indexes moving towards each other (or in step) replace a nested loop.",
     "title": "Two pointers"
@@ -35,7 +39,9 @@
      "longest-substring-without-repeating-characters",
      "longest-repeating-character-replacement",
      "minimum-window-substring",
-     "best-time-to-buy-and-sell-stock"
+     "best-time-to-buy-and-sell-stock",
+     "permutation-in-string",
+     "sliding-window-maximum"
     ],
     "summary": "Grow a window on the right, shrink it on the left, and never move backwards.",
     "title": "Sliding window"
@@ -44,7 +50,8 @@
     "id": "prefix-sums",
     "problems": [
      "product-of-array-except-self",
-     "maximum-subarray"
+     "maximum-subarray",
+     "trapping-rain-water"
     ],
     "summary": "Precompute running totals from the left (and right) so any range or \"everything except me\" is O(1).",
     "title": "Prefix and suffix"
@@ -54,7 +61,11 @@
     "problems": [
      "find-minimum-in-rotated-sorted-array",
      "search-in-rotated-sorted-array",
-     "longest-increasing-subsequence"
+     "longest-increasing-subsequence",
+     "binary-search",
+     "search-a-2d-matrix",
+     "koko-eating-bananas",
+     "time-based-key-value-store"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -63,7 +74,12 @@
     "id": "stack",
     "problems": [
      "valid-parentheses",
-     "kth-smallest-element-in-a-bst"
+     "kth-smallest-element-in-a-bst",
+     "min-stack",
+     "evaluate-reverse-polish-notation",
+     "daily-temperatures",
+     "car-fleet",
+     "largest-rectangle-in-histogram"
     ],
     "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
     "title": "Stack"
@@ -198,7 +214,8 @@
     "problems": [
      "combination-sum",
      "word-search",
-     "word-search-ii"
+     "word-search-ii",
+     "generate-parentheses"
     ],
     "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
     "title": "Backtracking"
@@ -401,7 +418,7 @@
     "id": "sheet-all",
     "problems": [],
     "summary": "Pattern and complexity for every problem, by category.",
-    "title": "All 75 problems at a glance"
+    "title": "All 90 problems at a glance"
    },
    {
     "id": "sheet-python",
@@ -417,7 +434,9 @@
      "valid-anagram",
      "group-anagrams",
      "longest-consecutive-sequence",
-     "top-k-frequent-elements"
+     "top-k-frequent-elements",
+     "valid-sudoku",
+     "time-based-key-value-store"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -430,7 +449,9 @@
      "container-with-most-water",
      "longest-palindromic-substring",
      "palindromic-substrings",
-     "remove-nth-node-from-end-of-list"
+     "remove-nth-node-from-end-of-list",
+     "two-sum-ii-input-array-is-sorted",
+     "trapping-rain-water"
     ],
     "summary": "Two indexes moving towards each other (or in step) replace a nested loop.",
     "title": "Two pointers"
@@ -441,7 +462,9 @@
      "longest-substring-without-repeating-characters",
      "longest-repeating-character-replacement",
      "minimum-window-substring",
-     "best-time-to-buy-and-sell-stock"
+     "best-time-to-buy-and-sell-stock",
+     "permutation-in-string",
+     "sliding-window-maximum"
     ],
     "summary": "Grow a window on the right, shrink it on the left, and never move backwards.",
     "title": "Sliding window"
@@ -450,7 +473,8 @@
     "id": "sheet-prefix-sums",
     "problems": [
      "product-of-array-except-self",
-     "maximum-subarray"
+     "maximum-subarray",
+     "trapping-rain-water"
     ],
     "summary": "Precompute running totals from the left (and right) so any range or \"everything except me\" is O(1).",
     "title": "Prefix and suffix"
@@ -460,7 +484,11 @@
     "problems": [
      "find-minimum-in-rotated-sorted-array",
      "search-in-rotated-sorted-array",
-     "longest-increasing-subsequence"
+     "longest-increasing-subsequence",
+     "binary-search",
+     "search-a-2d-matrix",
+     "koko-eating-bananas",
+     "time-based-key-value-store"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -469,7 +497,12 @@
     "id": "sheet-stack",
     "problems": [
      "valid-parentheses",
-     "kth-smallest-element-in-a-bst"
+     "kth-smallest-element-in-a-bst",
+     "min-stack",
+     "evaluate-reverse-polish-notation",
+     "daily-temperatures",
+     "car-fleet",
+     "largest-rectangle-in-histogram"
     ],
     "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
     "title": "Stack"
@@ -604,7 +637,8 @@
     "problems": [
      "combination-sum",
      "word-search",
-     "word-search-ii"
+     "word-search-ii",
+     "generate-parentheses"
     ],
     "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
     "title": "Backtracking"

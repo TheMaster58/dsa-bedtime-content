@@ -1,0 +1,83 @@
+{
+ "bugs": [
+  {
+   "buggy": "while st and temperatures[st[-1]] <= t:",
+   "got": "[1, 1, 0]",
+   "input": "temperatures = [30, 30, 31]",
+   "kind": "comparison",
+   "line": 6,
+   "want": "[2, 1, 0]",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "ans[j] = i + j",
+   "got": "[2, 3, 0]",
+   "input": "temperatures = [30, 30, 31]",
+   "kind": "arithmetic",
+   "line": 8,
+   "want": "[2, 1, 0]",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:\n        ans = [0] * len(temperatures)\n        st = []\n        for i, t in enumerate(temperatures):\n            while st and temperatures[st[-1]] < t:\n                j = st.pop()\n                ans[j] = i - j\n            st.append(i)\n        return ans",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n³)",
+   "O(n²)",
+   "O(n)",
+   "O(k log n)"
+  ],
+  "space": "O(n)",
+  "why": "Each day is pushed once and popped at most once."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:",
+   "        ans = [0] * len(temperatures)",
+   "        st = []",
+   "        for i, t in enumerate(temperatures):",
+   "            while st and temperatures[st[-1]] < t:",
+   "                j = st.pop()",
+   "                ans[j] = i - j",
+   "            st.append(i)",
+   "        return ans"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "daily-temperatures",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Hash maps and sets",
+   "Tries",
+   "Intervals",
+   "Stack"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Monotonic stack"
+  ],
+  "problem": [
+   {
+    "text": "Given daily temperatures, return for each day how many days you'd wait for a warmer temperature, or 0 if it never comes.",
+    "type": "p"
+   },
+   {
+    "input": "temperatures = [73, 74, 75, 71, 69, 72, 76, 73]",
+    "output": "[1, 1, 4, 2, 1, 1, 0, 0]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "days until a warmer day",
+   "next greater element"
+  ]
+ }
+}

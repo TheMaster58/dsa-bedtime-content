@@ -1,0 +1,99 @@
+{
+ "bugs": [
+  {
+   "buggy": "best = 1",
+   "got": "1",
+   "input": "heights = [0]",
+   "kind": "start-value",
+   "line": 4,
+   "want": "0",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "while st or st[-1][1] > h:",
+   "got": "raises IndexError",
+   "input": "heights = [2, 4]",
+   "kind": "logic",
+   "line": 7,
+   "want": "4",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "best = min(best, hh * (i - s))",
+   "got": "0",
+   "input": "heights = [2, 4]",
+   "kind": "min-max",
+   "line": 9,
+   "want": "4",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        st = []\n        best = 0\n        for i, h in enumerate(heights + [0]):\n            start = i\n            while st and st[-1][1] > h:\n                s, hh = st.pop()\n                best = max(best, hh * (i - s))\n                start = s\n            st.append((start, h))\n        return best",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(k log n)",
+   "O(n)",
+   "O(log n)",
+   "O(n · m)"
+  ],
+  "space": "O(n)",
+  "why": "Each bar is pushed and popped once."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:",
+   "        st = []",
+   "        best = 0",
+   "        for i, h in enumerate(heights + [0]):",
+   "            start = i",
+   "            while st and st[-1][1] > h:",
+   "                s, hh = st.pop()",
+   "                best = max(best, hh * (i - s))",
+   "                start = s",
+   "            st.append((start, h))",
+   "        return best"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    7,
+    8
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "largest-rectangle-in-histogram",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Backtracking",
+   "Two pointers",
+   "Stack",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Monotonic stack"
+  ],
+  "problem": [
+   {
+    "text": "`heights` lists the heights of bars of width 1 in a histogram. Return the area of the largest rectangle that fits inside it.",
+    "type": "p"
+   },
+   {
+    "explain": "height 5 across the bars 5 and 6",
+    "input": "heights = [2, 1, 5, 6, 2, 3]",
+    "output": "10",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "largest rectangle",
+   "bars of width 1"
+  ]
+ }
+}

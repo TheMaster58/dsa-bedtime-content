@@ -39,7 +39,9 @@
     "**Container With Most Water** · O(n) time · O(1) space",
     "**Longest Palindromic Substring** · O(n²) time · O(1) space",
     "**Palindromic Substrings** · O(n²) time · O(1) space",
-    "**Remove Nth Node From End Of List** · O(L) time · O(1) space"
+    "**Remove Nth Node From End Of List** · O(L) time · O(1) space",
+    "**Two Sum II** · O(n) time · O(1) space",
+    "**Trapping Rain Water** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

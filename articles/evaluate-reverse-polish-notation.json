@@ -1,0 +1,370 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "You get an arithmetic expression in Reverse Polish notation as a list of tokens: integers and the operators `+ - * /`. Each operator applies to the two values before it. Division truncates towards zero. Return the value.",
+   "type": "p"
+  },
+  {
+   "explain": "(4 + 13 / 5) × 2 = (4 + 2) × 2",
+   "input": "tokens = [\"4\", \"13\", \"5\", \"/\", \"+\", \"2\", \"*\"]",
+   "output": "12",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "An operator always uses the two values produced most recently, which is exactly what a stack hands you. The first pop is the *right* operand, the second is the left one, which matters for `-` and `/`.",
+   "title": "The most recent values are the operands",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Reverse Polish notation puts each operator after its two operands. Numbers go on a stack; an operator pops two, combines them, and pushes the result.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "tokens",
+       "values": [
+        "4",
+        "13",
+        "5",
+        "/",
+        "+",
+        "2",
+        "*"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "\"4\" is a number: push it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "4",
+        "13",
+        "5",
+        "/",
+        "+",
+        "2",
+        "*"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"13\" is a number: push it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "4",
+        "13",
+        "5",
+        "/",
+        "+",
+        "2",
+        "*"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "4",
+        "13"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"5\" is a number: push it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "4",
+        "13",
+        "5",
+        "/",
+        "+",
+        "2",
+        "*"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "4",
+        "13",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"/\": pop 5, then 13. Compute 13 / 5 = 2 (division rounds towards zero), push it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "4",
+        "13",
+        "5",
+        "/",
+        "+",
+        "2",
+        "*"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "4",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"+\": pop 2, then 4. Compute 4 + 2 = 6, push it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "4",
+        "13",
+        "5",
+        "/",
+        "+",
+        "2",
+        "*"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"2\" is a number: push it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "4",
+        "13",
+        "5",
+        "/",
+        "+",
+        "2",
+        "*"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "6",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "\"*\": pop 2, then 6. Compute 6 * 2 = 12, push it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "tokens",
+       "marks": {
+        "6": "active"
+       },
+       "values": [
+        "4",
+        "13",
+        "5",
+        "/",
+        "+",
+        "2",
+        "*"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "12"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "One value left: the answer is 12.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "12"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "The approach",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "For each token: if it's a number, push it.",
+    "If it's an operator, pop `b` (right), then `a` (left), push `a op b`.",
+    "At the end the stack holds one value: the answer."
+   ],
+   "type": "steps"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        st = []\n        for t in tokens:\n            if t in (\"+\", \"-\", \"*\", \"/\"):\n                b = st.pop()\n                a = st.pop()\n                if t == \"+\":\n                    st.append(a + b)\n                elif t == \"-\":\n                    st.append(a - b)\n                elif t == \"*\":\n                    st.append(a * b)\n                else:\n                    st.append(int(a / b))\n            else:\n                st.append(int(t))\n        return st[0]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "The right operand comes off first."
+    },
+    {
+     "line": 15,
+     "text": "`a // b` would round down: -7 // 2 is -4, but the problem wants -3."
+    },
+    {
+     "line": 5,
+     "text": "Check operators, not `t.isdigit()`: \"-3\" is a number but isn't all digits."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One push or pop per token; the stack can hold up to about n/2 numbers."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Postfix evaluation, matching brackets and \"undo the last thing\" are all stack problems. Watch the operand order and Python's floor division.",
+   "title": "Pattern: stack for expressions",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "-3: 7 / -2 = -3.5, truncated towards zero.",
+   "question": "What does [\"7\", \"-2\", \"/\"] give?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "operator after its operands",
+  "postfix expression"
+ ],
+ "slug": "evaluate-reverse-polish-notation",
+ "tagline": "Operands wait on a stack until their operator arrives.",
+ "title": "Evaluate Reverse Polish Notation"
+}

@@ -1604,166 +1604,309 @@
  {
   "category": "Arrays",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 76,
   "leetcode": "https://leetcode.com/problems/valid-sudoku/",
+  "patterns": [
+   "Hash set"
+  ],
   "premium": false,
   "slug": "valid-sudoku",
-  "tagline": "",
+  "tagline": "Three sets per digit: its row, its column, its box.",
   "title": "Valid Sudoku"
  },
  {
   "category": "Two Pointers",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 77,
   "leetcode": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+  "patterns": [
+   "Two pointers"
+  ],
   "premium": false,
   "slug": "two-sum-ii-input-array-is-sorted",
-  "tagline": "",
+  "tagline": "Sorted input means each comparison rules out a whole row of pairs.",
   "title": "Two Sum II"
  },
  {
   "category": "Two Pointers",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 78,
   "leetcode": "https://leetcode.com/problems/trapping-rain-water/",
+  "patterns": [
+   "Two pointers",
+   "Prefix max"
+  ],
   "premium": false,
   "slug": "trapping-rain-water",
-  "tagline": "",
+  "tagline": "Each bar holds water up to the lower of the two tallest walls around it.",
   "title": "Trapping Rain Water"
  },
  {
   "category": "Sliding Window",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 79,
   "leetcode": "https://leetcode.com/problems/permutation-in-string/",
+  "patterns": [
+   "Sliding window",
+   "Letter counts"
+  ],
   "premium": false,
   "slug": "permutation-in-string",
-  "tagline": "",
+  "tagline": "Same length, same letter counts: slide a fixed window.",
   "title": "Permutation in String"
  },
  {
   "category": "Sliding Window",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 80,
   "leetcode": "https://leetcode.com/problems/sliding-window-maximum/",
+  "patterns": [
+   "Monotonic deque",
+   "Sliding window"
+  ],
   "premium": false,
   "slug": "sliding-window-maximum",
-  "tagline": "",
+  "tagline": "A deque of candidates, kept in decreasing order.",
   "title": "Sliding Window Maximum"
  },
  {
   "category": "Stack",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 81,
   "leetcode": "https://leetcode.com/problems/min-stack/",
+  "patterns": [
+   "Stack",
+   "Design"
+  ],
   "premium": false,
   "slug": "min-stack",
-  "tagline": "",
+  "tagline": "Remember the minimum at every height of the stack.",
   "title": "Min Stack"
  },
  {
   "category": "Stack",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 82,
   "leetcode": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+  "patterns": [
+   "Stack"
+  ],
   "premium": false,
   "slug": "evaluate-reverse-polish-notation",
-  "tagline": "",
+  "tagline": "Operands wait on a stack until their operator arrives.",
   "title": "Evaluate Reverse Polish Notation"
  },
  {
   "category": "Stack",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 83,
   "leetcode": "https://leetcode.com/problems/generate-parentheses/",
+  "patterns": [
+   "Backtracking"
+  ],
   "premium": false,
   "slug": "generate-parentheses",
-  "tagline": "",
+  "tagline": "Only add a bracket that can still lead to a valid string.",
   "title": "Generate Parentheses"
  },
  {
   "category": "Stack",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 84,
   "leetcode": "https://leetcode.com/problems/daily-temperatures/",
+  "patterns": [
+   "Monotonic stack"
+  ],
   "premium": false,
   "slug": "daily-temperatures",
-  "tagline": "",
+  "tagline": "A stack of days still waiting for something warmer.",
   "title": "Daily Temperatures"
  },
  {
   "category": "Stack",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 85,
   "leetcode": "https://leetcode.com/problems/car-fleet/",
+  "patterns": [
+   "Sorting",
+   "Stack"
+  ],
   "premium": false,
   "slug": "car-fleet",
-  "tagline": "",
+  "tagline": "Sort by position; a car that would arrive sooner just joins the fleet ahead.",
   "title": "Car Fleet"
  },
  {
   "category": "Stack",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 86,
   "leetcode": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+  "patterns": [
+   "Monotonic stack"
+  ],
   "premium": false,
   "slug": "largest-rectangle-in-histogram",
-  "tagline": "",
+  "tagline": "A bar's rectangle ends where the first lower bar appears; a stack finds it.",
   "title": "Largest Rectangle in Histogram"
  },
  {
   "category": "Binary Search",
   "difficulty": "Easy",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 87,
   "leetcode": "https://leetcode.com/problems/binary-search/",
+  "patterns": [
+   "Binary search"
+  ],
   "premium": false,
   "slug": "binary-search",
-  "tagline": "",
+  "tagline": "Halve the range each step by comparing with the middle.",
   "title": "Binary Search"
  },
  {
   "category": "Binary Search",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 88,
   "leetcode": "https://leetcode.com/problems/search-a-2d-matrix/",
+  "patterns": [
+   "Binary search",
+   "Index mapping"
+  ],
   "premium": false,
   "slug": "search-a-2d-matrix",
-  "tagline": "",
+  "tagline": "Read the grid row by row and it's one sorted list.",
   "title": "Search a 2D Matrix"
  },
  {
   "category": "Binary Search",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 89,
   "leetcode": "https://leetcode.com/problems/koko-eating-bananas/",
+  "patterns": [
+   "Binary search on the answer"
+  ],
   "premium": false,
   "slug": "koko-eating-bananas",
-  "tagline": "",
+  "tagline": "Binary search on the answer: faster always finishes sooner.",
   "title": "Koko Eating Bananas"
  },
  {
   "category": "Binary Search",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 90,
   "leetcode": "https://leetcode.com/problems/time-based-key-value-store/",
+  "patterns": [
+   "Hash map",
+   "Binary search",
+   "Design"
+  ],
   "premium": false,
   "slug": "time-based-key-value-store",
-  "tagline": "",
+  "tagline": "Per key, a sorted list of timestamps; look up with binary search.",
   "title": "Time Based Key-Value Store"
  },
  {
@@ -1779,7 +1922,7 @@
  },
  {
   "category": "Linked List",
-  "difficulty": "Easy",
+  "difficulty": "Medium",
   "hasArticle": false,
   "id": 92,
   "leetcode": "https://leetcode.com/problems/copy-list-with-random-pointer/",

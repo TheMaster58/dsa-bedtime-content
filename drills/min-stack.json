@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "m = val if self.st else min(val, self.st[-1][1])",
+   "detail": "raises IndexError",
+   "kind": "logic",
+   "line": 5,
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "return self.st[0][0]",
+   "detail": "top() wrong for stack [0, 2]",
+   "kind": "index",
+   "line": 10,
+   "why": "`[-1]` (the last item) became `[0]` (the first)."
+  },
+  {
+   "buggy": "return self.st[0][1]",
+   "detail": "getMin() wrong for stack [0, 2, -5]",
+   "kind": "index",
+   "line": 12,
+   "why": "`[-1]` (the last item) became `[0]` (the first)."
+  }
+ ],
+ "code": "class MinStack:\n    def __init__(self):\n        self.st = []\n    def push(self, val: int) -> None:\n        m = val if not self.st else min(val, self.st[-1][1])\n        self.st.append((val, m))\n    def pop(self) -> None:\n        self.st.pop()\n    def top(self) -> int:\n        return self.st[-1][0]\n    def getMin(self) -> int:\n        return self.st[-1][1]",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(2ⁿ)",
+   "O(n³)",
+   "O(1) per operation",
+   "O(log n)"
+  ],
+  "space": "O(n)",
+  "why": "Each operation touches only the top; we store one extra number per value."
+ },
+ "order": {
+  "chunks": [
+   "class MinStack:\n    def __init__(self):",
+   "        self.st = []",
+   "    def push(self, val: int) -> None:",
+   "        m = val if not self.st else min(val, self.st[-1][1])",
+   "        self.st.append((val, m))",
+   "    def pop(self) -> None:\n        self.st.pop()",
+   "    def top(self) -> int:\n        return self.st[-1][0]",
+   "    def getMin(self) -> int:\n        return self.st[-1][1]"
+  ],
+  "groups": [
+   [
+    5,
+    7
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "min-stack",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Prefix and suffix",
+   "Stack",
+   "Graph BFS and DFS",
+   "Two pointers"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Stack",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design a stack class `MinStack` with `push(val)`, `pop()`, `top()` and `getMin()` (the smallest value currently in the stack). Every operation must run in O(1) time.",
+    "type": "p"
+   },
+   {
+    "input": "push 5, push 2, push 7, getMin, pop, getMin",
+    "output": "2, then 2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "getMin in O(1)",
+   "push, pop, top"
+  ]
+ }
+}

@@ -1,0 +1,222 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design `TimeMap` with `set(key, value, timestamp)` and `get(key, timestamp)`. `get` returns the value set for `key` at the largest timestamp **less than or equal to** the one asked for, or \"\" if there's none. Timestamps passed to `set` are strictly increasing.",
+   "type": "p"
+  },
+  {
+   "input": "set(\"lamp\", \"off\", 1), set(\"lamp\", \"on\", 4), get(\"lamp\", 5)",
+   "output": "\"on\"",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Store everything and scan a key's history on every `get`: O(n) per lookup.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Because timestamps only grow, appending each `set` keeps every key's list sorted by time for free. \"Largest timestamp ≤ t\" is then a binary search: `bisect_right(times, t) - 1`.",
+   "title": "Appends arrive sorted, so search instead of scan",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Each key keeps a list of (timestamp, value). Timestamps only grow, so each list stays sorted.",
+     "parts": [
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "store"
+      }
+     ]
+    },
+    {
+     "caption": "set(\"lamp\", \"off\", 1): append to the end, still sorted.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "store[\"lamp\"]",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1:off"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "set(\"lamp\", \"on\", 4): append to the end, still sorted.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "store[\"lamp\"]",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "1:off",
+        "4:on"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "set(\"lamp\", \"dim\", 9): append to the end, still sorted.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "store[\"lamp\"]",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "1:off",
+        "4:on",
+        "9:dim"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "get(\"lamp\", 5): binary search for the last timestamp ≤ 5: 4, so return \"on\".",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "store[\"lamp\"]",
+       "marks": {
+        "0": "dim",
+        "1": "good",
+        "2": "dim"
+       },
+       "values": [
+        "1:off",
+        "4:on",
+        "9:dim"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "get(\"lamp\", 9): binary search for the last timestamp ≤ 9: 9, so return \"dim\".",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "store[\"lamp\"]",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "good"
+       },
+       "values": [
+        "1:off",
+        "4:on",
+        "9:dim"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "get(\"lamp\", 0): nothing was set at or before 0. Return \"\".",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "store[\"lamp\"]",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim"
+       },
+       "values": [
+        "1:off",
+        "4:on",
+        "9:dim"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from bisect import bisect_right\nfrom collections import defaultdict\n\nclass TimeMap:\n    def __init__(self):\n        self.times = defaultdict(list)\n        self.values = defaultdict(list)\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        self.times[key].append(timestamp)\n        self.values[key].append(value)\n\n    def get(self, key: str, timestamp: int) -> str:\n        i = bisect_right(self.times[key], timestamp)\n        return self.values[key][i - 1] if i else \"\"",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "Appending keeps the list sorted, because timestamps only grow."
+    },
+    {
+     "line": 14,
+     "text": "The first position with a timestamp > t; the one before it is the answer."
+    },
+    {
+     "line": 15,
+     "text": "i == 0 means every stored time is later than t."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(1) set, O(log n) get",
+   "type": "complexity",
+   "why": "n = number of `set` calls for that key."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Latest version at or before time t\" → per-key sorted history + binary search. Two parallel lists keep `bisect` simple.",
+   "title": "Pattern: hash map of sorted lists",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "With an exact match, bisect_right lands just after it, so i - 1 is that match. bisect_left would land on it and i - 1 would be one too early.",
+   "question": "Why `bisect_right` and not `bisect_left`?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary Search",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "Binary search",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "value at or before a timestamp",
+  "timestamps increase"
+ ],
+ "slug": "time-based-key-value-store",
+ "tagline": "Per key, a sorted list of timestamps; look up with binary search.",
+ "title": "Time Based Key-Value Store"
+}

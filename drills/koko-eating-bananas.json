@@ -1,0 +1,86 @@
+{
+ "bugs": [
+  {
+   "buggy": "lo, hi = 1, min(piles)",
+   "got": "3",
+   "input": "piles = [3, 6, 7, 11], h = 8",
+   "kind": "min-max",
+   "line": 3,
+   "want": "4",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "mid = (lo - hi) // 2",
+   "got": "1",
+   "input": "piles = [3, 6, 7, 11], h = 8",
+   "kind": "arithmetic",
+   "line": 5,
+   "want": "4",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "if hours < h:",
+   "got": "6",
+   "input": "piles = [3, 6, 7, 11], h = 8",
+   "kind": "comparison",
+   "line": 7,
+   "want": "4",
+   "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+  }
+ ],
+ "code": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        lo, hi = 1, max(piles)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            hours = sum((p + mid - 1) // mid for p in piles)\n            if hours <= h:\n                hi = mid\n            else:\n                lo = mid + 1\n        return lo",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(2ⁿ)",
+   "O(n log m)",
+   "O(n + m)",
+   "O(n²)"
+  ],
+  "space": "O(1)",
+  "why": "log m guesses (m = the biggest pile), each summing n piles."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:",
+   "        lo, hi = 1, max(piles)",
+   "        while lo < hi:",
+   "            mid = (lo + hi) // 2",
+   "            hours = sum((p + mid - 1) // mid for p in piles)",
+   "            if hours <= h:\n                hi = mid",
+   "            else:\n                lo = mid + 1",
+   "        return lo"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "koko-eating-bananas",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Linked list techniques",
+   "Prefix and suffix",
+   "Tree BFS",
+   "Binary search"
+  ],
+  "lesson": "binary-search",
+  "patterns": [
+   "Binary search on the answer"
+  ],
+  "problem": [
+   {
+    "text": "Koko has piles of bananas and `h` hours. Each hour she picks one pile and eats up to `k` bananas from it (if the pile has fewer, she finishes it and waits out the hour). Return the smallest whole speed `k` that lets her finish every pile within `h` hours.",
+    "type": "p"
+   },
+   {
+    "input": "piles = [3, 6, 7, 11], h = 8",
+    "output": "4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "smallest speed",
+   "finish within h hours"
+  ]
+ }
+}

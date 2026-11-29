@@ -35,7 +35,11 @@
    "items": [
     "**Find Minimum in Rotated Sorted Array** · O(log n) time · O(1) space",
     "**Search in Rotated Sorted Array** · O(log n) time · O(1) space",
-    "**Longest Increasing Subsequence** · O(n²) time · O(n) space"
+    "**Longest Increasing Subsequence** · O(n²) time · O(n) space",
+    "**Binary Search** · O(log n) time · O(1) space",
+    "**Search a 2D Matrix** · O(log(m · n)) time · O(1) space",
+    "**Koko Eating Bananas** · O(n log m) time · O(1) space",
+    "**Time Based Key-Value Store** · O(1) set, O(log n) get time · O(n) space"
    ],
    "type": "bullets"
   },

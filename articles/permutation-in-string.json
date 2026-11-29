@@ -1,0 +1,398 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given strings `s1` and `s2` (lowercase letters), return True if some rearrangement of `s1` appears as a contiguous piece of `s2`.",
+   "type": "p"
+  },
+  {
+   "explain": "\"ba\" is in s2",
+   "input": "s1 = \"ab\", s2 = \"eidbaooo\"",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Try every window of length `len(s1)` in `s2` and compare the sorted window with sorted `s1`. Each comparison costs O(m log m), and there are about n windows.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Two strings are permutations of each other exactly when their letter counts match. Moving the window one step adds one letter on the right and removes one on the left, so the counts can be updated in O(1) per step instead of rebuilt.",
+   "title": "Update the counts, don't recount",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A permutation of \"ab\" is any arrangement of its letters. Slide a window of length 2 over \"eidbaooo\" and compare letter counts.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s1",
+       "values": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2",
+       "values": [
+        "e",
+        "i",
+        "d",
+        "b",
+        "a",
+        "o",
+        "o",
+        "o"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "need"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"ei\": the counts differ.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s1",
+       "values": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2",
+       "marks": {
+        "0": "window",
+        "1": "window"
+       },
+       "pointers": {
+        "start": 0
+       },
+       "values": [
+        "e",
+        "i",
+        "d",
+        "b",
+        "a",
+        "o",
+        "o",
+        "o"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "e",
+         "1"
+        ],
+        [
+         "i",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "window"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"id\": the counts differ.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s1",
+       "values": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2",
+       "marks": {
+        "1": "window",
+        "2": "window"
+       },
+       "pointers": {
+        "start": 1
+       },
+       "values": [
+        "e",
+        "i",
+        "d",
+        "b",
+        "a",
+        "o",
+        "o",
+        "o"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "d",
+         "1"
+        ],
+        [
+         "i",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "window"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"db\": the counts differ.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s1",
+       "values": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2",
+       "marks": {
+        "2": "window",
+        "3": "window"
+       },
+       "pointers": {
+        "start": 2
+       },
+       "values": [
+        "e",
+        "i",
+        "d",
+        "b",
+        "a",
+        "o",
+        "o",
+        "o"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "d",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "window"
+      }
+     ]
+    },
+    {
+     "caption": "Window \"ba\": the counts match!",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s1",
+       "values": [
+        "a",
+        "b"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2",
+       "marks": {
+        "3": "good",
+        "4": "good"
+       },
+       "pointers": {
+        "start": 3
+       },
+       "values": [
+        "e",
+        "i",
+        "d",
+        "b",
+        "a",
+        "o",
+        "o",
+        "o"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "window"
+      }
+     ]
+    },
+    {
+     "caption": "Found one, so the answer is True.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2",
+       "marks": {
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "e",
+        "i",
+        "d",
+        "b",
+        "a",
+        "o",
+        "o",
+        "o"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "The approach",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Count the letters of `s1` (26 slots, or a Counter).",
+    "Count the first `len(s1)` letters of `s2`.",
+    "Slide: add the next letter, remove the one leaving the window.",
+    "Whenever the two counts are equal, return True. If the slide ends, return False."
+   ],
+   "type": "steps"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        m = len(s1)\n        if m > len(s2):\n            return False\n        need = [0] * 26\n        have = [0] * 26\n        for i in range(m):\n            need[ord(s1[i]) - 97] += 1\n            have[ord(s2[i]) - 97] += 1\n        if need == have:\n            return True\n        for i in range(m, len(s2)):\n            have[ord(s2[i]) - 97] += 1\n            have[ord(s2[i - m]) - 97] -= 1\n            if need == have:\n                return True\n        return False",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "A longer string can't fit inside a shorter one."
+    },
+    {
+     "line": 15,
+     "text": "The letter m places back leaves the window."
+    },
+    {
+     "line": 16,
+     "text": "Comparing two lists of 26 is O(26) = O(1)."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass over `s2`, with a constant 26-slot comparison per step."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Anagram or permutation inside a longer string → a window the length of the pattern, with counts updated as it slides. (Find All Anagrams in a String is the same code returning every start.)",
+   "title": "Pattern: fixed-size window with counts",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "True: the window \"bca\" has one a, one b and one c.",
+   "question": "s1 = \"abc\", s2 = \"bbbca\". True or False?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Sliding Window",
+ "minutes": 5,
+ "patterns": [
+  "Sliding window",
+  "Letter counts"
+ ],
+ "schema": 2,
+ "signals": [
+  "permutation of s1 inside s2",
+  "contiguous",
+  "anagram"
+ ],
+ "slug": "permutation-in-string",
+ "tagline": "Same length, same letter counts: slide a fixed window.",
+ "title": "Permutation in String"
+}

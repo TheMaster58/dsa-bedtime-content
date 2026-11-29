@@ -34,7 +34,8 @@
   {
    "items": [
     "**Product of Array Except Self** · O(n) time · O(1) extra space",
-    "**Maximum Subarray** · O(n) time · O(1) space"
+    "**Maximum Subarray** · O(n) time · O(1) space",
+    "**Trapping Rain Water** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

@@ -39,7 +39,9 @@
     "**Valid Anagram** · O(n) time · O(1) space",
     "**Group Anagrams** · O(n · k) time · O(n · k) space",
     "**Longest Consecutive Sequence** · O(n) time · O(n) space",
-    "**Top K Frequent Elements** · O(n) time · O(n) space"
+    "**Top K Frequent Elements** · O(n) time · O(n) space",
+    "**Valid Sudoku** · O(1) time · O(1) space",
+    "**Time Based Key-Value Store** · O(1) set, O(log n) get time · O(n) space"
    ],
    "type": "bullets"
   },

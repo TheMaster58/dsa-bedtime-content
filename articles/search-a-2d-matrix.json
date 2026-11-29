@@ -1,0 +1,303 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "An m × n matrix has each row sorted, and each row's first number is bigger than the previous row's last. Return whether `target` is in it, in O(log(m · n)) time.",
+   "type": "p"
+  },
+  {
+   "input": "matrix = [[1, 3, 5, 7], [10, 11, 16, 20], [23, 30, 34, 60]], target = 16",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Scan every cell: O(m · n). Or binary search for the right row, then binary search in it: also O(log m + log n), but two searches to get right.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Under these rules, reading the cells row by row gives a single sorted list of `m · n` numbers. Binary search positions `0` to `m·n - 1` and turn each position `k` into a cell with `divmod(k, n)`: row `k // n`, column `k % n`. No copying needed.",
+   "title": "Pretend it's flat",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Each row is sorted and starts after the previous row ends, so read row by row it's one sorted list of 12. Binary search position k = row × 4 + col.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "rows": [
+        [
+         "1",
+         "3",
+         "5",
+         "7"
+        ],
+        [
+         "10",
+         "11",
+         "16",
+         "20"
+        ],
+        [
+         "23",
+         "30",
+         "34",
+         "60"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "mid = 5 → (row 1, col 1) = 11, smaller than 16. Go right.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "1,1": "compare"
+       },
+       "rows": [
+        [
+         "1",
+         "3",
+         "5",
+         "7"
+        ],
+        [
+         "10",
+         "11",
+         "16",
+         "20"
+        ],
+        [
+         "23",
+         "30",
+         "34",
+         "60"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "0"
+        ],
+        [
+         "mid",
+         "5",
+         "hot"
+        ],
+        [
+         "hi",
+         "11"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "0",
+       "3",
+       "6",
+       "9"
+      ],
+      "question": "What is lo after this step?"
+     },
+     "caption": "mid = 8 → (row 2, col 0) = 23, bigger than 16. Go left.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "1,0": "dim",
+        "1,1": "dim",
+        "2,0": "compare"
+       },
+       "rows": [
+        [
+         "1",
+         "3",
+         "5",
+         "7"
+        ],
+        [
+         "10",
+         "11",
+         "16",
+         "20"
+        ],
+        [
+         "23",
+         "30",
+         "34",
+         "60"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "6"
+        ],
+        [
+         "mid",
+         "8",
+         "hot"
+        ],
+        [
+         "hi",
+         "11"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "mid = 6 → row 6 // 4 = 1, col 6 % 4 = 2: value 16. Found it.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,0": "dim",
+        "0,1": "dim",
+        "0,2": "dim",
+        "0,3": "dim",
+        "1,0": "dim",
+        "1,1": "dim",
+        "1,2": "good",
+        "2,0": "dim",
+        "2,1": "dim",
+        "2,2": "dim",
+        "2,3": "dim"
+       },
+       "rows": [
+        [
+         "1",
+         "3",
+         "5",
+         "7"
+        ],
+        [
+         "10",
+         "11",
+         "16",
+         "20"
+        ],
+        [
+         "23",
+         "30",
+         "34",
+         "60"
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "6"
+        ],
+        [
+         "mid",
+         "6"
+        ],
+        [
+         "hi",
+         "7"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:\n        rows, cols = len(matrix), len(matrix[0])\n        lo, hi = 0, rows * cols - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            r, c = divmod(mid, cols)\n            v = matrix[r][c]\n            if v == target:\n                return True\n            if v < target:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return False",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Position → (row, column) without building a flat list."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(log(m · n))",
+   "type": "complexity",
+   "why": "A normal binary search over m · n positions."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When data is sorted in a 2-D layout, map a 1-D index to (row, col) with `divmod`. Note: Search a 2D Matrix II (rows and columns sorted separately) needs a different trick, starting from a corner.",
+   "title": "Pattern: index mapping",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "divmod(9, 4) = (2, 1): row 2, column 1.",
+   "question": "In a 3 × 4 matrix, which cell is position 9?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary Search",
+ "minutes": 5,
+ "patterns": [
+  "Binary search",
+  "Index mapping"
+ ],
+ "schema": 2,
+ "signals": [
+  "each row sorted",
+  "rows continue each other",
+  "O(log(m·n))"
+ ],
+ "slug": "search-a-2d-matrix",
+ "tagline": "Read the grid row by row and it's one sorted list.",
+ "title": "Search a 2D Matrix"
+}

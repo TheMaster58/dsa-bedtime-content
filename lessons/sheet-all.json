@@ -19,7 +19,8 @@
     "**Find Minimum in Rotated Sorted Array** · O(log n) time · O(1) space · Binary search",
     "**Search in Rotated Sorted Array** · O(log n) time · O(1) space · Binary search",
     "**3Sum** · O(n²) time · O(1) extra space · Sort + two pointers",
-    "**Container With Most Water** · O(n) time · O(1) space · Two pointers"
+    "**Container With Most Water** · O(n) time · O(1) space · Two pointers",
+    "**Valid Sudoku** · O(1) time · O(1) space · Hash set"
    ],
    "type": "bullets"
   },
@@ -168,18 +169,68 @@
     "**Find Median from Data Stream** · O(log n) add, O(1) median time · O(n) space · Two heaps"
    ],
    "type": "bullets"
+  },
+  {
+   "text": "Two Pointers",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Two Sum II** · O(n) time · O(1) space · Two pointers",
+    "**Trapping Rain Water** · O(n) time · O(1) space · Two pointers, Prefix max"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Sliding Window",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Permutation in String** · O(n) time · O(1) space · Sliding window, Letter counts",
+    "**Sliding Window Maximum** · O(n) time · O(k) space · Monotonic deque, Sliding window"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Stack",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Min Stack** · O(1) per operation time · O(n) space · Stack, Design",
+    "**Evaluate Reverse Polish Notation** · O(n) time · O(n) space · Stack",
+    "**Generate Parentheses** · O(4ⁿ / √n) time · O(n) space · Backtracking",
+    "**Daily Temperatures** · O(n) time · O(n) space · Monotonic stack",
+    "**Car Fleet** · O(n log n) time · O(n) space · Sorting, Stack",
+    "**Largest Rectangle in Histogram** · O(n) time · O(n) space · Monotonic stack"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Binary Search",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Binary Search** · O(log n) time · O(1) space · Binary search",
+    "**Search a 2D Matrix** · O(log(m · n)) time · O(1) space · Binary search, Index mapping",
+    "**Koko Eating Bananas** · O(n log m) time · O(1) space · Binary search on the answer",
+    "**Time Based Key-Value Store** · O(1) set, O(log n) get time · O(n) space · Hash map, Binary search, Design"
+   ],
+   "type": "bullets"
   }
  ],
  "category": "Cheat sheets",
- "minutes": 6,
+ "minutes": 7,
  "patterns": [
-  "All 75 problems at a glance"
+  "All 90 problems at a glance"
  ],
  "schema": 2,
  "signals": [
-  "All 75 problems at a glance"
+  "All 90 problems at a glance"
  ],
  "slug": "sheet-all",
  "tagline": "Pattern and complexity for every problem, by category.",
- "title": "All 75 problems at a glance"
+ "title": "All 90 problems at a glance"
 }

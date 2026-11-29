@@ -1,0 +1,908 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "`height` lists the heights of bars of width 1, side by side. After rain, water collects in the dips between bars. Return how many units of water are trapped.",
+   "type": "p"
+  },
+  {
+   "input": "height = [0, 2, 0, 3, 1, 0, 1, 3, 2, 1, 2]",
+   "output": "10",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "For each bar, scan left for the tallest bar and right for the tallest bar; the water above it is `min(left, right) - height`. Correct, but every bar rescans the whole list: O(n²).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Water at a bar is capped by the *lower* of its two tallest walls. With pointers at both ends, if `height[l] < height[r]`, the right side already has a wall at least as tall as anything we'd need, so the water at `l` depends only on `left_max`. Settle `l` and move on; otherwise settle `r` the same way.",
+   "title": "Only the lower side matters",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Water above a bar = min(tallest bar to its left, tallest to its right) − its height. Two pointers work inwards from both ends.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "0"
+        ],
+        [
+         "right_max",
+         "0"
+        ],
+        [
+         "water",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Left side is lower (0 < 2), so the right wall is tall enough: the left_max of 0 decides. Water at 0: 0 − 0 = 0.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 10
+       },
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "0": "dim"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "0"
+        ],
+        [
+         "right_max",
+         "0"
+        ],
+        [
+         "water",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Right side is lower or equal (2 ≤ 2), so right_max = 2 decides. Water at 10: 2 − 2 = 0.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "10": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 9
+       },
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "10": "dim"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "0"
+        ],
+        [
+         "right_max",
+         "2"
+        ],
+        [
+         "water",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Right side is lower or equal (1 ≤ 2), so right_max = 2 decides. Water at 9: 2 − 1 = 1.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "9": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 8
+       },
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "9": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "0"
+        ],
+        [
+         "right_max",
+         "2"
+        ],
+        [
+         "water",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "Right side is lower or equal (2 ≤ 2), so right_max = 2 decides. Water at 8: 2 − 2 = 0.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "8": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 7
+       },
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "8": "dim"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "0"
+        ],
+        [
+         "right_max",
+         "2"
+        ],
+        [
+         "water",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Left side is lower (2 < 3), so the right wall is tall enough: the left_max of 2 decides. Water at 1: 2 − 2 = 0.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 7
+       },
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "1": "dim"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "2"
+        ],
+        [
+         "right_max",
+         "2"
+        ],
+        [
+         "water",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Left side is lower (0 < 3), so the right wall is tall enough: the left_max of 2 decides. Water at 2: 2 − 0 = 2.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "L": 3,
+        "R": 7
+       },
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "2"
+        ],
+        [
+         "right_max",
+         "2"
+        ],
+        [
+         "water",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Right side is lower or equal (3 ≤ 3), so right_max = 3 decides. Water at 7: 3 − 3 = 0.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "7": "active"
+       },
+       "pointers": {
+        "L": 3,
+        "R": 6
+       },
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "7": "dim"
+       },
+       "values": [
+        "0",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "2"
+        ],
+        [
+         "right_max",
+         "3"
+        ],
+        [
+         "water",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "Right side is lower or equal (1 ≤ 3), so right_max = 3 decides. Water at 6: 3 − 1 = 2.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "6": "active"
+       },
+       "pointers": {
+        "L": 3,
+        "R": 5
+       },
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "6": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "2",
+        "0",
+        "0",
+        "0",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "2"
+        ],
+        [
+         "right_max",
+         "3"
+        ],
+        [
+         "water",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Right side is lower or equal (0 ≤ 3), so right_max = 3 decides. Water at 5: 3 − 0 = 3.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "5": "active"
+       },
+       "pointers": {
+        "L": 3,
+        "R": 4
+       },
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "5": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "2",
+        "0",
+        "0",
+        "3",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "2"
+        ],
+        [
+         "right_max",
+         "3"
+        ],
+        [
+         "water",
+         "8",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Right side is lower or equal (1 ≤ 3), so right_max = 3 decides. Water at 4: 3 − 1 = 2.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "4": "active"
+       },
+       "pointers": {
+        "L": 3,
+        "R": 3
+       },
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "2",
+        "0",
+        "2",
+        "3",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left_max",
+         "2"
+        ],
+        [
+         "right_max",
+         "3"
+        ],
+        [
+         "water",
+         "10",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The pointers met. Total water: 10.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "values": [
+        "0",
+        "2",
+        "0",
+        "3",
+        "1",
+        "0",
+        "1",
+        "3",
+        "2",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "water",
+       "marks": {
+        "2": "good",
+        "4": "good",
+        "5": "good",
+        "6": "good",
+        "9": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "2",
+        "0",
+        "2",
+        "3",
+        "2",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "10",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "The approach",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Set `l = 0`, `r = n - 1`, `left_max = right_max = 0`, `total = 0`.",
+    "While `l < r`: if `height[l] < height[r]`, update `left_max`, add `left_max - height[l]`, move `l` right.",
+    "Otherwise update `right_max`, add `right_max - height[r]`, move `r` left.",
+    "Return `total`."
+   ],
+   "type": "steps"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def trap(self, height: List[int]) -> int:\n        l, r = 0, len(height) - 1\n        left_max = right_max = total = 0\n        while l < r:\n            if height[l] < height[r]:\n                left_max = max(left_max, height[l])\n                total += left_max - height[l]\n                l += 1\n            else:\n                right_max = max(right_max, height[r])\n                total += right_max - height[r]\n                r -= 1\n        return total",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "The lower side is the one we can settle now."
+    },
+    {
+     "line": 7,
+     "text": "Update first, so a bar taller than everything so far holds 0 water."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each bar is settled once, and we keep four numbers. (A prefix-max array version is also O(n) but uses O(n) space.)"
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Like Container With Most Water, the pointer at the lower bar is the one whose answer is already decided. Precomputing `left_max[i]` and `right_max[i]` arrays is a fine first answer in an interview; the two-pointer version saves the memory.",
+   "title": "Pattern: settle the side you're sure about",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "2: min(3, 2) − 0 = 2 above the middle bar.",
+   "question": "How much water does height = [3, 0, 2] trap?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Two Pointers",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers",
+  "Prefix max"
+ ],
+ "schema": 2,
+ "signals": [
+  "water trapped between bars",
+  "tallest to the left and right"
+ ],
+ "slug": "trapping-rain-water",
+ "tagline": "Each bar holds water up to the lower of the two tallest walls around it.",
+ "title": "Trapping Rain Water"
+}

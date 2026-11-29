@@ -1,0 +1,322 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Like Two Sum, but the list `numbers` is already sorted in increasing order, and positions count from 1. Return `[i, j]` (with i < j) such that the two numbers add up to `target`. There's exactly one answer, and you must use only O(1) extra space, so no hash map.",
+   "type": "p"
+  },
+  {
+   "explain": "4 + 6 = 10, at positions 3 and 4",
+   "input": "numbers = [1, 3, 4, 6, 8, 11], target = 10",
+   "output": "[3, 4]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Check all pairs: O(n²). Or use Two Sum's hash map: O(n) time but O(n) space, which the problem forbids. Neither uses the fact that the list is sorted.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Put L on the smallest number and R on the largest. If their sum is too small, then L paired with *anything* is too small (R was already the biggest partner), so L can never be in the answer: move it right. If the sum is too big, R is hopeless: move it left. Each step throws away one number for good.",
+   "title": "Too small? The left number is hopeless",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "The list is sorted. Start with the smallest (L) and the largest (R). Target 10.",
+     "parts": [
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "kind": "array",
+       "label": "numbers",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "6",
+        "8",
+        "11"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1 + 11 = 12 is too big. Even the smallest partner is too much for 11, so move R left.",
+     "parts": [
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "kind": "array",
+       "label": "numbers",
+       "marks": {
+        "0": "compare",
+        "5": "compare"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 5
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "6",
+        "8",
+        "11"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "1 + 8 = 9 is too small. Even the largest partner can't help 1, so move L right.",
+     "parts": [
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "kind": "array",
+       "label": "numbers",
+       "marks": {
+        "0": "compare",
+        "4": "compare"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 4
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "6",
+        "8",
+        "11"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3 + 8 = 11 is too big. Even the smallest partner is too much for 8, so move R left.",
+     "parts": [
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "kind": "array",
+       "label": "numbers",
+       "marks": {
+        "1": "compare",
+        "4": "compare"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 4
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "6",
+        "8",
+        "11"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "L",
+       "R"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "3 + 6 = 9 is too small. Even the largest partner can't help 3, so move L right.",
+     "parts": [
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "kind": "array",
+       "label": "numbers",
+       "marks": {
+        "1": "compare",
+        "3": "compare"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 3
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "6",
+        "8",
+        "11"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "4 + 6 = 10. Answer: positions [3, 4] (counting from 1).",
+     "parts": [
+      {
+       "indexLabels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "kind": "array",
+       "label": "numbers",
+       "marks": {
+        "2": "good",
+        "3": "good"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 3
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "6",
+        "8",
+        "11"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "The approach",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Set `l = 0` and `r = len(numbers) - 1`.",
+    "While `l < r`, compute `s = numbers[l] + numbers[r]`.",
+    "If `s == target`, return `[l + 1, r + 1]`.",
+    "If `s < target`, move `l` right; otherwise move `r` left."
+   ],
+   "type": "steps"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        l, r = 0, len(numbers) - 1\n        while l < r:\n            s = numbers[l] + numbers[r]\n            if s == target:\n                return [l + 1, r + 1]\n            if s < target:\n                l += 1\n            else:\n                r -= 1\n        return []",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "The problem counts positions from 1."
+    },
+    {
+     "line": 8,
+     "text": "Too small: the smallest number can't be part of the answer."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each step moves one pointer inwards, so at most n steps, and only two indexes are stored."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Sorted + \"find a pair\" almost always means two pointers from both ends. Say why the moved pointer can't be in the answer; that's the proof interviewers want.",
+   "title": "Pattern: two pointers on sorted input",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "With l == r both pointers are on the same number, and a number can't be used twice.",
+   "question": "Why does `while l < r` use `<` and not `<=`?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Two Pointers",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "sorted list",
+  "pair adds up to target",
+  "O(1) extra space"
+ ],
+ "slug": "two-sum-ii-input-array-is-sorted",
+ "tagline": "Sorted input means each comparison rules out a whole row of pairs.",
+ "title": "Two Sum II"
+}

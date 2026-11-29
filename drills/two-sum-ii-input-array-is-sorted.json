@@ -1,0 +1,88 @@
+{
+ "bugs": [
+  {
+   "buggy": "l, r = 0, len(numbers)",
+   "got": "raises IndexError",
+   "input": "numbers = [-1, 0], target = -1",
+   "kind": "off-by-one",
+   "line": 3,
+   "want": "[1, 2]",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if s != target:",
+   "got": "[]",
+   "input": "numbers = [-1, 0], target = -1",
+   "kind": "comparison",
+   "line": 6,
+   "want": "[1, 2]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return [l - 1, r + 1]",
+   "got": "[-1, 2]",
+   "input": "numbers = [-1, 0], target = -1",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "[1, 2]",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        l, r = 0, len(numbers) - 1\n        while l < r:\n            s = numbers[l] + numbers[r]\n            if s == target:\n                return [l + 1, r + 1]\n            if s < target:\n                l += 1\n            else:\n                r -= 1\n        return []",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n · m)",
+   "O(2ⁿ)",
+   "O(1)"
+  ],
+  "space": "O(1)",
+  "why": "Each step moves one pointer inwards, so at most n steps, and only two indexes are stored."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:",
+   "        l, r = 0, len(numbers) - 1",
+   "        while l < r:",
+   "            s = numbers[l] + numbers[r]",
+   "            if s == target:\n                return [l + 1, r + 1]",
+   "            if s < target:\n                l += 1",
+   "            else:\n                r -= 1",
+   "        return []"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "two-sum-ii-input-array-is-sorted",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Hash maps and sets",
+   "Intervals",
+   "Two pointers",
+   "Tree BFS"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Two pointers"
+  ],
+  "problem": [
+   {
+    "text": "Like Two Sum, but the list `numbers` is already sorted in increasing order, and positions count from 1. Return `[i, j]` (with i < j) such that the two numbers add up to `target`. There's exactly one answer, and you must use only O(1) extra space, so no hash map.",
+    "type": "p"
+   },
+   {
+    "explain": "4 + 6 = 10, at positions 3 and 4",
+    "input": "numbers = [1, 3, 4, 6, 8, 11], target = 10",
+    "output": "[3, 4]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "sorted list",
+   "pair adds up to target",
+   "O(1) extra space"
+  ]
+ }
+}

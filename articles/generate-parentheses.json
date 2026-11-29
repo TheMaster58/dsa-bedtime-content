@@ -1,0 +1,534 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given `n`, return every string of `n` pairs of brackets that is well-formed (every \"(\" closed in the right order). Any order is fine.",
+   "type": "p"
+  },
+  {
+   "input": "n = 3",
+   "output": "[\"((()))\", \"(()())\", \"(())()\", \"()(())\", \"()()()\"]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Generate all 2²ⁿ strings of brackets and keep the valid ones. Most of them are invalid from early on (like starting with \")\"), so that's a lot of wasted work.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A prefix can still become valid exactly when you've used at most `n` opening brackets and never more closing than opening. So add \"(\" if `open < n`, add \")\" if `close < open`, and every finished string is valid by construction. That's backtracking with pruning.",
+   "title": "Two counters tell you what's allowed",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Build strings one bracket at a time. Add \"(\" while fewer than 2 are open; add \")\" only if it closes something.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "values": []
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "found"
+      },
+      {
+       "items": [
+        [
+         "open",
+         "0"
+        ],
+        [
+         "close",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Open count 0 < 2: add \"(\" → \"(\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "("
+       ]
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "found"
+      },
+      {
+       "items": [
+        [
+         "open",
+         "1",
+         "hot"
+        ],
+        [
+         "close",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Open count 1 < 2: add \"(\" → \"((\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "(",
+        "("
+       ]
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "found"
+      },
+      {
+       "items": [
+        [
+         "open",
+         "2",
+         "hot"
+        ],
+        [
+         "close",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Close count 0 < open 2: add \")\" → \"(()\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "(",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "found"
+      },
+      {
+       "items": [
+        [
+         "open",
+         "2"
+        ],
+        [
+         "close",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Close count 1 < open 2: add \")\" → \"(())\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "(",
+        "(",
+        ")",
+        ")"
+       ]
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "found"
+      },
+      {
+       "items": [
+        [
+         "open",
+         "2"
+        ],
+        [
+         "close",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Length 4 reached: \"(())\" is valid. Save it and back up.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good"
+       },
+       "values": [
+        "(",
+        "(",
+        ")",
+        ")"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "(())",
+         ""
+        ]
+       ],
+       "kind": "map",
+       "label": "found"
+      },
+      {
+       "items": [
+        [
+         "open",
+         "2"
+        ],
+        [
+         "close",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Close count 0 < open 1: add \")\" → \"()\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "(",
+        ")"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "(())",
+         ""
+        ]
+       ],
+       "kind": "map",
+       "label": "found"
+      },
+      {
+       "items": [
+        [
+         "open",
+         "1"
+        ],
+        [
+         "close",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Open count 1 < 2: add \"(\" → \"()(\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "(",
+        ")",
+        "("
+       ]
+      },
+      {
+       "entries": [
+        [
+         "(())",
+         ""
+        ]
+       ],
+       "kind": "map",
+       "label": "found"
+      },
+      {
+       "items": [
+        [
+         "open",
+         "2",
+         "hot"
+        ],
+        [
+         "close",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Close count 1 < open 2: add \")\" → \"()()\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "(",
+        ")",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "(())",
+         ""
+        ]
+       ],
+       "kind": "map",
+       "label": "found"
+      },
+      {
+       "items": [
+        [
+         "open",
+         "2"
+        ],
+        [
+         "close",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Length 4 reached: \"()()\" is valid. Save it and back up.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good"
+       },
+       "values": [
+        "(",
+        ")",
+        "(",
+        ")"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "(())",
+         ""
+        ],
+        [
+         "()()",
+         ""
+        ]
+       ],
+       "kind": "map",
+       "label": "found"
+      },
+      {
+       "items": [
+        [
+         "open",
+         "2"
+        ],
+        [
+         "close",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "All 2 valid strings for n = 2. No invalid string was ever built.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "path",
+       "values": []
+      },
+      {
+       "entries": [
+        [
+         "(())",
+         ""
+        ],
+        [
+         "()()",
+         ""
+        ]
+       ],
+       "kind": "map",
+       "label": "found"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "The approach",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Recurse with the current string and the two counts.",
+    "When the length is `2n`, save the string.",
+    "If `open < n`, recurse with \"(\" added.",
+    "If `close < open`, recurse with \")\" added."
+   ],
+   "type": "steps"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        res = []\n\n        def go(path, opened, closed):\n            if len(path) == 2 * n:\n                res.append(path)\n                return\n            if opened < n:\n                go(path + \"(\", opened + 1, closed)\n            if closed < opened:\n                go(path + \")\", opened, closed + 1)\n\n        go(\"\", 0, 0)\n        return res",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "Never close more than you've opened, or the prefix is already broken."
+    },
+    {
+     "line": 10,
+     "text": "Strings are immutable, so passing `path + \"(\"` means there's nothing to undo."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(4ⁿ / √n)",
+   "type": "complexity",
+   "why": "The number of valid strings is the n-th Catalan number, about 4ⁿ / (n√n), and each takes O(n) to build. The recursion is 2n deep."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Build answers piece by piece and only take steps that keep the partial answer valid. Pruning early is what makes backtracking fast enough.",
+   "title": "Pattern: backtracking with a validity rule",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "14, the 4th Catalan number.",
+   "question": "How many strings for n = 4?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Backtracking"
+ ],
+ "schema": 2,
+ "signals": [
+  "all well-formed strings",
+  "n pairs of brackets"
+ ],
+ "slug": "generate-parentheses",
+ "tagline": "Only add a bracket that can still lead to a valid string.",
+ "title": "Generate Parentheses"
+}

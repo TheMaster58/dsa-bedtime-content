@@ -1,0 +1,102 @@
+{
+ "bugs": [
+  {
+   "buggy": "return True",
+   "got": "True",
+   "input": "s1 = 'abc', s2 = 'ab'",
+   "kind": "return",
+   "line": 5,
+   "want": "False",
+   "why": "The function returns the opposite answer here."
+  },
+  {
+   "buggy": "if need != have:",
+   "got": "True",
+   "input": "s1 = 'ab', s2 = 'eidboaoo'",
+   "kind": "comparison",
+   "line": 11,
+   "want": "False",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "have[ord(s2[i + m]) - 97] -= 1",
+   "got": "raises IndexError",
+   "input": "s1 = 'ab', s2 = 'eidbaooo'",
+   "kind": "arithmetic",
+   "line": 15,
+   "want": "True",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:\n        m = len(s1)\n        if m > len(s2):\n            return False\n        need = [0] * 26\n        have = [0] * 26\n        for i in range(m):\n            need[ord(s1[i]) - 97] += 1\n            have[ord(s2[i]) - 97] += 1\n        if need == have:\n            return True\n        for i in range(m, len(s2)):\n            have[ord(s2[i]) - 97] += 1\n            have[ord(s2[i - m]) - 97] -= 1\n            if need == have:\n                return True\n        return False",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n log n)",
+   "O(n)",
+   "O(1)",
+   "O(k log n)"
+  ],
+  "space": "O(1)",
+  "why": "One pass over `s2`, with a constant 26-slot comparison per step."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:",
+   "        m = len(s1)",
+   "        if m > len(s2):\n            return False",
+   "        need = [0] * 26\n        have = [0] * 26",
+   "        for i in range(m):\n            need[ord(s1[i]) - 97] += 1",
+   "            have[ord(s2[i]) - 97] += 1",
+   "        if need == have:\n            return True",
+   "        for i in range(m, len(s2)):",
+   "            have[ord(s2[i]) - 97] += 1",
+   "            have[ord(s2[i - m]) - 97] -= 1",
+   "            if need == have:\n                return True",
+   "        return False"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "permutation-in-string",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Prefix and suffix",
+   "Topological sort",
+   "Binary search",
+   "Sliding window"
+  ],
+  "lesson": "sliding-window",
+  "patterns": [
+   "Sliding window",
+   "Letter counts"
+  ],
+  "problem": [
+   {
+    "text": "Given strings `s1` and `s2` (lowercase letters), return True if some rearrangement of `s1` appears as a contiguous piece of `s2`.",
+    "type": "p"
+   },
+   {
+    "explain": "\"ba\" is in s2",
+    "input": "s1 = \"ab\", s2 = \"eidbaooo\"",
+    "output": "true",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "permutation of s1 inside s2",
+   "contiguous",
+   "anagram"
+  ]
+ }
+}

@@ -36,7 +36,9 @@
     "**Longest Substring Without Repeating Characters** · O(n) time · O(k) space",
     "**Longest Repeating Character Replacement** · O(n) time · O(26) space",
     "**Minimum Window Substring** · O(|s| + |t|) time · O(k) space",
-    "**Best Time to Buy and Sell Stock** · O(n) time · O(1) space"
+    "**Best Time to Buy and Sell Stock** · O(n) time · O(1) space",
+    "**Permutation in String** · O(n) time · O(1) space",
+    "**Sliding Window Maximum** · O(n) time · O(k) space"
    ],
    "type": "bullets"
   },
