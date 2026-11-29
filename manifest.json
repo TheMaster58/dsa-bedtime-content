@@ -300,6 +300,10 @@
    "bytes": 12892,
    "sha256": "a89567f1a500e7a33a7e9f0e1a102adb9aef489cf5906ac359c81f4b6aa807c1"
   },
+  "courses.json": {
+   "bytes": 6854,
+   "sha256": "7cf1addac5422bb50f132bc7a92966824007918ea90f2cddf25af1b25c63b206"
+  },
   "gallery.json": {
    "bytes": 56025,
    "sha256": "f85249a1c035ae6c4365d45e4c25fbb5d5e82deaa96226494129625e068768e2"
@@ -307,11 +311,95 @@
   "index.json": {
    "bytes": 32791,
    "sha256": "a4601942ddd875b6cb487d9bb15f9d05d5bc266f445d7c3b028aa932c11e76db"
+  },
+  "lessons/backtracking.json": {
+   "bytes": 16089,
+   "sha256": "0f1b578859fa5ecf2d3b1ec16e6529cd8b603a6bc282a0f06ef114d4ae2aad19"
+  },
+  "lessons/binary-search.json": {
+   "bytes": 6063,
+   "sha256": "af808405c7b49cbaac4f9d2d13cae5e581a723fba0efeec9bc7132b020dd6380"
+  },
+  "lessons/bits.json": {
+   "bytes": 8128,
+   "sha256": "6cc8196141e77e6b6514295f1f5d9d22fb3fdd8ea44414603cb3ce5409bb3ee5"
+  },
+  "lessons/dp-1d.json": {
+   "bytes": 7410,
+   "sha256": "14bc36cf318860531c7b73a074b7a2e5cbccd74c05c1ee52151d49d1e133e9b5"
+  },
+  "lessons/dp-2d.json": {
+   "bytes": 18376,
+   "sha256": "c22481d3f68eeebbff3be0fe2c034fc9bfd7937a30ac3e627ce6bd3148184ea6"
+  },
+  "lessons/graph-traversal.json": {
+   "bytes": 13991,
+   "sha256": "f5bccd83af82811b367720d8c27a94f8e188b121f6214cdc34d9a8ebf50875df"
+  },
+  "lessons/greedy.json": {
+   "bytes": 4876,
+   "sha256": "a7d3e8c370ba01440745db29f23cf650aa113d06e4bb11337d9614e4aff3f69d"
+  },
+  "lessons/hash-map.json": {
+   "bytes": 8486,
+   "sha256": "d34ea20b6292a661743dbca766577621979359f4f27a56c65307344ef4dde6d2"
+  },
+  "lessons/heap.json": {
+   "bytes": 8992,
+   "sha256": "9e7152cb8986ae538326319f3d84d04cabf29ac71c6730fb1bad7959ad3dd7f0"
+  },
+  "lessons/intervals.json": {
+   "bytes": 6697,
+   "sha256": "5c77219bf3474092683c3183b1f5c70d267e467aa9082b9c6948bea2e240d4bb"
+  },
+  "lessons/linked-list.json": {
+   "bytes": 7527,
+   "sha256": "67b9269a323ae75636c0071bba284d48be8e9db76771a40ed64af11ba70029ef"
+  },
+  "lessons/prefix-sums.json": {
+   "bytes": 10172,
+   "sha256": "44d41563396fd22ac8ba47b482149430d96c044fa39cf39e039a5d935783e66b"
+  },
+  "lessons/simulation.json": {
+   "bytes": 7173,
+   "sha256": "5b1105e8bc464271edb69fea895790ec3fe5afe28a6f5c70c240fb6aecfb9e6e"
+  },
+  "lessons/sliding-window.json": {
+   "bytes": 9744,
+   "sha256": "6c770f72ed59fc418fa39e7091d6495abc9b1aa2f29d19a9357a6ae5b8fa9a89"
+  },
+  "lessons/stack.json": {
+   "bytes": 6435,
+   "sha256": "93da7cccd3d29b79adafb2972605fe6f3e67845eb64fc761e53b0ac7c8c607c6"
+  },
+  "lessons/topological-sort.json": {
+   "bytes": 12029,
+   "sha256": "c455455f769965bf36ff1a7d5426eae1fc5b6a0551e616b6ae87ff8d64d9d5b6"
+  },
+  "lessons/tree-bfs.json": {
+   "bytes": 5273,
+   "sha256": "efdab41495bfcc74a0c5a8160eaaa03194d9d150f588807bb3da5939125ef110"
+  },
+  "lessons/tree-dfs.json": {
+   "bytes": 6407,
+   "sha256": "fcdffd2fe7cd5463a8120a260e635e95300528afa8cdace358aab0bf3af19d4a"
+  },
+  "lessons/trie.json": {
+   "bytes": 12061,
+   "sha256": "317b6d4d7b62a012d0a48235a29a0f60672c584e61a3fdbfb694e7322d4c179c"
+  },
+  "lessons/two-pointers.json": {
+   "bytes": 10217,
+   "sha256": "eeef20846bbbda75c03dbb5bb9230f5763da374275e5b1c10824d91eb5d0fc4c"
+  },
+  "lessons/union-find.json": {
+   "bytes": 10260,
+   "sha256": "aef37aa75d3075ffa2cbcf39e64d3c07bb9f4c40081bfaf88684761e1ebb8d0c"
   }
  },
  "flags": {},
- "hash": "42c456954238a064",
+ "hash": "076b33f73c8816b8",
  "minApp": 2,
  "schema": 2,
- "version": 16
+ "version": 18
 }

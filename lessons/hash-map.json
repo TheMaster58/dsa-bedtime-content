@@ -1,0 +1,469 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "\"have we seen this before?\"",
+    "find a pair / complement",
+    "count occurrences",
+    "group things that are \"the same\"",
+    "O(n) when the obvious way is O(n²)"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "A nested loop that searches for something you've already passed is usually O(n²). Store what you pass in a **set** (just membership) or a **dict** (membership plus extra data like an index or a count), and each search becomes O(1).",
+   "type": "p"
+  },
+  {
+   "style": "insight",
+   "text": "Before coding, finish this sentence: \"When I'm at element x, I need to know …\". Whatever completes it is what goes in the map (the complement's index, a count, a group).",
+   "title": "Ask what to remember",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "We want two numbers that add up to **10**. We'll walk left to right, remembering every number we pass in `seen`.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "seen  (value → index)"
+      },
+      {
+       "items": [
+        [
+         "target",
+         "10"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Index 0: **3** needs a partner of **7**. Not in `seen` yet, so remember `3 → 0` and move on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "3",
+         "0"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "seen  (value → index)"
+      },
+      {
+       "items": [
+        [
+         "target",
+         "10"
+        ],
+        [
+         "x",
+         "3"
+        ],
+        [
+         "need",
+         "7"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Index 1: **8** needs a partner of **2**. Not in `seen` yet, so remember `8 → 1` and move on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "3",
+         "0"
+        ],
+        [
+         "8",
+         "1"
+        ]
+       ],
+       "hot": "8",
+       "kind": "map",
+       "label": "seen  (value → index)"
+      },
+      {
+       "items": [
+        [
+         "target",
+         "10"
+        ],
+        [
+         "x",
+         "8"
+        ],
+        [
+         "need",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Index 2: **4** needs a partner of **6**. Not in `seen` yet, so remember `4 → 2` and move on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "3",
+         "0"
+        ],
+        [
+         "8",
+         "1"
+        ],
+        [
+         "4",
+         "2"
+        ]
+       ],
+       "hot": "4",
+       "kind": "map",
+       "label": "seen  (value → index)"
+      },
+      {
+       "items": [
+        [
+         "target",
+         "10"
+        ],
+        [
+         "x",
+         "4"
+        ],
+        [
+         "need",
+         "6"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Index 3: **11** needs a partner of **-1**. Not in `seen` yet, so remember `11 → 3` and move on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "3",
+         "0"
+        ],
+        [
+         "8",
+         "1"
+        ],
+        [
+         "4",
+         "2"
+        ],
+        [
+         "11",
+         "3"
+        ]
+       ],
+       "hot": "11",
+       "kind": "map",
+       "label": "seen  (value → index)"
+      },
+      {
+       "items": [
+        [
+         "target",
+         "10"
+        ],
+        [
+         "x",
+         "11"
+        ],
+        [
+         "need",
+         "-1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At index 4 we have **6**, so we need **10 - 6 = 4**. `4` is in `seen` at index 2!",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "good",
+        "3": "dim",
+        "4": "good"
+       },
+       "pointers": {
+        "i": 4
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "3",
+         "0"
+        ],
+        [
+         "8",
+         "1"
+        ],
+        [
+         "4",
+         "2"
+        ],
+        [
+         "11",
+         "3"
+        ]
+       ],
+       "hot": "4",
+       "kind": "map",
+       "label": "seen  (value → index)"
+      },
+      {
+       "items": [
+        [
+         "target",
+         "10"
+        ],
+        [
+         "x",
+         "6"
+        ],
+        [
+         "need",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Answer: **[2, 4]** because 4 + 6 = 10. We only walked the list once.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "good",
+        "4": "good"
+       },
+       "values": [
+        "3",
+        "8",
+        "4",
+        "11",
+        "6"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "3",
+         "0"
+        ],
+        [
+         "8",
+         "1"
+        ],
+        [
+         "4",
+         "2"
+        ],
+        [
+         "11",
+         "3"
+        ]
+       ],
+       "hot": "4",
+       "kind": "map",
+       "label": "seen  (value → index)"
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "[2, 4]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "title": "In action: Two Sum",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def solve(nums, target):\n    seen = {}                        # value -> what you need later\n    for i, x in enumerate(nums):\n        if target - x in seen:       # the question you keep asking\n            return [seen[target - x], i]\n        seen[x] = i                  # remember x for later elements\n    return []",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Storing before checking, so an element pairs with itself.",
+    "Using a list for lookups: `x in some_list` is O(n).",
+    "Using a list as a dict key: convert it to a tuple first."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "A set. You only need membership, not counts or positions.",
+   "question": "\"Return true if any value appears at least twice.\" Which structure?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Hash maps and sets"
+ ],
+ "schema": 2,
+ "signals": [
+  "\"have we seen this before?\"",
+  "find a pair / complement",
+  "count occurrences",
+  "group things that are \"the same\"",
+  "O(n) when the obvious way is O(n²)"
+ ],
+ "slug": "hash-map",
+ "tagline": "Trade memory for speed: remember what you've seen and look it up in O(1).",
+ "title": "Hash maps and sets"
+}

@@ -1,0 +1,411 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "number of ways",
+    "minimum / maximum cost",
+    "can you make / reach …",
+    "choices at each step that depend on earlier ones"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The recipe",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**State:** say what dp[i] means in a sentence (\"most money from houses 0..i\").",
+    "**Transition:** how dp[i] comes from smaller states. Usually: look at the last choice.",
+    "**Base cases:** the smallest i, filled by hand.",
+    "**Order:** fill so that the states you need are always ready.",
+    "**Answer:** often dp[n], sometimes the max over all i."
+   ],
+   "type": "bullets"
+  },
+  {
+   "frames": [
+    {
+     "caption": "best[i] = most money from houses 0..i without robbing two neighbours. At each house: skip it, or rob it plus the best from two houses back.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "houses",
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "best",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "House 0 has 2. Rob it: 0 + 2 = 2. Skip it: 0. best[0] = **2**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "houses",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "best",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "2",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      },
+      {
+       "items": [
+        [
+         "rob",
+         "2",
+         "hot"
+        ],
+        [
+         "skip",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "House 1 has 7. Rob it: 0 + 7 = 7. Skip it: 2. best[1] = **7**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "houses",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "best",
+       "marks": {
+        "0": "compare",
+        "1": "good"
+       },
+       "values": [
+        "2",
+        "7",
+        "·",
+        "·",
+        "·"
+       ]
+      },
+      {
+       "items": [
+        [
+         "rob",
+         "7",
+         "hot"
+        ],
+        [
+         "skip",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "House 2 has 9. Rob it: 2 + 9 = 11. Skip it: 7. best[2] = **11**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "houses",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "best",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "good"
+       },
+       "values": [
+        "2",
+        "7",
+        "11",
+        "·",
+        "·"
+       ]
+      },
+      {
+       "items": [
+        [
+         "rob",
+         "11",
+         "hot"
+        ],
+        [
+         "skip",
+         "7"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "House 3 has 3. Rob it: 7 + 3 = 10. Skip it: 11. best[3] = **11**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "houses",
+       "marks": {
+        "3": "dim"
+       },
+       "pointers": {
+        "i": 3
+       },
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "best",
+       "marks": {
+        "1": "compare",
+        "2": "compare",
+        "3": "good"
+       },
+       "values": [
+        "2",
+        "7",
+        "11",
+        "11",
+        "·"
+       ]
+      },
+      {
+       "items": [
+        [
+         "rob",
+         "10"
+        ],
+        [
+         "skip",
+         "11",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "House 4 has 1. Rob it: 11 + 1 = 12. Skip it: 11. best[4] = **12**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "houses",
+       "marks": {
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       },
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "best",
+       "marks": {
+        "2": "compare",
+        "3": "compare",
+        "4": "good"
+       },
+       "values": [
+        "2",
+        "7",
+        "11",
+        "11",
+        "12"
+       ]
+      },
+      {
+       "items": [
+        [
+         "rob",
+         "12",
+         "hot"
+        ],
+        [
+         "skip",
+         "11"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Answer: **12** (houses 0, 2 and 4: 2 + 9 + 1).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "houses",
+       "marks": {
+        "0": "good",
+        "2": "good",
+        "4": "good"
+       },
+       "values": [
+        "2",
+        "7",
+        "9",
+        "3",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "best",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "2",
+        "7",
+        "11",
+        "11",
+        "12"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "In action: House Robber",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def ways_to_climb(n):\n    dp = [0] * (n + 1)\n    dp[0] = 1                        # base case: one way to stand still\n    for i in range(1, n + 1):\n        dp[i] = dp[i - 1] + (dp[i - 2] if i >= 2 else 0)   # last step 1 or 2\n    return dp[n]",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "If dp[i] only reads the last one or two values, keep those in variables instead of a list: O(1) space.",
+   "title": "Then shrink it",
+   "type": "callout"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Starting with code instead of the state sentence.",
+    "Greedy where DP is needed (try a counterexample)."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Yes: dp[i] = best sum ending at i = max(nums[i], dp[i-1] + nums[i]). Kadane is that DP in one variable.",
+   "question": "Is Maximum Subarray DP?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "1-D dynamic programming"
+ ],
+ "schema": 2,
+ "signals": [
+  "number of ways",
+  "minimum / maximum cost",
+  "can you make / reach …",
+  "choices at each step that depend on earlier ones"
+ ],
+ "slug": "dp-1d",
+ "tagline": "Define dp[i] in words, write it from smaller i, fill from small to large.",
+ "title": "1-D dynamic programming"
+}

@@ -1,0 +1,826 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "connected",
+    "islands, regions, components",
+    "shortest path in steps",
+    "grid with up/down/left/right moves"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "BFS (a queue) explores in rings: it finds the **shortest path** in number of steps. DFS (recursion or a stack) dives deep first: simpler for \"visit everything connected\". Both need a visited set, because graphs have cycles.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Breadth-first search from **A** visits nodes in rings: first A's neighbours, then theirs.",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "A",
+         "B"
+        ],
+        [
+         "A",
+         "C"
+        ],
+        [
+         "B",
+         "D"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "C",
+         "E"
+        ],
+        [
+         "D",
+         "F"
+        ],
+        [
+         "E",
+         "F"
+        ]
+       ],
+       "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "A": "compare"
+       },
+       "nodes": [
+        {
+         "id": "A",
+         "x": 0.08,
+         "y": 0.5
+        },
+        {
+         "id": "B",
+         "x": 0.36,
+         "y": 0.12
+        },
+        {
+         "id": "C",
+         "x": 0.36,
+         "y": 0.88
+        },
+        {
+         "id": "D",
+         "x": 0.64,
+         "y": 0.5
+        },
+        {
+         "id": "E",
+         "x": 0.64,
+         "y": 0.95
+        },
+        {
+         "id": "F",
+         "x": 0.92,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "A"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take **A** from the queue. Add its unseen neighbours: B, C.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good"
+       },
+       "edges": [
+        [
+         "A",
+         "B"
+        ],
+        [
+         "A",
+         "C"
+        ],
+        [
+         "B",
+         "D"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "C",
+         "E"
+        ],
+        [
+         "D",
+         "F"
+        ],
+        [
+         "E",
+         "F"
+        ]
+       ],
+       "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "A": "active",
+        "B": "compare",
+        "C": "compare"
+       },
+       "nodes": [
+        {
+         "id": "A",
+         "x": 0.08,
+         "y": 0.5
+        },
+        {
+         "id": "B",
+         "x": 0.36,
+         "y": 0.12
+        },
+        {
+         "id": "C",
+         "x": 0.36,
+         "y": 0.88
+        },
+        {
+         "id": "D",
+         "x": 0.64,
+         "y": 0.5
+        },
+        {
+         "id": "E",
+         "x": 0.64,
+         "y": 0.95
+        },
+        {
+         "id": "F",
+         "x": 0.92,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "B",
+        "C"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take **B** from the queue. Add its unseen neighbours: D.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good"
+       },
+       "edges": [
+        [
+         "A",
+         "B"
+        ],
+        [
+         "A",
+         "C"
+        ],
+        [
+         "B",
+         "D"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "C",
+         "E"
+        ],
+        [
+         "D",
+         "F"
+        ],
+        [
+         "E",
+         "F"
+        ]
+       ],
+       "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "A": "good",
+        "B": "active",
+        "C": "compare",
+        "D": "compare"
+       },
+       "nodes": [
+        {
+         "id": "A",
+         "x": 0.08,
+         "y": 0.5
+        },
+        {
+         "id": "B",
+         "x": 0.36,
+         "y": 0.12
+        },
+        {
+         "id": "C",
+         "x": 0.36,
+         "y": 0.88
+        },
+        {
+         "id": "D",
+         "x": 0.64,
+         "y": 0.5
+        },
+        {
+         "id": "E",
+         "x": 0.64,
+         "y": 0.95
+        },
+        {
+         "id": "F",
+         "x": 0.92,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "C",
+        "D"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take **C** from the queue. Add its unseen neighbours: E.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good",
+        "C-E": "good"
+       },
+       "edges": [
+        [
+         "A",
+         "B"
+        ],
+        [
+         "A",
+         "C"
+        ],
+        [
+         "B",
+         "D"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "C",
+         "E"
+        ],
+        [
+         "D",
+         "F"
+        ],
+        [
+         "E",
+         "F"
+        ]
+       ],
+       "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "A": "good",
+        "B": "good",
+        "C": "active",
+        "D": "compare",
+        "E": "compare"
+       },
+       "nodes": [
+        {
+         "id": "A",
+         "x": 0.08,
+         "y": 0.5
+        },
+        {
+         "id": "B",
+         "x": 0.36,
+         "y": 0.12
+        },
+        {
+         "id": "C",
+         "x": 0.36,
+         "y": 0.88
+        },
+        {
+         "id": "D",
+         "x": 0.64,
+         "y": 0.5
+        },
+        {
+         "id": "E",
+         "x": 0.64,
+         "y": 0.95
+        },
+        {
+         "id": "F",
+         "x": 0.92,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "D",
+        "E"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take **D** from the queue. Add its unseen neighbours: F.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good",
+        "C-E": "good",
+        "D-F": "good"
+       },
+       "edges": [
+        [
+         "A",
+         "B"
+        ],
+        [
+         "A",
+         "C"
+        ],
+        [
+         "B",
+         "D"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "C",
+         "E"
+        ],
+        [
+         "D",
+         "F"
+        ],
+        [
+         "E",
+         "F"
+        ]
+       ],
+       "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "A": "good",
+        "B": "good",
+        "C": "good",
+        "D": "active",
+        "E": "compare",
+        "F": "compare"
+       },
+       "nodes": [
+        {
+         "id": "A",
+         "x": 0.08,
+         "y": 0.5
+        },
+        {
+         "id": "B",
+         "x": 0.36,
+         "y": 0.12
+        },
+        {
+         "id": "C",
+         "x": 0.36,
+         "y": 0.88
+        },
+        {
+         "id": "D",
+         "x": 0.64,
+         "y": 0.5
+        },
+        {
+         "id": "E",
+         "x": 0.64,
+         "y": 0.95
+        },
+        {
+         "id": "F",
+         "x": 0.92,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "E",
+        "F"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take **E** from the queue. All its neighbours are already seen.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good",
+        "C-E": "good",
+        "D-F": "good"
+       },
+       "edges": [
+        [
+         "A",
+         "B"
+        ],
+        [
+         "A",
+         "C"
+        ],
+        [
+         "B",
+         "D"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "C",
+         "E"
+        ],
+        [
+         "D",
+         "F"
+        ],
+        [
+         "E",
+         "F"
+        ]
+       ],
+       "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "A": "good",
+        "B": "good",
+        "C": "good",
+        "D": "good",
+        "E": "active",
+        "F": "compare"
+       },
+       "nodes": [
+        {
+         "id": "A",
+         "x": 0.08,
+         "y": 0.5
+        },
+        {
+         "id": "B",
+         "x": 0.36,
+         "y": 0.12
+        },
+        {
+         "id": "C",
+         "x": 0.36,
+         "y": 0.88
+        },
+        {
+         "id": "D",
+         "x": 0.64,
+         "y": 0.5
+        },
+        {
+         "id": "E",
+         "x": 0.64,
+         "y": 0.95
+        },
+        {
+         "id": "F",
+         "x": 0.92,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "F"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take **F** from the queue. All its neighbours are already seen.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good",
+        "C-E": "good",
+        "D-F": "good"
+       },
+       "edges": [
+        [
+         "A",
+         "B"
+        ],
+        [
+         "A",
+         "C"
+        ],
+        [
+         "B",
+         "D"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "C",
+         "E"
+        ],
+        [
+         "D",
+         "F"
+        ],
+        [
+         "E",
+         "F"
+        ]
+       ],
+       "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "A": "good",
+        "B": "good",
+        "C": "good",
+        "D": "good",
+        "E": "good",
+        "F": "active"
+       },
+       "nodes": [
+        {
+         "id": "A",
+         "x": 0.08,
+         "y": 0.5
+        },
+        {
+         "id": "B",
+         "x": 0.36,
+         "y": 0.12
+        },
+        {
+         "id": "C",
+         "x": 0.36,
+         "y": 0.88
+        },
+        {
+         "id": "D",
+         "x": 0.64,
+         "y": 0.5
+        },
+        {
+         "id": "E",
+         "x": 0.64,
+         "y": 0.95
+        },
+        {
+         "id": "F",
+         "x": 0.92,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "empty"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Visit order: **A → B → C → D → E → F**.",
+     "parts": [
+      {
+       "directed": false,
+       "edgeMarks": {
+        "A-B": "good",
+        "A-C": "good",
+        "B-D": "good",
+        "C-E": "good",
+        "D-F": "good"
+       },
+       "edges": [
+        [
+         "A",
+         "B"
+        ],
+        [
+         "A",
+         "C"
+        ],
+        [
+         "B",
+         "D"
+        ],
+        [
+         "C",
+         "D"
+        ],
+        [
+         "C",
+         "E"
+        ],
+        [
+         "D",
+         "F"
+        ],
+        [
+         "E",
+         "F"
+        ]
+       ],
+       "kind": "graph",
+       "label": "graph",
+       "marks": {
+        "A": "good",
+        "B": "good",
+        "C": "good",
+        "D": "good",
+        "E": "good",
+        "F": "good"
+       },
+       "nodes": [
+        {
+         "id": "A",
+         "x": 0.08,
+         "y": 0.5
+        },
+        {
+         "id": "B",
+         "x": 0.36,
+         "y": 0.12
+        },
+        {
+         "id": "C",
+         "x": 0.36,
+         "y": 0.88
+        },
+        {
+         "id": "D",
+         "x": 0.64,
+         "y": 0.5
+        },
+        {
+         "id": "E",
+         "x": 0.64,
+         "y": 0.95
+        },
+        {
+         "id": "F",
+         "x": 0.92,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "empty"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "In action: BFS",
+   "type": "viz"
+  },
+  {
+   "text": "Template: BFS on a grid",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\ndef bfs(grid, start):\n    rows, cols = len(grid), len(grid[0])\n    seen = {start}\n    queue = deque([start])\n    while queue:\n        r, c = queue.popleft()\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in seen:\n                seen.add((nr, nc))          # mark when queued\n                queue.append((nr, nc))\n    return seen",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "If many cells ask \"can I reach X?\", start one search from all the X cells at once (multi-source BFS), as in Pacific Atlantic.",
+   "title": "Search from the targets",
+   "type": "callout"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Marking visited when popping instead of when pushing (cells get queued twice).",
+    "Recursive DFS on big grids hitting the recursion limit."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "BFS.",
+   "question": "Fewest moves from A to B in an unweighted grid: BFS or DFS?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS and DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "connected",
+  "islands, regions, components",
+  "shortest path in steps",
+  "grid with up/down/left/right moves"
+ ],
+ "slug": "graph-traversal",
+ "tagline": "Visit every reachable node once, with a visited set; grids are graphs too.",
+ "title": "Graph BFS and DFS"
+}

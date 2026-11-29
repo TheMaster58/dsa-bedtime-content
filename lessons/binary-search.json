@@ -1,0 +1,303 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "sorted (even partly)",
+    "O(log n) required",
+    "find the smallest x such that …",
+    "minimum / maximum that still works"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "Binary search doesn't need a perfectly sorted array. It needs a **monotonic question**: false, false, …, false, true, true, … Check the middle, and throw away the half that can't contain the answer.",
+   "type": "p"
+  },
+  {
+   "style": "insight",
+   "text": "Write a predicate `ok(x)` that flips once. Then find the first x where it's true. Rotated arrays, \"minimum speed to finish in time\" and \"first bad version\" are all this one template.",
+   "title": "Search for the boundary",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A sorted list was rotated, so somewhere there's a **drop**. The number right after the drop is the minimum. We binary search for it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "pointers": {
+        "l": 0,
+        "r": 6
+       },
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "l",
+         "0"
+        ],
+        [
+         "r",
+         "6"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "m = 3: nums[m] = **7** > nums[r] = 2. The drop must be between them, so the min is **right of m**. Set l = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "active",
+        "6": "compare"
+       },
+       "pointers": {
+        "l": 0,
+        "m": 3,
+        "r": 6
+       },
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "l",
+         "0"
+        ],
+        [
+         "m",
+         "3"
+        ],
+        [
+         "r",
+         "6"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "m = 5: nums[m] = **1** ≤ nums[r] = 2. So m..r is sorted with no drop. The min is **at m or left of it**. Set r = 5.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "5": "active",
+        "6": "compare"
+       },
+       "pointers": {
+        "l": 4,
+        "m": 5,
+        "r": 6
+       },
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "l",
+         "4"
+        ],
+        [
+         "m",
+         "5"
+        ],
+        [
+         "r",
+         "6"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "m = 4: nums[m] = **0** ≤ nums[r] = 1. So m..r is sorted with no drop. The min is **at m or left of it**. Set r = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "active",
+        "5": "compare",
+        "6": "dim"
+       },
+       "pointers": {
+        "l": 4,
+        "m": 4,
+        "r": 5
+       },
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "l",
+         "4"
+        ],
+        [
+         "m",
+         "4"
+        ],
+        [
+         "r",
+         "5"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "l and r met at index 4. The minimum is **0**, found in 3 steps instead of checking all 7.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "good",
+        "5": "dim",
+        "6": "dim"
+       },
+       "pointers": {
+        "l": 4,
+        "r": 4
+       },
+       "values": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "title": "In action: Find Minimum in Rotated Sorted Array",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def first_true(lo, hi, ok):        # smallest x in [lo, hi] with ok(x)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid):\n            hi = mid               # mid might be the answer: keep it\n        else:\n            lo = mid + 1           # mid is too small: drop it\n    return lo",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Infinite loops: with `lo = mid` the range may never shrink; use `lo = mid + 1`.",
+    "Mixing `while lo <= hi` (exact match) with `hi = mid` (boundary search)."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "first_true(0, len(nums), lambda i: i == len(nums) or nums[i] >= t). That's what bisect_left does.",
+   "question": "Using the template, how do you find the first index with nums[i] ≥ t in a sorted list?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Binary search"
+ ],
+ "schema": 2,
+ "signals": [
+  "sorted (even partly)",
+  "O(log n) required",
+  "find the smallest x such that …",
+  "minimum / maximum that still works"
+ ],
+ "slug": "binary-search",
+ "tagline": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
+ "title": "Binary search"
+}

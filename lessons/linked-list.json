@@ -1,0 +1,405 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "in place, O(1) extra space",
+    "find the middle",
+    "cycle",
+    "k-th from the end",
+    "the head might change"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Three tools",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Dummy head:** `dummy = ListNode(0, head)` so the real head is never a special case; return `dummy.next`.",
+    "**Fast and slow:** fast moves 2, slow moves 1. Detects cycles and finds the middle.",
+    "**Reverse in place:** prev / curr / next, saving next before rewiring."
+   ],
+   "type": "bullets"
+  },
+  {
+   "frames": [
+    {
+     "caption": "`prev` starts as null (nothing reversed yet) and `curr` at the head.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ],
+       "pointers": {
+        "curr": "0"
+       }
+      },
+      {
+       "items": [
+        [
+         "prev",
+         "null"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Save curr.next (2), point node **1** back at null, then step both pointers forward.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "0": "active"
+       },
+       "next": {
+        "0": null,
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ],
+       "pointers": {
+        "curr": "1",
+        "prev": "0"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Save curr.next (3), point node **2** back at 1, then step both pointers forward.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "1": "active"
+       },
+       "next": {
+        "0": null,
+        "1": "0",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ],
+       "pointers": {
+        "curr": "2",
+        "prev": "1"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Save curr.next (4), point node **3** back at 2, then step both pointers forward.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "2": "active"
+       },
+       "next": {
+        "0": null,
+        "1": "0",
+        "2": "1",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ],
+       "pointers": {
+        "curr": "3",
+        "prev": "2"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Save curr.next (5), point node **4** back at 3, then step both pointers forward.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "3": "active"
+       },
+       "next": {
+        "0": null,
+        "1": "0",
+        "2": "1",
+        "3": "2",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ],
+       "pointers": {
+        "curr": "4",
+        "prev": "3"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Save curr.next (null), point node **5** back at 4, then step both pointers forward.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "4": "active"
+       },
+       "next": {
+        "0": null,
+        "1": "0",
+        "2": "1",
+        "3": "2",
+        "4": "3"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ],
+       "pointers": {
+        "prev": "4"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "`curr` is null, so we're done. `prev` (node 5) is the new head.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "4": "good"
+       },
+       "next": {
+        "0": null,
+        "1": "0",
+        "2": "1",
+        "3": "2",
+        "4": "3"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ],
+       "pointers": {
+        "head": "4"
+       }
+      }
+     ]
+    }
+   ],
+   "title": "In action: Reverse Linked List",
+   "type": "viz"
+  },
+  {
+   "text": "Template: find the middle",
+   "type": "heading"
+  },
+  {
+   "code": "def middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow        # for even lengths, the second of the two middles",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Changing `node.next` before saving it.",
+    "Checking `fast.next.next` without first checking `fast.next`.",
+    "Comparing nodes with `==` on values when you meant identity (`is`)."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Two pointers with a gap of 2, starting from a dummy node.",
+   "question": "Which tool removes the 2nd node from the end in one pass?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Linked list techniques"
+ ],
+ "schema": 2,
+ "signals": [
+  "in place, O(1) extra space",
+  "find the middle",
+  "cycle",
+  "k-th from the end",
+  "the head might change"
+ ],
+ "slug": "linked-list",
+ "tagline": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
+ "title": "Linked list techniques"
+}

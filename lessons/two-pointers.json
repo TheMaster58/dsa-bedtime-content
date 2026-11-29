@@ -1,0 +1,541 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "sorted array",
+    "pair or triplet with a target sum",
+    "palindrome",
+    "compare from both ends",
+    "in place with O(1) extra space"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "Put one pointer at each end. Compare the two elements and move **one** pointer inward based on what you see. Each step rules out a whole row of pairs, so the scan is O(n) instead of O(n²).",
+   "type": "p"
+  },
+  {
+   "style": "insight",
+   "text": "The trick always rests on an argument like \"the shorter wall can never do better\" or \"in a sorted array, if the sum is too small, the left element is too small for every partner\". Say it out loud in the interview.",
+   "title": "Prove which pointer is done",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Each bar is a wall. Water between two walls fills up to the **shorter** one. Start with the widest container: the first and last walls.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "pointers": {
+        "L": 0,
+        "R": 8
+       },
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Width 8 × height min(1, 7) = **8**. New best! The shorter wall is 1, so move **L** inward.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "0": "active",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 8
+       },
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "8",
+         "hot"
+        ],
+        [
+         "best",
+         "8"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Width 7 × height min(8, 7) = **49**. New best! The shorter wall is 7, so move **R** inward.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "1": "active",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 8
+       },
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "49",
+         "hot"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Width 6 × height min(8, 3) = **18**. (best stays 49) The shorter wall is 3, so move **R** inward.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "1": "active",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 7
+       },
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "18"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Width 5 × height min(8, 8) = **40**. (best stays 49) The shorter wall is 8, so move **R** inward.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "1": "active",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 6
+       },
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "40"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Width 4 × height min(8, 4) = **16**. (best stays 49) The shorter wall is 4, so move **R** inward.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "1": "active",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 5
+       },
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "16"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Width 3 × height min(8, 5) = **15**. (best stays 49) The shorter wall is 5, so move **R** inward.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "1": "active",
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 4
+       },
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "15"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Width 2 × height min(8, 2) = **4**. (best stays 49) The shorter wall is 2, so move **R** inward.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "1": "active",
+        "2": "window",
+        "3": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 3
+       },
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "4"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Width 1 × height min(8, 6) = **6**. (best stays 49) The shorter wall is 6, so move **R** inward.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "1": "active",
+        "2": "active"
+       },
+       "pointers": {
+        "L": 1,
+        "R": 2
+       },
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "area",
+         "6"
+        ],
+        [
+         "best",
+         "49"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Pointers met. The best container uses walls 1 and 8: 7 × 7 = **49**.",
+     "parts": [
+      {
+       "bars": true,
+       "kind": "array",
+       "label": "height",
+       "marks": {
+        "1": "good",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "good"
+       },
+       "values": [
+        "1",
+        "8",
+        "6",
+        "2",
+        "5",
+        "4",
+        "8",
+        "3",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "49",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "title": "In action: Container With Most Water",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def solve(nums, target):          # nums is sorted\n    l, r = 0, len(nums) - 1\n    while l < r:\n        s = nums[l] + nums[r]\n        if s == target:\n            return [l, r]\n        if s < target:\n            l += 1                # need bigger: move the left up\n        else:\n            r -= 1                # need smaller: move the right down\n    return []",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Variations",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Same direction:** a gap between two pointers (Remove Nth From End).",
+    "**From the middle out:** expand around a centre (palindromic substrings).",
+    "**Fix one, two-pointer the rest:** 3Sum."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Forgetting to sort first.",
+    "Using `<=` in `while l < r` and pairing an element with itself."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Moving a pointer only makes the sum predictably bigger or smaller when the values are ordered.",
+   "question": "Why does the two-pointer pair-sum need a sorted array?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "sorted array",
+  "pair or triplet with a target sum",
+  "palindrome",
+  "compare from both ends",
+  "in place with O(1) extra space"
+ ],
+ "slug": "two-pointers",
+ "tagline": "Two indexes moving towards each other (or in step) replace a nested loop.",
+ "title": "Two pointers"
+}

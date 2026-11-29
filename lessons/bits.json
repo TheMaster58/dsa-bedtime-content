@@ -1,0 +1,484 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "without using + or -",
+    "O(1) extra space with pairs that cancel",
+    "count bits",
+    "powers of two",
+    "single / missing number"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The tricks to know",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`x ^ x == 0` and `x ^ 0 == x`: XOR cancels pairs (Missing Number, Single Number).",
+    "`n & (n - 1)` clears the lowest 1 bit; `n & -n` keeps only it.",
+    "`n >> 1` drops the last bit; `n & 1` reads it.",
+    "`(result << 1) | bit` appends a bit."
+   ],
+   "type": "bullets"
+  },
+  {
+   "frames": [
+    {
+     "caption": "n = 11. Each round, `n & (n - 1)` switches off the lowest 1 bit. Count the rounds until n is 0.",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n = 11",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "n - 1 = 10: subtracting 1 flips the lowest 1 bit (position 0) to 0 and every 0 below it to 1.",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n = 11",
+       "marks": {
+        "7": "bad"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n - 1 = 10",
+       "marks": {
+        "7": "compare"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "ANDing them keeps everything above and clears that bit: n = **10**, count = **1**.",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n = 10",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "n - 1 = 9: subtracting 1 flips the lowest 1 bit (position 1) to 0 and every 0 below it to 1.",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n = 10",
+       "marks": {
+        "6": "bad"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n - 1 = 9",
+       "marks": {
+        "6": "compare",
+        "7": "compare"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "ANDing them keeps everything above and clears that bit: n = **8**, count = **2**.",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n = 8",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "n - 1 = 7: subtracting 1 flips the lowest 1 bit (position 3) to 0 and every 0 below it to 1.",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n = 8",
+       "marks": {
+        "4": "bad"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n - 1 = 7",
+       "marks": {
+        "4": "compare",
+        "5": "compare",
+        "6": "compare",
+        "7": "compare"
+       },
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "ANDing them keeps everything above and clears that bit: n = **0**, count = **3**.",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n = 0",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "n is 0. There were **3** one-bits.",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "n = 0",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "title": "In action: Number of 1 Bits",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def bits_set(n):\n    count = 0\n    while n:\n        n &= n - 1          # drop the lowest 1 bit\n        count += 1\n    return count\n\ndef is_power_of_two(n):\n    return n > 0 and n & (n - 1) == 0",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "Negative numbers have infinitely many leading 1s in Python. For 32-bit tricks, mask with `& 0xFFFFFFFF` and convert back at the end.",
+   "title": "Python's integers never overflow",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "3. The two 5s cancel.",
+   "question": "What does 5 ^ 3 ^ 5 give?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Bit manipulation"
+ ],
+ "schema": 2,
+ "signals": [
+  "without using + or -",
+  "O(1) extra space with pairs that cancel",
+  "count bits",
+  "powers of two",
+  "single / missing number"
+ ],
+ "slug": "bits",
+ "tagline": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
+ "title": "Bit manipulation"
+}

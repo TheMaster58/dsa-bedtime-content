@@ -1,0 +1,387 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "[start, end] pairs",
+    "overlapping",
+    "meetings, bookings, ranges",
+    "minimum rooms / arrows / removals"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "Unsorted intervals can overlap in any combination. **Sorted** by start, an interval can only overlap the ones just before it, so one sweep is enough. Sort by **end** when you're choosing as many non-overlapping intervals as possible.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "The intervals arrive in any order.",
+     "parts": [
+      {
+       "hi": 18,
+       "items": [
+        [
+         8,
+         10
+        ],
+        [
+         1,
+         3
+        ],
+        [
+         15,
+         18
+        ],
+        [
+         2,
+         6
+        ]
+       ],
+       "kind": "intervals",
+       "label": "input",
+       "lo": 0
+      }
+     ]
+    },
+    {
+     "caption": "Sort them by start. Now any interval can only overlap the one merged just before it.",
+     "parts": [
+      {
+       "hi": 18,
+       "items": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         8,
+         10
+        ],
+        [
+         15,
+         18
+        ]
+       ],
+       "kind": "intervals",
+       "label": "sorted",
+       "lo": 0
+      },
+      {
+       "hi": 18,
+       "items": [],
+       "kind": "intervals",
+       "label": "merged",
+       "lo": 0
+      }
+     ]
+    },
+    {
+     "caption": "Nothing merged yet: start with [1, 3].",
+     "parts": [
+      {
+       "hi": 18,
+       "items": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         8,
+         10
+        ],
+        [
+         15,
+         18
+        ]
+       ],
+       "kind": "intervals",
+       "label": "sorted",
+       "lo": 0,
+       "marks": {
+        "0": "active"
+       }
+      },
+      {
+       "hi": 18,
+       "items": [
+        [
+         1,
+         3
+        ]
+       ],
+       "kind": "intervals",
+       "label": "merged",
+       "lo": 0,
+       "marks": {
+        "0": "good"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "[2, 6] starts before [1, 3] ends: extend it to **[1, 6]**.",
+     "parts": [
+      {
+       "hi": 18,
+       "items": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         8,
+         10
+        ],
+        [
+         15,
+         18
+        ]
+       ],
+       "kind": "intervals",
+       "label": "sorted",
+       "lo": 0,
+       "marks": {
+        "1": "active"
+       }
+      },
+      {
+       "hi": 18,
+       "items": [
+        [
+         1,
+         6
+        ]
+       ],
+       "kind": "intervals",
+       "label": "merged",
+       "lo": 0,
+       "marks": {
+        "0": "active"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "[8, 10] doesn't overlap the last merged interval: start a new one.",
+     "parts": [
+      {
+       "hi": 18,
+       "items": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         8,
+         10
+        ],
+        [
+         15,
+         18
+        ]
+       ],
+       "kind": "intervals",
+       "label": "sorted",
+       "lo": 0,
+       "marks": {
+        "2": "active"
+       }
+      },
+      {
+       "hi": 18,
+       "items": [
+        [
+         1,
+         6
+        ],
+        [
+         8,
+         10
+        ]
+       ],
+       "kind": "intervals",
+       "label": "merged",
+       "lo": 0,
+       "marks": {
+        "1": "good"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "[15, 18] doesn't overlap the last merged interval: start a new one.",
+     "parts": [
+      {
+       "hi": 18,
+       "items": [
+        [
+         1,
+         3
+        ],
+        [
+         2,
+         6
+        ],
+        [
+         8,
+         10
+        ],
+        [
+         15,
+         18
+        ]
+       ],
+       "kind": "intervals",
+       "label": "sorted",
+       "lo": 0,
+       "marks": {
+        "3": "active"
+       }
+      },
+      {
+       "hi": 18,
+       "items": [
+        [
+         1,
+         6
+        ],
+        [
+         8,
+         10
+        ],
+        [
+         15,
+         18
+        ]
+       ],
+       "kind": "intervals",
+       "label": "merged",
+       "lo": 0,
+       "marks": {
+        "2": "good"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Result: **[1, 6], [8, 10], [15, 18]**.",
+     "parts": [
+      {
+       "hi": 18,
+       "items": [
+        [
+         1,
+         6
+        ],
+        [
+         8,
+         10
+        ],
+        [
+         15,
+         18
+        ]
+       ],
+       "kind": "intervals",
+       "label": "merged",
+       "lo": 0,
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       }
+      }
+     ]
+    }
+   ],
+   "title": "In action: Merge Intervals",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def merge(intervals):\n    intervals.sort(key=lambda iv: iv[0])\n    merged = []\n    for start, end in intervals:\n        if merged and start <= merged[-1][1]:       # overlaps the last one\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Which sort?",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**By start:** merging, inserting, checking for clashes.",
+    "**By end:** keep the most non-overlapping intervals (greedy).",
+    "**Starts + a min-heap of ends:** how many overlap at once (rooms)."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Not checking whether touching ends ([1, 2] and [2, 3]) count as overlapping.",
+    "Using `end` instead of `max(last_end, end)` when merging."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "End. It's the same greedy as Non-overlapping Intervals.",
+   "question": "\"Fewest arrows to burst all balloons\" (each balloon is an interval). Sort by?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Intervals"
+ ],
+ "schema": 2,
+ "signals": [
+  "[start, end] pairs",
+  "overlapping",
+  "meetings, bookings, ranges",
+  "minimum rooms / arrows / removals"
+ ],
+ "slug": "intervals",
+ "tagline": "Sort by start (or end), then compare each interval only with the last one kept.",
+ "title": "Intervals"
+}

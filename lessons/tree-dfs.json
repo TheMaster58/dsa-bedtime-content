@@ -1,0 +1,343 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "binary tree",
+    "depth, height, paths",
+    "compare two trees",
+    "BST: sorted order, ranges"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "Most tree problems are: answer for the empty tree, answer for a node given its children's answers. Write that, and recursion visits every node for you.",
+   "type": "p"
+  },
+  {
+   "items": [
+    "**Pre-order** (node, left, right): pass information *down* (ranges, path so far).",
+    "**Post-order** (left, right, node): combine answers coming *up* (depth, sums).",
+    "**In-order** (left, node, right): a BST comes out sorted."
+   ],
+   "type": "bullets"
+  },
+  {
+   "frames": [
+    {
+     "caption": "depth(node) = 1 + the larger depth of its two children. An empty child has depth 0. Children are answered before their parent (post-order).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Node 9: left depth 0, right depth 0, so depth = 1 + 0 = **1**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "9",
+         "1"
+        ]
+       ],
+       "hot": "9",
+       "kind": "map",
+       "label": "depth of each subtree"
+      }
+     ]
+    },
+    {
+     "caption": "Node 15: left depth 0, right depth 0, so depth = 1 + 0 = **1**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "good",
+        "5": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "9",
+         "1"
+        ],
+        [
+         "15",
+         "1"
+        ]
+       ],
+       "hot": "15",
+       "kind": "map",
+       "label": "depth of each subtree"
+      }
+     ]
+    },
+    {
+     "caption": "Node 7: left depth 0, right depth 0, so depth = 1 + 0 = **1**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "good",
+        "5": "good",
+        "6": "active"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "9",
+         "1"
+        ],
+        [
+         "15",
+         "1"
+        ],
+        [
+         "7",
+         "1"
+        ]
+       ],
+       "hot": "7",
+       "kind": "map",
+       "label": "depth of each subtree"
+      }
+     ]
+    },
+    {
+     "caption": "Node 20: left depth 1, right depth 1, so depth = 1 + 1 = **2**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "good",
+        "2": "active",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "9",
+         "1"
+        ],
+        [
+         "15",
+         "1"
+        ],
+        [
+         "7",
+         "1"
+        ],
+        [
+         "20",
+         "2"
+        ]
+       ],
+       "hot": "20",
+       "kind": "map",
+       "label": "depth of each subtree"
+      }
+     ]
+    },
+    {
+     "caption": "Node 3: left depth 1, right depth 2, so depth = 1 + 2 = **3**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "active",
+        "1": "good",
+        "2": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "9",
+         "1"
+        ],
+        [
+         "15",
+         "1"
+        ],
+        [
+         "7",
+         "1"
+        ],
+        [
+         "20",
+         "2"
+        ],
+        [
+         "3",
+         "3"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "depth of each subtree"
+      }
+     ]
+    },
+    {
+     "caption": "The root's answer is the tree's depth: **3**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "In action: Maximum Depth",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def solve(node):\n    if not node:\n        return 0                  # answer for an empty tree\n    left = solve(node.left)       # trust these\n    right = solve(node.right)\n    return 1 + max(left, right)   # combine at this node",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "When the answer can bend through a node (Max Path Sum, Diameter), return the simple value to the parent and update a `nonlocal` best for the real answer.",
+   "title": "Return one thing, record another",
+   "type": "callout"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Checking a BST only against the parent instead of a (low, high) range.",
+    "Deep recursion on a long chain: Python's default limit is about 1,000."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "In-order.",
+   "question": "Which traversal visits a BST in increasing order?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS (and BSTs)"
+ ],
+ "schema": 2,
+ "signals": [
+  "binary tree",
+  "depth, height, paths",
+  "compare two trees",
+  "BST: sorted order, ranges"
+ ],
+ "slug": "tree-dfs",
+ "tagline": "Trust the recursive call for each subtree, then combine at the node.",
+ "title": "Tree DFS (and BSTs)"
+}

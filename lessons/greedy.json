@@ -1,0 +1,226 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "maximum / minimum number of …",
+    "can you reach …",
+    "one pass seems enough",
+    "a DP whose table collapses to one value"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "A greedy algorithm commits to the best-looking option right now and never reconsiders. It's fast and simple, but only correct when you can prove that the local choice is always part of some best answer.",
+   "type": "p"
+  },
+  {
+   "style": "warning",
+   "text": "Try a small counterexample. Coin Change with coins [1, 3, 4] and amount 6 breaks \"take the biggest coin\". If you can break it, you need DP.",
+   "title": "Test it before trusting it",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Work backwards. `goal` is the leftmost index we know can reach the end. At first that's the last index itself.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "good"
+       },
+       "pointers": {
+        "goal": 4
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Index 3 can jump up to 1, reaching index 4 ≥ goal (4). So index 3 can reach the end too: **goal = 3**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "good",
+        "4": "compare"
+       },
+       "pointers": {
+        "goal": 3,
+        "i": 3
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Index 2 can jump up to 1, reaching index 3 ≥ goal (3). So index 2 can reach the end too: **goal = 2**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "good",
+        "3": "compare"
+       },
+       "pointers": {
+        "goal": 2,
+        "i": 2
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Index 1 can jump up to 3, reaching index 4 ≥ goal (2). So index 1 can reach the end too: **goal = 1**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "good",
+        "2": "compare"
+       },
+       "pointers": {
+        "goal": 1,
+        "i": 1
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Index 0 can jump up to 2, reaching index 2 ≥ goal (1). So index 0 can reach the end too: **goal = 0**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "compare"
+       },
+       "pointers": {
+        "goal": 0,
+        "i": 0
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "goal reached index 0, so the start can reach the end: **True**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good"
+       },
+       "pointers": {
+        "goal": 0
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "1",
+        "4"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "In action: Jump Game",
+   "type": "viz"
+  },
+  {
+   "text": "Template: track the best reach",
+   "type": "heading"
+  },
+  {
+   "code": "def can_reach_end(nums):\n    far = 0\n    for i, step in enumerate(nums):\n        if i > far:            # this index can't be reached\n            return False\n        far = max(far, i + step)\n    return True",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Using greedy without an exchange argument (\"swapping in the greedy choice never makes it worse\").",
+    "Sorting by the wrong key (start vs end)."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "A negative prefix can only lower any subarray that continues it, so starting fresh is never worse.",
+   "question": "Kadane's algorithm (Maximum Subarray) drops a negative running sum. Why is that safe?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "maximum / minimum number of …",
+  "can you reach …",
+  "one pass seems enough",
+  "a DP whose table collapses to one value"
+ ],
+ "slug": "greedy",
+ "tagline": "Make the locally best choice at each step, when you can argue it never hurts.",
+ "title": "Greedy"
+}

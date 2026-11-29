@@ -1,0 +1,348 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "matching brackets or tags",
+    "most recent unmatched …",
+    "next greater / smaller element",
+    "undo, or evaluate an expression"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "A stack answers \"what's the most recent thing I haven't dealt with yet?\" in O(1). Push when something opens, pop when it closes. Python lists are stacks: `append` and `pop`.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Every opening bracket waits on a **stack**. A closing bracket must match the one on top.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "'(' opens: push it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "("
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'[' opens: push it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "(",
+        "["
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "']' closes '[' on top: match, pop it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "good"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "(",
+        "["
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'{' opens: push it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "(",
+        "{"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'}' closes '{' on top: match, pop it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "4": "good"
+       },
+       "pointers": {
+        "i": 4
+       },
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "(",
+        "{"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "')' closes '(' on top: match, pop it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "5": "good"
+       },
+       "pointers": {
+        "i": 5
+       },
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "("
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "End of string and the stack is empty: every bracket was closed in the right order. **True**.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good"
+       },
+       "values": [
+        "(",
+        "[",
+        "]",
+        "{",
+        "}",
+        ")"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": []
+      }
+     ]
+    }
+   ],
+   "title": "In action: Valid Parentheses",
+   "type": "viz"
+  },
+  {
+   "text": "Template: monotonic stack",
+   "type": "heading"
+  },
+  {
+   "code": "def next_greater(nums):\n    res = [-1] * len(nums)\n    stack = []                     # indexes still waiting for a bigger value\n    for i, x in enumerate(nums):\n        while stack and nums[stack[-1]] < x:\n            res[stack.pop()] = x   # x is the next greater for that index\n        stack.append(i)\n    return res",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Keeping the stack sorted (by popping anything smaller before pushing) answers \"next greater element\" for every position in O(n). Daily Temperatures and Largest Rectangle in Histogram use it.",
+   "title": "Monotonic stacks",
+   "type": "callout"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Popping an empty stack: check `if stack` first.",
+    "Forgetting that items still on the stack at the end may mean \"invalid\"."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[3, 3, -1].",
+   "question": "next_greater([2, 1, 3])?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "matching brackets or tags",
+  "most recent unmatched …",
+  "next greater / smaller element",
+  "undo, or evaluate an expression"
+ ],
+ "slug": "stack",
+ "tagline": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
+ "title": "Stack"
+}

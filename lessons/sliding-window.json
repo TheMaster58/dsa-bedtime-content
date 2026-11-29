@@ -1,0 +1,546 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "contiguous subarray or substring",
+    "longest / shortest / maximum",
+    "at most k …",
+    "contains all of …"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "For \"best contiguous piece\" problems, keep a window [left, right]. Move `right` one step at a time, updating some running state (a count, a set). When the window breaks the rule, move `left` forward until it's fine again. Both pointers only go forward, so it's O(n).",
+   "type": "p"
+  },
+  {
+   "style": "insight",
+   "text": "For the **longest** valid window, shrink while it's *invalid* and record after. For the **shortest** window that satisfies something, shrink while it's *valid*, recording as you go.",
+   "title": "Longest vs shortest",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "The window s[left..right] must never contain a repeated letter. Grow it on the right; shrink it on the left when needed.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "pointers": {
+        "L": 0,
+        "R": 0
+       },
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ]
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 0: window **p** (length 1). Best so far: 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 0
+       },
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "p"
+        ]
+       ],
+       "hot": "p",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 1: window **pw** (length 2). Best so far: 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "window",
+        "1": "active"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 1
+       },
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "p"
+        ],
+        [
+         "w"
+        ]
+       ],
+       "hot": "w",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 2: **w** is already in the window. Drop letters from the left until it isn't.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "window",
+        "1": "bad",
+        "2": "bad"
+       },
+       "pointers": {
+        "L": 0,
+        "R": 2
+       },
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "p"
+        ],
+        [
+         "w"
+        ]
+       ],
+       "hot": "w",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 2: window **w** (length 1). Best so far: 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 2
+       },
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "w"
+        ]
+       ],
+       "hot": "w",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 3: window **wk** (length 2). Best so far: 2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "window",
+        "3": "active"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 3
+       },
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "w"
+        ],
+        [
+         "k"
+        ]
+       ],
+       "hot": "k",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 4: window **wke** (length 3). Best so far: 3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 4
+       },
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "w"
+        ],
+        [
+         "k"
+        ],
+        [
+         "e"
+        ]
+       ],
+       "hot": "e",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 5: **w** is already in the window. Drop letters from the left until it isn't.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "bad",
+        "3": "window",
+        "4": "active",
+        "5": "bad"
+       },
+       "pointers": {
+        "L": 2,
+        "R": 5
+       },
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "w"
+        ],
+        [
+         "k"
+        ],
+        [
+         "e"
+        ]
+       ],
+       "hot": "w",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "R = 5: window **kew** (length 3). Best so far: 3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "window",
+        "4": "window",
+        "5": "active"
+       },
+       "pointers": {
+        "L": 3,
+        "R": 5
+       },
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "k"
+        ],
+        [
+         "e"
+        ],
+        [
+         "w"
+        ]
+       ],
+       "hot": "w",
+       "kind": "map",
+       "label": "in window"
+      },
+      {
+       "items": [
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Answer: **3** (\"wke\").",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "p",
+        "w",
+        "w",
+        "k",
+        "e",
+        "w"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "title": "In action: Longest Substring Without Repeating",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def longest(s):\n    state = {}                     # whatever describes the window\n    left = best = 0\n    for right, ch in enumerate(s):\n        state[ch] = state.get(ch, 0) + 1          # add s[right]\n        while state[ch] > 1:                      # window broke the rule\n            state[s[left]] -= 1                   # remove s[left]\n            left += 1\n        best = max(best, right - left + 1)        # window is valid\n    return best",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Recomputing the window's state from scratch each step (that's O(n²) again).",
+    "Recording the answer while the window is invalid."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "No. With negatives, growing the window can make the sum smaller, so shrinking isn't predictable. Use prefix sums instead.",
+   "question": "\"Longest subarray with sum ≤ k\" and the numbers can be negative. Sliding window?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Sliding window"
+ ],
+ "schema": 2,
+ "signals": [
+  "contiguous subarray or substring",
+  "longest / shortest / maximum",
+  "at most k …",
+  "contains all of …"
+ ],
+ "slug": "sliding-window",
+ "tagline": "Grow a window on the right, shrink it on the left, and never move backwards.",
+ "title": "Sliding window"
+}

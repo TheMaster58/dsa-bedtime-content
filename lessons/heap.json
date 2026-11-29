@@ -1,0 +1,490 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "k largest / smallest / most frequent",
+    "merge k sorted …",
+    "running median",
+    "the next earliest event"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "Python's `heapq` keeps a list where `heap[0]` is always the smallest item. `heappush` and `heappop` cost O(log n). For a max-heap, store negated values.",
+   "type": "p"
+  },
+  {
+   "style": "insight",
+   "text": "To keep the k *largest*, use a *min*-heap of size k: its top is the weakest of the current winners, so it's the one to drop when something bigger arrives.",
+   "title": "Top k → a heap of size k",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A min-heap keeps the smallest value at the top. Each new value goes at the end, then **sifts up** past bigger parents.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "values": []
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "Push **5** at the end (index 0).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "**5** reached the top: it's the new minimum.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push **3** at the end (index 1).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "5",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "5",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Parent 5 > 3: swap them.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "compare",
+        "1": "active"
+       },
+       "values": [
+        "5",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "compare",
+        "1": "active"
+       },
+       "values": [
+        "5",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "**3** reached the top: it's the new minimum.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "3",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "3",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push **8** at the end (index 2).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "8"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Parent 3 ≤ 8, so it stays here.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "compare",
+        "2": "good"
+       },
+       "values": [
+        "3",
+        "5",
+        "8"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "compare",
+        "2": "good"
+       },
+       "values": [
+        "3",
+        "5",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push **1** at the end (index 3).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "8",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "8",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Parent 5 > 1: swap them.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "1": "compare",
+        "3": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "8",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "1": "compare",
+        "3": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "8",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Parent 3 > 1: swap them.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "compare",
+        "1": "active"
+       },
+       "values": [
+        "3",
+        "1",
+        "8",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "compare",
+        "1": "active"
+       },
+       "values": [
+        "3",
+        "1",
+        "8",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "**1** reached the top: it's the new minimum.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1",
+        "3",
+        "8",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1",
+        "3",
+        "8",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push **4** at the end (index 4).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "1",
+        "3",
+        "8",
+        "5",
+        "4"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "1",
+        "3",
+        "8",
+        "5",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Parent 3 ≤ 4, so it stays here.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "1": "compare",
+        "4": "good"
+       },
+       "values": [
+        "1",
+        "3",
+        "8",
+        "5",
+        "4"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "1": "compare",
+        "4": "good"
+       },
+       "values": [
+        "1",
+        "3",
+        "8",
+        "5",
+        "4"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "In action: pushing into a min-heap",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\n\ndef k_largest(nums, k):\n    heap = []\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)    # drop the smallest of the k + 1\n    return heap                    # the k largest, in heap order",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Pushing tuples whose second item can't be compared (add a tie-breaking counter).",
+    "Expecting the heap list to be fully sorted: only heap[0] is guaranteed."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Two: a max-heap of the lower half and a min-heap of the upper half.",
+   "question": "Which heap gives the running median?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Heaps and top-k"
+ ],
+ "schema": 2,
+ "signals": [
+  "k largest / smallest / most frequent",
+  "merge k sorted …",
+  "running median",
+  "the next earliest event"
+ ],
+ "slug": "heap",
+ "tagline": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
+ "title": "Heaps and top-k"
+}

@@ -1,0 +1,379 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "walk a matrix in an order",
+    "rotate / flip in place",
+    "O(1) extra space on a matrix",
+    "design a format that must survive any input"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "Some problems are just careful bookkeeping. The skill is choosing state that keeps the code simple: four shrinking walls instead of a visited grid, two reflections instead of a rotation formula, notes stored inside the input instead of extra memory, a length prefix instead of a separator.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Rotate 90° clockwise **in place**. Trick: transpose (flip across the diagonal), then reverse each row.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,0": "window",
+        "1,1": "window",
+        "2,2": "window"
+       },
+       "rows": [
+        [
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "5",
+         "6"
+        ],
+        [
+         "7",
+         "8",
+         "9"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Transpose: swap (0, 1) with (1, 0).",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,0": "window",
+        "0,1": "active",
+        "1,0": "active",
+        "1,1": "window",
+        "2,2": "window"
+       },
+       "rows": [
+        [
+         "1",
+         "4",
+         "3"
+        ],
+        [
+         "2",
+         "5",
+         "6"
+        ],
+        [
+         "7",
+         "8",
+         "9"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Transpose: swap (0, 2) with (2, 0).",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,0": "window",
+        "0,2": "active",
+        "1,1": "window",
+        "2,0": "active",
+        "2,2": "window"
+       },
+       "rows": [
+        [
+         "1",
+         "4",
+         "7"
+        ],
+        [
+         "2",
+         "5",
+         "6"
+        ],
+        [
+         "3",
+         "8",
+         "9"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Transpose: swap (1, 2) with (2, 1).",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,0": "window",
+        "1,1": "window",
+        "1,2": "active",
+        "2,1": "active",
+        "2,2": "window"
+       },
+       "rows": [
+        [
+         "1",
+         "4",
+         "7"
+        ],
+        [
+         "2",
+         "5",
+         "8"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Transposed: rows became columns. Now each row is the right column of the answer, just backwards.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "rows": [
+        [
+         "1",
+         "4",
+         "7"
+        ],
+        [
+         "2",
+         "5",
+         "8"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reverse row 0.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good"
+       },
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "2",
+         "5",
+         "8"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reverse row 1.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "1,0": "good",
+        "1,1": "good",
+        "1,2": "good"
+       },
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "8",
+         "5",
+         "2"
+        ],
+        [
+         "3",
+         "6",
+         "9"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reverse row 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "2,0": "good",
+        "2,1": "good",
+        "2,2": "good"
+       },
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "8",
+         "5",
+         "2"
+        ],
+        [
+         "9",
+         "6",
+         "3"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Rotated. The first column, read bottom to top, became the top row.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "matrix",
+       "marks": {
+        "0,0": "good",
+        "0,1": "good",
+        "0,2": "good",
+        "1,0": "good",
+        "1,1": "good",
+        "1,2": "good",
+        "2,0": "good",
+        "2,1": "good",
+        "2,2": "good"
+       },
+       "rows": [
+        [
+         "7",
+         "4",
+         "1"
+        ],
+        [
+         "8",
+         "5",
+         "2"
+        ],
+        [
+         "9",
+         "6",
+         "3"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "In action: Rotate Image",
+   "type": "viz"
+  },
+  {
+   "text": "Four reusable moves",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "**Boundaries:** top, bottom, left, right; walk one edge, move that wall in (Spiral Matrix).",
+    "**Reflections:** transpose + reverse rows = rotate clockwise (Rotate Image).",
+    "**In-place markers:** reuse a row, column, sign or character as a note (Set Matrix Zeroes).",
+    "**Length-prefix framing:** write the length, then the raw data (Encode and Decode Strings)."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Template: transpose and reverse",
+   "type": "heading"
+  },
+  {
+   "code": "def rotate_clockwise(m):\n    n = len(m)\n    for i in range(n):\n        for j in range(i + 1, n):\n            m[i][j], m[j][i] = m[j][i], m[i][j]   # transpose\n    for row in m:\n        row.reverse()                             # mirror left-right",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Off-by-one at the walls: re-check single-row and single-column inputs.",
+    "Overwriting a cell you still need (save it, or use a marker)."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Reverse each row first, then transpose (or transpose, then reverse each column).",
+   "question": "How do you rotate counter-clockwise with the same two moves?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Simulation and in-place tricks"
+ ],
+ "schema": 2,
+ "signals": [
+  "walk a matrix in an order",
+  "rotate / flip in place",
+  "O(1) extra space on a matrix",
+  "design a format that must survive any input"
+ ],
+ "slug": "simulation",
+ "tagline": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
+ "title": "Simulation and in-place tricks"
+}

@@ -1,0 +1,266 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "level by level",
+    "right side view",
+    "minimum depth",
+    "zigzag"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "Breadth-first search takes nodes from a queue in the order they were found, so it visits the root, then all of level 1, then level 2, … At the start of each round the queue holds exactly one level.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Breadth-first search with a queue. The trick: at the start of each level, the queue holds **exactly** that level's nodes.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "compare"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take all 1 node in the queue: level **[3]**. Their children form the next level.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "compare",
+        "2": "compare"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "9",
+        "20"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "[3]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take all 2 nodes in the queue: level **[9, 20]**. Their children form the next level.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "compare",
+        "6": "compare"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "[3]",
+        "[9, 20]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take all 2 nodes in the queue: level **[15, 7]**. Their children form the next level.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "index": false,
+       "kind": "array",
+       "label": "queue",
+       "values": [
+        "empty"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "[3]",
+        "[9, 20]",
+        "[15, 7]"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Queue empty: **[[3], [9, 20], [15, 7]]**.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "3",
+        "9",
+        "20",
+        null,
+        null,
+        "15",
+        "7"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "[3]",
+        "[9, 20]",
+        "[15, 7]"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "In action: Level Order Traversal",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\ndef levels(root):\n    if not root:\n        return []\n    res, queue = [], deque([root])\n    while queue:\n        level = []\n        for _ in range(len(queue)):       # exactly this level\n            node = queue.popleft()\n            level.append(node.val)\n            queue.extend(c for c in (node.left, node.right) if c)\n        res.append(level)\n    return res",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Using `list.pop(0)`: it's O(n). Use `collections.deque`.",
+    "Reading `len(queue)` inside the loop after children were added."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Return the level number of the first leaf you meet; BFS finds it before any deeper node.",
+   "question": "How do you get the minimum depth with BFS?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Tree BFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "level by level",
+  "right side view",
+  "minimum depth",
+  "zigzag"
+ ],
+ "slug": "tree-bfs",
+ "tagline": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
+ "title": "Tree BFS"
+}

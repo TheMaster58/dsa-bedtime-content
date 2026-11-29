@@ -1,0 +1,246 @@
+[
+ {
+  "icon": "patterns",
+  "id": "patterns",
+  "items": [
+   {
+    "id": "hash-map",
+    "problems": [
+     "two-sum",
+     "contains-duplicate",
+     "valid-anagram",
+     "group-anagrams",
+     "longest-consecutive-sequence",
+     "top-k-frequent-elements"
+    ],
+    "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
+    "title": "Hash maps and sets"
+   },
+   {
+    "id": "two-pointers",
+    "problems": [
+     "valid-palindrome",
+     "3sum",
+     "container-with-most-water",
+     "longest-palindromic-substring",
+     "palindromic-substrings",
+     "remove-nth-node-from-end-of-list"
+    ],
+    "summary": "Two indexes moving towards each other (or in step) replace a nested loop.",
+    "title": "Two pointers"
+   },
+   {
+    "id": "sliding-window",
+    "problems": [
+     "longest-substring-without-repeating-characters",
+     "longest-repeating-character-replacement",
+     "minimum-window-substring",
+     "best-time-to-buy-and-sell-stock"
+    ],
+    "summary": "Grow a window on the right, shrink it on the left, and never move backwards.",
+    "title": "Sliding window"
+   },
+   {
+    "id": "prefix-sums",
+    "problems": [
+     "product-of-array-except-self",
+     "maximum-subarray"
+    ],
+    "summary": "Precompute running totals from the left (and right) so any range or \"everything except me\" is O(1).",
+    "title": "Prefix and suffix"
+   },
+   {
+    "id": "binary-search",
+    "problems": [
+     "find-minimum-in-rotated-sorted-array",
+     "search-in-rotated-sorted-array",
+     "longest-increasing-subsequence"
+    ],
+    "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
+    "title": "Binary search"
+   },
+   {
+    "id": "stack",
+    "problems": [
+     "valid-parentheses",
+     "kth-smallest-element-in-a-bst"
+    ],
+    "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
+    "title": "Stack"
+   },
+   {
+    "id": "linked-list",
+    "problems": [
+     "reverse-linked-list",
+     "linked-list-cycle",
+     "merge-two-sorted-lists",
+     "remove-nth-node-from-end-of-list",
+     "reorder-list",
+     "merge-k-sorted-lists"
+    ],
+    "summary": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
+    "title": "Linked list techniques"
+   },
+   {
+    "id": "intervals",
+    "problems": [
+     "merge-intervals",
+     "insert-interval",
+     "non-overlapping-intervals",
+     "meeting-rooms",
+     "meeting-rooms-ii"
+    ],
+    "summary": "Sort by start (or end), then compare each interval only with the last one kept.",
+    "title": "Intervals"
+   },
+   {
+    "id": "greedy",
+    "problems": [
+     "jump-game",
+     "best-time-to-buy-and-sell-stock",
+     "maximum-subarray",
+     "non-overlapping-intervals"
+    ],
+    "summary": "Make the locally best choice at each step, when you can argue it never hurts.",
+    "title": "Greedy"
+   },
+   {
+    "id": "bits",
+    "problems": [
+     "number-of-1-bits",
+     "counting-bits",
+     "reverse-bits",
+     "missing-number",
+     "sum-of-two-integers"
+    ],
+    "summary": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
+    "title": "Bit manipulation"
+   },
+   {
+    "id": "tree-dfs",
+    "problems": [
+     "maximum-depth-of-binary-tree",
+     "same-tree",
+     "invert-binary-tree",
+     "subtree-of-another-tree",
+     "binary-tree-maximum-path-sum",
+     "validate-binary-search-tree",
+     "lowest-common-ancestor-of-a-binary-search-tree",
+     "kth-smallest-element-in-a-bst",
+     "construct-binary-tree-from-preorder-and-inorder-traversal",
+     "serialize-and-deserialize-binary-tree"
+    ],
+    "summary": "Trust the recursive call for each subtree, then combine at the node.",
+    "title": "Tree DFS (and BSTs)"
+   },
+   {
+    "id": "tree-bfs",
+    "problems": [
+     "binary-tree-level-order-traversal",
+     "maximum-depth-of-binary-tree"
+    ],
+    "summary": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
+    "title": "Tree BFS"
+   },
+   {
+    "id": "heap",
+    "problems": [
+     "top-k-frequent-elements",
+     "find-median-from-data-stream",
+     "merge-k-sorted-lists",
+     "meeting-rooms-ii"
+    ],
+    "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
+    "title": "Heaps and top-k"
+   },
+   {
+    "id": "trie",
+    "problems": [
+     "implement-trie-prefix-tree",
+     "design-add-and-search-words-data-structure",
+     "word-search-ii"
+    ],
+    "summary": "A tree of letters where words sharing a prefix share a path.",
+    "title": "Tries"
+   },
+   {
+    "id": "graph-traversal",
+    "problems": [
+     "number-of-islands",
+     "pacific-atlantic-water-flow",
+     "clone-graph",
+     "word-search"
+    ],
+    "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
+    "title": "Graph BFS and DFS"
+   },
+   {
+    "id": "topological-sort",
+    "problems": [
+     "course-schedule",
+     "alien-dictionary"
+    ],
+    "summary": "Order things with \"before\" rules by repeatedly taking whatever has nothing left before it.",
+    "title": "Topological sort"
+   },
+   {
+    "id": "union-find",
+    "problems": [
+     "number-of-connected-components-in-an-undirected-graph",
+     "graph-valid-tree",
+     "longest-consecutive-sequence"
+    ],
+    "summary": "Track groups that merge over time: find a node's group root, join two roots.",
+    "title": "Union-find"
+   },
+   {
+    "id": "backtracking",
+    "problems": [
+     "combination-sum",
+     "word-search",
+     "word-search-ii"
+    ],
+    "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
+    "title": "Backtracking"
+   },
+   {
+    "id": "dp-1d",
+    "problems": [
+     "climbing-stairs",
+     "house-robber",
+     "house-robber-ii",
+     "decode-ways",
+     "coin-change",
+     "word-break",
+     "longest-increasing-subsequence",
+     "maximum-product-subarray",
+     "counting-bits"
+    ],
+    "summary": "Define dp[i] in words, write it from smaller i, fill from small to large.",
+    "title": "1-D dynamic programming"
+   },
+   {
+    "id": "dp-2d",
+    "problems": [
+     "longest-common-subsequence",
+     "unique-paths"
+    ],
+    "summary": "Two indexes (two strings, a grid): dp[i][j] from its top, left and diagonal neighbours.",
+    "title": "2-D dynamic programming"
+   },
+   {
+    "id": "simulation",
+    "problems": [
+     "spiral-matrix",
+     "rotate-image",
+     "set-matrix-zeroes",
+     "encode-and-decode-strings"
+    ],
+    "summary": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
+    "title": "Simulation and in-place tricks"
+   }
+  ],
+  "subtitle": "21 techniques behind the 75 problems",
+  "title": "Patterns course"
+ }
+]

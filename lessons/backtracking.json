@@ -1,0 +1,931 @@
+{
+ "blocks": [
+  {
+   "text": "Spot it",
+   "type": "heading"
+  },
+  {
+   "text": "Words in a problem that point to this pattern:",
+   "type": "p"
+  },
+  {
+   "items": [
+    "all combinations / permutations / subsets",
+    "list every way",
+    "place pieces on a board",
+    "small input sizes (n ≤ 20)"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "The idea",
+   "type": "heading"
+  },
+  {
+   "text": "When you must **list** every answer, you have to build them. Choose, recurse, un-choose. Prune as early as you can: stop a branch the moment it can't succeed.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Find every combination of [2, 3, 6, 7] (reuse allowed) that sums to **7**. Build it one number at a time; back up when it overshoots.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "7"
+        ],
+        [
+         "found",
+         "none yet"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take **2**. remain = 7 - 2 = 5. Next choices start from 2 again (reuse allowed).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "5"
+        ],
+        [
+         "found",
+         "none yet"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take **2**. remain = 5 - 2 = 3. Next choices start from 2 again (reuse allowed).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "3"
+        ],
+        [
+         "found",
+         "none yet"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take **2**. remain = 3 - 2 = 1. Next choices start from 2 again (reuse allowed).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "2",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "1"
+        ],
+        [
+         "found",
+         "none yet"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "2 > remain (1). The list is sorted, so every later candidate is too big as well: stop here.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "0": "bad",
+        "1": "bad",
+        "2": "bad",
+        "3": "bad"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "values": [
+        "2",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "1"
+        ],
+        [
+         "found",
+         "none yet"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take **3**. remain = 3 - 3 = 0. That's exactly the target.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "2",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "0"
+        ],
+        [
+         "found",
+         "none yet"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "remain = 0: **[2, 2, 3]** works. Save it, then back up.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "2",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "0"
+        ],
+        [
+         "found",
+         "[2, 2, 3]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "6 > remain (3). The list is sorted, so every later candidate is too big as well: stop here.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "2": "bad",
+        "3": "bad"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "values": [
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "3"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take **3**. remain = 5 - 3 = 2. Next choices start from 3 again (reuse allowed).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "2"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "3 > remain (2). The list is sorted, so every later candidate is too big as well: stop here.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "1": "bad",
+        "2": "bad",
+        "3": "bad"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "values": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "2"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "6 > remain (5). The list is sorted, so every later candidate is too big as well: stop here.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "2": "bad",
+        "3": "bad"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "values": [
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "5"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take **3**. remain = 7 - 3 = 4. Next choices start from 3 again (reuse allowed).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "4"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take **3**. remain = 4 - 3 = 1. Next choices start from 3 again (reuse allowed).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "3",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "1"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "3 > remain (1). The list is sorted, so every later candidate is too big as well: stop here.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "1": "bad",
+        "2": "bad",
+        "3": "bad"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "values": [
+        "3",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "1"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "6 > remain (4). The list is sorted, so every later candidate is too big as well: stop here.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "2": "bad",
+        "3": "bad"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "values": [
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "4"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take **6**. remain = 7 - 6 = 1. Next choices start from 6 again (reuse allowed).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "1"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "6 > remain (1). The list is sorted, so every later candidate is too big as well: stop here.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "2": "bad",
+        "3": "bad"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "values": [
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "1"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take **7**. remain = 7 - 7 = 0. That's exactly the target.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "0"
+        ],
+        [
+         "found",
+         "[2, 2, 3]"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "remain = 0: **[7]** works. Save it, then back up.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "remain",
+         "0"
+        ],
+        [
+         "found",
+         "[2, 2, 3], [7]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Search finished: **[2, 2, 3], [7]**.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "values": [
+        "2",
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "path",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "[2, 2, 3], [7]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "title": "In action: Combination Sum",
+   "type": "viz"
+  },
+  {
+   "text": "Template",
+   "type": "heading"
+  },
+  {
+   "code": "def combinations(cands, target):\n    res, path = [], []\n\n    def dfs(start, remain):\n        if remain == 0:\n            res.append(path[:])        # save a copy\n            return\n        for i in range(start, len(cands)):\n            if cands[i] > remain:      # prune (cands is sorted)\n                break\n            path.append(cands[i])      # choose\n            dfs(i, remain - cands[i])  # explore (i: reuse allowed)\n            path.pop()                 # un-choose\n\n    cands.sort()\n    dfs(0, target)\n    return res",
+   "lang": "python",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Common mistakes",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Appending `path` instead of `path[:]`.",
+    "Starting the loop at 0 every time, producing the same combination in different orders."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Subsets loop from `start` (order doesn't matter); permutations loop over all unused items.",
+   "question": "Subsets vs permutations: what changes in the loop?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Patterns",
+ "minutes": 5,
+ "patterns": [
+  "Backtracking"
+ ],
+ "schema": 2,
+ "signals": [
+  "all combinations / permutations / subsets",
+  "list every way",
+  "place pieces on a board",
+  "small input sizes (n ≤ 20)"
+ ],
+ "slug": "backtracking",
+ "tagline": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
+ "title": "Backtracking"
+}
