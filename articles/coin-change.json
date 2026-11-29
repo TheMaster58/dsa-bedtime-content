@@ -23,6 +23,428 @@
    "type": "p"
   },
   {
+   "items": [
+    {
+     "blocks": [
+      {
+       "text": "The most direct idea: the fewest coins for `a` is 1 + the fewest for `a - c`, for the best coin `c`. Written as plain recursion it's correct but re-solves the same amounts over and over.",
+       "type": "p"
+      },
+      {
+       "frames": [
+        {
+         "caption": "Plain recursion: to make 6, try each coin and solve the rest: f(6) calls f(5), f(3), f(2).",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "amount",
+           "values": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "The same amounts get solved again and again. Bars show how many times f(a) runs: 24 calls in all.",
+         "parts": [
+          {
+           "bars": true,
+           "indexLabels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "kind": "array",
+           "label": "times f(a) runs",
+           "values": [
+            "9",
+            "6",
+            "4",
+            "2",
+            "1",
+            "1",
+            "1"
+           ]
+          },
+          {
+           "items": [
+            [
+             "total calls",
+             "24",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "For amount 20 it's 20,736 calls, and it keeps multiplying. That's exponential.",
+         "parts": [
+          {
+           "bars": true,
+           "indexLabels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "kind": "array",
+           "label": "times f(a) runs",
+           "marks": {
+            "0": "bad"
+           },
+           "values": [
+            "9",
+            "6",
+            "4",
+            "2",
+            "1",
+            "1",
+            "1"
+           ]
+          },
+          {
+           "items": [
+            [
+             "calls for amount 20",
+             "20736",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        }
+       ],
+       "type": "viz"
+      },
+      {
+       "code": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        def f(a):\n            if a == 0:\n                return 0\n            best = float(\"inf\")\n            for c in coins:\n                if c <= a:\n                    best = min(best, f(a - c) + 1)\n            return best\n\n        ans = f(amount)\n        return ans if ans != float(\"inf\") else -1",
+       "lang": "python",
+       "notes": [
+        {
+         "line": 9,
+         "text": "Use coin c, then solve what's left. This line is the whole recurrence."
+        }
+       ],
+       "type": "code"
+      },
+      {
+       "space": "O(amount)",
+       "time": "O(coins^amount)",
+       "type": "complexity",
+       "why": "Each call branches once per coin, and the depth can be the whole amount, so the calls multiply. The stack is up to `amount` deep."
+      }
+     ],
+     "label": "Plain recursion",
+     "space": "O(amount)",
+     "time": "O(coins^amount)"
+    },
+    {
+     "blocks": [
+      {
+       "text": "Add a cache and the same recursion becomes fast: each amount is solved once. This top-down version and the article's bottom-up table do the same work; the table just fills the answers in order and avoids deep recursion.",
+       "type": "p"
+      },
+      {
+       "frames": [
+        {
+         "caption": "Same recursion, but remember each answer in `memo` the first time it's worked out.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "kind": "array",
+           "label": "memo",
+           "values": [
+            "?",
+            "?",
+            "?",
+            "?",
+            "?",
+            "?",
+            "?"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "f(1) finished: 1 coin. Next time it's asked for, it's just looked up.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "kind": "array",
+           "label": "memo",
+           "marks": {
+            "1": "good"
+           },
+           "values": [
+            "0",
+            "1",
+            "?",
+            "?",
+            "?",
+            "?",
+            "?"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "f(2) finished: 2 coins. Next time it's asked for, it's just looked up.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "kind": "array",
+           "label": "memo",
+           "marks": {
+            "2": "good"
+           },
+           "values": [
+            "0",
+            "1",
+            "2",
+            "?",
+            "?",
+            "?",
+            "?"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "f(3) finished: 1 coin. Next time it's asked for, it's just looked up.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "kind": "array",
+           "label": "memo",
+           "marks": {
+            "3": "good"
+           },
+           "values": [
+            "0",
+            "1",
+            "2",
+            "1",
+            "?",
+            "?",
+            "?"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "f(4) finished: 1 coin. Next time it's asked for, it's just looked up.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "kind": "array",
+           "label": "memo",
+           "marks": {
+            "4": "good"
+           },
+           "values": [
+            "0",
+            "1",
+            "2",
+            "1",
+            "1",
+            "?",
+            "?"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "f(5) finished: 2 coins. Next time it's asked for, it's just looked up.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "kind": "array",
+           "label": "memo",
+           "marks": {
+            "5": "good"
+           },
+           "values": [
+            "0",
+            "1",
+            "2",
+            "1",
+            "1",
+            "2",
+            "?"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "f(6) finished: 2 coins. Next time it's asked for, it's just looked up.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "kind": "array",
+           "label": "memo",
+           "marks": {
+            "6": "good"
+           },
+           "values": [
+            "0",
+            "1",
+            "2",
+            "1",
+            "1",
+            "2",
+            "2"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "Each amount is solved once: 14 calls instead of 24.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+           ],
+           "kind": "array",
+           "label": "memo",
+           "marks": {
+            "6": "good"
+           },
+           "values": [
+            "0",
+            "1",
+            "2",
+            "1",
+            "1",
+            "2",
+            "2"
+           ]
+          },
+          {
+           "items": [
+            [
+             "answer",
+             "2",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        }
+       ],
+       "type": "viz"
+      },
+      {
+       "code": "from functools import cache\n\nclass Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        @cache\n        def f(a):\n            if a == 0:\n                return 0\n            best = float(\"inf\")\n            for c in coins:\n                if c <= a:\n                    best = min(best, f(a - c) + 1)\n            return best\n\n        ans = f(amount)\n        return ans if ans != float(\"inf\") else -1",
+       "lang": "python",
+       "notes": [
+        {
+         "line": 5,
+         "text": "Remembers f(a) for each a, so repeats cost O(1)."
+        }
+       ],
+       "type": "code"
+      },
+      {
+       "space": "O(amount)",
+       "time": "O(amount × coins)",
+       "type": "complexity",
+       "why": "Each amount from 1 to `amount` is solved once, trying every coin."
+      }
+     ],
+     "label": "Recursion + memo",
+     "space": "O(amount)",
+     "time": "O(amount × coins)"
+    },
+    {
+     "label": "This article's solution",
+     "main": true,
+     "space": "O(amount)",
+     "time": "O(amount × coins)"
+    }
+   ],
+   "title": "From brute force to optimal",
+   "type": "solutions"
+  },
+  {
    "text": "The key insight",
    "type": "heading"
   },

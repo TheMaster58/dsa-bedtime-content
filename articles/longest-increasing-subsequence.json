@@ -23,6 +23,500 @@
    "type": "p"
   },
   {
+   "items": [
+    {
+     "blocks": [
+      {
+       "text": "Decide for each number whether it's in the subsequence: skip it, or take it if it's bigger than the last one taken. Trying both choices everywhere explores every subset.",
+       "type": "p"
+      },
+      {
+       "frames": [
+        {
+         "caption": "For each number: skip it, or take it if it's bigger than the last one taken. Try both.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "Every number doubles the choices. Bars: calls made for inputs of length 1 to 8 (all increasing, the worst case).",
+         "parts": [
+          {
+           "bars": true,
+           "indexLabels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+           ],
+           "kind": "array",
+           "label": "calls",
+           "values": [
+            "3",
+            "7",
+            "15",
+            "31",
+            "63",
+            "127",
+            "255",
+            "511"
+           ]
+          },
+          {
+           "items": [
+            [
+             "calls for 8 numbers",
+             "511",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        }
+       ],
+       "type": "viz"
+      },
+      {
+       "code": "class Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        def go(i, prev):\n            if i == len(nums):\n                return 0\n            best = go(i + 1, prev)\n            if nums[i] > prev:\n                best = max(best, 1 + go(i + 1, nums[i]))\n            return best\n\n        return go(0, float(\"-inf\"))",
+       "lang": "python",
+       "notes": [
+        {
+         "line": 6,
+         "text": "Skip nums[i]."
+        }
+       ],
+       "type": "code"
+      },
+      {
+       "space": "O(n)",
+       "time": "O(2ⁿ)",
+       "type": "complexity",
+       "why": "Two choices per number; the recursion is n deep."
+      }
+     ],
+     "label": "Brute force",
+     "space": "O(n)",
+     "time": "O(2ⁿ)"
+    },
+    {
+     "label": "This article's solution",
+     "main": true,
+     "space": "O(n)",
+     "time": "O(n²)"
+    },
+    {
+     "blocks": [
+      {
+       "text": "A classic follow-up. Keep, for every run length, the smallest number that can end a run of that length. Each new number either extends the longest run or, found by binary search, replaces a tail with a smaller one. The list stays sorted, so `bisect_left` finds the spot in O(log n).",
+       "type": "p"
+      },
+      {
+       "frames": [
+        {
+         "caption": "Keep `tails`: tails[k] is the smallest possible last number of an increasing run of length k + 1.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "tails",
+           "values": []
+          }
+         ]
+        },
+        {
+         "caption": "10 is bigger than every tail: the longest run grows to 1.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "active"
+           },
+           "pointers": {
+            "i": 0
+           },
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "tails",
+           "marks": {
+            "0": "good"
+           },
+           "values": [
+            "10"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "Binary search: 9 replaces 10 at position 0, a smaller tail for runs of length 1.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "1": "active"
+           },
+           "pointers": {
+            "i": 1
+           },
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "tails",
+           "marks": {
+            "0": "good"
+           },
+           "values": [
+            "9"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "Binary search: 2 replaces 9 at position 0, a smaller tail for runs of length 1.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "2": "active"
+           },
+           "pointers": {
+            "i": 2
+           },
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "tails",
+           "marks": {
+            "0": "good"
+           },
+           "values": [
+            "2"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "5 is bigger than every tail: the longest run grows to 2.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "3": "active"
+           },
+           "pointers": {
+            "i": 3
+           },
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "tails",
+           "marks": {
+            "1": "good"
+           },
+           "values": [
+            "2",
+            "5"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "Binary search: 3 replaces 5 at position 1, a smaller tail for runs of length 2.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "4": "active"
+           },
+           "pointers": {
+            "i": 4
+           },
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "tails",
+           "marks": {
+            "1": "good"
+           },
+           "values": [
+            "2",
+            "3"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "7 is bigger than every tail: the longest run grows to 3.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "5": "active"
+           },
+           "pointers": {
+            "i": 5
+           },
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "tails",
+           "marks": {
+            "2": "good"
+           },
+           "values": [
+            "2",
+            "3",
+            "7"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "101 is bigger than every tail: the longest run grows to 4.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "6": "active"
+           },
+           "pointers": {
+            "i": 6
+           },
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "tails",
+           "marks": {
+            "3": "good"
+           },
+           "values": [
+            "2",
+            "3",
+            "7",
+            "101"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "Binary search: 18 replaces 101 at position 3, a smaller tail for runs of length 4.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "7": "active"
+           },
+           "pointers": {
+            "i": 7
+           },
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "tails",
+           "marks": {
+            "3": "good"
+           },
+           "values": [
+            "2",
+            "3",
+            "7",
+            "18"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "The answer is len(tails) = 4. (tails itself isn't necessarily a real subsequence.)",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "values": [
+            "10",
+            "9",
+            "2",
+            "5",
+            "3",
+            "7",
+            "101",
+            "18"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "tails",
+           "values": [
+            "2",
+            "3",
+            "7",
+            "18"
+           ]
+          },
+          {
+           "items": [
+            [
+             "answer",
+             "4",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        }
+       ],
+       "type": "viz"
+      },
+      {
+       "code": "from bisect import bisect_left\n\nclass Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        tails = []\n        for x in nums:\n            k = bisect_left(tails, x)\n            if k == len(tails):\n                tails.append(x)\n            else:\n                tails[k] = x\n        return len(tails)",
+       "lang": "python",
+       "notes": [
+        {
+         "line": 7,
+         "text": "First tail ≥ x. Using bisect_right would wrongly allow equal numbers in a strictly increasing run."
+        },
+        {
+         "line": 11,
+         "text": "A smaller tail can only help later numbers extend this run."
+        }
+       ],
+       "type": "code"
+      },
+      {
+       "space": "O(n)",
+       "time": "O(n log n)",
+       "type": "complexity",
+       "why": "One binary search per number in a list of at most n tails."
+      }
+     ],
+     "label": "Binary search (patience)",
+     "space": "O(n)",
+     "time": "O(n log n)"
+    }
+   ],
+   "title": "From brute force to optimal",
+   "type": "solutions"
+  },
+  {
    "text": "The key insight",
    "type": "heading"
   },

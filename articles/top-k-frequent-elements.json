@@ -22,6 +22,315 @@
    "type": "p"
   },
   {
+   "items": [
+    {
+     "blocks": [
+      {
+       "text": "Count with a Counter, sort the distinct numbers by count, take the first k. Simple and often good enough, but the follow-up asks for better than O(n log n).",
+       "type": "p"
+      },
+      {
+       "frames": [
+        {
+         "caption": "Count every number.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "values": [
+            "1",
+            "1",
+            "1",
+            "2",
+            "2",
+            "3",
+            "4",
+            "4",
+            "4",
+            "4"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "1",
+             "3"
+            ],
+            [
+             "2",
+             "2"
+            ],
+            [
+             "3",
+             "1"
+            ],
+            [
+             "4",
+             "4"
+            ]
+           ],
+           "kind": "map",
+           "label": "count"
+          }
+         ]
+        },
+        {
+         "caption": "Sort the distinct numbers by count, biggest first.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "by count",
+           "values": [
+            "4×4",
+            "1×3",
+            "2×2",
+            "3×1"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "Take the first 2: [4, 1].",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "by count",
+           "marks": {
+            "0": "good",
+            "1": "good"
+           },
+           "values": [
+            "4×4",
+            "1×3",
+            "2×2",
+            "3×1"
+           ]
+          }
+         ]
+        }
+       ],
+       "type": "viz"
+      },
+      {
+       "code": "from collections import Counter\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = Counter(nums)\n        return sorted(count, key=lambda x: -count[x])[:k]",
+       "lang": "python",
+       "notes": [
+        {
+         "line": 6,
+         "text": "Negate to sort biggest count first."
+        }
+       ],
+       "type": "code"
+      },
+      {
+       "space": "O(n)",
+       "time": "O(n log n)",
+       "type": "complexity",
+       "why": "Sorting up to n distinct numbers."
+      }
+     ],
+     "label": "Count + sort",
+     "space": "O(n)",
+     "time": "O(n log n)"
+    },
+    {
+     "blocks": [
+      {
+       "text": "Keep only the k best so far in a min-heap: its top is the weakest of the current winners, so it's the one to drop when a heap grows past k. Great when k is much smaller than n.",
+       "type": "p"
+      },
+      {
+       "frames": [
+        {
+         "caption": "Count, then keep a min-heap of at most 2 (count, number) pairs.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "values": [
+            "1",
+            "1",
+            "1",
+            "2",
+            "2",
+            "3",
+            "4",
+            "4",
+            "4",
+            "4"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "1",
+             "3"
+            ],
+            [
+             "2",
+             "2"
+            ],
+            [
+             "3",
+             "1"
+            ],
+            [
+             "4",
+             "4"
+            ]
+           ],
+           "kind": "map",
+           "label": "count"
+          }
+         ]
+        },
+        {
+         "caption": "Push 1 (count 3).",
+         "parts": [
+          {
+           "kind": "tree",
+           "label": "heap (as a tree)",
+           "values": [
+            "1×3"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "heap (as an array)",
+           "values": [
+            "1×3"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "Push 2 (count 2).",
+         "parts": [
+          {
+           "kind": "tree",
+           "label": "heap (as a tree)",
+           "values": [
+            "2×2",
+            "1×3"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "heap (as an array)",
+           "values": [
+            "2×2",
+            "1×3"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "Push 3 (count 1). Too many: pop the smallest, 3 (count 1).",
+         "parts": [
+          {
+           "kind": "tree",
+           "label": "heap (as a tree)",
+           "values": [
+            "2×2",
+            "1×3"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "heap (as an array)",
+           "values": [
+            "2×2",
+            "1×3"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "Push 4 (count 4). Too many: pop the smallest, 2 (count 2).",
+         "parts": [
+          {
+           "kind": "tree",
+           "label": "heap (as a tree)",
+           "values": [
+            "1×3",
+            "4×4"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "heap (as an array)",
+           "values": [
+            "1×3",
+            "4×4"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "What's left are the 2 most frequent: [1, 4].",
+         "parts": [
+          {
+           "kind": "tree",
+           "label": "heap (as a tree)",
+           "marks": {
+            "0": "good",
+            "1": "good"
+           },
+           "values": [
+            "1×3",
+            "4×4"
+           ]
+          },
+          {
+           "kind": "array",
+           "label": "heap (as an array)",
+           "marks": {
+            "0": "good",
+            "1": "good"
+           },
+           "values": [
+            "1×3",
+            "4×4"
+           ]
+          }
+         ]
+        }
+       ],
+       "type": "viz"
+      },
+      {
+       "code": "import heapq\nfrom collections import Counter\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = Counter(nums)\n        heap = []\n        for num, c in count.items():\n            heapq.heappush(heap, (c, num))\n            if len(heap) > k:\n                heapq.heappop(heap)\n        return [num for c, num in heap]",
+       "lang": "python",
+       "notes": [
+        {
+         "line": 11,
+         "text": "Drop the least frequent of the k + 1."
+        }
+       ],
+       "type": "code"
+      },
+      {
+       "space": "O(n)",
+       "time": "O(n log k)",
+       "type": "complexity",
+       "why": "Each of up to n distinct numbers is pushed into a heap of size k."
+      }
+     ],
+     "label": "Min-heap of size k",
+     "space": "O(n)",
+     "time": "O(n log k)"
+    },
+    {
+     "label": "This article's solution",
+     "main": true,
+     "space": "O(n)",
+     "time": "O(n)"
+    }
+   ],
+   "title": "From brute force to optimal",
+   "type": "solutions"
+  },
+  {
    "text": "The key insight",
    "type": "heading"
   },

@@ -1,8 +1,8 @@
 {
  "files": {
   "articles/3sum.json": {
-   "bytes": 14171,
-   "sha256": "5975b3c4a5a9da01a3905498a01331d8afe367e6fd8a6098c9cf529cc57451f2"
+   "bytes": 24618,
+   "sha256": "2247c6fb9ee11bd16ed13c4d2db0c4c7410608658cb3ba8d5ac6fb1b07ea1969"
   },
   "articles/alien-dictionary.json": {
    "bytes": 15221,
@@ -29,8 +29,8 @@
    "sha256": "3cf89ef5e08faa76ea7dfe44ff76e0bfb990aac90554bcb8a14e70e3a91a1d14"
   },
   "articles/coin-change.json": {
-   "bytes": 7130,
-   "sha256": "90b5879108574daaabf042a413e3e6d13e53601c480c157a80bcc9cd820468de"
+   "bytes": 16943,
+   "sha256": "19fcd4839ee071eb66d696e4706260fa997c94ee58aa583ccc166deb317a7a34"
   },
   "articles/combination-sum.json": {
    "bytes": 18659,
@@ -125,8 +125,8 @@
    "sha256": "870803b73369aa606a5905fc93ddea9e8e3dc8ada3e38b1536b88e01a5548790"
   },
   "articles/longest-increasing-subsequence.json": {
-   "bytes": 11178,
-   "sha256": "64b0c1fc4a1b21d9c0f49cd2edfc6709aae35cce05a77bd1fc10a85f4de25ec2"
+   "bytes": 22347,
+   "sha256": "b6bc965e83df0fa364271e1489215248ee432a8f6a7b1bac3f83141e2454f1d0"
   },
   "articles/longest-palindromic-substring.json": {
    "bytes": 7111,
@@ -153,8 +153,8 @@
    "sha256": "ac93da31dbab6e760e2fc0c196aea0fc63598f66d10c5c114841986d51d20e30"
   },
   "articles/maximum-subarray.json": {
-   "bytes": 11482,
-   "sha256": "4e5c901945c046ffd9f42a95f8c8e11eec9050978b4267ed378e7bda203e57dc"
+   "bytes": 25669,
+   "sha256": "7b30811ddb53bc33a706184968c25a54d632293629744d1dd387c0360c052dd4"
   },
   "articles/meeting-rooms-ii.json": {
    "bytes": 8677,
@@ -261,12 +261,12 @@
    "sha256": "f401a1df702030c9c53315834d6cd49c9f51688a64349b2a3d49e99f97d29825"
   },
   "articles/top-k-frequent-elements.json": {
-   "bytes": 8763,
-   "sha256": "b868754b8268c37b1f51088f8d064f59914fb6144ea5aca51a46acdd0ba64c0d"
+   "bytes": 15748,
+   "sha256": "4c761970b4d81610b1bfd5ecb73746ee44aa2e44cce6a49c9c0167529a67ea5d"
   },
   "articles/two-sum.json": {
-   "bytes": 11014,
-   "sha256": "a7bf10e9f551d39f6b5febc45e65e2bff1bd0a7ef80b60a67418c80c54b45307"
+   "bytes": 23339,
+   "sha256": "e796a11f768b11a48f6959c7a83d7027591c3e7ef040886d212bddd2348f1ae5"
   },
   "articles/unique-paths.json": {
    "bytes": 8544,
@@ -609,8 +609,8 @@
    "sha256": "f85249a1c035ae6c4365d45e4c25fbb5d5e82deaa96226494129625e068768e2"
   },
   "index.json": {
-   "bytes": 39543,
-   "sha256": "6fec0e234545830433686af8697532529a82a05c914eaa290991cb5ede85c5a4"
+   "bytes": 59702,
+   "sha256": "2e52adb494ff62916f9b51492c104798633553e865372330560aa9c2d44e9a15"
   },
   "lessons/backtracking.json": {
    "bytes": 16089,
@@ -835,11 +835,15 @@
   "lessons/union-find.json": {
    "bytes": 10260,
    "sha256": "aef37aa75d3075ffa2cbcf39e64d3c07bb9f4c40081bfaf88684761e1ebb8d0c"
+  },
+  "lists.json": {
+   "bytes": 8845,
+   "sha256": "556006c60d9d403d758657a8e47f8902735ff687fa069ea18c7c21232b1e31b0"
   }
  },
  "flags": {},
- "hash": "8b0d2f964801fb1f",
+ "hash": "d29c106f1955a966",
  "minApp": 2,
  "schema": 2,
- "version": 32
+ "version": 35
 }

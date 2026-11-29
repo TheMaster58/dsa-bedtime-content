@@ -23,6 +23,592 @@
    "type": "p"
   },
   {
+   "items": [
+    {
+     "blocks": [
+      {
+       "text": "Try every pair of positions. It's correct and needs no extra memory, but the number of pairs grows with the square of the list's length.",
+       "type": "p"
+      },
+      {
+       "frames": [
+        {
+         "caption": "Check every pair until two add up to **10**.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "checks",
+             "0"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "3 + 8 = 11",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "compare",
+            "1": "compare"
+           },
+           "pointers": {
+            "i": 0,
+            "j": 1
+           },
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "checks",
+             "1",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "3 + 4 = 7",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "compare",
+            "2": "compare"
+           },
+           "pointers": {
+            "i": 0,
+            "j": 2
+           },
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "checks",
+             "2",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "3 + 11 = 14",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "compare",
+            "3": "compare"
+           },
+           "pointers": {
+            "i": 0,
+            "j": 3
+           },
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "checks",
+             "3",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "3 + 6 = 9",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "compare",
+            "4": "compare"
+           },
+           "pointers": {
+            "i": 0,
+            "j": 4
+           },
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "checks",
+             "4",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "8 + 4 = 12",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "1": "compare",
+            "2": "compare"
+           },
+           "pointers": {
+            "i": 1,
+            "j": 2
+           },
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "checks",
+             "5",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "8 + 11 = 19",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "1": "compare",
+            "3": "compare"
+           },
+           "pointers": {
+            "i": 1,
+            "j": 3
+           },
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "checks",
+             "6",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "8 + 6 = 14",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "1": "compare",
+            "4": "compare"
+           },
+           "pointers": {
+            "i": 1,
+            "j": 4
+           },
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "checks",
+             "7",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "4 + 11 = 15",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "2": "compare",
+            "3": "compare"
+           },
+           "pointers": {
+            "i": 2,
+            "j": 3
+           },
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "checks",
+             "8",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "4 + 6 = 10 — found it!",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "2": "good",
+            "4": "good"
+           },
+           "pointers": {
+            "i": 2,
+            "j": 4
+           },
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "checks",
+             "9",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        },
+        {
+         "caption": "9 checks for 5 numbers. For n numbers it's up to n(n−1)/2.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "2": "good",
+            "4": "good"
+           },
+           "values": [
+            "3",
+            "8",
+            "4",
+            "11",
+            "6"
+           ]
+          },
+          {
+           "items": [
+            [
+             "answer",
+             "[2, 4]",
+             "hot"
+            ]
+           ],
+           "kind": "vars"
+          }
+         ]
+        }
+       ],
+       "type": "viz"
+      },
+      {
+       "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        for i in range(len(nums)):\n            for j in range(i + 1, len(nums)):\n                if nums[i] + nums[j] == target:\n                    return [i, j]\n        return []",
+       "lang": "python",
+       "notes": [
+        {
+         "line": 4,
+         "text": "Start after i, so each pair is checked once and never with itself."
+        }
+       ],
+       "type": "code"
+      },
+      {
+       "space": "O(1)",
+       "time": "O(n²)",
+       "type": "complexity",
+       "why": "Up to n(n−1)/2 pairs, and no extra memory."
+      }
+     ],
+     "label": "Brute force",
+     "space": "O(1)",
+     "time": "O(n²)"
+    },
+    {
+     "blocks": [
+      {
+       "text": "Sort the numbers (remembering where each came from), then walk two pointers inwards: if the sum is too small, the left number is too small for any partner, so move it right; if too big, move the right one left. Faster than brute force, but sorting costs O(n log n).",
+       "type": "p"
+      },
+      {
+       "frames": [
+        {
+         "caption": "Sort the values, but keep each one's original index.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "2",
+            "4",
+            "1",
+            "3"
+           ],
+           "kind": "array",
+           "label": "sorted values",
+           "values": [
+            "3",
+            "4",
+            "6",
+            "8",
+            "11"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "3 + 11 = 14, too big: move R left.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "2",
+            "4",
+            "1",
+            "3"
+           ],
+           "kind": "array",
+           "label": "sorted values",
+           "marks": {
+            "0": "compare",
+            "4": "compare"
+           },
+           "pointers": {
+            "L": 0,
+            "R": 4
+           },
+           "values": [
+            "3",
+            "4",
+            "6",
+            "8",
+            "11"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "3 + 8 = 11, too big: move R left.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "2",
+            "4",
+            "1",
+            "3"
+           ],
+           "kind": "array",
+           "label": "sorted values",
+           "marks": {
+            "0": "compare",
+            "3": "compare"
+           },
+           "pointers": {
+            "L": 0,
+            "R": 3
+           },
+           "values": [
+            "3",
+            "4",
+            "6",
+            "8",
+            "11"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "3 + 6 = 9, too small: move L right.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "2",
+            "4",
+            "1",
+            "3"
+           ],
+           "kind": "array",
+           "label": "sorted values",
+           "marks": {
+            "0": "compare",
+            "2": "compare"
+           },
+           "pointers": {
+            "L": 0,
+            "R": 2
+           },
+           "values": [
+            "3",
+            "4",
+            "6",
+            "8",
+            "11"
+           ]
+          }
+         ]
+        },
+        {
+         "caption": "4 + 6 = 10. The original indexes are 2 and 4.",
+         "parts": [
+          {
+           "indexLabels": [
+            "0",
+            "2",
+            "4",
+            "1",
+            "3"
+           ],
+           "kind": "array",
+           "label": "sorted values",
+           "marks": {
+            "1": "good",
+            "2": "good"
+           },
+           "pointers": {
+            "L": 1,
+            "R": 2
+           },
+           "values": [
+            "3",
+            "4",
+            "6",
+            "8",
+            "11"
+           ]
+          }
+         ]
+        }
+       ],
+       "type": "viz"
+      },
+      {
+       "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        pairs = sorted((x, i) for i, x in enumerate(nums))\n        l, r = 0, len(pairs) - 1\n        while l < r:\n            s = pairs[l][0] + pairs[r][0]\n            if s == target:\n                return sorted([pairs[l][1], pairs[r][1]])\n            if s < target:\n                l += 1\n            else:\n                r -= 1\n        return []",
+       "lang": "python",
+       "notes": [
+        {
+         "line": 3,
+         "text": "Keep the original index with each value; sorting would lose it otherwise."
+        }
+       ],
+       "type": "code"
+      },
+      {
+       "space": "O(n)",
+       "time": "O(n log n)",
+       "type": "complexity",
+       "why": "Sorting dominates; the two-pointer walk is O(n). The (value, index) pairs take O(n)."
+      }
+     ],
+     "label": "Sort + two pointers",
+     "space": "O(n)",
+     "time": "O(n log n)"
+    },
+    {
+     "label": "This article's solution",
+     "main": true,
+     "space": "O(n)",
+     "time": "O(n)"
+    }
+   ],
+   "title": "From brute force to optimal",
+   "type": "solutions"
+  },
+  {
    "text": "The key insight",
    "type": "heading"
   },

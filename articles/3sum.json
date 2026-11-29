@@ -23,6 +23,480 @@
    "type": "p"
   },
   {
+   "items": [
+    {
+     "blocks": [
+      {
+       "text": "Check every triple. Sorting each triple before storing it in a set removes duplicates like [-1, 0, 1] and [0, -1, 1].",
+       "type": "p"
+      },
+      {
+       "frames": [
+        {
+         "caption": "Try every triple of positions; store each zero-sum triple sorted, so duplicates collapse.",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        },
+        {
+         "caption": "-1 + 0 + 1 = 0 — new triple!",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "good",
+            "1": "good",
+            "2": "good"
+           },
+           "pointers": {
+            "i": 0,
+            "j": 1,
+            "k": 2
+           },
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "[-1, 0, 1]",
+             ""
+            ]
+           ],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        },
+        {
+         "caption": "-1 + 0 + 2 = 1",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "compare",
+            "1": "compare",
+            "3": "compare"
+           },
+           "pointers": {
+            "i": 0,
+            "j": 1,
+            "k": 3
+           },
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "[-1, 0, 1]",
+             ""
+            ]
+           ],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        },
+        {
+         "caption": "-1 + 0 + -1 = -2",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "compare",
+            "1": "compare",
+            "4": "compare"
+           },
+           "pointers": {
+            "i": 0,
+            "j": 1,
+            "k": 4
+           },
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "[-1, 0, 1]",
+             ""
+            ]
+           ],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        },
+        {
+         "caption": "-1 + 1 + 2 = 2",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "compare",
+            "2": "compare",
+            "3": "compare"
+           },
+           "pointers": {
+            "i": 0,
+            "j": 2,
+            "k": 3
+           },
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "[-1, 0, 1]",
+             ""
+            ]
+           ],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        },
+        {
+         "caption": "-1 + 1 + -1 = -1",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "compare",
+            "2": "compare",
+            "4": "compare"
+           },
+           "pointers": {
+            "i": 0,
+            "j": 2,
+            "k": 4
+           },
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "[-1, 0, 1]",
+             ""
+            ]
+           ],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        },
+        {
+         "caption": "-1 + 2 + -1 = 0 — new triple!",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "0": "good",
+            "3": "good",
+            "4": "good"
+           },
+           "pointers": {
+            "i": 0,
+            "j": 3,
+            "k": 4
+           },
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "[-1, 0, 1]",
+             ""
+            ],
+            [
+             "[-1, -1, 2]",
+             ""
+            ]
+           ],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        },
+        {
+         "caption": "0 + 1 + 2 = 3",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "1": "compare",
+            "2": "compare",
+            "3": "compare"
+           },
+           "pointers": {
+            "i": 1,
+            "j": 2,
+            "k": 3
+           },
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "[-1, 0, 1]",
+             ""
+            ],
+            [
+             "[-1, -1, 2]",
+             ""
+            ]
+           ],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        },
+        {
+         "caption": "0 + 1 + -1 = 0 — already have it",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "1": "good",
+            "2": "good",
+            "4": "good"
+           },
+           "pointers": {
+            "i": 1,
+            "j": 2,
+            "k": 4
+           },
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "[-1, 0, 1]",
+             ""
+            ],
+            [
+             "[-1, -1, 2]",
+             ""
+            ]
+           ],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        },
+        {
+         "caption": "0 + 2 + -1 = 1",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "1": "compare",
+            "3": "compare",
+            "4": "compare"
+           },
+           "pointers": {
+            "i": 1,
+            "j": 3,
+            "k": 4
+           },
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "[-1, 0, 1]",
+             ""
+            ],
+            [
+             "[-1, -1, 2]",
+             ""
+            ]
+           ],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        },
+        {
+         "caption": "1 + 2 + -1 = 2",
+         "parts": [
+          {
+           "kind": "array",
+           "label": "nums",
+           "marks": {
+            "2": "compare",
+            "3": "compare",
+            "4": "compare"
+           },
+           "pointers": {
+            "i": 2,
+            "j": 3,
+            "k": 4
+           },
+           "values": [
+            "-1",
+            "0",
+            "1",
+            "2",
+            "-1"
+           ]
+          },
+          {
+           "entries": [
+            [
+             "[-1, 0, 1]",
+             ""
+            ],
+            [
+             "[-1, -1, 2]",
+             ""
+            ]
+           ],
+           "kind": "map",
+           "label": "found"
+          }
+         ]
+        }
+       ],
+       "type": "viz"
+      },
+      {
+       "code": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        found = set()\n        n = len(nums)\n        for i in range(n):\n            for j in range(i + 1, n):\n                for k in range(j + 1, n):\n                    if nums[i] + nums[j] + nums[k] == 0:\n                        found.add(tuple(sorted((nums[i], nums[j], nums[k]))))\n        return [list(t) for t in found]",
+       "lang": "python",
+       "notes": [
+        {
+         "line": 9,
+         "text": "A set of sorted tuples is an easy way to drop repeated triples."
+        }
+       ],
+       "type": "code"
+      },
+      {
+       "space": "O(answers)",
+       "time": "O(n³)",
+       "type": "complexity",
+       "why": "Three nested loops over n numbers: about n³/6 triples."
+      }
+     ],
+     "label": "Brute force",
+     "space": "O(answers)",
+     "time": "O(n³)"
+    },
+    {
+     "blocks": [
+      {
+       "text": "Fix the first number, then the rest is Two Sum with target `-nums[i]`: walk the remaining numbers with a set of those seen. Same O(n²) time as the sorted version, but it needs O(n) extra memory and duplicate handling is fiddlier.",
+       "type": "p"
+      },
+      {
+       "code": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        found = set()\n        for i in range(len(nums)):\n            seen = set()\n            for j in range(i + 1, len(nums)):\n                need = -nums[i] - nums[j]\n                if need in seen:\n                    found.add(tuple(sorted((nums[i], nums[j], need))))\n                seen.add(nums[j])\n        return [list(t) for t in found]",
+       "lang": "python",
+       "notes": [
+        {
+         "line": 7,
+         "text": "This is Two Sum's \"partner I need\", one level up."
+        }
+       ],
+       "type": "code"
+      },
+      {
+       "space": "O(n)",
+       "time": "O(n²)",
+       "type": "complexity",
+       "why": "For each i, one pass over the rest with a set: n × n."
+      }
+     ],
+     "label": "Fix one + hash set",
+     "space": "O(n)",
+     "time": "O(n²)"
+    },
+    {
+     "label": "This article's solution",
+     "main": true,
+     "space": "O(1) extra",
+     "time": "O(n²)"
+    }
+   ],
+   "title": "From brute force to optimal",
+   "type": "solutions"
+  },
+  {
    "text": "The key insight",
    "type": "heading"
   },
