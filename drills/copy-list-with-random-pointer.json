@@ -1,0 +1,72 @@
+{
+ "code": "class Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        new = {None: None}\n        node = head\n        while node:\n            new[node] = Node(node.val)\n            node = node.next\n        node = head\n        while node:\n            new[node].next = new[node.next]\n            new[node].random = new[node.random]\n            node = node.next\n        return new[head]",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(1)",
+   "O(n)",
+   "O(n³)",
+   "O(n · m)"
+  ],
+  "space": "O(n)",
+  "why": "Two passes, and a dict of n entries. (Interleaving copies into the original list gets O(1) extra space.)"
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':",
+   "        new = {None: None}",
+   "        node = head",
+   "        while node:",
+   "            new[node] = Node(node.val)",
+   "            node = node.next",
+   "        node = head",
+   "        while node:",
+   "            new[node].next = new[node.next]",
+   "            new[node].random = new[node.random]",
+   "            node = node.next",
+   "        return new[head]"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "copy-list-with-random-pointer",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Intervals",
+   "2-D dynamic programming",
+   "Hash maps and sets",
+   "Sliding window"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map",
+   "Linked list"
+  ],
+  "problem": [
+   {
+    "text": "Each node of a linked list has a value, a `next` pointer and a `random` pointer to any node in the list (or null). Return a deep copy: brand-new nodes whose `next` and `random` point at the new nodes in the same pattern.",
+    "type": "p"
+   },
+   {
+    "explain": "each pair is (value, index the random pointer goes to)",
+    "input": "[[7, null], [13, 0], [11, 4], [10, 2], [1, 0]]",
+    "output": "a copy with the same shape",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "deep copy",
+   "random pointer to any node"
+  ]
+ }
+}

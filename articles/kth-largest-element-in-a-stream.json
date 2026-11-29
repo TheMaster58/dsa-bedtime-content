@@ -1,0 +1,272 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design `KthLargest(k, nums)` with `add(val)`, which adds a number to the stream and returns the k-th largest number seen so far.",
+   "type": "p"
+  },
+  {
+   "input": "k = 3, nums = [4, 5, 8, 2]; add(3), add(5), add(10)",
+   "output": "4, 5, 5",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Keep everything sorted and index `[-k]`. Inserting into a sorted list is O(n) per add.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Only the k largest numbers can ever be the k-th largest, so keep just those, in a **min**-heap. Its top is the smallest of the k largest, which is exactly the k-th largest. A new number goes in; if the heap grows past k, pop the top.",
+   "title": "Throw away what can never matter",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Keep only the 3 largest numbers in a min-heap. Its top (the smallest of them) is the 3rd largest.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "start",
+       "values": [
+        "4",
+        "5",
+        "8",
+        "2"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "values": []
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "After the starting numbers, the heap holds the 3 largest: [4, 5, 8].",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "4",
+        "5",
+        "8"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "4",
+        "5",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "add(3): push it. Too many: pop the smallest, 3. The 3rd largest is the top: 4.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "4",
+        "5",
+        "8"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "4",
+        "5",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "add(5): push it. Too many: pop the smallest, 4. The 3rd largest is the top: 5.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5",
+        "5",
+        "8"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5",
+        "5",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "add(10): push it. Too many: pop the smallest, 5. The 3rd largest is the top: 5.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5",
+        "10",
+        "8"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5",
+        "10",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "add(9): push it. Too many: pop the smallest, 5. The 3rd largest is the top: 8.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "8",
+        "9",
+        "10"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "8",
+        "9",
+        "10"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\n\nclass KthLargest:\n    def __init__(self, k: int, nums: List[int]):\n        self.k = k\n        self.heap = []\n        for x in nums:\n            self.add(x)\n\n    def add(self, val: int) -> int:\n        heapq.heappush(self.heap, val)\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)\n        return self.heap[0]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 8,
+     "text": "Reuse add for the starting numbers."
+    },
+    {
+     "line": 14,
+     "text": "The smallest of the k largest = the k-th largest."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(k)",
+   "time": "O(log k) per add",
+   "type": "complexity",
+   "why": "Heap operations on a heap of size k."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "To track the k largest, keep a min-heap (the weakest winner is on top, ready to be replaced). For the k smallest, a max-heap.",
+   "title": "Pattern: k largest → min-heap of size k",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "The one we compare against and remove is the smallest of the k largest, so it must be on top.",
+   "question": "Why a min-heap and not a max-heap?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Heap",
+ "minutes": 5,
+ "patterns": [
+  "Heap",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "k-th largest so far",
+  "add numbers one by one"
+ ],
+ "slug": "kth-largest-element-in-a-stream",
+ "tagline": "A min-heap of size k: its top is the answer.",
+ "title": "Kth Largest Element in a Stream"
+}

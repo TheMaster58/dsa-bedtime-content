@@ -36,7 +36,8 @@
     "**Jump Game** · O(n) time · O(1) space",
     "**Best Time to Buy and Sell Stock** · O(n) time · O(1) space",
     "**Maximum Subarray** · O(n) time · O(1) space",
-    "**Non-overlapping Intervals** · O(n log n) time · O(1) extra space"
+    "**Non-overlapping Intervals** · O(n log n) time · O(1) extra space",
+    "**Task Scheduler** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

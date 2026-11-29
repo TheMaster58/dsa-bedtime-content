@@ -34,7 +34,8 @@
   {
    "items": [
     "**Binary Tree Level Order Traversal** · O(n) time · O(w) space",
-    "**Maximum Depth of Binary Tree** · O(n) time · O(h) space"
+    "**Maximum Depth of Binary Tree** · O(n) time · O(h) space",
+    "**Binary Tree Right Side View** · O(n) time · O(w) space"
    ],
    "type": "bullets"
   },

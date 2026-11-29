@@ -1,0 +1,465 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Two non-negative numbers are stored as linked lists of digits in **reverse** order (ones digit first). Return their sum as a linked list in the same format.",
+   "type": "p"
+  },
+  {
+   "explain": "342 + 465 = 807",
+   "input": "l1 = [2, 4, 3], l2 = [5, 6, 4]",
+   "output": "[7, 0, 8]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Turn both lists into integers, add, and turn the sum back into a list. Python's big integers make that work, but interviewers want the digit-by-digit method, which works in any language.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Adding by hand starts at the ones digit, and that's the head of each list. Walk both lists together, add the digits plus the carry, write `total % 10` and carry `total // 10`. Treat a finished list as zeros, and keep going while there's a carry.",
+   "title": "Reversed digits are a gift",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Digits are stored backwards, ones first: 342 + 465. That's exactly the order we add in by hand.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "l1",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "4"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "l2",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "5"
+        },
+        {
+         "id": "1",
+         "value": "6"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "sum",
+       "next": {},
+       "nodes": []
+      },
+      {
+       "items": [
+        [
+         "carry",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "2 + 5 + carry 0 = 7: write 7, carry 0.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "l1",
+       "marks": {
+        "0": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "4"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "l2",
+       "marks": {
+        "0": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "5"
+        },
+        {
+         "id": "1",
+         "value": "6"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "sum",
+       "marks": {
+        "0": "good"
+       },
+       "next": {
+        "0": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "carry",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "4 + 6 + carry 0 = 10: write 0, carry 1.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "l1",
+       "marks": {
+        "1": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "4"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "l2",
+       "marks": {
+        "1": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "5"
+        },
+        {
+         "id": "1",
+         "value": "6"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "sum",
+       "marks": {
+        "1": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "0"
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "carry",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "3 + 4 + carry 1 = 8: write 8, carry 0.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "l1",
+       "marks": {
+        "2": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "4"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "l2",
+       "marks": {
+        "2": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "5"
+        },
+        {
+         "id": "1",
+         "value": "6"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "sum",
+       "marks": {
+        "2": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "0"
+        },
+        {
+         "id": "2",
+         "value": "8"
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "carry",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Result 807, stored backwards.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "sum",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "0"
+        },
+        {
+         "id": "2",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = tail = ListNode()\n        carry = 0\n        while l1 or l2 or carry:\n            total = carry\n            if l1:\n                total += l1.val\n                l1 = l1.next\n            if l2:\n                total += l2.val\n                l2 = l2.next\n            carry, digit = divmod(total, 10)\n            tail.next = ListNode(digit)\n            tail = tail.next\n        return dummy.next",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "Keep going for a final carry, as in 5 + 5 = 10."
+    },
+    {
+     "line": 19,
+     "text": "divmod gives the carry and the digit in one step."
+    },
+    {
+     "line": 9,
+     "text": "A dummy head means no special case for the first digit."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1) extra",
+   "time": "O(max(m, n))",
+   "type": "complexity",
+   "why": "One step per digit of the longer number; the output list itself isn't counted."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Merging, adding or comparing two lists → one loop with `while a or b`, treating a finished list as empty, plus a dummy head.",
+   "title": "Pattern: walk two lists together",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[0, 0, 1]: 99 + 1 = 100.",
+   "question": "What is [9, 9] + [1]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Linked list",
+  "Carry"
+ ],
+ "schema": 2,
+ "signals": [
+  "digits in reverse order",
+  "sum as a list"
+ ],
+ "slug": "add-two-numbers",
+ "tagline": "Schoolbook addition, one node at a time, carrying as you go.",
+ "title": "Add Two Numbers"
+}

@@ -1912,166 +1912,310 @@
  {
   "category": "Binary Search",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 91,
   "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+  "patterns": [
+   "Binary search",
+   "Partition"
+  ],
   "premium": false,
   "slug": "median-of-two-sorted-arrays",
-  "tagline": "",
+  "tagline": "Binary search the cut, not the values.",
   "title": "Median of Two Sorted Arrays"
  },
  {
   "category": "Linked List",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 92,
   "leetcode": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+  "patterns": [
+   "Hash map",
+   "Linked list"
+  ],
   "premium": false,
   "slug": "copy-list-with-random-pointer",
-  "tagline": "",
+  "tagline": "Make every copy first, then wire them up through a map.",
   "title": "Copy List with Random Pointer"
  },
  {
   "category": "Linked List",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 93,
   "leetcode": "https://leetcode.com/problems/add-two-numbers/",
+  "patterns": [
+   "Linked list",
+   "Carry"
+  ],
   "premium": false,
   "slug": "add-two-numbers",
-  "tagline": "",
+  "tagline": "Schoolbook addition, one node at a time, carrying as you go.",
   "title": "Add Two Numbers"
  },
  {
   "category": "Linked List",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 94,
   "leetcode": "https://leetcode.com/problems/find-the-duplicate-number/",
+  "patterns": [
+   "Fast and slow pointers",
+   "Cycle detection"
+  ],
   "premium": false,
   "slug": "find-the-duplicate-number",
-  "tagline": "",
+  "tagline": "Treat values as next-pointers; the repeat is where the loop starts.",
   "title": "Find the Duplicate Number"
  },
  {
   "category": "Linked List",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 95,
   "leetcode": "https://leetcode.com/problems/lru-cache/",
+  "patterns": [
+   "Hash map",
+   "Doubly linked list",
+   "Design"
+  ],
   "premium": false,
   "slug": "lru-cache",
-  "tagline": "",
+  "tagline": "A hash map for O(1) lookup, plus an order of use for O(1) eviction.",
   "title": "LRU Cache"
  },
  {
   "category": "Linked List",
   "difficulty": "Hard",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 96,
   "leetcode": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+  "patterns": [
+   "Linked list reversal"
+  ],
   "premium": false,
   "slug": "reverse-nodes-in-k-group",
-  "tagline": "",
+  "tagline": "Check there are k nodes, reverse them, stitch, repeat.",
   "title": "Reverse Nodes in k-Group"
  },
  {
   "category": "Tree",
   "difficulty": "Easy",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 97,
   "leetcode": "https://leetcode.com/problems/diameter-of-binary-tree/",
+  "patterns": [
+   "Tree DFS"
+  ],
   "premium": false,
   "slug": "diameter-of-binary-tree",
-  "tagline": "",
+  "tagline": "Height on the way up; left + right at every node is a candidate.",
   "title": "Diameter of Binary Tree"
  },
  {
   "category": "Tree",
   "difficulty": "Easy",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 98,
   "leetcode": "https://leetcode.com/problems/balanced-binary-tree/",
+  "patterns": [
+   "Tree DFS"
+  ],
   "premium": false,
   "slug": "balanced-binary-tree",
-  "tagline": "",
+  "tagline": "One bottom-up pass: return the height, or −1 to say \"already unbalanced\".",
   "title": "Balanced Binary Tree"
  },
  {
   "category": "Tree",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 99,
   "leetcode": "https://leetcode.com/problems/binary-tree-right-side-view/",
+  "patterns": [
+   "Tree BFS"
+  ],
   "premium": false,
   "slug": "binary-tree-right-side-view",
-  "tagline": "",
+  "tagline": "Level order, and keep the last node of each level.",
   "title": "Binary Tree Right Side View"
  },
  {
   "category": "Tree",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 100,
   "leetcode": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
+  "patterns": [
+   "Tree DFS"
+  ],
   "premium": false,
   "slug": "count-good-nodes-in-binary-tree",
-  "tagline": "",
+  "tagline": "Pass the path's maximum down; compare at every node.",
   "title": "Count Good Nodes in Binary Tree"
  },
  {
   "category": "Heap",
   "difficulty": "Easy",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 101,
   "leetcode": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+  "patterns": [
+   "Heap",
+   "Design"
+  ],
   "premium": false,
   "slug": "kth-largest-element-in-a-stream",
-  "tagline": "",
+  "tagline": "A min-heap of size k: its top is the answer.",
   "title": "Kth Largest Element in a Stream"
  },
  {
   "category": "Heap",
   "difficulty": "Easy",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 102,
   "leetcode": "https://leetcode.com/problems/last-stone-weight/",
+  "patterns": [
+   "Heap"
+  ],
   "premium": false,
   "slug": "last-stone-weight",
-  "tagline": "",
+  "tagline": "Always the two heaviest: a max-heap.",
   "title": "Last Stone Weight"
  },
  {
   "category": "Heap",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 103,
   "leetcode": "https://leetcode.com/problems/k-closest-points-to-origin/",
+  "patterns": [
+   "Heap"
+  ],
   "premium": false,
   "slug": "k-closest-points-to-origin",
-  "tagline": "",
+  "tagline": "A max-heap of the k best so far; the worst of them is on top.",
   "title": "K Closest Points to Origin"
  },
  {
   "category": "Heap",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 104,
   "leetcode": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+  "patterns": [
+   "Heap",
+   "Quickselect"
+  ],
   "premium": false,
   "slug": "kth-largest-element-in-an-array",
-  "tagline": "",
+  "tagline": "Heap of size k, or quickselect, both faster than sorting.",
   "title": "Kth Largest Element in an Array"
  },
  {
   "category": "Heap",
   "difficulty": "Medium",
-  "hasArticle": false,
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "order": true,
+   "spot": true
+  },
+  "hasArticle": true,
   "id": 105,
   "leetcode": "https://leetcode.com/problems/task-scheduler/",
+  "patterns": [
+   "Greedy",
+   "Counting"
+  ],
   "premium": false,
   "slug": "task-scheduler",
-  "tagline": "",
+  "tagline": "The most frequent task sets the shape; everything else fills the gaps.",
   "title": "Task Scheduler"
  },
  {

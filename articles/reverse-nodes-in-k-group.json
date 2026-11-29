@@ -1,0 +1,380 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Reverse the nodes of a linked list `k` at a time and return the new head. If the number of nodes left at the end is less than `k`, they stay in their original order. Only change links, not values.",
+   "type": "p"
+  },
+  {
+   "input": "head = [1, 2, 3, 4, 5], k = 2",
+   "output": "[2, 1, 4, 3, 5]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Each block is a normal in-place reversal. The work is in the joins: keep `group_prev`, the node just before the block (a dummy at first). Find the k-th node ahead; if there isn't one, stop. Reverse the block so it ends by pointing at the node after it; then `group_prev.next` becomes the block's new first node, and the old first node is the next `group_prev`.",
+   "title": "Reverse List, with careful stitching",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Reverse each block of 3 nodes. A last block shorter than 3 stays as it is.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": "7",
+        "7": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        },
+        {
+         "id": "6",
+         "value": "7"
+        },
+        {
+         "id": "7",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Block [1, 2, 3]: reverse it in place and connect the previous block to its new first node, 3.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": "7",
+        "7": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "3"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "1"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        },
+        {
+         "id": "6",
+         "value": "7"
+        },
+        {
+         "id": "7",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Block [4, 5, 6]: reverse it in place and connect the previous block to its new first node, 6.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "3": "good",
+        "4": "good",
+        "5": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": "7",
+        "7": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "3"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "1"
+        },
+        {
+         "id": "3",
+         "value": "6"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "4"
+        },
+        {
+         "id": "6",
+         "value": "7"
+        },
+        {
+         "id": "7",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Only 2 nodes left, fewer than 3: leave them.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "6": "dim",
+        "7": "dim"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": "7",
+        "7": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "3"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "1"
+        },
+        {
+         "id": "3",
+         "value": "6"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "4"
+        },
+        {
+         "id": "6",
+         "value": "7"
+        },
+        {
+         "id": "7",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Done: [3, 2, 1, 6, 5, 4, 7, 8].",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": "7",
+        "7": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "3"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "1"
+        },
+        {
+         "id": "3",
+         "value": "6"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "4"
+        },
+        {
+         "id": "6",
+         "value": "7"
+        },
+        {
+         "id": "7",
+         "value": "8"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        group_prev = dummy\n        while True:\n            kth = group_prev\n            for _ in range(k):\n                kth = kth.next\n                if not kth:\n                    return dummy.next\n            group_next = kth.next\n            prev, curr = group_next, group_prev.next\n            while curr is not group_next:\n                nxt = curr.next\n                curr.next = prev\n                prev, curr = curr, nxt\n            first = group_prev.next\n            group_prev.next = kth\n            group_prev = first",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 13,
+     "text": "Make sure a full block of k exists before touching it."
+    },
+    {
+     "line": 18,
+     "text": "Starting prev at group_next makes the block's old first node point onwards after reversing."
+    },
+    {
+     "line": 24,
+     "text": "kth is the block's new first node."
+    },
+    {
+     "line": 25,
+     "text": "The old first node is now the block's last: the next block hangs off it."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each node is visited a constant number of times; only a few pointers are stored."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Keep the node before the section and the node after it. Reverse inside, then reconnect both ends. Reverse Linked List II is the same move once.",
+   "title": "Pattern: reverse a sub-list",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Nothing: blocks of one node reversed are unchanged.",
+   "question": "What does k = 1 do?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Linked list reversal"
+ ],
+ "schema": 2,
+ "signals": [
+  "reverse k at a time",
+  "leftover nodes stay"
+ ],
+ "slug": "reverse-nodes-in-k-group",
+ "tagline": "Check there are k nodes, reverse them, stitch, repeat.",
+ "title": "Reverse Nodes in k-Group"
+}

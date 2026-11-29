@@ -1,0 +1,87 @@
+{
+ "bugs": [
+  {
+   "buggy": "m = min(counts)",
+   "got": "3",
+   "input": "tasks = ['B', 'B', 'A'], n = 3",
+   "kind": "min-max",
+   "line": 5,
+   "want": "5",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "with_m = sum(1 for c in counts if c != m)",
+   "got": "6",
+   "input": "tasks = ['A', 'A', 'A', 'B', 'B', 'B'], n = 2",
+   "kind": "comparison",
+   "line": 6,
+   "want": "8",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return min(len(tasks), (m - 1) * (n + 1) + with_m)",
+   "got": "3",
+   "input": "tasks = ['A', 'A', 'B', 'B'], n = 0",
+   "kind": "min-max",
+   "line": 7,
+   "want": "4",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "from collections import Counter\nclass Solution:\n    def leastInterval(self, tasks: List[str], n: int) -> int:\n        counts = Counter(tasks).values()\n        m = max(counts)\n        with_m = sum(1 for c in counts if c == m)\n        return max(len(tasks), (m - 1) * (n + 1) + with_m)",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n³)",
+   "O(k log n)",
+   "O(n)",
+   "O(n log n)"
+  ],
+  "space": "O(1)",
+  "why": "One count over the tasks; at most 26 distinct letters."
+ },
+ "order": {
+  "chunks": [
+   "from collections import Counter",
+   "class Solution:",
+   "    def leastInterval(self, tasks: List[str], n: int) -> int:",
+   "        counts = Counter(tasks).values()",
+   "        m = max(counts)",
+   "        with_m = sum(1 for c in counts if c == m)",
+   "        return max(len(tasks), (m - 1) * (n + 1) + with_m)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "task-scheduler",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Simulation and in-place tricks",
+   "Greedy",
+   "Sliding window",
+   "Tries"
+  ],
+  "lesson": "greedy",
+  "patterns": [
+   "Greedy",
+   "Counting"
+  ],
+  "problem": [
+   {
+    "text": "A CPU runs tasks (letters), one per time slot. The same letter must be at least `n` slots apart; in between you can run other tasks or stay idle. Return the fewest slots needed to run all tasks.",
+    "type": "p"
+   },
+   {
+    "explain": "A B idle A B idle A B",
+    "input": "tasks = [\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"], n = 2",
+    "output": "8",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "cooldown between equal tasks",
+   "fewest time slots"
+  ]
+ }
+}

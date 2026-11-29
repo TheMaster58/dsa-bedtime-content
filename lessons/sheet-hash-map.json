@@ -41,7 +41,9 @@
     "**Longest Consecutive Sequence** · O(n) time · O(n) space",
     "**Top K Frequent Elements** · O(n) time · O(n) space",
     "**Valid Sudoku** · O(1) time · O(1) space",
-    "**Time Based Key-Value Store** · O(1) set, O(log n) get time · O(n) space"
+    "**Time Based Key-Value Store** · O(1) set, O(log n) get time · O(n) space",
+    "**Copy List with Random Pointer** · O(n) time · O(n) space",
+    "**LRU Cache** · O(1) per operation time · O(capacity) space"
    ],
    "type": "bullets"
   },

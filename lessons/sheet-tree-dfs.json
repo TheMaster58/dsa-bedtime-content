@@ -42,7 +42,10 @@
     "**Lowest Common Ancestor of BST** · O(h) time · O(1) space",
     "**Kth Smallest Element in a BST** · O(h + k) time · O(h) space",
     "**Construct Binary Tree from Preorder and Inorder Traversal** · O(n) time · O(n) space",
-    "**Serialize and Deserialize Binary Tree** · O(n) time · O(n) space"
+    "**Serialize and Deserialize Binary Tree** · O(n) time · O(n) space",
+    "**Diameter of Binary Tree** · O(n) time · O(h) space",
+    "**Balanced Binary Tree** · O(n) time · O(h) space",
+    "**Count Good Nodes in Binary Tree** · O(n) time · O(h) space"
    ],
    "type": "bullets"
   },

@@ -1,0 +1,431 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the length of the longest path between any two nodes in a binary tree, counted in edges. The path doesn't have to pass through the root.",
+   "type": "p"
+  },
+  {
+   "explain": "4 → 2 → 1 → 3, or 5 → 2 → 1 → 3",
+   "input": "root = [1, 2, 3, 4, 5]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "For each node, compute the heights of its two subtrees from scratch and add them: correct, but recomputing heights makes it O(n²) on a long chain.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Every path has a highest node where it bends. At that node its length is `left height + right height`. One post-order DFS can return each subtree's height to its parent *and* update a `best` with `left + right` on the way. Each node is visited once.",
+   "title": "Return one thing, record another",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "For every node: the longest path *through* it = height of its left subtree + height of its right subtree (in edges). We compute heights bottom-up.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "1",
+        "2",
+        null,
+        "3",
+        "4",
+        null,
+        null,
+        "5",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Node 5: left height 0, right height 0. A path through it has 0 edges. Return height 1 to the parent.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "7": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        null,
+        "3",
+        "4",
+        null,
+        null,
+        "5",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "through here",
+         "0"
+        ],
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Node 3: left height 1, right height 0. A path through it has 1 edge. Return height 2 to the parent.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "3": "active",
+        "7": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        null,
+        "3",
+        "4",
+        null,
+        null,
+        "5",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "through here",
+         "1"
+        ],
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Node 6: left height 0, right height 0. A path through it has 0 edges. Return height 1 to the parent.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "10": "active",
+        "3": "dim",
+        "7": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        null,
+        "3",
+        "4",
+        null,
+        null,
+        "5",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "through here",
+         "0"
+        ],
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Node 4: left height 0, right height 1. A path through it has 1 edge. Return height 2 to the parent.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "10": "dim",
+        "3": "dim",
+        "4": "active",
+        "7": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        null,
+        "3",
+        "4",
+        null,
+        null,
+        "5",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "through here",
+         "1"
+        ],
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "1",
+       "4",
+       "5",
+       "7"
+      ],
+      "question": "What is through here after this step?"
+     },
+     "caption": "Node 2: left height 2, right height 2. A path through it has 4 edges. Return height 3 to the parent.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "active",
+        "10": "dim",
+        "3": "dim",
+        "4": "dim",
+        "7": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        null,
+        "3",
+        "4",
+        null,
+        null,
+        "5",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "through here",
+         "4"
+        ],
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Node 1: left height 3, right height 0. A path through it has 3 edges. This is the root: we're done.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "active",
+        "1": "dim",
+        "10": "dim",
+        "3": "dim",
+        "4": "dim",
+        "7": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        null,
+        "3",
+        "4",
+        null,
+        null,
+        "5",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "through here",
+         "3"
+        ],
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The longest path has 4 edges and bends at node 2, not at the root: that's why we check every node.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        null,
+        "3",
+        "4",
+        null,
+        null,
+        "5",
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        best = 0\n\n        def height(node):\n            nonlocal best\n            if not node:\n                return 0\n            left = height(node.left)\n            right = height(node.right)\n            best = max(best, left + right)\n            return 1 + max(left, right)\n\n        height(root)\n        return best",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 13,
+     "text": "Lets the helper update the outer variable."
+    },
+    {
+     "line": 18,
+     "text": "The longest path bending at this node."
+    },
+    {
+     "line": 19,
+     "text": "The parent only needs the height, not the path."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One visit per node; recursion as deep as the tree's height."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Diameter, Binary Tree Maximum Path Sum and Balanced Binary Tree all return a simple value upwards and record something richer on the side.",
+   "title": "Pattern: return height, record the answer",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: there's no edge.",
+   "question": "What's the diameter of a single node?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "longest path between any two nodes",
+  "not necessarily through the root"
+ ],
+ "slug": "diameter-of-binary-tree",
+ "tagline": "Height on the way up; left + right at every node is a candidate.",
+ "title": "Diameter of Binary Tree"
+}

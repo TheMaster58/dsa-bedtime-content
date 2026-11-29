@@ -1,0 +1,92 @@
+{
+ "bugs": [
+  {
+   "buggy": "carry = 1",
+   "got": "[1]",
+   "input": "l1 = [0], l2 = [0]",
+   "kind": "start-value",
+   "line": 4,
+   "want": "[0]",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "while l1 or l2 and carry:",
+   "got": "[0, 0]",
+   "input": "l1 = [9, 9], l2 = [1]",
+   "kind": "logic",
+   "line": 5,
+   "want": "[0, 0, 1]",
+   "why": "`or` became `and`, so the condition is far too strict."
+  },
+  {
+   "buggy": "tail = tail",
+   "got": "[1]",
+   "input": "l1 = [9, 9], l2 = [1]",
+   "kind": "pointer",
+   "line": 15,
+   "want": "[0, 0, 1]",
+   "why": "The pointer no longer moves forward."
+  }
+ ],
+ "code": "class Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = tail = ListNode()\n        carry = 0\n        while l1 or l2 or carry:\n            total = carry\n            if l1:\n                total += l1.val\n                l1 = l1.next\n            if l2:\n                total += l2.val\n                l2 = l2.next\n            carry, digit = divmod(total, 10)\n            tail.next = ListNode(digit)\n            tail = tail.next\n        return dummy.next",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n + m)",
+   "O(max(m, n))",
+   "O(1)",
+   "O(n log n)"
+  ],
+  "space": "O(1) extra",
+  "why": "One step per digit of the longer number; the output list itself isn't counted."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:",
+   "        dummy = tail = ListNode()",
+   "        carry = 0\n        while l1 or l2 or carry:",
+   "            total = carry\n            if l1:",
+   "                total += l1.val",
+   "                l1 = l1.next",
+   "            if l2:\n                total += l2.val",
+   "                l2 = l2.next",
+   "            carry, digit = divmod(total, 10)",
+   "            tail.next = ListNode(digit)",
+   "            tail = tail.next",
+   "        return dummy.next"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "add-two-numbers",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Linked list techniques",
+   "2-D dynamic programming",
+   "Tries",
+   "Intervals"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Linked list",
+   "Carry"
+  ],
+  "problem": [
+   {
+    "text": "Two non-negative numbers are stored as linked lists of digits in **reverse** order (ones digit first). Return their sum as a linked list in the same format.",
+    "type": "p"
+   },
+   {
+    "explain": "342 + 465 = 807",
+    "input": "l1 = [2, 4, 3], l2 = [5, 6, 4]",
+    "output": "[7, 0, 8]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "digits in reverse order",
+   "sum as a list"
+  ]
+ }
+}

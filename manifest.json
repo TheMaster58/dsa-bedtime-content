@@ -4,9 +4,17 @@
    "bytes": 24618,
    "sha256": "2247c6fb9ee11bd16ed13c4d2db0c4c7410608658cb3ba8d5ac6fb1b07ea1969"
   },
+  "articles/add-two-numbers.json": {
+   "bytes": 8909,
+   "sha256": "19a131b6bd4df14ca844ec4faf8d32c4a7861db030e14086d94e5c93eb78387b"
+  },
   "articles/alien-dictionary.json": {
    "bytes": 15221,
    "sha256": "bd0300780b4fb375453b321b9f31540e4909a05dfef59231a415af3e3f36a3f1"
+  },
+  "articles/balanced-binary-tree.json": {
+   "bytes": 4730,
+   "sha256": "62a85fa50ef90978fa447209ac5d5f590114ed2530e457cb81c3d9be22fbfd0c"
   },
   "articles/best-time-to-buy-and-sell-stock.json": {
    "bytes": 9559,
@@ -23,6 +31,10 @@
   "articles/binary-tree-maximum-path-sum.json": {
    "bytes": 8996,
    "sha256": "df47779b57f065b798fcd92bf69b65895eea4037eedde3996f2fe10f4879a573"
+  },
+  "articles/binary-tree-right-side-view.json": {
+   "bytes": 5724,
+   "sha256": "d86e298f62bf25d23ce2a75e0de429464324a24e38ee400c7aef55042f2a5e24"
   },
   "articles/car-fleet.json": {
    "bytes": 6811,
@@ -56,6 +68,14 @@
    "bytes": 7116,
    "sha256": "eaa0799cdbfb95393c39e47be29a8755ae21125d452872da2426d508504aec40"
   },
+  "articles/copy-list-with-random-pointer.json": {
+   "bytes": 15419,
+   "sha256": "e1a071ca359a22b169a55848e6d1c338377a793d2709002d4b8e0fcf1e7c980b"
+  },
+  "articles/count-good-nodes-in-binary-tree.json": {
+   "bytes": 6565,
+   "sha256": "0156d7da3d33c0555a8082fbfb118e5f857adf049ee686472f125b924bd45883"
+  },
   "articles/counting-bits.json": {
    "bytes": 10288,
    "sha256": "6e3b3513e9ea2aa837c97c459c6e9644e36c18a136bcde724c649deddfbf6931"
@@ -76,6 +96,10 @@
    "bytes": 9214,
    "sha256": "6894f04a454a1efaa24e694a9d6b21992f8efedf50040c04bdd1e3be4c1a438f"
   },
+  "articles/diameter-of-binary-tree.json": {
+   "bytes": 8592,
+   "sha256": "e5825e2804e7cb8fabcd0b0c0d8035c82bd7011fba3c082a12d8f8520a38a8e8"
+  },
   "articles/encode-and-decode-strings.json": {
    "bytes": 8242,
    "sha256": "c46b8e0d9ffa54e801ec81ca2ee937a1358109c75bfef5f2bdb0be661d882855"
@@ -91,6 +115,10 @@
   "articles/find-minimum-in-rotated-sorted-array.json": {
    "bytes": 7867,
    "sha256": "d300ceec58c4a25939667ce3e2e90f20edc802bebf7908fc05c20919bd42a87e"
+  },
+  "articles/find-the-duplicate-number.json": {
+   "bytes": 7522,
+   "sha256": "8185c9a1fd325155c0c8fd37bee0d1668bf8f98980839ae0a5e205c6d180f0c8"
   },
   "articles/generate-parentheses.json": {
    "bytes": 9904,
@@ -128,9 +156,21 @@
    "bytes": 5936,
    "sha256": "6cb0c3b9fd84811d0d821b685f561e292fb36d31ddb972d720d31cd1e26e6632"
   },
+  "articles/k-closest-points-to-origin.json": {
+   "bytes": 5812,
+   "sha256": "a1b43b132dd6fa200e6bc787de96b5baa88b3024dd9affa5a57debad24285bc2"
+  },
   "articles/koko-eating-bananas.json": {
    "bytes": 8341,
    "sha256": "78c132ec3946c8f9cb94dc03a549a84b08aca18924d238f990b26598e568dd0e"
+  },
+  "articles/kth-largest-element-in-a-stream.json": {
+   "bytes": 5798,
+   "sha256": "639cedcbba6a17792d6224a67f4d109b1208152329f9150a93b3fd059796df77"
+  },
+  "articles/kth-largest-element-in-an-array.json": {
+   "bytes": 7481,
+   "sha256": "bcff4a0adcae071f7eb72b6df4679027794a763be26b6b9850ecdf8bb4e81c24"
   },
   "articles/kth-smallest-element-in-a-bst.json": {
    "bytes": 6185,
@@ -139,6 +179,10 @@
   "articles/largest-rectangle-in-histogram.json": {
    "bytes": 9092,
    "sha256": "76cd2969b68d680cfdb4714cbe1f156d472de7be1cc15dee4f52b181626e556e"
+  },
+  "articles/last-stone-weight.json": {
+   "bytes": 5305,
+   "sha256": "292a6073ace1e4185c3473d31727d0e236131bda10a722135a4480ef2d7e44f2"
   },
   "articles/linked-list-cycle.json": {
    "bytes": 7568,
@@ -172,6 +216,10 @@
    "bytes": 4991,
    "sha256": "bd6c2cdd97149c6b491eaed608532d396814aadc448d950a9a68969fa97641ca"
   },
+  "articles/lru-cache.json": {
+   "bytes": 6819,
+   "sha256": "3a5659add285943b96a11cddf1c51d88b783dcf4449d1b1a880230d66691e698"
+  },
   "articles/maximum-depth-of-binary-tree.json": {
    "bytes": 7164,
    "sha256": "981d3eb1bcaab52ddf933ec1ec2acd3c75113949658b3ec4dc37445480bc6620"
@@ -183,6 +231,10 @@
   "articles/maximum-subarray.json": {
    "bytes": 25669,
    "sha256": "7b30811ddb53bc33a706184968c25a54d632293629744d1dd387c0360c052dd4"
+  },
+  "articles/median-of-two-sorted-arrays.json": {
+   "bytes": 6913,
+   "sha256": "3cbe316efbb6238939673fdb4cd32db236aac7b6ad4ebeec3b9269c2a48c2ab0"
   },
   "articles/meeting-rooms-ii.json": {
    "bytes": 8677,
@@ -264,6 +316,10 @@
    "bytes": 8680,
    "sha256": "cc689d72c9c4f64898e89f28775f6a890380a8be49190bd7d92962b705c861cf"
   },
+  "articles/reverse-nodes-in-k-group.json": {
+   "bytes": 8141,
+   "sha256": "9b9374614c852bd039d481ea2cb9245a75e821ce49f0ca3f19de1854c8acf5a1"
+  },
   "articles/rotate-image.json": {
    "bytes": 7643,
    "sha256": "f954c017ff72dd320bc92dbfde39a00e0a45164ee75b364dc67fd5e521e08f17"
@@ -303,6 +359,10 @@
   "articles/sum-of-two-integers.json": {
    "bytes": 14471,
    "sha256": "f401a1df702030c9c53315834d6cd49c9f51688a64349b2a3d49e99f97d29825"
+  },
+  "articles/task-scheduler.json": {
+   "bytes": 4975,
+   "sha256": "c60d762c93cd2938594390e472113030f768b05679dbcb206a611ee3ddb811b1"
   },
   "articles/time-based-key-value-store.json": {
    "bytes": 5473,
@@ -361,16 +421,24 @@
    "sha256": "a89567f1a500e7a33a7e9f0e1a102adb9aef489cf5906ac359c81f4b6aa807c1"
   },
   "courses.json": {
-   "bytes": 19388,
-   "sha256": "8e86ffa6341036690213e0878053c099c869c972c5fb09e7f0839665bd7ee1cc"
+   "bytes": 20515,
+   "sha256": "1f19b54d097d5c97c40cef7b2ac08b422c00f964d739249c2c09c4104b754957"
   },
   "drills/3sum.json": {
    "bytes": 3487,
    "sha256": "23d2998aeb4bd102c1d0e8c41a25574e1bb57b22ffd449b133a313b301396613"
   },
+  "drills/add-two-numbers.json": {
+   "bytes": 2775,
+   "sha256": "dbe2a1c34ed9b1e390134e4554b0610205a21402d4335b40d13bc0ec5ade93b9"
+  },
   "drills/alien-dictionary.json": {
    "bytes": 3746,
    "sha256": "03b70fffb8486260a559df709dc9457d8e4b3dd7105a40ea482447103ad82f4f"
+  },
+  "drills/balanced-binary-tree.json": {
+   "bytes": 2618,
+   "sha256": "c6e1637923c62598754bce5e38bf686d8715d84f511f6cdcdba9955f864d3a92"
   },
   "drills/best-time-to-buy-and-sell-stock.json": {
    "bytes": 2290,
@@ -387,6 +455,10 @@
   "drills/binary-tree-maximum-path-sum.json": {
    "bytes": 2588,
    "sha256": "848b14149565490dbf87f5ff76852b6f7c5f3aacacdefe927be34aaffe47dfee"
+  },
+  "drills/binary-tree-right-side-view.json": {
+   "bytes": 2654,
+   "sha256": "806cfa1f32c2b7e8bdcf2a3de18b4fbc3e2dcb2a0b5b1abed197b33b59cb7a76"
   },
   "drills/car-fleet.json": {
    "bytes": 2544,
@@ -420,6 +492,14 @@
    "bytes": 1823,
    "sha256": "c2bf8313295669aa15380980865a2d9a389eaae91673a96a5d12a78c3981d949"
   },
+  "drills/copy-list-with-random-pointer.json": {
+   "bytes": 2099,
+   "sha256": "b1b8bb0307748c6076290efc0e9df6b896846a988f2407b3839805820287d954"
+  },
+  "drills/count-good-nodes-in-binary-tree.json": {
+   "bytes": 2378,
+   "sha256": "9ff4e3ab3cb6a6030fa3c7ff2b50e81a0a1ea89df9b0fab480b2b24e90412451"
+  },
   "drills/counting-bits.json": {
    "bytes": 1772,
    "sha256": "f59e69645700ce231222acbca15aa6c611d07489bf472245ce4824ea4d89f818"
@@ -440,6 +520,10 @@
    "bytes": 2996,
    "sha256": "9357f229478115da250c64ef5f7b16f15662862be9e5e65bfa1e1258d2c0115e"
   },
+  "drills/diameter-of-binary-tree.json": {
+   "bytes": 2550,
+   "sha256": "6d9d3d4cf6e370cd35cae134573a6e791168fe847da46488ff10d617503b558f"
+  },
   "drills/encode-and-decode-strings.json": {
    "bytes": 2416,
    "sha256": "066d5024902ce0b30e4a00f8e56a9c9d1b30f0c3e57795cee57942cb2714b5ce"
@@ -455,6 +539,10 @@
   "drills/find-minimum-in-rotated-sorted-array.json": {
    "bytes": 1753,
    "sha256": "9ff4ce4b059cba1cf16ba0e401f05a5b923bd7a67ac2979630d69621e05378f5"
+  },
+  "drills/find-the-duplicate-number.json": {
+   "bytes": 2039,
+   "sha256": "90831c193b07dd06b41e4acca23124f42074f3f42dd67dc3b0888f1a0a8b9485"
   },
   "drills/generate-parentheses.json": {
    "bytes": 2624,
@@ -492,9 +580,21 @@
    "bytes": 1977,
    "sha256": "e864ea5910b5f5124431c44769eb89dbac8449ab6c067719097839d6590b21ef"
   },
+  "drills/k-closest-points-to-origin.json": {
+   "bytes": 2130,
+   "sha256": "634b5a94bbdddb7fcfc7f64d3947a25947b70e6c0cf8937e392e75ad255d9466"
+  },
   "drills/koko-eating-bananas.json": {
    "bytes": 2461,
    "sha256": "d51a0029248cac0fdd5e4d740ae7ac5a9c094521bc4a6e78fc9729f9f6d9b0e9"
+  },
+  "drills/kth-largest-element-in-a-stream.json": {
+   "bytes": 1920,
+   "sha256": "3159f6fec07ccbf1e1fd23998086442bd452cdc563eac565c77cc2a0d3efb52b"
+  },
+  "drills/kth-largest-element-in-an-array.json": {
+   "bytes": 1646,
+   "sha256": "7165f55ce1a51cbe97875966e18e627810dcb6de09e175645236457df45dc089"
   },
   "drills/kth-smallest-element-in-a-bst.json": {
    "bytes": 2291,
@@ -503,6 +603,10 @@
   "drills/largest-rectangle-in-histogram.json": {
    "bytes": 2432,
    "sha256": "54f1be5a400bed23908702ebeef4bcba63d4d26743f01cc6251ccfcaa58f7198"
+  },
+  "drills/last-stone-weight.json": {
+   "bytes": 2259,
+   "sha256": "a69de6f76fea36506e4b30db7ab650482ca8d79f68e09dad85594eccc8b931c4"
   },
   "drills/linked-list-cycle.json": {
    "bytes": 2193,
@@ -536,6 +640,10 @@
    "bytes": 2661,
    "sha256": "e18e06bbfa252af263df4a5919512f5f7451a3eaa4ceea1fd163937f4d182882"
   },
+  "drills/lru-cache.json": {
+   "bytes": 2717,
+   "sha256": "624a409ccaf8b4ff2d1c46846bb6e6420d85af999460033fef80943b6b60a429"
+  },
   "drills/maximum-depth-of-binary-tree.json": {
    "bytes": 1479,
    "sha256": "460b8ddf9dcec770df2e7789f2c539baa0eda867392341b1b96828d65785b3aa"
@@ -547,6 +655,10 @@
   "drills/maximum-subarray.json": {
    "bytes": 2165,
    "sha256": "03a0fa1a039265232dcb953346942b60e90a885de50ef1285ce26118cebb4bd4"
+  },
+  "drills/median-of-two-sorted-arrays.json": {
+   "bytes": 3622,
+   "sha256": "6f86a20fc816c9c6d58544bd22a02ec057cc3e1ba81b4b8abde13487ebd9f77e"
   },
   "drills/meeting-rooms-ii.json": {
    "bytes": 1928,
@@ -628,6 +740,10 @@
    "bytes": 1394,
    "sha256": "9837cb24d76ca205a0d96df5d972e782ecd9a466c483c7c006370014efd728b7"
   },
+  "drills/reverse-nodes-in-k-group.json": {
+   "bytes": 3087,
+   "sha256": "82686840fc3aa68741010764c82595305aac1c57bdef84e3294c63f228b43e64"
+  },
   "drills/rotate-image.json": {
    "bytes": 1753,
    "sha256": "2729b51eb4e1f5d37395909f3bf48e5bdad6411233f0218fd4075f45139cf8e6"
@@ -667,6 +783,10 @@
   "drills/sum-of-two-integers.json": {
    "bytes": 1695,
    "sha256": "e9ce6e6d5b3ac8e7117b2c3986ab89e2a13d80caef5a0fdfb806e8ea428922af"
+  },
+  "drills/task-scheduler.json": {
+   "bytes": 2350,
+   "sha256": "e5fbd3b1caf84efaf8cde3231ac26219dadebe024acd625b94d3b2041f557b52"
   },
   "drills/time-based-key-value-store.json": {
    "bytes": 2423,
@@ -729,8 +849,8 @@
    "sha256": "f85249a1c035ae6c4365d45e4c25fbb5d5e82deaa96226494129625e068768e2"
   },
   "index.json": {
-   "bytes": 62644,
-   "sha256": "116b67f71b841a84499bc82cb955928e5ff66a8d00c63cd594a81fde5b5c9ff5"
+   "bytes": 65524,
+   "sha256": "43ccab9686e4dbccebffa2fb16164f3814a62a32f68f81aec73d0848e125c67d"
   },
   "lessons/backtracking.json": {
    "bytes": 16089,
@@ -829,16 +949,16 @@
    "sha256": "d2bfbd795cb0e46117dc5b2c3307c7e9dbc22d9596513e63814213b75bf5be0e"
   },
   "lessons/sheet-all.json": {
-   "bytes": 9398,
-   "sha256": "98d13e5407206db7c977dd10361e29d5042af1b764de125016d806659e3768b2"
+   "bytes": 10716,
+   "sha256": "ef032ae3ba99d9784e8f5ce7d8d5c273e6f3dcf790c4de150d4d540f03194c21"
   },
   "lessons/sheet-backtracking.json": {
    "bytes": 1970,
    "sha256": "ca4cbcecf5e67a3604a8f0f32193f4af0e7bef8fc5f733d9b8cbe318f7833ded"
   },
   "lessons/sheet-binary-search.json": {
-   "bytes": 1986,
-   "sha256": "1052f75e8ec22e1d0e0ce6718697d32fe66ea1a2b03c7498b9da757608b4c2fd"
+   "bytes": 2065,
+   "sha256": "3358cbc96137a7931a543645ac39b2b3c55a6481895d990ebd8713c577f74ca8"
   },
   "lessons/sheet-bits.json": {
    "bytes": 1383,
@@ -857,24 +977,24 @@
    "sha256": "7102820d5ad516cba8902873006384ebec21aee2184a5e4df6565ba5dc989a90"
   },
   "lessons/sheet-greedy.json": {
-   "bytes": 1585,
-   "sha256": "db5cf28de601043f08e52dff8a589e4877cf78c1fa24512ff3ea7b62a5d4f083"
+   "bytes": 1638,
+   "sha256": "1894b5343c9ce3451c69500c50448342dba054646123c8f6bc913b50a82acc97"
   },
   "lessons/sheet-hash-map.json": {
-   "bytes": 2029,
-   "sha256": "6d23e3ed988dce5b28e259b871109768753d639be05b9a31f6eda9b5678a79c3"
+   "bytes": 2166,
+   "sha256": "dfccd6864e4233c639c20dd3a0a79b790a82683ca87dd5a910bd7611ce123db0"
   },
   "lessons/sheet-heap.json": {
-   "bytes": 1695,
-   "sha256": "28bce8c52e1016a156466914be868e7658667619d5f670558c607f93177a1fb4"
+   "bytes": 2039,
+   "sha256": "0f94f7de9fdbb2f3babf83648fda66afe21d1c528bbcfc563acaf5e5a1d8783a"
   },
   "lessons/sheet-intervals.json": {
    "bytes": 1747,
    "sha256": "ce32b0cf01b0cad610996ce790394014641ff9c8ff33cb0724e92b9010a5e868"
   },
   "lessons/sheet-linked-list.json": {
-   "bytes": 1794,
-   "sha256": "abda006154b6c36756cad038cea12d7f35ccc52c856606d7291671bc28c7c096"
+   "bytes": 2126,
+   "sha256": "4372485f7598d51ac14a2221576f8ff45f84365e434fad51367864943e20f0fb"
   },
   "lessons/sheet-prefix-sums.json": {
    "bytes": 1631,
@@ -901,12 +1021,12 @@
    "sha256": "5edd8425f8a833c5eddb6ba1b14e3ea11053a46b69928876b85090be638013a1"
   },
   "lessons/sheet-tree-bfs.json": {
-   "bytes": 1621,
-   "sha256": "6c2580a2d45e8597c1acc71b12e9438b33eb85f2860a6d89ad9cd3892aeba13d"
+   "bytes": 1687,
+   "sha256": "36214c72f1c450158d85516550dd093967c262d3c1fa612e3ba2d35744e5741f"
   },
   "lessons/sheet-tree-dfs.json": {
-   "bytes": 2035,
-   "sha256": "cbc321fac0e29046137c6a8f486541c182a83bd39899cc9b4e624331e03f4f05"
+   "bytes": 2226,
+   "sha256": "c5e10b20bad3988c3b2a538a422436ac54e756bcc06a829a9ceaead2121b7e12"
   },
   "lessons/sheet-trie.json": {
    "bytes": 1686,
@@ -957,13 +1077,13 @@
    "sha256": "aef37aa75d3075ffa2cbcf39e64d3c07bb9f4c40081bfaf88684761e1ebb8d0c"
   },
   "lists.json": {
-   "bytes": 8845,
-   "sha256": "b8a61e073f38f1ece4cab6bc03b737042a1d93064fdce765bf6b733c386fbdc7"
+   "bytes": 8846,
+   "sha256": "b6be4d35dff40703eb80b14be5035660ab7f92d6b7d2bb616ab54d5d9d483a95"
   }
  },
  "flags": {},
- "hash": "f511edbaeb2f3e94",
+ "hash": "6c8fcf93f347d1c2",
  "minApp": 2,
  "schema": 2,
- "version": 38
+ "version": 40
 }

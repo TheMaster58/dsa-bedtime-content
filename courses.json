@@ -13,7 +13,9 @@
      "longest-consecutive-sequence",
      "top-k-frequent-elements",
      "valid-sudoku",
-     "time-based-key-value-store"
+     "time-based-key-value-store",
+     "copy-list-with-random-pointer",
+     "lru-cache"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -65,7 +67,8 @@
      "binary-search",
      "search-a-2d-matrix",
      "koko-eating-bananas",
-     "time-based-key-value-store"
+     "time-based-key-value-store",
+     "median-of-two-sorted-arrays"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -92,7 +95,12 @@
      "merge-two-sorted-lists",
      "remove-nth-node-from-end-of-list",
      "reorder-list",
-     "merge-k-sorted-lists"
+     "merge-k-sorted-lists",
+     "copy-list-with-random-pointer",
+     "add-two-numbers",
+     "find-the-duplicate-number",
+     "reverse-nodes-in-k-group",
+     "lru-cache"
     ],
     "summary": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
     "title": "Linked list techniques"
@@ -115,7 +123,8 @@
      "jump-game",
      "best-time-to-buy-and-sell-stock",
      "maximum-subarray",
-     "non-overlapping-intervals"
+     "non-overlapping-intervals",
+     "task-scheduler"
     ],
     "summary": "Make the locally best choice at each step, when you can argue it never hurts.",
     "title": "Greedy"
@@ -144,7 +153,10 @@
      "lowest-common-ancestor-of-a-binary-search-tree",
      "kth-smallest-element-in-a-bst",
      "construct-binary-tree-from-preorder-and-inorder-traversal",
-     "serialize-and-deserialize-binary-tree"
+     "serialize-and-deserialize-binary-tree",
+     "diameter-of-binary-tree",
+     "balanced-binary-tree",
+     "count-good-nodes-in-binary-tree"
     ],
     "summary": "Trust the recursive call for each subtree, then combine at the node.",
     "title": "Tree DFS (and BSTs)"
@@ -153,7 +165,8 @@
     "id": "tree-bfs",
     "problems": [
      "binary-tree-level-order-traversal",
-     "maximum-depth-of-binary-tree"
+     "maximum-depth-of-binary-tree",
+     "binary-tree-right-side-view"
     ],
     "summary": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
     "title": "Tree BFS"
@@ -164,7 +177,12 @@
      "top-k-frequent-elements",
      "find-median-from-data-stream",
      "merge-k-sorted-lists",
-     "meeting-rooms-ii"
+     "meeting-rooms-ii",
+     "kth-largest-element-in-a-stream",
+     "last-stone-weight",
+     "k-closest-points-to-origin",
+     "kth-largest-element-in-an-array",
+     "task-scheduler"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -418,7 +436,7 @@
     "id": "sheet-all",
     "problems": [],
     "summary": "Pattern and complexity for every problem, by category.",
-    "title": "All 90 problems at a glance"
+    "title": "All 105 problems at a glance"
    },
    {
     "id": "sheet-python",
@@ -436,7 +454,9 @@
      "longest-consecutive-sequence",
      "top-k-frequent-elements",
      "valid-sudoku",
-     "time-based-key-value-store"
+     "time-based-key-value-store",
+     "copy-list-with-random-pointer",
+     "lru-cache"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -488,7 +508,8 @@
      "binary-search",
      "search-a-2d-matrix",
      "koko-eating-bananas",
-     "time-based-key-value-store"
+     "time-based-key-value-store",
+     "median-of-two-sorted-arrays"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -515,7 +536,12 @@
      "merge-two-sorted-lists",
      "remove-nth-node-from-end-of-list",
      "reorder-list",
-     "merge-k-sorted-lists"
+     "merge-k-sorted-lists",
+     "copy-list-with-random-pointer",
+     "add-two-numbers",
+     "find-the-duplicate-number",
+     "reverse-nodes-in-k-group",
+     "lru-cache"
     ],
     "summary": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
     "title": "Linked list techniques"
@@ -538,7 +564,8 @@
      "jump-game",
      "best-time-to-buy-and-sell-stock",
      "maximum-subarray",
-     "non-overlapping-intervals"
+     "non-overlapping-intervals",
+     "task-scheduler"
     ],
     "summary": "Make the locally best choice at each step, when you can argue it never hurts.",
     "title": "Greedy"
@@ -567,7 +594,10 @@
      "lowest-common-ancestor-of-a-binary-search-tree",
      "kth-smallest-element-in-a-bst",
      "construct-binary-tree-from-preorder-and-inorder-traversal",
-     "serialize-and-deserialize-binary-tree"
+     "serialize-and-deserialize-binary-tree",
+     "diameter-of-binary-tree",
+     "balanced-binary-tree",
+     "count-good-nodes-in-binary-tree"
     ],
     "summary": "Trust the recursive call for each subtree, then combine at the node.",
     "title": "Tree DFS (and BSTs)"
@@ -576,7 +606,8 @@
     "id": "sheet-tree-bfs",
     "problems": [
      "binary-tree-level-order-traversal",
-     "maximum-depth-of-binary-tree"
+     "maximum-depth-of-binary-tree",
+     "binary-tree-right-side-view"
     ],
     "summary": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
     "title": "Tree BFS"
@@ -587,7 +618,12 @@
      "top-k-frequent-elements",
      "find-median-from-data-stream",
      "merge-k-sorted-lists",
-     "meeting-rooms-ii"
+     "meeting-rooms-ii",
+     "kth-largest-element-in-a-stream",
+     "last-stone-weight",
+     "k-closest-points-to-origin",
+     "kth-largest-element-in-an-array",
+     "task-scheduler"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"

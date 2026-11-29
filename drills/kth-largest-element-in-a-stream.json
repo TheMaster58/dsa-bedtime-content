@@ -1,0 +1,74 @@
+{
+ "bugs": [
+  {
+   "buggy": "if len(self.heap) >= self.k:",
+   "detail": "raises IndexError",
+   "kind": "comparison",
+   "line": 10,
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "import heapq\nclass KthLargest:\n    def __init__(self, k: int, nums: List[int]):\n        self.k = k\n        self.heap = []\n        for x in nums:\n            self.add(x)\n    def add(self, val: int) -> int:\n        heapq.heappush(self.heap, val)\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)\n        return self.heap[0]",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(1)",
+   "O(n)",
+   "O(2ⁿ)",
+   "O(log k) per add"
+  ],
+  "space": "O(k)",
+  "why": "Heap operations on a heap of size k."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "class KthLargest:",
+   "    def __init__(self, k: int, nums: List[int]):",
+   "        self.k = k",
+   "        self.heap = []",
+   "        for x in nums:\n            self.add(x)",
+   "    def add(self, val: int) -> int:",
+   "        heapq.heappush(self.heap, val)",
+   "        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)",
+   "        return self.heap[0]"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "kth-largest-element-in-a-stream",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Union-find",
+   "Simulation and in-place tricks",
+   "Heaps and top-k",
+   "Prefix and suffix"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Heap",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design `KthLargest(k, nums)` with `add(val)`, which adds a number to the stream and returns the k-th largest number seen so far.",
+    "type": "p"
+   },
+   {
+    "input": "k = 3, nums = [4, 5, 8, 2]; add(3), add(5), add(10)",
+    "output": "4, 5, 5",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "k-th largest so far",
+   "add numbers one by one"
+  ]
+ }
+}

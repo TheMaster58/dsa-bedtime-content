@@ -1,0 +1,223 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A CPU runs tasks (letters), one per time slot. The same letter must be at least `n` slots apart; in between you can run other tasks or stay idle. Return the fewest slots needed to run all tasks.",
+   "type": "p"
+  },
+  {
+   "explain": "A B idle A B idle A B",
+   "input": "tasks = [\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"], n = 2",
+   "output": "8",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Simulate: each slot, run the available task with the most left (a heap plus a cooldown queue). That works in O(total · log 26), and it's a good answer, but there's a formula.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Let `m` be the highest count. The busiest task needs `m - 1` gaps of length `n`, so lay out `m - 1` rows of `n + 1` slots, plus a last row holding every task that also has count `m`. Other tasks fit into the gaps. If there are more tasks than gaps, no idling is needed at all, and the answer is just the number of tasks.",
+   "title": "Count the frame around the busiest task",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Counts: {'A': 3, 'B': 2, 'C': 1}. The most frequent task, A, needs 2 gaps of 2 between its runs. Lay it out as rows.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "tasks",
+       "values": [
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "C"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "A",
+         "3"
+        ],
+        [
+         "B",
+         "2"
+        ],
+        [
+         "C",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "2 rows of length n + 1 = 3, each starting with A, then a last row for the task(s) with the top count (1).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "row 1",
+       "values": [
+        "A",
+        "·",
+        "·"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "row 2",
+       "values": [
+        "A",
+        "·",
+        "·"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "last row",
+       "values": [
+        "A"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Fill the gaps with the other tasks. 1 slot stays idle.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "row 1",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "A",
+        "B",
+        "C"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "row 2",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "dim"
+       },
+       "values": [
+        "A",
+        "B",
+        "·"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "last row",
+       "values": [
+        "A"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Answer = max(number of tasks, (max count − 1) × (n + 1) + tasks with the max count) = max(6, 2 × 3 + 1) = 7.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import Counter\n\nclass Solution:\n    def leastInterval(self, tasks: List[str], n: int) -> int:\n        counts = Counter(tasks).values()\n        m = max(counts)\n        with_m = sum(1 for c in counts if c == m)\n        return max(len(tasks), (m - 1) * (n + 1) + with_m)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Ties at the top all go in the last row."
+    },
+    {
+     "line": 8,
+     "text": "If the gaps overflow, there's no idle time: every slot runs a task."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One count over the tasks; at most 26 distinct letters."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "In scheduling problems, look at the most constrained item first; if you can't find a formula, simulate greedily with a heap.",
+   "title": "Pattern: the bottleneck decides",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "4: no cooldown, so no idle slots.",
+   "question": "tasks = A A B B, n = 0?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Heap",
+ "minutes": 5,
+ "patterns": [
+  "Greedy",
+  "Counting"
+ ],
+ "schema": 2,
+ "signals": [
+  "cooldown between equal tasks",
+  "fewest time slots"
+ ],
+ "slug": "task-scheduler",
+ "tagline": "The most frequent task sets the shape; everything else fills the gaps.",
+ "title": "Task Scheduler"
+}

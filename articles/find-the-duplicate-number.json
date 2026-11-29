@@ -1,0 +1,346 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "`nums` holds n + 1 integers, each between 1 and n, so at least one value repeats; exactly one value does (possibly several times). Return it without changing `nums` and using only O(1) extra space.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [1, 3, 4, 2, 2]",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "A set finds it in O(n) but uses O(n) space. Sorting uses no extra space but changes the list. Both break the rules.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Every value is a valid index, so treat `i → nums[i]` as a `next` pointer, starting from index 0 (nothing points to 0, because values are at least 1). Two indexes holding the same value point to the same index, so the path enters a loop, and the loop's entrance is the duplicate. Floyd's tortoise and hare finds it in O(1) space.",
+   "title": "It's Linked List Cycle in disguise",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Read the list as links: index i points to index nums[i]. With a repeated value, two indexes point to the same place, so following the links must loop. The loop's entrance is the duplicate.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Phase 1: slow moves 1 link, fast moves 2. slow at 1, fast at 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active",
+        "3": "compare"
+       },
+       "pointers": {
+        "fast": 3,
+        "slow": 1
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Phase 1: slow moves 1 link, fast moves 2. slow at 3, fast at 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "active",
+        "4": "compare"
+       },
+       "pointers": {
+        "fast": 4,
+        "slow": 3
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "fast",
+       "slow"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "Phase 1: slow moves 1 link, fast moves 2. slow at 2, fast at 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active",
+        "4": "compare"
+       },
+       "pointers": {
+        "fast": 4,
+        "slow": 2
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "They meet at index 4: we're inside the loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "good"
+       },
+       "pointers": {
+        "fast": 4,
+        "slow": 4
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Phase 2: one pointer from the start, one from the meeting point, both 1 link at a time. Now at 0 and 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active",
+        "4": "compare"
+       },
+       "pointers": {
+        "p1": 0,
+        "p2": 4
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "index 1",
+       "index 2",
+       "index 3",
+       "index 4"
+      ],
+      "question": "Where does p2 jump to?"
+     },
+     "caption": "Phase 2: one pointer from the start, one from the meeting point, both 1 link at a time. Now at 1 and 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active",
+        "2": "compare"
+       },
+       "pointers": {
+        "p1": 1,
+        "p2": 2
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Phase 2: one pointer from the start, one from the meeting point, both 1 link at a time. Now at 3 and 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "active",
+        "4": "compare"
+       },
+       "pointers": {
+        "p1": 3,
+        "p2": 4
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "They meet at 2: the entrance to the loop, which is the duplicate value.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "1",
+        "3",
+        "4",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "The approach",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Phase 1: `slow` moves one link, `fast` two, until they meet inside the loop.",
+    "Phase 2: restart one pointer at 0; move both one link at a time.",
+    "Where they meet is the loop's entrance: return it."
+   ],
+   "type": "steps"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def findDuplicate(self, nums: List[int]) -> int:\n        slow = fast = 0\n        while True:\n            slow = nums[slow]\n            fast = nums[nums[fast]]\n            if slow == fast:\n                break\n        slow = 0\n        while slow != fast:\n            slow = nums[slow]\n            fast = nums[fast]\n        return slow",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Two links per step."
+    },
+    {
+     "line": 9,
+     "text": "The distance from the start to the entrance equals the distance from the meeting point onwards (mod the loop length)."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Both phases take at most a few laps of a loop no longer than n."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When values are valid indexes, the list is secretly a linked list. Cycle detection (Floyd) then works on an array.",
+   "title": "Pattern: values as pointers",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "No value is 0, so nothing points back to index 0: it's always outside the loop, like a list's head.",
+   "question": "Why start from index 0?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Fast and slow pointers",
+  "Cycle detection"
+ ],
+ "schema": 2,
+ "signals": [
+  "n + 1 numbers from 1 to n",
+  "O(1) extra space",
+  "don't modify the list"
+ ],
+ "slug": "find-the-duplicate-number",
+ "tagline": "Treat values as next-pointers; the repeat is where the loop starts.",
+ "title": "Find the Duplicate Number"
+}

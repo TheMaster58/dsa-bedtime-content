@@ -100,7 +100,12 @@
     "**Merge Two Sorted Lists** · O(n + m) time · O(1) space · Linked list, Merge",
     "**Merge K Sorted Lists** · O(N log k) time · O(k) space · Heap, K-way merge",
     "**Remove Nth Node From End Of List** · O(L) time · O(1) space · Two pointers",
-    "**Reorder List** · O(n) time · O(1) space · Fast & slow pointers, Linked list"
+    "**Reorder List** · O(n) time · O(1) space · Fast & slow pointers, Linked list",
+    "**Copy List with Random Pointer** · O(n) time · O(n) space · Hash map, Linked list",
+    "**Add Two Numbers** · O(max(m, n)) time · O(1) extra space · Linked list, Carry",
+    "**Find the Duplicate Number** · O(n) time · O(1) space · Fast and slow pointers, Cycle detection",
+    "**LRU Cache** · O(1) per operation time · O(capacity) space · Hash map, Doubly linked list, Design",
+    "**Reverse Nodes in k-Group** · O(n) time · O(1) space · Linked list reversal"
    ],
    "type": "bullets"
   },
@@ -155,7 +160,11 @@
     "**Lowest Common Ancestor of BST** · O(h) time · O(1) space · BST",
     "**Implement Trie (Prefix Tree)** · O(L) per call time · O(total letters) space · Trie",
     "**Add and Search Word** · O(L) add; O(26^d · L) search time · O(total letters) space · Trie, DFS",
-    "**Word Search II** · O(m · n · 4 · 3^(L-1)) time · O(total letters) space · Trie, Backtracking"
+    "**Word Search II** · O(m · n · 4 · 3^(L-1)) time · O(total letters) space · Trie, Backtracking",
+    "**Diameter of Binary Tree** · O(n) time · O(h) space · Tree DFS",
+    "**Balanced Binary Tree** · O(n) time · O(h) space · Tree DFS",
+    "**Binary Tree Right Side View** · O(n) time · O(w) space · Tree BFS",
+    "**Count Good Nodes in Binary Tree** · O(n) time · O(h) space · Tree DFS"
    ],
    "type": "bullets"
   },
@@ -166,7 +175,12 @@
   {
    "items": [
     "**Top K Frequent Elements** · O(n) time · O(n) space · Heap, Bucket sort",
-    "**Find Median from Data Stream** · O(log n) add, O(1) median time · O(n) space · Two heaps"
+    "**Find Median from Data Stream** · O(log n) add, O(1) median time · O(n) space · Two heaps",
+    "**Kth Largest Element in a Stream** · O(log k) per add time · O(k) space · Heap, Design",
+    "**Last Stone Weight** · O(n log n) time · O(n) space · Heap",
+    "**K Closest Points to Origin** · O(n log k) time · O(k) space · Heap",
+    "**Kth Largest Element in an Array** · O(n log k) time · O(k) space · Heap, Quickselect",
+    "**Task Scheduler** · O(n) time · O(1) space · Greedy, Counting"
    ],
    "type": "bullets"
   },
@@ -216,21 +230,22 @@
     "**Binary Search** · O(log n) time · O(1) space · Binary search",
     "**Search a 2D Matrix** · O(log(m · n)) time · O(1) space · Binary search, Index mapping",
     "**Koko Eating Bananas** · O(n log m) time · O(1) space · Binary search on the answer",
-    "**Time Based Key-Value Store** · O(1) set, O(log n) get time · O(n) space · Hash map, Binary search, Design"
+    "**Time Based Key-Value Store** · O(1) set, O(log n) get time · O(n) space · Hash map, Binary search, Design",
+    "**Median of Two Sorted Arrays** · O(log(min(m, n))) time · O(1) space · Binary search, Partition"
    ],
    "type": "bullets"
   }
  ],
  "category": "Cheat sheets",
- "minutes": 7,
+ "minutes": 8,
  "patterns": [
-  "All 90 problems at a glance"
+  "All 105 problems at a glance"
  ],
  "schema": 2,
  "signals": [
-  "All 90 problems at a glance"
+  "All 105 problems at a glance"
  ],
  "slug": "sheet-all",
  "tagline": "Pattern and complexity for every problem, by category.",
- "title": "All 90 problems at a glance"
+ "title": "All 105 problems at a glance"
 }

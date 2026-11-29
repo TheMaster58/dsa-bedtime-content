@@ -36,7 +36,12 @@
     "**Top K Frequent Elements** · O(n) time · O(n) space",
     "**Find Median from Data Stream** · O(log n) add, O(1) median time · O(n) space",
     "**Merge K Sorted Lists** · O(N log k) time · O(k) space",
-    "**Meeting Rooms II** · O(n log n) time · O(n) space"
+    "**Meeting Rooms II** · O(n log n) time · O(n) space",
+    "**Kth Largest Element in a Stream** · O(log k) per add time · O(k) space",
+    "**Last Stone Weight** · O(n log n) time · O(n) space",
+    "**K Closest Points to Origin** · O(n log k) time · O(k) space",
+    "**Kth Largest Element in an Array** · O(n log k) time · O(k) space",
+    "**Task Scheduler** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

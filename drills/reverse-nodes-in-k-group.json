@@ -1,0 +1,90 @@
+{
+ "bugs": [
+  {
+   "buggy": "while False:",
+   "got": "[]",
+   "input": "head = [1], k = 1",
+   "kind": "flag",
+   "line": 5,
+   "want": "[1]",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "if kth:",
+   "got": "[1, 2, 3, 4, 5]",
+   "input": "head = [1, 2, 3, 4, 5], k = 2",
+   "kind": "logic",
+   "line": 9,
+   "want": "[2, 1, 4, 3, 5]",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "group_next = kth",
+   "got": "[2, 4, 5]",
+   "input": "head = [1, 2, 3, 4, 5], k = 2",
+   "kind": "pointer",
+   "line": 11,
+   "want": "[2, 1, 4, 3, 5]",
+   "why": "The pointer no longer moves forward."
+  }
+ ],
+ "code": "class Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        group_prev = dummy\n        while True:\n            kth = group_prev\n            for _ in range(k):\n                kth = kth.next\n                if not kth:\n                    return dummy.next\n            group_next = kth.next\n            prev, curr = group_next, group_prev.next\n            while curr is not group_next:\n                nxt = curr.next\n                curr.next = prev\n                prev, curr = curr, nxt\n            first = group_prev.next\n            group_prev.next = kth\n            group_prev = first",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(log n)",
+   "O(n)",
+   "O(n³)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(1)",
+  "why": "Each node is visited a constant number of times; only a few pointers are stored."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:",
+   "        dummy = ListNode(0, head)\n        group_prev = dummy\n        while True:",
+   "            kth = group_prev\n            for _ in range(k):",
+   "                kth = kth.next",
+   "                if not kth:\n                    return dummy.next",
+   "            group_next = kth.next",
+   "            prev, curr = group_next, group_prev.next",
+   "            while curr is not group_next:",
+   "                nxt = curr.next\n                curr.next = prev",
+   "                prev, curr = curr, nxt",
+   "            first = group_prev.next",
+   "            group_prev.next = kth\n            group_prev = first"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "reverse-nodes-in-k-group",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Linked list techniques",
+   "Union-find",
+   "2-D dynamic programming",
+   "Backtracking"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Linked list reversal"
+  ],
+  "problem": [
+   {
+    "text": "Reverse the nodes of a linked list `k` at a time and return the new head. If the number of nodes left at the end is less than `k`, they stay in their original order. Only change links, not values.",
+    "type": "p"
+   },
+   {
+    "input": "head = [1, 2, 3, 4, 5], k = 2",
+    "output": "[2, 1, 4, 3, 5]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "reverse k at a time",
+   "leftover nodes stay"
+  ]
+ }
+}

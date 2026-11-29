@@ -1,0 +1,79 @@
+{
+ "bugs": [
+  {
+   "buggy": "while len(heap) >= 1:",
+   "got": "raises IndexError",
+   "input": "stones = [1]",
+   "kind": "comparison",
+   "line": 6,
+   "want": "1",
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "heapq.heappush(heap, -(a + b))",
+   "got": "23",
+   "input": "stones = [2, 7, 4, 1, 8, 1]",
+   "kind": "arithmetic",
+   "line": 10,
+   "want": "1",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "import heapq\nclass Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n        heap = [-s for s in stones]\n        heapq.heapify(heap)\n        while len(heap) > 1:\n            a = -heapq.heappop(heap)\n            b = -heapq.heappop(heap)\n            if a != b:\n                heapq.heappush(heap, -(a - b))\n        return -heap[0] if heap else 0",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(k log n)",
+   "O(n log n)",
+   "O(2ⁿ)",
+   "O(n³)"
+  ],
+  "space": "O(n)",
+  "why": "At most n turns, each a few heap operations."
+ },
+ "order": {
+  "chunks": [
+   "import heapq",
+   "class Solution:",
+   "    def lastStoneWeight(self, stones: List[int]) -> int:",
+   "        heap = [-s for s in stones]",
+   "        heapq.heapify(heap)",
+   "        while len(heap) > 1:",
+   "            a = -heapq.heappop(heap)",
+   "            b = -heapq.heappop(heap)",
+   "            if a != b:\n                heapq.heappush(heap, -(a - b))",
+   "        return -heap[0] if heap else 0"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "last-stone-weight",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Heaps and top-k",
+   "Two pointers",
+   "Tree BFS",
+   "Graph BFS and DFS"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Heap"
+  ],
+  "problem": [
+   {
+    "text": "You have stones with weights. Each turn, take the two heaviest and smash them: equal stones both disappear; otherwise the lighter one is destroyed and the heavier one's weight drops by the lighter's. Return the weight of the last stone, or 0 if none is left.",
+    "type": "p"
+   },
+   {
+    "input": "stones = [2, 7, 4, 1, 8, 1]",
+    "output": "1",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "two heaviest each turn",
+   "repeat until one is left"
+  ]
+ }
+}

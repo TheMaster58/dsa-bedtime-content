@@ -1,0 +1,97 @@
+{
+ "bugs": [
+  {
+   "buggy": "if node:",
+   "got": "raises AttributeError",
+   "input": "root = []",
+   "kind": "logic",
+   "line": 4,
+   "want": "True",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "if left != -1:",
+   "got": "False",
+   "input": "root = [3, 9, 20, None, None, 15, 7]",
+   "kind": "comparison",
+   "line": 7,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "if abs(left + right) > 1:",
+   "got": "False",
+   "input": "root = [3, 9, 20, None, None, 15, 7]",
+   "kind": "arithmetic",
+   "line": 12,
+   "want": "True",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def isBalanced(self, root: Optional[TreeNode]) -> bool:\n        def height(node):\n            if not node:\n                return 0\n            left = height(node.left)\n            if left == -1:\n                return -1\n            right = height(node.right)\n            if right == -1:\n                return -1\n            if abs(left - right) > 1:\n                return -1\n            return 1 + max(left, right)\n        return height(root) != -1",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(log n)",
+   "O(n)",
+   "O(n log n)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(h)",
+  "why": "Each node is visited once."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isBalanced(self, root: Optional[TreeNode]) -> bool:",
+   "        def height(node):",
+   "            if not node:\n                return 0",
+   "            left = height(node.left)",
+   "            if left == -1:\n                return -1",
+   "            right = height(node.right)",
+   "            if right == -1:\n                return -1",
+   "            if abs(left - right) > 1:\n                return -1",
+   "            return 1 + max(left, right)",
+   "        return height(root) != -1"
+  ],
+  "groups": [
+   [
+    4,
+    5
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "balanced-binary-tree",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Linked list techniques",
+   "Intervals",
+   "Tree DFS (and BSTs)",
+   "Binary search"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "Tree DFS"
+  ],
+  "problem": [
+   {
+    "text": "Return True if the binary tree is height-balanced: for **every** node, the heights of its left and right subtrees differ by at most one.",
+    "type": "p"
+   },
+   {
+    "input": "root = [1, 2, 2, 3, null, null, null, 4]",
+    "output": "false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "heights differ by at most one",
+   "every node"
+  ]
+ }
+}

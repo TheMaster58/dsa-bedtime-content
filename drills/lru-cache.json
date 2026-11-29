@@ -1,0 +1,90 @@
+{
+ "bugs": [
+  {
+   "buggy": "if key in self.data:",
+   "detail": "get(3) wrong, capacity 2",
+   "kind": "logic",
+   "line": 7,
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "if len(self.data) >= self.cap:",
+   "detail": "get(3) wrong, capacity 2",
+   "kind": "comparison",
+   "line": 15,
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "from collections import OrderedDict\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.cap = capacity\n        self.data = OrderedDict()\n    def get(self, key: int) -> int:\n        if key not in self.data:\n            return -1\n        self.data.move_to_end(key)\n        return self.data[key]\n    def put(self, key: int, value: int) -> None:\n        if key in self.data:\n            self.data.move_to_end(key)\n        self.data[key] = value\n        if len(self.data) > self.cap:\n            self.data.popitem(last=False)",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(1) per operation",
+   "O(1)",
+   "O(log n)",
+   "O(n²)"
+  ],
+  "space": "O(capacity)",
+  "why": "Every step is a dict access or a constant number of pointer changes."
+ },
+ "order": {
+  "chunks": [
+   "from collections import OrderedDict",
+   "class LRUCache:\n    def __init__(self, capacity: int):",
+   "        self.cap = capacity",
+   "        self.data = OrderedDict()",
+   "    def get(self, key: int) -> int:",
+   "        if key not in self.data:\n            return -1",
+   "        self.data.move_to_end(key)",
+   "        return self.data[key]",
+   "    def put(self, key: int, value: int) -> None:",
+   "        if key in self.data:\n            self.data.move_to_end(key)",
+   "        self.data[key] = value",
+   "        if len(self.data) > self.cap:\n            self.data.popitem(last=False)"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "lru-cache",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Backtracking",
+   "Tree BFS",
+   "Tree DFS (and BSTs)",
+   "Hash maps and sets"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map",
+   "Doubly linked list",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Design `LRUCache(capacity)` with `get(key)` (the value, or -1) and `put(key, value)`. When a put goes over capacity, remove the **least recently used** key. Both operations must be O(1). A get counts as a use.",
+    "type": "p"
+   },
+   {
+    "explain": "put(3) evicts key 2, the least recently used",
+    "input": "cap 2: put(1), put(2), get(1), put(3), get(2)",
+    "output": "-1",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "least recently used",
+   "O(1) get and put",
+   "capacity"
+  ]
+ }
+}

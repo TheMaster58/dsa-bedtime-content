@@ -1,0 +1,408 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the k-th largest number in `nums` (in sorted order, so duplicates count). Try to beat sorting.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [3, 2, 1, 5, 6, 4], k = 2",
+   "output": "5",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "`sorted(nums)[-k]`: O(n log n). Accepted, and worth saying, but the interviewer will ask for better.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Only the k largest matter. A min-heap of size k gives O(n log k). Quickselect partitions like quicksort but only recurses into the side that holds the answer, O(n) on average.",
+   "title": "You don't need the full order",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Same trick as the stream version: a min-heap of the 2 largest so far.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6",
+        "4"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6",
+        "4"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "2",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 1. Pop the smallest, 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6",
+        "4"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "2",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 5. Pop the smallest, 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6",
+        "4"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "3",
+        "5"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "3",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 6. Pop the smallest, 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6",
+        "4"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5",
+        "6"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5",
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Push 4. Pop the smallest, 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "3",
+        "2",
+        "1",
+        "5",
+        "6",
+        "4"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5",
+        "6"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5",
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The top is the 2nd largest: 5.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "heap (as a tree)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5",
+        "6"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (as an array)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\n\nclass Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        heap = []\n        for x in nums:\n            heapq.heappush(heap, x)\n            if len(heap) > k:\n                heapq.heappop(heap)\n        return heap[0]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "The smallest of the k largest."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Pick a random pivot and split into bigger, equal and smaller. If the k-th largest is in the bigger part, recurse there; if in the equal part, it's the pivot; otherwise recurse into the smaller part with k reduced. Average O(n), worst case O(n²).",
+   "title": "The quickselect follow-up",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(k)",
+   "time": "O(n log k)",
+   "type": "complexity",
+   "why": "n pushes into a heap of size k."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"k-th largest/smallest\" without needing everything sorted → heap of size k, or quickselect. `heapq.nlargest(k, nums)[-1]` is the one-liner.",
+   "title": "Pattern: selection",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "3: duplicates count as separate positions.",
+   "question": "nums = [3, 3, 3], k = 2?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Heap",
+ "minutes": 5,
+ "patterns": [
+  "Heap",
+  "Quickselect"
+ ],
+ "schema": 2,
+ "signals": [
+  "k-th largest",
+  "without sorting"
+ ],
+ "slug": "kth-largest-element-in-an-array",
+ "tagline": "Heap of size k, or quickselect, both faster than sorting.",
+ "title": "Kth Largest Element in an Array"
+}

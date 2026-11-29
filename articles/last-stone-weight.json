@@ -1,0 +1,263 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "You have stones with weights. Each turn, take the two heaviest and smash them: equal stones both disappear; otherwise the lighter one is destroyed and the heavier one's weight drops by the lighter's. Return the weight of the last stone, or 0 if none is left.",
+   "type": "p"
+  },
+  {
+   "input": "stones = [2, 7, 4, 1, 8, 1]",
+   "output": "1",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Sort every turn and take the last two: O(n log n) per turn.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A max-heap gives the heaviest in O(log n) and takes the leftover back in O(log n). Python's `heapq` is a min-heap, so push `-weight` and negate when you pop.",
+   "title": "\"Repeatedly take the largest\" means a heap",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Each turn smash the two heaviest stones. A max-heap hands them over in O(log n). Python has a min-heap, so store negatives.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "max-heap (as a tree)",
+       "values": [
+        "8",
+        "7",
+        "4",
+        "2",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "max-heap (as an array)",
+       "values": [
+        "8",
+        "7",
+        "4",
+        "2",
+        "1",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Smash 8 and 7: 8 − 7 = 1 goes back.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "max-heap (as a tree)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "4",
+        "2",
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "max-heap (as an array)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "4",
+        "2",
+        "1",
+        "1",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Smash 4 and 2: 4 − 2 = 2 goes back.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "max-heap (as a tree)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "2",
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "max-heap (as an array)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "2",
+        "1",
+        "1",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Smash 2 and 1: 2 − 1 = 1 goes back.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "max-heap (as a tree)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "max-heap (as an array)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Smash 1 and 1: equal, both gone.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "max-heap (as a tree)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "max-heap (as an array)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Left over: 1.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "import heapq\n\nclass Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n        heap = [-s for s in stones]\n        heapq.heapify(heap)\n        while len(heap) > 1:\n            a = -heapq.heappop(heap)\n            b = -heapq.heappop(heap)\n            if a != b:\n                heapq.heappush(heap, -(a - b))\n        return -heap[0] if heap else 0",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Negate so the smallest stored value is the heaviest stone."
+    },
+    {
+     "line": 6,
+     "text": "Builds the heap in O(n)."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n log n)",
+   "type": "complexity",
+   "why": "At most n turns, each a few heap operations."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "`heapq` only does min-heaps; push `-x` for a max-heap, or `(-priority, item)` pairs.",
+   "title": "Pattern: max-heap by negation",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: they're equal and both disappear.",
+   "question": "stones = [3, 3]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Heap",
+ "minutes": 5,
+ "patterns": [
+  "Heap"
+ ],
+ "schema": 2,
+ "signals": [
+  "two heaviest each turn",
+  "repeat until one is left"
+ ],
+ "slug": "last-stone-weight",
+ "tagline": "Always the two heaviest: a max-heap.",
+ "title": "Last Stone Weight"
+}

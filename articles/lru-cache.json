@@ -1,0 +1,306 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Design `LRUCache(capacity)` with `get(key)` (the value, or -1) and `put(key, value)`. When a put goes over capacity, remove the **least recently used** key. Both operations must be O(1). A get counts as a use.",
+   "type": "p"
+  },
+  {
+   "explain": "put(3) evicts key 2, the least recently used",
+   "input": "cap 2: put(1), put(2), get(1), put(3), get(2)",
+   "output": "-1",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "A dict plus a list of keys in order of use. Lookups are O(1), but moving a key to the end of a list, or removing from the front, is O(n).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A doubly linked list can unlink any node and append at the end in O(1), if you can find the node instantly, which is what the dict is for (key → node). Python's `OrderedDict` is exactly that pair: `move_to_end` and `popitem(last=False)` are both O(1).",
+   "title": "Hash map + doubly linked list",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Capacity 2. Keep keys in order of use: least recently used on the left, most recent on the right.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order of use",
+       "values": []
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "cache"
+      }
+     ]
+    },
+    {
+     "caption": "put(1, a): store it as the most recent.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order of use (old → new)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "a"
+        ]
+       ],
+       "hot": "1",
+       "kind": "map",
+       "label": "cache"
+      }
+     ]
+    },
+    {
+     "caption": "put(2, b): store it as the most recent.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order of use (old → new)",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "1",
+        "2"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "a"
+        ],
+        [
+         "2",
+         "b"
+        ]
+       ],
+       "hot": "2",
+       "kind": "map",
+       "label": "cache"
+      }
+     ]
+    },
+    {
+     "caption": "get(1) = a. Using it makes it the most recent.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order of use (old → new)",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "2",
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "2",
+         "b"
+        ],
+        [
+         "1",
+         "a"
+        ]
+       ],
+       "hot": "1",
+       "kind": "map",
+       "label": "cache"
+      }
+     ]
+    },
+    {
+     "caption": "put(3, c): store it as the most recent. Over capacity: evict the least recently used key, 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order of use (old → new)",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "1",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "a"
+        ],
+        [
+         "3",
+         "c"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "cache"
+      }
+     ]
+    },
+    {
+     "caption": "get(2) = -1: it was evicted.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order of use (old → new)",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "1",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "a"
+        ],
+        [
+         "3",
+         "c"
+        ]
+       ],
+       "kind": "map",
+       "label": "cache"
+      }
+     ]
+    },
+    {
+     "caption": "get(3) = c. Using it makes it the most recent.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "order of use (old → new)",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "1",
+        "3"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "1",
+         "a"
+        ],
+        [
+         "3",
+         "c"
+        ]
+       ],
+       "hot": "3",
+       "kind": "map",
+       "label": "cache"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.cap = capacity\n        self.data = OrderedDict()  # least recently used first\n\n    def get(self, key: int) -> int:\n        if key not in self.data:\n            return -1\n        self.data.move_to_end(key)\n        return self.data[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.data:\n            self.data.move_to_end(key)\n        self.data[key] = value\n        if len(self.data) > self.cap:\n            self.data.popitem(last=False)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "A read is a use, so the key becomes the most recent."
+    },
+    {
+     "line": 19,
+     "text": "Removes the oldest entry in O(1)."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Build it yourself: a dict `key → node` and a doubly linked list with dummy head and tail. `get` unlinks the node and re-adds it before the tail; `put` does the same, and on overflow removes `head.next` and deletes its key from the dict.",
+   "title": "If they ask for it without OrderedDict",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(capacity)",
+   "time": "O(1) per operation",
+   "type": "complexity",
+   "why": "Every step is a dict access or a constant number of pointer changes."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When one structure is fast at lookup and another at ordering, store both and keep them in sync. LRU, LFU and \"insert, delete, random in O(1)\" are all this.",
+   "title": "Pattern: combine two structures",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Yes: it moves to the most recent end and its value is updated.",
+   "question": "Does put on an existing key count as a use?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "Doubly linked list",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "least recently used",
+  "O(1) get and put",
+  "capacity"
+ ],
+ "slug": "lru-cache",
+ "tagline": "A hash map for O(1) lookup, plus an order of use for O(1) eviction.",
+ "title": "LRU Cache"
+}

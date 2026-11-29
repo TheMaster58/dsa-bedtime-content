@@ -1,0 +1,821 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Each node of a linked list has a value, a `next` pointer and a `random` pointer to any node in the list (or null). Return a deep copy: brand-new nodes whose `next` and `random` point at the new nodes in the same pattern.",
+   "type": "p"
+  },
+  {
+   "explain": "each pair is (value, index the random pointer goes to)",
+   "input": "[[7, null], [13, 0], [11, 4], [10, 2], [1, 0]]",
+   "output": "a copy with the same shape",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Copy node by node and fix `random` by searching for the target's position each time: O(n²).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A random pointer can point forward, to a node not copied yet. So do two passes: first create every copy and record `old → new` in a dict; then set `new.next = map[old.next]` and `new.random = map[old.random]`. Mapping `None → None` handles the nulls.",
+   "title": "Separate making nodes from linking them",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Each node has `next` and `random` (any node, or null). The copies' random pointers must point at copies, which may not exist yet.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "original",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "random → index",
+       "values": [
+        "null",
+        "0",
+        "4",
+        "2",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pass 1: make a copy of node 0 (7) and remember old → new in a dict. No links yet.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "original",
+       "marks": {
+        "0": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "copies (unlinked)",
+       "values": [
+        "7"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "node 0",
+         "copy 0"
+        ]
+       ],
+       "hot": "node 0",
+       "kind": "map",
+       "label": "old → new"
+      }
+     ]
+    },
+    {
+     "caption": "Pass 1: make a copy of node 1 (13) and remember old → new in a dict. No links yet.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "original",
+       "marks": {
+        "1": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "copies (unlinked)",
+       "values": [
+        "7",
+        "13"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "node 0",
+         "copy 0"
+        ],
+        [
+         "node 1",
+         "copy 1"
+        ]
+       ],
+       "hot": "node 1",
+       "kind": "map",
+       "label": "old → new"
+      }
+     ]
+    },
+    {
+     "caption": "Pass 1: make a copy of node 2 (11) and remember old → new in a dict. No links yet.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "original",
+       "marks": {
+        "2": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "copies (unlinked)",
+       "values": [
+        "7",
+        "13",
+        "11"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "node 0",
+         "copy 0"
+        ],
+        [
+         "node 1",
+         "copy 1"
+        ],
+        [
+         "node 2",
+         "copy 2"
+        ]
+       ],
+       "hot": "node 2",
+       "kind": "map",
+       "label": "old → new"
+      }
+     ]
+    },
+    {
+     "caption": "Pass 1: make a copy of node 3 (10) and remember old → new in a dict. No links yet.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "original",
+       "marks": {
+        "3": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "copies (unlinked)",
+       "values": [
+        "7",
+        "13",
+        "11",
+        "10"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "node 0",
+         "copy 0"
+        ],
+        [
+         "node 1",
+         "copy 1"
+        ],
+        [
+         "node 2",
+         "copy 2"
+        ],
+        [
+         "node 3",
+         "copy 3"
+        ]
+       ],
+       "hot": "node 3",
+       "kind": "map",
+       "label": "old → new"
+      }
+     ]
+    },
+    {
+     "caption": "Pass 1: make a copy of node 4 (1) and remember old → new in a dict. No links yet.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "original",
+       "marks": {
+        "4": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "copies (unlinked)",
+       "values": [
+        "7",
+        "13",
+        "11",
+        "10",
+        "1"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "node 0",
+         "copy 0"
+        ],
+        [
+         "node 1",
+         "copy 1"
+        ],
+        [
+         "node 2",
+         "copy 2"
+        ],
+        [
+         "node 3",
+         "copy 3"
+        ],
+        [
+         "node 4",
+         "copy 4"
+        ]
+       ],
+       "hot": "node 4",
+       "kind": "map",
+       "label": "old → new"
+      }
+     ]
+    },
+    {
+     "caption": "Pass 2: copy 0.next = new[old.next], random stays null.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "copy",
+       "marks": {
+        "0": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "random → index",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "null",
+        "0",
+        "4",
+        "2",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pass 2: copy 1.next = new[old.next], copy 1.random = new[node 0] = copy 0.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "copy",
+       "marks": {
+        "1": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "random → index",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "null",
+        "0",
+        "4",
+        "2",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pass 2: copy 2.next = new[old.next], copy 2.random = new[node 4] = copy 4.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "copy",
+       "marks": {
+        "2": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "random → index",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "null",
+        "0",
+        "4",
+        "2",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pass 2: copy 3.next = new[old.next], copy 3.random = new[node 2] = copy 2.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "copy",
+       "marks": {
+        "3": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "random → index",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "null",
+        "0",
+        "4",
+        "2",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pass 2: copy 4.next = new[old.next], copy 4.random = new[node 0] = copy 0.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "copy",
+       "marks": {
+        "4": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "random → index",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "null",
+        "0",
+        "4",
+        "2",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Every pointer now goes to a copy, never back into the original list.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "copy",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "7"
+        },
+        {
+         "id": "1",
+         "value": "13"
+        },
+        {
+         "id": "2",
+         "value": "11"
+        },
+        {
+         "id": "3",
+         "value": "10"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class Node:\n#     def __init__(self, x, next=None, random=None):\n#         self.val = int(x)\n#         self.next = next\n#         self.random = random\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        new = {None: None}\n        node = head\n        while node:\n            new[node] = Node(node.val)\n            node = node.next\n        node = head\n        while node:\n            new[node].next = new[node.next]\n            new[node].random = new[node.random]\n            node = node.next\n        return new[head]",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "So null pointers copy to null without an if."
+    },
+    {
+     "line": 13,
+     "text": "Pass 1: nodes only. Nodes can be dict keys: they hash by identity."
+    },
+    {
+     "line": 18,
+     "text": "Pass 2: every target already has a copy."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Two passes, and a dict of n entries. (Interleaving copies into the original list gets O(1) extra space.)"
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Any deep copy of a structure with arbitrary links (Clone Graph too) uses a map from original to copy, so each node is copied once.",
+   "title": "Pattern: old → new map for cloning",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "It may point to a later node whose copy doesn't exist yet.",
+   "question": "Why not set `random` in the first pass?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "Linked list"
+ ],
+ "schema": 2,
+ "signals": [
+  "deep copy",
+  "random pointer to any node"
+ ],
+ "slug": "copy-list-with-random-pointer",
+ "tagline": "Make every copy first, then wire them up through a map.",
+ "title": "Copy List with Random Pointer"
+}
