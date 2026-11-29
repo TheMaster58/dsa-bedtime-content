@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "if have[c] != 0:",
+   "got": "True",
+   "input": "ransomNote = 'a', magazine = 'b'",
+   "kind": "comparison",
+   "line": 6,
+   "want": "False",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return True",
+   "got": "True",
+   "input": "ransomNote = 'a', magazine = 'b'",
+   "kind": "return",
+   "line": 7,
+   "want": "False",
+   "why": "The function returns the opposite answer here."
+  },
+  {
+   "buggy": "return False",
+   "got": "False",
+   "input": "ransomNote = 'aa', magazine = 'aab'",
+   "kind": "flag",
+   "line": 9,
+   "want": "True",
+   "why": "A flag is set to the wrong value."
+  }
+ ],
+ "code": "from collections import Counter\nclass Solution:\n    def canConstruct(self, ransomNote: str, magazine: str) -> bool:\n        have = Counter(magazine)\n        for c in ransomNote:\n            if have[c] == 0:\n                return False\n            have[c] -= 1\n        return True",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(m + n)",
+   "O(k log n)",
+   "O(n²)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(1)",
+  "why": "At most 26 letters to count."
+ },
+ "order": {
+  "chunks": [
+   "from collections import Counter",
+   "class Solution:",
+   "    def canConstruct(self, ransomNote: str, magazine: str) -> bool:",
+   "        have = Counter(magazine)",
+   "        for c in ransomNote:",
+   "            if have[c] == 0:\n                return False",
+   "            have[c] -= 1",
+   "        return True"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "ransom-note",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Heaps and top-k",
+   "Intervals",
+   "Binary search",
+   "Hash maps and sets"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map",
+   "Counting"
+  ],
+  "problem": [
+   {
+    "text": "Return True if `ransomNote` can be built from the letters of `magazine`, using each magazine letter at most once.",
+    "type": "p"
+   },
+   {
+    "input": "ransomNote = \"aa\", magazine = \"aab\"",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "input": "ransomNote = \"aa\", magazine = \"ab\"",
+    "output": "false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "build one string from the letters of another"
+  ]
+ }
+}

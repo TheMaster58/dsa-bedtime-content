@@ -1,0 +1,65 @@
+{
+ "bugs": [
+  {
+   "buggy": "if i == len(w) and w[i] != c:",
+   "got": "'dog'",
+   "input": "strs = ['dog', 'racecar', 'car']",
+   "kind": "logic",
+   "line": 6,
+   "want": "''",
+   "why": "`or` became `and`, so the condition is far too strict."
+  }
+ ],
+ "code": "class Solution:\n    def longestCommonPrefix(self, strs: List[str]) -> str:\n        first = strs[0]\n        for i, c in enumerate(first):\n            for w in strs[1:]:\n                if i == len(w) or w[i] != c:\n                    return first[:i]\n        return first",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n²)",
+   "O(k log n)",
+   "O(total letters)",
+   "O(log n)"
+  ],
+  "space": "O(1)",
+  "why": "At worst every letter is compared once."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def longestCommonPrefix(self, strs: List[str]) -> str:",
+   "        first = strs[0]",
+   "        for i, c in enumerate(first):",
+   "            for w in strs[1:]:",
+   "                if i == len(w) or w[i] != c:\n                    return first[:i]",
+   "        return first"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "longest-common-prefix",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Prefix and suffix",
+   "Heaps and top-k",
+   "Simulation and in-place tricks",
+   "Tries"
+  ],
+  "lesson": "trie",
+  "patterns": [
+   "String"
+  ],
+  "problem": [
+   {
+    "text": "Return the longest string that is a prefix of every word in `strs`, or `\"\"` if there's none.",
+    "type": "p"
+   },
+   {
+    "input": "strs = [\"flower\", \"flow\", \"flight\"]",
+    "output": "\"fl\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "prefix shared by every string"
+  ]
+ }
+}

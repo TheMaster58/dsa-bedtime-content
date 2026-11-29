@@ -1,0 +1,96 @@
+{
+ "bugs": [
+  {
+   "buggy": "lo, i, hi = 0, 0, len(nums)",
+   "got": "raises IndexError",
+   "input": "nums = [2, 0, 1]",
+   "kind": "off-by-one",
+   "line": 3,
+   "want": "[0, 1, 2]",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "while i < hi:",
+   "got": "[1, 0, 2]",
+   "input": "nums = [2, 0, 1]",
+   "kind": "comparison",
+   "line": 4,
+   "want": "[0, 1, 2]",
+   "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+  },
+  {
+   "buggy": "i += 2",
+   "got": "[1, 0, 2]",
+   "input": "nums = [2, 0, 1]",
+   "kind": "step",
+   "line": 13,
+   "want": "[0, 1, 2]",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  }
+ ],
+ "code": "class Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        lo, i, hi = 0, 0, len(nums) - 1\n        while i <= hi:\n            if nums[i] == 0:\n                nums[lo], nums[i] = nums[i], nums[lo]\n                lo += 1\n                i += 1\n            elif nums[i] == 2:\n                nums[hi], nums[i] = nums[i], nums[hi]\n                hi -= 1\n            else:\n                i += 1",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(2ⁿ)",
+   "O(1)",
+   "O(log n)",
+   "O(n)"
+  ],
+  "space": "O(1)",
+  "why": "Each step either moves i forward or hi back."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def sortColors(self, nums: List[int]) -> None:",
+   "        lo, i, hi = 0, 0, len(nums) - 1",
+   "        while i <= hi:",
+   "            if nums[i] == 0:",
+   "                nums[lo], nums[i] = nums[i], nums[lo]",
+   "                lo += 1",
+   "                i += 1",
+   "            elif nums[i] == 2:",
+   "                nums[hi], nums[i] = nums[i], nums[hi]",
+   "                hi -= 1",
+   "            else:\n                i += 1"
+  ],
+  "groups": [
+   [
+    5,
+    6
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "sort-colors",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Simulation and in-place tricks",
+   "Union-find",
+   "Two pointers",
+   "Tries"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Two pointers",
+   "Three-way partition"
+  ],
+  "problem": [
+   {
+    "text": "`nums` holds only 0s, 1s and 2s (red, white, blue). Sort it **in place** in one pass, without a library sort.",
+    "type": "p"
+   },
+   {
+    "input": "nums = [2, 0, 2, 1, 1, 0]",
+    "output": "[0, 0, 1, 1, 2, 2]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "only 0, 1, 2",
+   "one pass",
+   "in place"
+  ]
+ }
+}

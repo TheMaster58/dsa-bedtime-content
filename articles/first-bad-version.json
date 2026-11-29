@@ -1,0 +1,266 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Versions 1 to n were released in order. Once a version is bad, every later one is bad too. Using the given `isBadVersion(v)`, find the first bad version with as few calls as possible.",
+   "type": "p"
+  },
+  {
+   "input": "n = 5, first bad = 4",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Versions look like good, good, …, bad, bad. That's sorted, so binary search for the first bad one. If `mid` is bad, the answer is `mid` or earlier (`hi = mid`); if good, it's after (`lo = mid + 1`). Stop when they meet.",
+   "title": "A sorted list of good/bad",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Versions 1..10: all good up to some point, all bad after. Binary search for the first bad one; isBadVersion(mid) says which half to keep.",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "versions",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "lo 1, hi 10, mid 5: good, so the first bad is after it: lo = mid + 1.",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "versions",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "good",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "window",
+        "9": "window"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "lo 6, hi 10, mid 8: bad, so the first bad is mid or earlier: hi = mid.",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "versions",
+       "marks": {
+        "5": "window",
+        "6": "window",
+        "7": "bad",
+        "8": "window",
+        "9": "window"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "lo 6, hi 8, mid 7: bad, so the first bad is mid or earlier: hi = mid.",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "versions",
+       "marks": {
+        "5": "window",
+        "6": "bad",
+        "7": "window"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "lo 6, hi 7, mid 6: good, so the first bad is after it: lo = mid + 1.",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "versions",
+       "marks": {
+        "5": "good",
+        "6": "window"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "lo = hi = 7: the first bad version.",
+     "parts": [
+      {
+       "index": false,
+       "kind": "array",
+       "label": "versions",
+       "marks": {
+        "6": "bad"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode provides isBadVersion(version) -> bool.\n\nclass Solution:\n    def firstBadVersion(self, n: int) -> int:\n        lo, hi = 1, n\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if isBadVersion(mid):\n                hi = mid\n            else:\n                lo = mid + 1\n        return lo",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "When lo == hi, only one candidate is left: the answer."
+    },
+    {
+     "line": 9,
+     "text": "mid itself might be the first bad one, so keep it."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(log n)",
+   "type": "complexity",
+   "why": "Each call halves the range."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"First true\" in a false…true sequence: `lo < hi`, `hi = mid` on true, `lo = mid + 1` on false. Koko and Search Insert Position use it.",
+   "title": "Pattern: binary search for a boundary",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "mid is bad and could be the first bad version; skipping it could lose the answer.",
+   "question": "Why `hi = mid` and not `hi = mid - 1`?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary Search",
+ "minutes": 5,
+ "patterns": [
+  "Binary search"
+ ],
+ "schema": 2,
+ "signals": [
+  "first bad version",
+  "minimise API calls"
+ ],
+ "slug": "first-bad-version",
+ "tagline": "Binary search for the boundary between good and bad.",
+ "title": "First Bad Version"
+}

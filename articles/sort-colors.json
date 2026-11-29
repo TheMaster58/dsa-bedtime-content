@@ -1,0 +1,322 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "`nums` holds only 0s, 1s and 2s (red, white, blue). Sort it **in place** in one pass, without a library sort.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [2, 0, 2, 1, 1, 0]",
+   "output": "[0, 0, 1, 1, 2, 2]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Count the 0s, 1s and 2s, then overwrite the list: two passes.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Keep 0s in `[0, lo)`, 1s in `[lo, i)`, 2s in `(hi, end]`. Look at `nums[i]`: a 0 swaps to `lo` (both move on), a 2 swaps to `hi` (only `hi` moves, because the value swapped in hasn't been looked at), a 1 stays. Done when `i` passes `hi`.",
+   "title": "Three zones, three pointers",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Dutch national flag: three zones. Everything before `lo` is 0, everything after `hi` is 2, and `i` scans the unknown middle.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "pointers": {
+        "hi": 5,
+        "i": 0,
+        "lo": 0
+       },
+       "values": [
+        "2",
+        "0",
+        "2",
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 0,
+      "choices": [
+       "hi",
+       "i",
+       "lo"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "nums[0] = 2: swap it to hi (5); move hi back. Don't move i: the swapped-in value is unchecked.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "5": "bad"
+       },
+       "pointers": {
+        "hi": 4,
+        "i": 0,
+        "lo": 0
+       },
+       "values": [
+        "0",
+        "0",
+        "2",
+        "1",
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[0] = 0: swap it to lo (0); move lo and i on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "5": "bad"
+       },
+       "pointers": {
+        "hi": 4,
+        "i": 1,
+        "lo": 1
+       },
+       "values": [
+        "0",
+        "0",
+        "2",
+        "1",
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[1] = 0: swap it to lo (1); move lo and i on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "5": "bad"
+       },
+       "pointers": {
+        "hi": 4,
+        "i": 2,
+        "lo": 2
+       },
+       "values": [
+        "0",
+        "0",
+        "2",
+        "1",
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[2] = 2: swap it to hi (4); move hi back. Don't move i: the swapped-in value is unchecked.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "4": "bad",
+        "5": "bad"
+       },
+       "pointers": {
+        "hi": 3,
+        "i": 2,
+        "lo": 2
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "hi",
+       "i",
+       "lo"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "nums[2] = 1: it's already in the middle zone; move i on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "4": "bad",
+        "5": "bad"
+       },
+       "pointers": {
+        "hi": 3,
+        "i": 3,
+        "lo": 2
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "nums[3] = 1: it's already in the middle zone; move i on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "4": "bad",
+        "5": "bad"
+       },
+       "pointers": {
+        "hi": 3,
+        "i": 4,
+        "lo": 2
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i passed hi: sorted, [0, 0, 1, 1, 2, 2].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        lo, i, hi = 0, 0, len(nums) - 1\n        while i <= hi:\n            if nums[i] == 0:\n                nums[lo], nums[i] = nums[i], nums[lo]\n                lo += 1\n                i += 1\n            elif nums[i] == 2:\n                nums[hi], nums[i] = nums[i], nums[hi]\n                hi -= 1\n            else:\n                i += 1",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Everything after hi is already a 2."
+    },
+    {
+     "line": 11,
+     "text": "i stays: the value that came from hi still needs checking."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each step either moves i forward or hi back."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Partitioning around a value into less / equal / greater is the same move, and it's the heart of quicksort with many duplicates.",
+   "title": "Pattern: three-way partition",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "What comes from lo is already checked (a 1, or i itself); what comes from hi is not.",
+   "question": "Why does i move on after swapping a 0 but not a 2?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Two Pointers",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers",
+  "Three-way partition"
+ ],
+ "schema": 2,
+ "signals": [
+  "only 0, 1, 2",
+  "one pass",
+  "in place"
+ ],
+ "slug": "sort-colors",
+ "tagline": "Dutch national flag: 0s swap to the front, 2s to the back, in one pass.",
+ "title": "Sort Colors"
+}

@@ -384,5 +384,270 @@
   "id": "neetcode150",
   "title": "NeetCode 150",
   "url": "https://neetcode.io/practice/practice/neetcode150"
+ },
+ {
+  "articles": 131,
+  "count": 169,
+  "credit": "List by Yangshun Tay (Tech Interview Handbook)",
+  "description": "The full Grind list: Blind 75's successor, with 169 problems by topic.",
+  "groups": [
+   {
+    "name": "Arrays",
+    "slugs": [
+     "two-sum",
+     "best-time-to-buy-and-sell-stock",
+     "majority-element",
+     "contains-duplicate",
+     "maximum-subarray",
+     "3sum",
+     "product-of-array-except-self",
+     "search-in-rotated-sorted-array",
+     "container-with-most-water",
+     "next-permutation",
+     "valid-sudoku",
+     "maximum-product-subarray",
+     "rotate-array",
+     "contiguous-array",
+     "subarray-sum-equals-k",
+     "find-minimum-in-rotated-sorted-array",
+     "insert-delete-getrandom-o1",
+     "first-missing-positive"
+    ]
+   },
+   {
+    "name": "String",
+    "slugs": [
+     "valid-parentheses",
+     "valid-palindrome",
+     "valid-anagram",
+     "ransom-note",
+     "longest-palindrome",
+     "longest-common-prefix",
+     "longest-substring-without-repeating-characters",
+     "longest-palindromic-substring",
+     "string-to-integer-atoi",
+     "group-anagrams",
+     "longest-repeating-character-replacement",
+     "encode-and-decode-strings",
+     "minimum-window-substring",
+     "palindrome-pairs",
+     "design-in-memory-file-system"
+    ]
+   },
+   {
+    "name": "Linked List",
+    "slugs": [
+     "merge-two-sorted-lists",
+     "linked-list-cycle",
+     "reverse-linked-list",
+     "palindrome-linked-list",
+     "middle-of-the-linked-list",
+     "lru-cache",
+     "remove-nth-node-from-end-of-list",
+     "find-the-duplicate-number",
+     "swap-nodes-in-pairs",
+     "odd-even-linked-list",
+     "add-two-numbers",
+     "sort-list",
+     "rotate-list",
+     "reorder-list",
+     "merge-k-sorted-lists",
+     "reverse-nodes-in-k-group"
+    ]
+   },
+   {
+    "name": "Dynamic Programming",
+    "slugs": [
+     "climbing-stairs",
+     "coin-change",
+     "combination-sum",
+     "word-break",
+     "unique-paths",
+     "partition-equal-subset-sum",
+     "house-robber",
+     "longest-increasing-subsequence",
+     "jump-game",
+     "decode-ways",
+     "maximal-square",
+     "combination-sum-iv",
+     "longest-increasing-path-in-a-matrix",
+     "maximum-profit-in-job-scheduling"
+    ]
+   },
+   {
+    "name": "Tree",
+    "slugs": [
+     "balanced-binary-tree",
+     "invert-binary-tree",
+     "lowest-common-ancestor-of-a-binary-search-tree",
+     "same-tree",
+     "maximum-depth-of-binary-tree",
+     "diameter-of-binary-tree",
+     "symmetric-tree",
+     "convert-sorted-array-to-binary-search-tree",
+     "subtree-of-another-tree",
+     "validate-binary-search-tree",
+     "binary-tree-level-order-traversal",
+     "implement-trie-prefix-tree",
+     "lowest-common-ancestor-of-a-binary-tree",
+     "construct-binary-tree-from-preorder-and-inorder-traversal",
+     "binary-tree-right-side-view",
+     "kth-smallest-element-in-a-bst",
+     "design-add-and-search-words-data-structure",
+     "path-sum-ii",
+     "maximum-width-of-binary-tree",
+     "inorder-successor-in-bst",
+     "binary-tree-zigzag-level-order-traversal",
+     "path-sum-iii",
+     "all-nodes-distance-k-in-binary-tree",
+     "serialize-and-deserialize-binary-tree",
+     "binary-tree-maximum-path-sum",
+     "word-search-ii"
+    ]
+   },
+   {
+    "name": "Stack",
+    "slugs": [
+     "implement-queue-using-stacks",
+     "backspace-string-compare",
+     "evaluate-reverse-polish-notation",
+     "min-stack",
+     "daily-temperatures",
+     "decode-string",
+     "generate-parentheses",
+     "asteroid-collision",
+     "design-hit-counter",
+     "basic-calculator-ii",
+     "basic-calculator",
+     "longest-valid-parentheses",
+     "largest-rectangle-in-histogram",
+     "maximum-frequency-stack"
+    ]
+   },
+   {
+    "name": "Binary Search",
+    "slugs": [
+     "first-bad-version",
+     "binary-search",
+     "time-based-key-value-store",
+     "find-k-closest-elements",
+     "random-pick-with-weight",
+     "search-a-2d-matrix",
+     "median-of-two-sorted-arrays"
+    ]
+   },
+   {
+    "name": "Graph",
+    "slugs": [
+     "flood-fill",
+     "01-matrix",
+     "clone-graph",
+     "number-of-islands",
+     "course-schedule",
+     "accounts-merge",
+     "rotting-oranges",
+     "minimum-height-trees",
+     "graph-valid-tree",
+     "pacific-atlantic-water-flow",
+     "shortest-path-to-get-food",
+     "longest-consecutive-sequence",
+     "course-schedule-ii",
+     "number-of-connected-components-in-an-undirected-graph",
+     "minimum-knight-moves",
+     "cheapest-flights-within-k-stops",
+     "word-ladder",
+     "alien-dictionary",
+     "bus-routes"
+    ]
+   },
+   {
+    "name": "Math",
+    "slugs": [
+     "roman-to-integer",
+     "palindrome-number",
+     "powx-n"
+    ]
+   },
+   {
+    "name": "Binary",
+    "slugs": [
+     "add-binary",
+     "single-number",
+     "number-of-1-bits",
+     "counting-bits",
+     "reverse-bits",
+     "missing-number",
+     "reverse-integer"
+    ]
+   },
+   {
+    "name": "Interval",
+    "slugs": [
+     "meeting-rooms",
+     "insert-interval",
+     "merge-intervals",
+     "meeting-rooms-ii",
+     "non-overlapping-intervals",
+     "employee-free-time"
+    ]
+   },
+   {
+    "name": "Two Pointers",
+    "slugs": [
+     "move-zeroes",
+     "squares-of-a-sorted-array",
+     "sort-colors",
+     "3sum-closest",
+     "trapping-rain-water"
+    ]
+   },
+   {
+    "name": "Heap",
+    "slugs": [
+     "k-closest-points-to-origin",
+     "task-scheduler",
+     "top-k-frequent-words",
+     "kth-largest-element-in-an-array",
+     "find-median-from-data-stream",
+     "smallest-range-covering-elements-from-k-lists"
+    ]
+   },
+   {
+    "name": "Backtracking",
+    "slugs": [
+     "permutations",
+     "letter-combinations-of-a-phone-number",
+     "subsets",
+     "sudoku-solver",
+     "n-queens"
+    ]
+   },
+   {
+    "name": "Matrix",
+    "slugs": [
+     "spiral-matrix",
+     "word-search",
+     "rotate-image",
+     "set-matrix-zeroes"
+    ]
+   },
+   {
+    "name": "Greedy",
+    "slugs": [
+     "gas-station",
+     "largest-number"
+    ]
+   },
+   {
+    "name": "Sliding Window",
+    "slugs": [
+     "find-all-anagrams-in-a-string",
+     "sliding-window-maximum"
+    ]
+   }
+  ],
+  "id": "grind169",
+  "title": "Grind 169",
+  "url": "https://www.techinterviewhandbook.org/grind75"
  }
 ]

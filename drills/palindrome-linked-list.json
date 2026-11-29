@@ -1,0 +1,95 @@
+{
+ "bugs": [
+  {
+   "buggy": "while fast or fast.next:",
+   "got": "raises AttributeError",
+   "input": "head = [1]",
+   "kind": "logic",
+   "line": 4,
+   "want": "True",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "slow = slow",
+   "got": "raises AttributeError",
+   "input": "head = [1, 2, 2, 1]",
+   "kind": "pointer",
+   "line": 5,
+   "want": "True",
+   "why": "The pointer no longer moves forward."
+  },
+  {
+   "buggy": "return False",
+   "got": "False",
+   "input": "head = [1]",
+   "kind": "return",
+   "line": 15,
+   "want": "True",
+   "why": "The function returns the opposite answer here."
+  }
+ ],
+ "code": "class Solution:\n    def isPalindrome(self, head: Optional[ListNode]) -> bool:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n        prev = None\n        while slow:\n            slow.next, prev, slow = prev, slow, slow.next\n        left, right = head, prev\n        while right:\n            if left.val != right.val:\n                return False\n            left, right = left.next, right.next\n        return True",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(2ⁿ)",
+   "O(n²)",
+   "O(n³)"
+  ],
+  "space": "O(1)",
+  "why": "Three passes over at most n nodes; only pointers are stored."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isPalindrome(self, head: Optional[ListNode]) -> bool:",
+   "        slow = fast = head",
+   "        while fast and fast.next:",
+   "            slow = slow.next",
+   "            fast = fast.next.next",
+   "        prev = None",
+   "        while slow:\n            slow.next, prev, slow = prev, slow, slow.next",
+   "        left, right = head, prev",
+   "        while right:",
+   "            if left.val != right.val:\n                return False",
+   "            left, right = left.next, right.next",
+   "        return True"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "palindrome-linked-list",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Tree BFS",
+   "Linked list techniques",
+   "Two pointers",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Fast and slow pointers",
+   "Linked list reversal"
+  ],
+  "problem": [
+   {
+    "text": "Return True if a singly linked list reads the same forwards and backwards. The follow-up asks for O(n) time and O(1) space.",
+    "type": "p"
+   },
+   {
+    "input": "head = [1, 2, 2, 1]",
+    "output": "true",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "linked list reads the same backwards"
+  ]
+ }
+}

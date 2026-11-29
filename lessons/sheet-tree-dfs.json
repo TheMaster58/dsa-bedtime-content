@@ -45,7 +45,10 @@
     "**Serialize and Deserialize Binary Tree** · O(n) time · O(n) space",
     "**Diameter of Binary Tree** · O(n) time · O(h) space",
     "**Balanced Binary Tree** · O(n) time · O(h) space",
-    "**Count Good Nodes in Binary Tree** · O(n) time · O(h) space"
+    "**Count Good Nodes in Binary Tree** · O(n) time · O(h) space",
+    "**Symmetric Tree** · O(n) time · O(h) space",
+    "**Convert Sorted Array to Binary Search Tree** · O(n) time · O(log n) space",
+    "**Lowest Common Ancestor of a Binary Tree** · O(n) time · O(h) space"
    ],
    "type": "bullets"
   },

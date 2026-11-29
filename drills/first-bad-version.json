@@ -1,0 +1,56 @@
+{
+ "code": "class Solution:\n    def firstBadVersion(self, n: int) -> int:\n        lo, hi = 1, n\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if isBadVersion(mid):\n                hi = mid\n            else:\n                lo = mid + 1\n        return lo",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n + m)",
+   "O(log n)",
+   "O(n)",
+   "O(n log n)"
+  ],
+  "space": "O(1)",
+  "why": "Each call halves the range."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def firstBadVersion(self, n: int) -> int:",
+   "        lo, hi = 1, n",
+   "        while lo < hi:",
+   "            mid = (lo + hi) // 2",
+   "            if isBadVersion(mid):\n                hi = mid",
+   "            else:\n                lo = mid + 1",
+   "        return lo"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "first-bad-version",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Graph BFS and DFS",
+   "Binary search",
+   "Hash maps and sets",
+   "1-D dynamic programming"
+  ],
+  "lesson": "binary-search",
+  "patterns": [
+   "Binary search"
+  ],
+  "problem": [
+   {
+    "text": "Versions 1 to n were released in order. Once a version is bad, every later one is bad too. Using the given `isBadVersion(v)`, find the first bad version with as few calls as possible.",
+    "type": "p"
+   },
+   {
+    "input": "n = 5, first bad = 4",
+    "output": "4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "first bad version",
+   "minimise API calls"
+  ]
+ }
+}

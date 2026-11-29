@@ -41,7 +41,12 @@
     "**Palindromic Substrings** · O(n²) time · O(1) space",
     "**Remove Nth Node From End Of List** · O(L) time · O(1) space",
     "**Two Sum II** · O(n) time · O(1) space",
-    "**Trapping Rain Water** · O(n) time · O(1) space"
+    "**Trapping Rain Water** · O(n) time · O(1) space",
+    "**Move Zeroes** · O(n) time · O(1) space",
+    "**Squares of a Sorted Array** · O(n) time · O(n) space",
+    "**Sort Colors** · O(n) time · O(1) space",
+    "**Next Permutation** · O(n) time · O(1) space",
+    "**Rotate Array** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

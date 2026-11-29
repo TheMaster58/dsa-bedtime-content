@@ -1,0 +1,260 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Swap every two adjacent nodes of a linked list and return the new head. Change the links, not the values.",
+   "type": "p"
+  },
+  {
+   "input": "head = [1, 2, 3, 4]",
+   "output": "[2, 1, 4, 3]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "For a pair `a → b` after `prev`: point `prev` at `b`, `a` at what came after `b`, and `b` at `a`. Then `a` is the node before the next pair. A dummy head turns the first pair into a normal case. (It's Reverse Nodes in k-Group with k = 2.)",
+   "title": "Three links per pair",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Swap each pair of neighbouring nodes by relinking them (not by swapping values). A dummy node before the head makes the first pair like any other.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pair (1, 2): prev → 2 → 1 → rest. prev jumps to 1.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "1"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Pair (3, 4): prev → 4 → 3 → rest. prev jumps to 3.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "2": "good",
+        "3": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "1"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        },
+        {
+         "id": "3",
+         "value": "3"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "5 has no partner: it stays.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "4": "dim"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "1"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        },
+        {
+         "id": "3",
+         "value": "3"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def swapPairs(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        prev = dummy\n        while prev.next and prev.next.next:\n            a, b = prev.next, prev.next.next\n            prev.next, a.next, b.next = b, b.next, a\n            prev = a\n        return dummy.next",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 11,
+     "text": "A full pair must remain."
+    },
+    {
+     "line": 13,
+     "text": "All three links change at once, from the old values."
+    },
+    {
+     "line": 14,
+     "text": "a is now the second node of the pair."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass, a few pointers."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Draw the before and after links; tuple assignment changes them all from the old values, which avoids temporary variables.",
+   "title": "Pattern: dummy head + relinking",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[1]: no pair to swap.",
+   "question": "head = [1]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Linked list"
+ ],
+ "schema": 2,
+ "signals": [
+  "swap adjacent nodes",
+  "don't change values"
+ ],
+ "slug": "swap-nodes-in-pairs",
+ "tagline": "Relink each pair through a prev pointer, starting from a dummy.",
+ "title": "Swap Nodes in Pairs"
+}

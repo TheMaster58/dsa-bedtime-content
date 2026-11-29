@@ -1,0 +1,96 @@
+{
+ "bugs": [
+  {
+   "buggy": "if x <= 0 or (x % 10 == 0 and x != 0):",
+   "got": "False",
+   "input": "x = 0",
+   "kind": "comparison",
+   "line": 3,
+   "want": "True",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "return True",
+   "got": "True",
+   "input": "x = 10",
+   "kind": "return",
+   "line": 4,
+   "want": "False",
+   "why": "The function returns the opposite answer here."
+  },
+  {
+   "buggy": "rev = 1",
+   "got": "False",
+   "input": "x = 121",
+   "kind": "start-value",
+   "line": 5,
+   "want": "True",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  }
+ ],
+ "code": "class Solution:\n    def isPalindrome(self, x: int) -> bool:\n        if x < 0 or (x % 10 == 0 and x != 0):\n            return False\n        rev = 0\n        while x > rev:\n            rev = rev * 10 + x % 10\n            x //= 10\n        return x == rev or x == rev // 10",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(log x)",
+   "O(1)",
+   "O(k log n)",
+   "O(n)"
+  ],
+  "space": "O(1)",
+  "why": "Half of the digits are moved."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isPalindrome(self, x: int) -> bool:",
+   "        if x < 0 or (x % 10 == 0 and x != 0):\n            return False",
+   "        rev = 0",
+   "        while x > rev:",
+   "            rev = rev * 10 + x % 10",
+   "            x //= 10",
+   "        return x == rev or x == rev // 10"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "palindrome-number",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Topological sort",
+   "Simulation and in-place tricks",
+   "Hash maps and sets",
+   "Stack"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Math"
+  ],
+  "problem": [
+   {
+    "text": "Return True if the integer `x` reads the same backwards. Try it without converting to a string.",
+    "type": "p"
+   },
+   {
+    "input": "x = 121",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "explain": "it reads 121-",
+    "input": "x = -121",
+    "output": "false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "integer reads the same backwards",
+   "without a string"
+  ]
+ }
+}

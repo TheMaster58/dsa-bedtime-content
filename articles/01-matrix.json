@@ -1,0 +1,265 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a grid of 0s and 1s, return a grid where each cell holds its distance (in up/down/left/right steps) to the nearest 0.",
+   "type": "p"
+  },
+  {
+   "input": "mat = [[0, 0, 0], [0, 1, 0], [1, 1, 1]]",
+   "output": "[[0, 0, 0], [0, 1, 0], [1, 2, 1]]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "A BFS from every 1 until it finds a 0: O((rows · cols)²).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Put every 0 in the queue at distance 0 and BFS outward, as in Walls and Gates. The first wave to reach a 1 comes from its nearest 0. Mark unvisited 1s (e.g. −1) so each cell is set once.",
+   "title": "Search from the zeros instead",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Distance from each cell to the nearest 0. Start a BFS from every 0 at once; each wave is one step further.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "distance",
+       "marks": {
+        "0,0": "good",
+        "2,2": "good"
+       },
+       "rows": [
+        [
+         "0",
+         "?",
+         "?",
+         "?"
+        ],
+        [
+         "?",
+         "?",
+         "?",
+         "?"
+        ],
+        [
+         "?",
+         "?",
+         "0",
+         "?"
+        ],
+        [
+         "?",
+         "?",
+         "?",
+         "?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Wave 1: 6 cells are 1 step from the nearest 0.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "distance",
+       "marks": {
+        "0,1": "active",
+        "1,0": "active",
+        "1,2": "active",
+        "2,1": "active",
+        "2,3": "active",
+        "3,2": "active"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "?",
+         "?"
+        ],
+        [
+         "1",
+         "?",
+         "1",
+         "?"
+        ],
+        [
+         "?",
+         "1",
+         "0",
+         "1"
+        ],
+        [
+         "?",
+         "?",
+         "1",
+         "?"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Wave 2: 6 cells are 2 steps from the nearest 0.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "distance",
+       "marks": {
+        "0,2": "active",
+        "1,1": "active",
+        "1,3": "active",
+        "2,0": "active",
+        "3,1": "active",
+        "3,3": "active"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "?"
+        ],
+        [
+         "1",
+         "2",
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "1",
+         "0",
+         "1"
+        ],
+        [
+         "?",
+         "2",
+         "1",
+         "2"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Wave 3: 2 cells are 3 steps from the nearest 0.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "distance",
+       "marks": {
+        "0,3": "active",
+        "3,0": "active"
+       },
+       "rows": [
+        [
+         "0",
+         "1",
+         "2",
+         "3"
+        ],
+        [
+         "1",
+         "2",
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "1",
+         "0",
+         "1"
+        ],
+        [
+         "3",
+         "2",
+         "1",
+         "2"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import deque\n\nclass Solution:\n    def updateMatrix(self, mat: List[List[int]]) -> List[List[int]]:\n        rows, cols = len(mat), len(mat[0])\n        q = deque()\n        for r in range(rows):\n            for c in range(cols):\n                if mat[r][c] == 0:\n                    q.append((r, c))\n                else:\n                    mat[r][c] = -1\n        while q:\n            r, c = q.popleft()\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < rows and 0 <= y < cols and mat[x][y] == -1:\n                    mat[x][y] = mat[r][c] + 1\n                    q.append((x, y))\n        return mat",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 12,
+     "text": "−1 = not reached yet."
+    },
+    {
+     "line": 17,
+     "text": "One step further than the cell we came from."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(rows · cols)",
+   "time": "O(rows · cols)",
+   "type": "complexity",
+   "why": "Each cell is queued once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Distance to the nearest of many sources → queue all sources first. (A two-pass DP, top-left then bottom-right, also works here.)",
+   "title": "Pattern: multi-source BFS",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "BFS reaches cells in order of distance, so the first visit is the shortest.",
+   "question": "Why is BFS (not DFS) needed?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS",
+  "Multi-source search"
+ ],
+ "schema": 2,
+ "signals": [
+  "distance to the nearest 0"
+ ],
+ "slug": "01-matrix",
+ "tagline": "Multi-source BFS from every 0 at once.",
+ "title": "01 Matrix"
+}

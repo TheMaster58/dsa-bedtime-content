@@ -1,0 +1,246 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "An image is a grid of colours. Starting at `(sr, sc)`, repaint that pixel and every pixel of the same original colour connected to it up, down, left or right, with `color`. Return the image.",
+   "type": "p"
+  },
+  {
+   "input": "image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2",
+   "output": "[[2,2,2],[2,2,0],[2,0,1]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Search outward from the start, repainting as you go; only move into cells that still have the original colour. One catch: if the new colour equals the old one, nothing changes, and repainting would loop forever, so return straight away.",
+   "title": "The paint bucket",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Start at (1, 1), colour 1. Repaint it and every cell of the same colour connected to it (up, down, left, right) with 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "image",
+       "marks": {
+        "1,1": "active"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "1",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Spread 1: 2 more connected cells of colour 1 repainted.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "image",
+       "marks": {
+        "0,1": "good",
+        "1,0": "good"
+       },
+       "rows": [
+        [
+         "1",
+         "2",
+         "1",
+         "0"
+        ],
+        [
+         "2",
+         "2",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "1",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Spread 2: 3 more connected cells of colour 1 repainted.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "image",
+       "marks": {
+        "0,0": "good",
+        "0,2": "good",
+        "2,0": "good"
+       },
+       "rows": [
+        [
+         "2",
+         "2",
+         "2",
+         "0"
+        ],
+        [
+         "2",
+         "2",
+         "0",
+         "0"
+        ],
+        [
+         "2",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "1",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Nothing left to reach. The bottom-right group isn't connected, so it keeps its colour.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "image",
+       "rows": [
+        [
+         "2",
+         "2",
+         "2",
+         "0"
+        ],
+        [
+         "2",
+         "2",
+         "0",
+         "0"
+        ],
+        [
+         "2",
+         "0",
+         "1",
+         "1"
+        ],
+        [
+         "0",
+         "1",
+         "1",
+         "1"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:\n        old = image[sr][sc]\n        if old == color:\n            return image\n        rows, cols = len(image), len(image[0])\n\n        def paint(r, c):\n            if 0 <= r < rows and 0 <= c < cols and image[r][c] == old:\n                image[r][c] = color\n                paint(r + 1, c)\n                paint(r - 1, c)\n                paint(r, c + 1)\n                paint(r, c - 1)\n\n        paint(sr, sc)\n        return image",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Otherwise painted cells still look \"old\" and the search never ends."
+    },
+    {
+     "line": 10,
+     "text": "Painting marks the cell as visited."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(rows · cols)",
+   "time": "O(rows · cols)",
+   "type": "complexity",
+   "why": "Each pixel is painted once; recursion can be as deep as the region."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "The base of every grid search: Number of Islands, Max Area of Island and Surrounded Regions are flood fills with a twist.",
+   "title": "Pattern: flood fill",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Return the image unchanged.",
+   "question": "What if color equals the starting colour?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph DFS",
+  "Grid flood fill"
+ ],
+ "schema": 2,
+ "signals": [
+  "repaint connected pixels",
+  "same colour"
+ ],
+ "slug": "flood-fill",
+ "tagline": "Paint-bucket: BFS or DFS from the start over cells of the same colour.",
+ "title": "Flood Fill"
+}

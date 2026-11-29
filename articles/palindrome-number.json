@@ -1,0 +1,172 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return True if the integer `x` reads the same backwards. Try it without converting to a string.",
+   "type": "p"
+  },
+  {
+   "input": "x = 121",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "explain": "it reads 121-",
+   "input": "x = -121",
+   "output": "false",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Negative numbers and numbers ending in 0 (except 0) can't be palindromes. Otherwise pop digits off the end into `rev` until `rev >= x`. Then x is the first half and rev the reversed second half: equal (even length) or equal after dropping rev's last digit (odd length, the middle digit).",
+   "title": "Only half is needed",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Without converting to a string: reverse only the second half of the digits and compare it with the first half. Stop when the reversed part is at least as big as what's left.",
+     "parts": [
+      {
+       "items": [
+        [
+         "x",
+         "1221"
+        ],
+        [
+         "reversed half",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Move the last digit over: x = 122, reversed half = 1.",
+     "parts": [
+      {
+       "items": [
+        [
+         "x",
+         "122",
+         "hot"
+        ],
+        [
+         "reversed half",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Move the last digit over: x = 12, reversed half = 12.",
+     "parts": [
+      {
+       "items": [
+        [
+         "x",
+         "12",
+         "hot"
+        ],
+        [
+         "reversed half",
+         "12",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "x = 12, reversed = 12: equal, a palindrome.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def isPalindrome(self, x: int) -> bool:\n        if x < 0 or (x % 10 == 0 and x != 0):\n            return False\n        rev = 0\n        while x > rev:\n            rev = rev * 10 + x % 10\n            x //= 10\n        return x == rev or x == rev // 10",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "A trailing 0 would need a leading 0."
+    },
+    {
+     "line": 9,
+     "text": "rev // 10 drops the middle digit when the length is odd."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(log x)",
+   "type": "complexity",
+   "why": "Half of the digits are moved."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Same digit-popping loop as Reverse Integer; reversing only half avoids overflow in fixed-size languages.",
+   "title": "Pattern: digits with % and //",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "False: it ends in 0.",
+   "question": "x = 10?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Math",
+ "minutes": 5,
+ "patterns": [
+  "Math"
+ ],
+ "schema": 2,
+ "signals": [
+  "integer reads the same backwards",
+  "without a string"
+ ],
+ "slug": "palindrome-number",
+ "tagline": "Reverse the second half of the digits and compare with the first half.",
+ "title": "Palindrome Number"
+}

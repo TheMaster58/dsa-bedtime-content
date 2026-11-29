@@ -1,0 +1,95 @@
+{
+ "bugs": [
+  {
+   "buggy": "if root is None and root is p or root is q:",
+   "got": "raises AttributeError",
+   "input": "root = [1, 2], p = 1, q = 2",
+   "kind": "logic",
+   "line": 3,
+   "want": "1",
+   "why": "`or` became `and`, so the condition is far too strict."
+  },
+  {
+   "buggy": "left = self.lowestCommonAncestor(root.right, p, q)",
+   "got": "None",
+   "input": "root = [3, 5, 1, 6, 2, 0, 8, None, None, 7, 4], p = 5, q = 4",
+   "kind": "left-right",
+   "line": 5,
+   "want": "5",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  },
+  {
+   "buggy": "right = self.lowestCommonAncestor(root.left, p, q)",
+   "got": "3",
+   "input": "root = [3, 5, 1, 6, 2, 0, 8, None, None, 7, 4], p = 5, q = 4",
+   "kind": "left-right",
+   "line": 6,
+   "want": "5",
+   "why": "`.right` became `.left`: it follows the wrong child."
+  }
+ ],
+ "code": "class Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n        if root is None or root is p or root is q:\n            return root\n        left = self.lowestCommonAncestor(root.left, p, q)\n        right = self.lowestCommonAncestor(root.right, p, q)\n        if left and right:\n            return root\n        return left or right",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n²)",
+   "O(n)",
+   "O(2ⁿ)",
+   "O(n log n)"
+  ],
+  "space": "O(h)",
+  "why": "Each node is visited at most once."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':",
+   "        if root is None or root is p or root is q:\n            return root",
+   "        left = self.lowestCommonAncestor(root.left, p, q)",
+   "        right = self.lowestCommonAncestor(root.right, p, q)",
+   "        if left and right:\n            return root",
+   "        return left or right"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "lowest-common-ancestor-of-a-binary-tree",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Heaps and top-k",
+   "Linked list techniques",
+   "Sliding window",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "Tree DFS"
+  ],
+  "problem": [
+   {
+    "text": "Given a binary tree (not a BST) and two of its nodes `p` and `q`, return their lowest common ancestor: the deepest node that has both below it. A node counts as its own descendant.",
+    "type": "p"
+   },
+   {
+    "input": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 5, q = 1",
+    "output": "3",
+    "type": "example"
+   },
+   {
+    "explain": "5 is above 4",
+    "input": "same tree, p = 5, q = 4",
+    "output": "5",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "lowest common ancestor",
+   "not a BST"
+  ]
+ }
+}

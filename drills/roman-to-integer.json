@@ -1,0 +1,83 @@
+{
+ "bugs": [
+  {
+   "buggy": "total = 1",
+   "got": "4",
+   "input": "s = 'III'",
+   "kind": "start-value",
+   "line": 4,
+   "want": "3",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "if i + 1 <= len(s) and value[c] < value[s[i + 1]]:",
+   "got": "raises IndexError",
+   "input": "s = 'III'",
+   "kind": "comparison",
+   "line": 6,
+   "want": "3",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "class Solution:\n    def romanToInt(self, s: str) -> int:\n        value = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n        total = 0\n        for i, c in enumerate(s):\n            if i + 1 < len(s) and value[c] < value[s[i + 1]]:\n                total -= value[c]\n            else:\n                total += value[c]\n        return total",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n · m)",
+   "O(n)",
+   "O(n + m)",
+   "O(n³)"
+  ],
+  "space": "O(1)",
+  "why": "One pass."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def romanToInt(self, s: str) -> int:",
+   "        value = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}",
+   "        total = 0",
+   "        for i, c in enumerate(s):",
+   "            if i + 1 < len(s) and value[c] < value[s[i + 1]]:\n                total -= value[c]",
+   "            else:\n                total += value[c]",
+   "        return total"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "roman-to-integer",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Tries",
+   "2-D dynamic programming",
+   "Simulation and in-place tricks",
+   "Intervals"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Math",
+   "String"
+  ],
+  "problem": [
+   {
+    "text": "Convert a Roman numeral (I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000) to an integer. A smaller symbol before a larger one is subtracted: IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900.",
+    "type": "p"
+   },
+   {
+    "explain": "M + CM + XC + IV",
+    "input": "s = \"MCMXCIV\"",
+    "output": "1994",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "roman numeral",
+   "subtractive notation"
+  ]
+ }
+}

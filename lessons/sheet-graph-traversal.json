@@ -43,7 +43,9 @@
     "**Walls and Gates** · O(rows · cols) time · O(rows · cols) space",
     "**Word Ladder** · O(n · L²) time · O(n · L²) space",
     "**Reconstruct Itinerary** · O(E log E) time · O(E) space",
-    "**Cheapest Flights Within K Stops** · O(k · E) time · O(n) space"
+    "**Cheapest Flights Within K Stops** · O(k · E) time · O(n) space",
+    "**Flood Fill** · O(rows · cols) time · O(rows · cols) space",
+    "**01 Matrix** · O(rows · cols) time · O(rows · cols) space"
    ],
    "type": "bullets"
   },

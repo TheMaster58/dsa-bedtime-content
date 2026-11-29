@@ -1,0 +1,387 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the element that appears more than ⌊n / 2⌋ times in `nums` (it always exists). Can you do it in O(1) extra space?",
+   "type": "p"
+  },
+  {
+   "input": "nums = [2, 2, 1, 1, 1, 2, 2]",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Count with a dictionary (O(n) space), or sort and take the middle element (O(n log n)).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Imagine pairing every majority element with a different element and removing both: since the majority is more than half, some are left. The voting loop does this on the fly with one candidate and a count.",
+   "title": "Pair off and cancel",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Boyer–Moore voting: keep a candidate and a counter. A matching number votes for it, a different one cancels a vote. The majority has more votes than everyone else together, so it survives.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "2",
+        "2",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "candidate",
+         "–"
+        ],
+        [
+         "count",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Count is 0: 2 becomes the candidate, count 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "2",
+        "2",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "candidate",
+         "2",
+         "hot"
+        ],
+        [
+         "count",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "2 matches: count 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "2",
+        "2",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "candidate",
+         "2",
+         "hot"
+        ],
+        [
+         "count",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1 differs: cancel one vote, count 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "2",
+        "2",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "candidate",
+         "2",
+         "hot"
+        ],
+        [
+         "count",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1 differs: cancel one vote, count 0.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "bad"
+       },
+       "values": [
+        "2",
+        "2",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "candidate",
+         "2",
+         "hot"
+        ],
+        [
+         "count",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Count is 0: 1 becomes the candidate, count 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "2",
+        "2",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "candidate",
+         "1",
+         "hot"
+        ],
+        [
+         "count",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "2 differs: cancel one vote, count 0.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "5": "bad"
+       },
+       "values": [
+        "2",
+        "2",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "candidate",
+         "1",
+         "hot"
+        ],
+        [
+         "count",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Count is 0: 2 becomes the candidate, count 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "6": "good"
+       },
+       "values": [
+        "2",
+        "2",
+        "1",
+        "1",
+        "1",
+        "2",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "candidate",
+         "2",
+         "hot"
+        ],
+        [
+         "count",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The candidate left is 2.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        candidate, count = None, 0\n        for x in nums:\n            if count == 0:\n                candidate = x\n            count += 1 if x == candidate else -1\n        return candidate",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "All votes so far cancelled out: start fresh with this number."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass, two variables."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"More than half\" → voting. For \"more than n / 3\", keep two candidates (Majority Element II), then verify.",
+   "title": "Pattern: Boyer–Moore voting",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Not by itself: you'd need a second pass to check the candidate's count.",
+   "question": "Does this work if there might be no majority?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Boyer–Moore voting"
+ ],
+ "schema": 2,
+ "signals": [
+  "appears more than n / 2 times"
+ ],
+ "slug": "majority-element",
+ "tagline": "Boyer–Moore voting: different numbers cancel; the majority survives.",
+ "title": "Majority Element"
+}

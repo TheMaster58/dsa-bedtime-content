@@ -1,0 +1,300 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a string of letters (case-sensitive), return the length of the longest palindrome that can be built from them, in any order.",
+   "type": "p"
+  },
+  {
+   "explain": "e.g. \"dccaccd\"",
+   "input": "s = \"abccccdd\"",
+   "output": "7",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Each side of a palindrome mirrors the other, so letters are used in pairs: `count // 2 * 2` of each. If any letter has an odd count, one spare can sit in the centre: + 1.",
+   "title": "Pairs plus one",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "We may rearrange the letters. A palindrome uses letters in pairs, mirrored around the middle, plus at most one single letter in the centre.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "a",
+        "b",
+        "c",
+        "c",
+        "c",
+        "c",
+        "d",
+        "d"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "4"
+        ],
+        [
+         "d",
+         "2"
+        ]
+       ],
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "'a' × 1: use 0 of them in pairs.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "4"
+        ],
+        [
+         "d",
+         "2"
+        ]
+       ],
+       "hot": "a",
+       "kind": "map",
+       "label": "count"
+      },
+      {
+       "items": [
+        [
+         "length",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'b' × 1: use 0 of them in pairs.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "4"
+        ],
+        [
+         "d",
+         "2"
+        ]
+       ],
+       "hot": "b",
+       "kind": "map",
+       "label": "count"
+      },
+      {
+       "items": [
+        [
+         "length",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'c' × 4: use 4 of them in pairs.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "4"
+        ],
+        [
+         "d",
+         "2"
+        ]
+       ],
+       "hot": "c",
+       "kind": "map",
+       "label": "count"
+      },
+      {
+       "items": [
+        [
+         "length",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'d' × 2: use 2 of them in pairs.",
+     "parts": [
+      {
+       "entries": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "4"
+        ],
+        [
+         "d",
+         "2"
+        ]
+       ],
+       "hot": "d",
+       "kind": "map",
+       "label": "count"
+      },
+      {
+       "items": [
+        [
+         "length",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "A letter is left over, so one goes in the middle: + 1.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import Counter\n\nclass Solution:\n    def longestPalindrome(self, s: str) -> int:\n        counts = Counter(s).values()\n        length = sum(c // 2 * 2 for c in counts)\n        if any(c % 2 for c in counts):\n            length += 1\n        return length",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Round down to an even number: the letters usable in pairs."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "At most 52 different letters."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "A rearrangement can be a palindrome iff at most one letter has an odd count (Palindrome Permutation).",
+   "title": "Pattern: palindromes and parity",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1: 'A' and 'a' are different letters.",
+   "question": "s = \"Aa\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Counting",
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "longest palindrome you can build",
+  "rearrange letters"
+ ],
+ "slug": "longest-palindrome",
+ "tagline": "Use every letter in pairs, plus one leftover in the middle.",
+ "title": "Longest Palindrome"
+}

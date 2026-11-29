@@ -1,0 +1,99 @@
+{
+ "bugs": [
+  {
+   "buggy": "i += 2",
+   "got": "[6, 2, 7, 1, 5, 3, 4]",
+   "input": "nums = [1, 2, 3, 4, 5, 6, 7], k = 3",
+   "kind": "step",
+   "line": 8,
+   "want": "[5, 6, 7, 1, 2, 3, 4]",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  },
+  {
+   "buggy": "reverse(0, n)",
+   "got": "raises IndexError",
+   "input": "nums = [1, 2], k = 3",
+   "kind": "off-by-one",
+   "line": 10,
+   "want": "[2, 1]",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "reverse(0, k + 1)",
+   "got": "raises IndexError",
+   "input": "nums = [1, 2], k = 3",
+   "kind": "arithmetic",
+   "line": 11,
+   "want": "[2, 1]",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        n = len(nums)\n        k %= n\n        def reverse(i, j):\n            while i < j:\n                nums[i], nums[j] = nums[j], nums[i]\n                i += 1\n                j -= 1\n        reverse(0, n - 1)\n        reverse(0, k - 1)\n        reverse(k, n - 1)",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n³)",
+   "O(n)",
+   "O(1)",
+   "O(n · m)"
+  ],
+  "space": "O(1)",
+  "why": "Every element is swapped about twice."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def rotate(self, nums: List[int], k: int) -> None:",
+   "        n = len(nums)",
+   "        k %= n",
+   "        def reverse(i, j):",
+   "            while i < j:",
+   "                nums[i], nums[j] = nums[j], nums[i]",
+   "                i += 1",
+   "                j -= 1",
+   "        reverse(0, n - 1)",
+   "        reverse(0, k - 1)",
+   "        reverse(k, n - 1)"
+  ],
+  "groups": [
+   [
+    6,
+    7
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "rotate-array",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Tree DFS (and BSTs)",
+   "Two pointers",
+   "Bit manipulation",
+   "Topological sort"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Array",
+   "Reversal"
+  ],
+  "problem": [
+   {
+    "text": "Rotate `nums` to the right by `k` steps, in place: each element moves k places right, wrapping around the end.",
+    "type": "p"
+   },
+   {
+    "input": "nums = [1, 2, 3, 4, 5, 6, 7], k = 3",
+    "output": "[5, 6, 7, 1, 2, 3, 4]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "rotate right by k",
+   "in place"
+  ]
+ }
+}

@@ -41,7 +41,9 @@
     "**Plus One** · O(n) time · O(1) extra space",
     "**Pow(x, n)** · O(log n) time · O(1) space",
     "**Multiply Strings** · O(m · n) time · O(m + n) space",
-    "**Reverse Integer** · O(log x) time · O(1) space"
+    "**Reverse Integer** · O(log x) time · O(1) space",
+    "**Roman to Integer** · O(n) time · O(1) space",
+    "**Palindrome Number** · O(log x) time · O(1) space"
    ],
    "type": "bullets"
   },

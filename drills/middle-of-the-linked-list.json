@@ -1,0 +1,94 @@
+{
+ "bugs": [
+  {
+   "buggy": "while fast or fast.next:",
+   "got": "raises AttributeError",
+   "input": "head = [1]",
+   "kind": "logic",
+   "line": 4,
+   "want": "[1]",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "slow = slow",
+   "got": "[1, 2, 3, 4, 5]",
+   "input": "head = [1, 2, 3, 4, 5]",
+   "kind": "pointer",
+   "line": 5,
+   "want": "[3, 4, 5]",
+   "why": "The pointer no longer moves forward."
+  },
+  {
+   "buggy": "fast = fast.next",
+   "got": "[5]",
+   "input": "head = [1, 2, 3, 4, 5]",
+   "kind": "pointer",
+   "line": 6,
+   "want": "[3, 4, 5]",
+   "why": "`.next.next` became `.next`: the pointer moves one step instead of two."
+  }
+ ],
+ "code": "class Solution:\n    def middleNode(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n        return slow",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n · m)",
+   "O(n)",
+   "O(1)",
+   "O(k log n)"
+  ],
+  "space": "O(1)",
+  "why": "One pass, two pointers."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def middleNode(self, head: Optional[ListNode]) -> Optional[ListNode]:",
+   "        slow = fast = head",
+   "        while fast and fast.next:",
+   "            slow = slow.next",
+   "            fast = fast.next.next",
+   "        return slow"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "middle-of-the-linked-list",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Linked list techniques",
+   "Sliding window",
+   "Union-find",
+   "2-D dynamic programming"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Fast and slow pointers"
+  ],
+  "problem": [
+   {
+    "text": "Return the middle node of a linked list. With two middle nodes, return the second one.",
+    "type": "p"
+   },
+   {
+    "input": "head = [1, 2, 3, 4, 5]",
+    "output": "[3, 4, 5]",
+    "type": "example"
+   },
+   {
+    "input": "head = [1, 2, 3, 4, 5, 6]",
+    "output": "[4, 5, 6]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "middle node",
+   "second middle if even"
+  ]
+ }
+}

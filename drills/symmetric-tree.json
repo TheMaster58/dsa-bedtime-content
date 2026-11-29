@@ -1,0 +1,87 @@
+{
+ "bugs": [
+  {
+   "buggy": "if a or not b:",
+   "got": "False",
+   "input": "root = [1, 2, 2, 3, 4, 4, 3]",
+   "kind": "logic",
+   "line": 4,
+   "want": "True",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "return a.val != b.val and mirror(a.left, b.right) and mirror(a.right, b.left)",
+   "got": "False",
+   "input": "root = [1, 2, 2, 3, 4, 4, 3]",
+   "kind": "comparison",
+   "line": 6,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return mirror(root.right, root.right)",
+   "got": "False",
+   "input": "root = [1, 2, 2, 3, 4, 4, 3]",
+   "kind": "left-right",
+   "line": 7,
+   "want": "True",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  }
+ ],
+ "code": "class Solution:\n    def isSymmetric(self, root: Optional[TreeNode]) -> bool:\n        def mirror(a, b):\n            if not a or not b:\n                return a is b\n            return a.val == b.val and mirror(a.left, b.right) and mirror(a.right, b.left)\n        return mirror(root.left, root.right)",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n log n)",
+   "O(n²)",
+   "O(1)"
+  ],
+  "space": "O(h)",
+  "why": "Each node is compared once; recursion depth is the height."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isSymmetric(self, root: Optional[TreeNode]) -> bool:",
+   "        def mirror(a, b):",
+   "            if not a or not b:\n                return a is b",
+   "            return a.val == b.val and mirror(a.left, b.right) and mirror(a.right, b.left)",
+   "        return mirror(root.left, root.right)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "symmetric-tree",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Heaps and top-k",
+   "Topological sort",
+   "Stack",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "Tree DFS"
+  ],
+  "problem": [
+   {
+    "text": "Return True if a binary tree is a mirror image of itself around its centre.",
+    "type": "p"
+   },
+   {
+    "input": "root = [1, 2, 2, 3, 4, 4, 3]",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "input": "root = [1, 2, 2, null, 3, null, 3]",
+    "output": "false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "mirror image of itself"
+  ]
+ }
+}

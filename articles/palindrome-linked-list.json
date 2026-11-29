@@ -1,0 +1,352 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return True if a singly linked list reads the same forwards and backwards. The follow-up asks for O(n) time and O(1) space.",
+   "type": "p"
+  },
+  {
+   "input": "head = [1, 2, 2, 1]",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Copy the values into a list and check `vals == vals[::-1]`: O(n) space.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A singly linked list can't go backwards, but you can reverse part of it. Slow/fast pointers find the middle; reverse the list from there; then walk from the head and from the reversed half together, comparing values.",
+   "title": "Make the back half walk backwards",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Find the middle with slow and fast pointers, reverse the second half, then compare the two halves node by node.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "2"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "fast reaches the end when slow is at index 3: the second half starts there.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "3": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "2"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        }
+       ],
+       "pointers": {
+        "slow": "3"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Reverse the second half: [1, 2].",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "first half",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "second half, reversed",
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Compare 1 and 1: equal.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "first half",
+       "marks": {
+        "0": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "second half, reversed",
+       "marks": {
+        "0": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Compare 2 and 2: equal.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "first half",
+       "marks": {
+        "1": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "second half, reversed",
+       "marks": {
+        "1": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Every pair matched: a palindrome.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def isPalindrome(self, head: Optional[ListNode]) -> bool:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n        prev = None\n        while slow:\n            slow.next, prev, slow = prev, slow, slow.next\n        left, right = head, prev\n        while right:\n            if left.val != right.val:\n                return False\n            left, right = left.next, right.next\n        return True",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "When fast falls off, slow is at the middle."
+    },
+    {
+     "line": 15,
+     "text": "Reverse from the middle to the end."
+    },
+    {
+     "line": 17,
+     "text": "The reversed half is never longer, so it decides when to stop."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Three passes over at most n nodes; only pointers are stored."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Slow/fast to find the middle and in-place reversal are the two linked-list moves behind Reorder List and this problem.",
+   "title": "Pattern: middle + reverse",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Yes, the back half stays reversed; reverse it again if the caller needs the original.",
+   "question": "Is this list changed afterwards?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Fast and slow pointers",
+  "Linked list reversal"
+ ],
+ "schema": 2,
+ "signals": [
+  "linked list reads the same backwards"
+ ],
+ "slug": "palindrome-linked-list",
+ "tagline": "Find the middle, reverse the back half, compare.",
+ "title": "Palindrome Linked List"
+}

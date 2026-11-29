@@ -44,7 +44,12 @@
     "**Add Two Numbers** · O(max(m, n)) time · O(1) extra space",
     "**Find the Duplicate Number** · O(n) time · O(1) space",
     "**Reverse Nodes in k-Group** · O(n) time · O(1) space",
-    "**LRU Cache** · O(1) per operation time · O(capacity) space"
+    "**LRU Cache** · O(1) per operation time · O(capacity) space",
+    "**Palindrome Linked List** · O(n) time · O(1) space",
+    "**Middle of the Linked List** · O(n) time · O(1) space",
+    "**Swap Nodes in Pairs** · O(n) time · O(1) space",
+    "**Odd Even Linked List** · O(n) time · O(1) space",
+    "**Rotate List** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

@@ -1,0 +1,90 @@
+{
+ "bugs": [
+  {
+   "buggy": "if mat[r][c] != 0:",
+   "got": "[[3, 2, 3], [2, 1, 2], [1, 1, 1]]",
+   "input": "mat = [[0, 0, 0], [0, 1, 0], [1, 1, 1]]",
+   "kind": "comparison",
+   "line": 8,
+   "want": "[[0, 0, 0], [0, 1, 0], [1, 2, 1]]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "r, c = q.pop()",
+   "got": "[[0, 0, 0], [0, 1, 0], [3, 2, 1]]",
+   "input": "mat = [[0, 0, 0], [0, 1, 0], [1, 1, 1]]",
+   "kind": "order",
+   "line": 13,
+   "want": "[[0, 0, 0], [0, 1, 0], [1, 2, 1]]",
+   "why": "`popleft()` became `pop()`, so the queue behaves like a stack."
+  },
+  {
+   "buggy": "for x, y in ((r, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
+   "got": "[[0, 0, 0], [0, 1, 0], [-1, -1, -1]]",
+   "input": "mat = [[0, 0, 0], [0, 1, 0], [1, 1, 1]]",
+   "kind": "off-by-one",
+   "line": 14,
+   "want": "[[0, 0, 0], [0, 1, 0], [1, 2, 1]]",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "from collections import deque\nclass Solution:\n    def updateMatrix(self, mat: List[List[int]]) -> List[List[int]]:\n        rows, cols = len(mat), len(mat[0])\n        q = deque()\n        for r in range(rows):\n            for c in range(cols):\n                if mat[r][c] == 0:\n                    q.append((r, c))\n                else:\n                    mat[r][c] = -1\n        while q:\n            r, c = q.popleft()\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < rows and 0 <= y < cols and mat[x][y] == -1:\n                    mat[x][y] = mat[r][c] + 1\n                    q.append((x, y))\n        return mat",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n³)",
+   "O(2ⁿ)",
+   "O(1)",
+   "O(rows · cols)"
+  ],
+  "space": "O(rows · cols)",
+  "why": "Each cell is queued once."
+ },
+ "order": {
+  "chunks": [
+   "from collections import deque",
+   "class Solution:",
+   "    def updateMatrix(self, mat: List[List[int]]) -> List[List[int]]:",
+   "        rows, cols = len(mat), len(mat[0])",
+   "        q = deque()\n        for r in range(rows):\n            for c in range(cols):",
+   "                if mat[r][c] == 0:\n                    q.append((r, c))",
+   "                else:\n                    mat[r][c] = -1",
+   "        while q:\n            r, c = q.popleft()",
+   "            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
+   "                if 0 <= x < rows and 0 <= y < cols and mat[x][y] == -1:",
+   "                    mat[x][y] = mat[r][c] + 1\n                    q.append((x, y))",
+   "        return mat"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "01-matrix",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Graph BFS and DFS",
+   "Backtracking",
+   "Sliding window",
+   "Union-find"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph BFS",
+   "Multi-source search"
+  ],
+  "problem": [
+   {
+    "text": "Given a grid of 0s and 1s, return a grid where each cell holds its distance (in up/down/left/right steps) to the nearest 0.",
+    "type": "p"
+   },
+   {
+    "input": "mat = [[0, 0, 0], [0, 1, 0], [1, 1, 1]]",
+    "output": "[[0, 0, 0], [0, 1, 0], [1, 2, 1]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "distance to the nearest 0"
+  ]
+ }
+}

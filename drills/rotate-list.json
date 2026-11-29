@@ -1,0 +1,98 @@
+{
+ "bugs": [
+  {
+   "buggy": "if head:",
+   "got": "raises AttributeError",
+   "input": "head = [], k = 0",
+   "kind": "logic",
+   "line": 3,
+   "want": "[]",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "n += 2",
+   "got": "[1, 2, 0]",
+   "input": "head = [0, 1, 2], k = 4",
+   "kind": "step",
+   "line": 8,
+   "want": "[2, 0, 1]",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  },
+  {
+   "buggy": "if k != 0:",
+   "got": "[0, 1, 2]",
+   "input": "head = [0, 1, 2], k = 4",
+   "kind": "comparison",
+   "line": 10,
+   "want": "[2, 0, 1]",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        if not head:\n            return None\n        n, tail = 1, head\n        while tail.next:\n            tail = tail.next\n            n += 1\n        k %= n\n        if k == 0:\n            return head\n        tail.next = head\n        new_tail = head\n        for _ in range(n - k - 1):\n            new_tail = new_tail.next\n        new_head = new_tail.next\n        new_tail.next = None\n        return new_head",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n²)",
+   "O(n)",
+   "O(1)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(1)",
+  "why": "Two passes at most."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:",
+   "        if not head:\n            return None",
+   "        n, tail = 1, head",
+   "        while tail.next:",
+   "            tail = tail.next\n            n += 1",
+   "        k %= n",
+   "        if k == 0:\n            return head",
+   "        tail.next = head\n        new_tail = head",
+   "        for _ in range(n - k - 1):\n            new_tail = new_tail.next",
+   "        new_head = new_tail.next",
+   "        new_tail.next = None",
+   "        return new_head"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "rotate-list",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Linked list techniques",
+   "2-D dynamic programming",
+   "Two pointers",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Linked list"
+  ],
+  "problem": [
+   {
+    "text": "Rotate a linked list to the right by `k` places: the last k nodes move to the front. k may be larger than the length.",
+    "type": "p"
+   },
+   {
+    "input": "head = [1, 2, 3, 4, 5], k = 2",
+    "output": "[4, 5, 1, 2, 3]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "rotate right by k places"
+  ]
+ }
+}

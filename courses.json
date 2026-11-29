@@ -16,7 +16,10 @@
      "time-based-key-value-store",
      "copy-list-with-random-pointer",
      "lru-cache",
-     "detect-squares"
+     "detect-squares",
+     "ransom-note",
+     "longest-palindrome",
+     "majority-element"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -31,7 +34,12 @@
      "palindromic-substrings",
      "remove-nth-node-from-end-of-list",
      "two-sum-ii-input-array-is-sorted",
-     "trapping-rain-water"
+     "trapping-rain-water",
+     "move-zeroes",
+     "squares-of-a-sorted-array",
+     "sort-colors",
+     "next-permutation",
+     "rotate-array"
     ],
     "summary": "Two indexes moving towards each other (or in step) replace a nested loop.",
     "title": "Two pointers"
@@ -69,7 +77,8 @@
      "search-a-2d-matrix",
      "koko-eating-bananas",
      "time-based-key-value-store",
-     "median-of-two-sorted-arrays"
+     "median-of-two-sorted-arrays",
+     "first-bad-version"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -83,7 +92,9 @@
      "evaluate-reverse-polish-notation",
      "daily-temperatures",
      "car-fleet",
-     "largest-rectangle-in-histogram"
+     "largest-rectangle-in-histogram",
+     "implement-queue-using-stacks",
+     "backspace-string-compare"
     ],
     "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
     "title": "Stack"
@@ -101,7 +112,12 @@
      "add-two-numbers",
      "find-the-duplicate-number",
      "reverse-nodes-in-k-group",
-     "lru-cache"
+     "lru-cache",
+     "palindrome-linked-list",
+     "middle-of-the-linked-list",
+     "swap-nodes-in-pairs",
+     "odd-even-linked-list",
+     "rotate-list"
     ],
     "summary": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
     "title": "Linked list techniques"
@@ -145,7 +161,8 @@
      "reverse-bits",
      "missing-number",
      "sum-of-two-integers",
-     "single-number"
+     "single-number",
+     "add-binary"
     ],
     "summary": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
     "title": "Bit manipulation"
@@ -165,7 +182,10 @@
      "serialize-and-deserialize-binary-tree",
      "diameter-of-binary-tree",
      "balanced-binary-tree",
-     "count-good-nodes-in-binary-tree"
+     "count-good-nodes-in-binary-tree",
+     "symmetric-tree",
+     "convert-sorted-array-to-binary-search-tree",
+     "lowest-common-ancestor-of-a-binary-tree"
     ],
     "summary": "Trust the recursive call for each subtree, then combine at the node.",
     "title": "Tree DFS (and BSTs)"
@@ -205,7 +225,8 @@
     "problems": [
      "implement-trie-prefix-tree",
      "design-add-and-search-words-data-structure",
-     "word-search-ii"
+     "word-search-ii",
+     "longest-common-prefix"
     ],
     "summary": "A tree of letters where words sharing a prefix share a path.",
     "title": "Tries"
@@ -223,7 +244,9 @@
      "walls-and-gates",
      "word-ladder",
      "reconstruct-itinerary",
-     "cheapest-flights-within-k-stops"
+     "cheapest-flights-within-k-stops",
+     "flood-fill",
+     "01-matrix"
     ],
     "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
     "title": "Graph BFS and DFS"
@@ -314,7 +337,9 @@
      "plus-one",
      "powx-n",
      "multiply-strings",
-     "reverse-integer"
+     "reverse-integer",
+     "roman-to-integer",
+     "palindrome-number"
     ],
     "summary": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
     "title": "Simulation and in-place tricks"
@@ -481,7 +506,7 @@
     "id": "sheet-all",
     "problems": [],
     "summary": "Pattern and complexity for every problem, by category.",
-    "title": "All 150 problems at a glance"
+    "title": "All 175 problems at a glance"
    },
    {
     "id": "sheet-python",
@@ -502,7 +527,10 @@
      "time-based-key-value-store",
      "copy-list-with-random-pointer",
      "lru-cache",
-     "detect-squares"
+     "detect-squares",
+     "ransom-note",
+     "longest-palindrome",
+     "majority-element"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -517,7 +545,12 @@
      "palindromic-substrings",
      "remove-nth-node-from-end-of-list",
      "two-sum-ii-input-array-is-sorted",
-     "trapping-rain-water"
+     "trapping-rain-water",
+     "move-zeroes",
+     "squares-of-a-sorted-array",
+     "sort-colors",
+     "next-permutation",
+     "rotate-array"
     ],
     "summary": "Two indexes moving towards each other (or in step) replace a nested loop.",
     "title": "Two pointers"
@@ -555,7 +588,8 @@
      "search-a-2d-matrix",
      "koko-eating-bananas",
      "time-based-key-value-store",
-     "median-of-two-sorted-arrays"
+     "median-of-two-sorted-arrays",
+     "first-bad-version"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -569,7 +603,9 @@
      "evaluate-reverse-polish-notation",
      "daily-temperatures",
      "car-fleet",
-     "largest-rectangle-in-histogram"
+     "largest-rectangle-in-histogram",
+     "implement-queue-using-stacks",
+     "backspace-string-compare"
     ],
     "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
     "title": "Stack"
@@ -587,7 +623,12 @@
      "add-two-numbers",
      "find-the-duplicate-number",
      "reverse-nodes-in-k-group",
-     "lru-cache"
+     "lru-cache",
+     "palindrome-linked-list",
+     "middle-of-the-linked-list",
+     "swap-nodes-in-pairs",
+     "odd-even-linked-list",
+     "rotate-list"
     ],
     "summary": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
     "title": "Linked list techniques"
@@ -631,7 +672,8 @@
      "reverse-bits",
      "missing-number",
      "sum-of-two-integers",
-     "single-number"
+     "single-number",
+     "add-binary"
     ],
     "summary": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
     "title": "Bit manipulation"
@@ -651,7 +693,10 @@
      "serialize-and-deserialize-binary-tree",
      "diameter-of-binary-tree",
      "balanced-binary-tree",
-     "count-good-nodes-in-binary-tree"
+     "count-good-nodes-in-binary-tree",
+     "symmetric-tree",
+     "convert-sorted-array-to-binary-search-tree",
+     "lowest-common-ancestor-of-a-binary-tree"
     ],
     "summary": "Trust the recursive call for each subtree, then combine at the node.",
     "title": "Tree DFS (and BSTs)"
@@ -691,7 +736,8 @@
     "problems": [
      "implement-trie-prefix-tree",
      "design-add-and-search-words-data-structure",
-     "word-search-ii"
+     "word-search-ii",
+     "longest-common-prefix"
     ],
     "summary": "A tree of letters where words sharing a prefix share a path.",
     "title": "Tries"
@@ -709,7 +755,9 @@
      "walls-and-gates",
      "word-ladder",
      "reconstruct-itinerary",
-     "cheapest-flights-within-k-stops"
+     "cheapest-flights-within-k-stops",
+     "flood-fill",
+     "01-matrix"
     ],
     "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
     "title": "Graph BFS and DFS"
@@ -800,7 +848,9 @@
      "plus-one",
      "powx-n",
      "multiply-strings",
-     "reverse-integer"
+     "reverse-integer",
+     "roman-to-integer",
+     "palindrome-number"
     ],
     "summary": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
     "title": "Simulation and in-place tricks"

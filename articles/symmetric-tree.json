@@ -1,0 +1,196 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return True if a binary tree is a mirror image of itself around its centre.",
+   "type": "p"
+  },
+  {
+   "input": "root = [1, 2, 2, 3, 4, 4, 3]",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "input": "root = [1, 2, 2, null, 3, null, 3]",
+   "output": "false",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Two subtrees are mirrors if their roots are equal, the left's left mirrors the right's right (outer), and the left's right mirrors the right's left (inner). That's Same Tree with the children crossed.",
+   "title": "Same Tree, crossed",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A tree is symmetric if its left and right subtrees are mirror images. Compare them in pairs: outer with outer, inner with inner.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "1",
+        "2",
+        "2",
+        "3",
+        "4",
+        "4",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Compare 2 and 2: equal. Next: their outer children together, and their inner children together.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "2",
+        "3",
+        "4",
+        "4",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Compare 3 and 3: equal. Next: their outer children together, and their inner children together.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "3": "good",
+        "6": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "2",
+        "3",
+        "4",
+        "4",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Compare 4 and 4: equal. Next: their outer children together, and their inner children together.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "4": "good",
+        "5": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "2",
+        "3",
+        "4",
+        "4",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Every pair matched: symmetric.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSymmetric(self, root: Optional[TreeNode]) -> bool:\n        def mirror(a, b):\n            if not a or not b:\n                return a is b\n            return a.val == b.val and mirror(a.left, b.right) and mirror(a.right, b.left)\n\n        return mirror(root.left, root.right)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 12,
+     "text": "Both empty → True; only one empty → False."
+    },
+    {
+     "line": 13,
+     "text": "Outer pair and inner pair."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each node is compared once; recursion depth is the height."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Same Tree, Symmetric Tree and Subtree of Another Tree all recurse on a pair of nodes.",
+   "title": "Pattern: recursion on two trees at once",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Yes: both subtrees are empty.",
+   "question": "Is a single node symmetric?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "mirror image of itself"
+ ],
+ "slug": "symmetric-tree",
+ "tagline": "Compare the two subtrees as mirrors: outer with outer, inner with inner.",
+ "title": "Symmetric Tree"
+}

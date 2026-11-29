@@ -1,0 +1,198 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Rotate `nums` to the right by `k` steps, in place: each element moves k places right, wrapping around the end.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [1, 2, 3, 4, 5, 6, 7], k = 3",
+   "output": "[5, 6, 7, 1, 2, 3, 4]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Build a new list `nums[-k:] + nums[:-k]` and copy it back: O(n) extra space. Moving one step at a time k times is O(n · k).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Reversing the whole list puts the last k elements first, but backwards, and the rest after them, also backwards. Reverse each of those two parts again and both are in the right order. Take `k %= n` first, since rotating by n changes nothing.",
+   "title": "Three reversals",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Rotate right by 3: the last 3 move to the front. Three reversals do it in place.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "compare",
+        "5": "compare",
+        "6": "compare"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "1. Reverse everything: the last k are now at the front, but backwards.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "compare"
+       },
+       "values": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "2. Reverse the first 3: they're in the right order.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "5",
+        "6",
+        "7",
+        "4",
+        "3",
+        "2",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3. Reverse the rest: done, [5, 6, 7, 1, 2, 3, 4].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "5",
+        "6",
+        "7",
+        "1",
+        "2",
+        "3",
+        "4"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        n = len(nums)\n        k %= n\n\n        def reverse(i, j):\n            while i < j:\n                nums[i], nums[j] = nums[j], nums[i]\n                i += 1\n                j -= 1\n\n        reverse(0, n - 1)\n        reverse(0, k - 1)\n        reverse(k, n - 1)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "k can be bigger than the list."
+    },
+    {
+     "line": 12,
+     "text": "Whole list, then the two parts."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Every element is swapped about twice."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Rotations and \"reverse the words in a string\" are done in place by reversing the whole thing and then its pieces.",
+   "title": "Pattern: reversal tricks",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[2, 1]: k % 2 = 1.",
+   "question": "nums = [1, 2], k = 3?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Array",
+  "Reversal"
+ ],
+ "schema": 2,
+ "signals": [
+  "rotate right by k",
+  "in place"
+ ],
+ "slug": "rotate-array",
+ "tagline": "Reverse all, then reverse the first k and the rest.",
+ "title": "Rotate Array"
+}

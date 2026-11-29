@@ -1,0 +1,69 @@
+{
+ "bugs": [
+  {
+   "buggy": "length += 2",
+   "got": "2",
+   "input": "s = 'a'",
+   "kind": "step",
+   "line": 7,
+   "want": "1",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  }
+ ],
+ "code": "from collections import Counter\nclass Solution:\n    def longestPalindrome(self, s: str) -> int:\n        counts = Counter(s).values()\n        length = sum(c // 2 * 2 for c in counts)\n        if any(c % 2 for c in counts):\n            length += 1\n        return length",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(log n)",
+   "O(k log n)",
+   "O(n · m)"
+  ],
+  "space": "O(1)",
+  "why": "At most 52 different letters."
+ },
+ "order": {
+  "chunks": [
+   "from collections import Counter",
+   "class Solution:",
+   "    def longestPalindrome(self, s: str) -> int:",
+   "        counts = Counter(s).values()",
+   "        length = sum(c // 2 * 2 for c in counts)",
+   "        if any(c % 2 for c in counts):\n            length += 1",
+   "        return length"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "longest-palindrome",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Hash maps and sets",
+   "Stack",
+   "Binary search",
+   "Sliding window"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Counting",
+   "Greedy"
+  ],
+  "problem": [
+   {
+    "text": "Given a string of letters (case-sensitive), return the length of the longest palindrome that can be built from them, in any order.",
+    "type": "p"
+   },
+   {
+    "explain": "e.g. \"dccaccd\"",
+    "input": "s = \"abccccdd\"",
+    "output": "7",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "longest palindrome you can build",
+   "rearrange letters"
+  ]
+ }
+}

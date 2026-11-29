@@ -1,0 +1,421 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given two binary strings, return their sum as a binary string.",
+   "type": "p"
+  },
+  {
+   "input": "a = \"11\", b = \"1\"",
+   "output": "\"100\"",
+   "type": "example"
+  },
+  {
+   "input": "a = \"1010\", b = \"1011\"",
+   "output": "\"10101\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Walk both strings from the right with a carry. Each column's total is 0 to 3: write `total % 2`, carry `total // 2`. Keep going while either string has digits or the carry is 1; reverse at the end.",
+   "title": "Same as decimal, with base 2",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Add from the right, like decimal, but digits are 0/1 and a column of 2 or 3 carries 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "a",
+       "values": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "b",
+       "values": [
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "carry",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1 + 1 + carry 0 = 2: write 0, carry 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "b",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "sum",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "carry",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1 + 1 + carry 1 = 3: write 1, carry 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "b",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "sum",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "carry",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "0 + 1 + carry 1 = 2: write 0, carry 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "b",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "sum",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "carry",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1 + 0 + carry 1 = 2: write 0, carry 1.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "b",
+       "values": [
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "sum",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "carry",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "0 + 0 + carry 1 = 1: write 1, carry 0.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "a",
+       "values": [
+        "1",
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "b",
+       "values": [
+        "1",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "sum",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "1",
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "carry",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1011 + 111 = 10010 (11 + 7 = 18).",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "10010",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def addBinary(self, a: str, b: str) -> str:\n        i, j, carry = len(a) - 1, len(b) - 1, 0\n        out = []\n        while i >= 0 or j >= 0 or carry:\n            total = carry\n            if i >= 0:\n                total += int(a[i])\n                i -= 1\n            if j >= 0:\n                total += int(b[j])\n                j -= 1\n            out.append(str(total % 2))\n            carry = total // 2\n        return \"\".join(reversed(out))",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "A final carry adds one more digit."
+    },
+    {
+     "line": 15,
+     "text": "Digits were collected right to left."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "`bin(int(a, 2) + int(b, 2))[2:]` works, but interviewers want the digit loop.",
+   "title": "In Python",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(max(m, n))",
+   "time": "O(max(m, n))",
+   "type": "complexity",
+   "why": "One step per column."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Same loop as Add Two Numbers and Plus One: `while i or j or carry`.",
+   "title": "Pattern: digit-by-digit addition",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"10\".",
+   "question": "\"1\" + \"1\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary",
+ "minutes": 5,
+ "patterns": [
+  "Math",
+  "String"
+ ],
+ "schema": 2,
+ "signals": [
+  "binary strings",
+  "sum as a string"
+ ],
+ "slug": "add-binary",
+ "tagline": "Column addition from the right with a carry, in base 2.",
+ "title": "Add Binary"
+}

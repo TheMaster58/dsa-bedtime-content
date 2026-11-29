@@ -44,7 +44,10 @@
     "**Time Based Key-Value Store** · O(1) set, O(log n) get time · O(n) space",
     "**Copy List with Random Pointer** · O(n) time · O(n) space",
     "**LRU Cache** · O(1) per operation time · O(capacity) space",
-    "**Detect Squares** · O(n) per count time · O(n) space"
+    "**Detect Squares** · O(n) per count time · O(n) space",
+    "**Ransom Note** · O(m + n) time · O(1) space",
+    "**Longest Palindrome** · O(n) time · O(1) space",
+    "**Majority Element** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

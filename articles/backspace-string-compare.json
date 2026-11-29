@@ -1,0 +1,380 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "In strings `s` and `t`, `#` means backspace. Return True if both end up as the same text. Backspace on empty text does nothing.",
+   "type": "p"
+  },
+  {
+   "explain": "both become \"ac\"",
+   "input": "s = \"ab#c\", t = \"ad#c\"",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Typing a letter pushes it; `#` pops one (if any). Build both final strings and compare. For O(1) space, walk both strings from the end, counting pending backspaces to skip letters.",
+   "title": "A stack is a text box",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "# deletes the letter before it. Build what each string really types with a stack.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "a",
+        "b",
+        "#",
+        "#",
+        "c"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "values": [
+        "a",
+        "d",
+        "#",
+        "c"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "s[0] = 'a': type it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "#",
+        "#",
+        "c"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "s typed",
+       "values": [
+        "a"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "s[1] = 'b': type it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "#",
+        "#",
+        "c"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "s typed",
+       "values": [
+        "a",
+        "b"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "s[2] = #: delete 'b'.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "a",
+        "b",
+        "#",
+        "#",
+        "c"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "s typed",
+       "values": [
+        "a"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "s[3] = #: delete 'a'.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "bad"
+       },
+       "values": [
+        "a",
+        "b",
+        "#",
+        "#",
+        "c"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "s typed",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "s[4] = 'c': type it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "#",
+        "#",
+        "c"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "s typed",
+       "values": [
+        "c"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "t[0] = 'a': type it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "a",
+        "d",
+        "#",
+        "c"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "t typed",
+       "values": [
+        "a"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "t[1] = 'd': type it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "a",
+        "d",
+        "#",
+        "c"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "t typed",
+       "values": [
+        "a",
+        "d"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "t[2] = #: delete 'd'.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "a",
+        "d",
+        "#",
+        "c"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "t typed",
+       "values": [
+        "a"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "t[3] = 'c': type it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "a",
+        "d",
+        "#",
+        "c"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "t typed",
+       "values": [
+        "a",
+        "c"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Both type \"c\" and \"ac\": different.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "False",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def backspaceCompare(self, s: str, t: str) -> bool:\n        def typed(text):\n            out = []\n            for c in text:\n                if c != \"#\":\n                    out.append(c)\n                elif out:\n                    out.pop()\n            return out\n\n        return typed(s) == typed(t)",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 8,
+     "text": "Backspace on an empty text box does nothing."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Use pointers i and j from the right. For each, skip letters while there are pending #s (count them as you go). Compare the next real letters; mismatch → False.",
+   "title": "The O(1) space follow-up",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(m + n)",
+   "time": "O(m + n)",
+   "type": "complexity",
+   "why": "One pass over each string; O(1) with the two-pointer version."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Anything with \"undo the last one\" (backspace, removing adjacent duplicates, simplifying paths) is a stack.",
+   "title": "Pattern: stack for undo",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "True: both type \"c\".",
+   "question": "s = \"a##c\", t = \"#a#c\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Stack",
+  "Two pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "# means backspace",
+  "same final text"
+ ],
+ "slug": "backspace-string-compare",
+ "tagline": "Type each string with a stack, or walk both backwards skipping deleted letters.",
+ "title": "Backspace String Compare"
+}

@@ -1,0 +1,89 @@
+{
+ "bugs": [
+  {
+   "buggy": "if head:",
+   "got": "raises AttributeError",
+   "input": "head = []",
+   "kind": "logic",
+   "line": 3,
+   "want": "[]",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "while even or even.next:",
+   "got": "raises AttributeError",
+   "input": "head = [1, 2, 3, 4, 5]",
+   "kind": "logic",
+   "line": 7,
+   "want": "[1, 3, 5, 2, 4]",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "odd = odd",
+   "got": "[1, 2, 3, 4, 5]",
+   "input": "head = [1, 2, 3, 4, 5]",
+   "kind": "pointer",
+   "line": 9,
+   "want": "[1, 3, 5, 2, 4]",
+   "why": "The pointer no longer moves forward."
+  }
+ ],
+ "code": "class Solution:\n    def oddEvenList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        if not head:\n            return None\n        odd, even = head, head.next\n        even_head = even\n        while even and even.next:\n            odd.next = even.next\n            odd = odd.next\n            even.next = odd.next\n            even = even.next\n        odd.next = even_head\n        return head",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(k log n)",
+   "O(n · m)",
+   "O(log n)"
+  ],
+  "space": "O(1)",
+  "why": "One pass, relinking in place."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def oddEvenList(self, head: Optional[ListNode]) -> Optional[ListNode]:",
+   "        if not head:\n            return None",
+   "        odd, even = head, head.next",
+   "        even_head = even",
+   "        while even and even.next:",
+   "            odd.next = even.next",
+   "            odd = odd.next",
+   "            even.next = odd.next",
+   "            even = even.next",
+   "        odd.next = even_head",
+   "        return head"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "odd-even-linked-list",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Backtracking",
+   "Greedy",
+   "Sliding window",
+   "Linked list techniques"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Linked list"
+  ],
+  "problem": [
+   {
+    "text": "Reorder a linked list so all nodes at odd positions (1st, 3rd, …) come first, then the even positions, each group in its original order. O(1) extra space, O(n) time.",
+    "type": "p"
+   },
+   {
+    "input": "head = [2, 1, 3, 5, 6, 4, 7]",
+    "output": "[2, 3, 6, 7, 1, 5, 4]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "odd positions first",
+   "O(1) extra space"
+  ]
+ }
+}

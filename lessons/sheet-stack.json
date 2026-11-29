@@ -39,7 +39,9 @@
     "**Evaluate Reverse Polish Notation** · O(n) time · O(n) space",
     "**Daily Temperatures** · O(n) time · O(n) space",
     "**Car Fleet** · O(n log n) time · O(n) space",
-    "**Largest Rectangle in Histogram** · O(n) time · O(n) space"
+    "**Largest Rectangle in Histogram** · O(n) time · O(n) space",
+    "**Implement Queue using Stacks** · O(1) amortised time · O(n) space",
+    "**Backspace String Compare** · O(m + n) time · O(m + n) space"
    ],
    "type": "bullets"
   },

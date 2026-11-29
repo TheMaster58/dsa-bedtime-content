@@ -1,0 +1,279 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Build a first-in-first-out queue (`push`, `pop`, `peek`, `empty`) using only stack operations: push to top, pop from top, look at the top, size. Each operation should be O(1) on average.",
+   "type": "p"
+  },
+  {
+   "input": "push(1), push(2), peek(), pop(), empty()",
+   "output": "1, 1, false",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A stack reverses order. Pour one stack into another and the oldest item is on top. So push onto `inbox`; to pop or peek, use `outbox`, refilling it from `inbox` only when it's empty. Each item moves at most once, so the average cost is O(1).",
+   "title": "Reversing twice gives the right order",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Two stacks: push onto **in**. To take from the front, pop from **out**; only when out is empty, pour everything from in into out, which reverses the order.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "in",
+       "values": []
+      },
+      {
+       "kind": "stack",
+       "label": "out",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "push(1): onto in.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "in",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "out",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "push(2): onto in.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "in",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "out",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "push(3): onto in.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "in",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "out",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "out is empty: pour in into out (3, 2, 1), so the oldest is on top. pop() = 1, the oldest.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "in",
+       "values": []
+      },
+      {
+       "kind": "stack",
+       "label": "out",
+       "values": [
+        "3",
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "popped",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "push(4): onto in.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "in",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "4"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "out",
+       "values": [
+        "3",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "pop() = 2, the oldest.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "in",
+       "values": [
+        "4"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "out",
+       "values": [
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "popped",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "pop() = 3, the oldest.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "in",
+       "values": [
+        "4"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "out",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "popped",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class MyQueue:\n    def __init__(self):\n        self.inbox = []\n        self.outbox = []\n\n    def push(self, x: int) -> None:\n        self.inbox.append(x)\n\n    def pop(self) -> int:\n        self.peek()\n        return self.outbox.pop()\n\n    def peek(self) -> int:\n        if not self.outbox:\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())\n        return self.outbox[-1]\n\n    def empty(self) -> bool:\n        return not self.inbox and not self.outbox",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "Makes sure the outbox holds the front item."
+    },
+    {
+     "line": 14,
+     "text": "Only refill when empty; refilling early would break the order."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(1) amortised",
+   "type": "complexity",
+   "why": "Each item is pushed and popped at most twice in total."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "An occasional O(n) step is fine if each item can only cause it once. The reverse problem, a stack from queues, has no such trick.",
+   "title": "Pattern: amortised analysis",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "It's unnecessary work: the outbox is already in the right order for future pops.",
+   "question": "Why not pour back into inbox after each pop?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Stack",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "queue using only stacks",
+  "amortised O(1)"
+ ],
+ "slug": "implement-queue-using-stacks",
+ "tagline": "Two stacks: pour from in to out only when out is empty.",
+ "title": "Implement Queue using Stacks"
+}

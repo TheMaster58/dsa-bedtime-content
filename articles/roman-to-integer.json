@@ -1,0 +1,368 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Convert a Roman numeral (I = 1, V = 5, X = 10, L = 50, C = 100, D = 500, M = 1000) to an integer. A smaller symbol before a larger one is subtracted: IV = 4, IX = 9, XL = 40, XC = 90, CD = 400, CM = 900.",
+   "type": "p"
+  },
+  {
+   "explain": "M + CM + XC + IV",
+   "input": "s = \"MCMXCIV\"",
+   "output": "1994",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Normally values add up. The only exception is a symbol followed by a bigger one; that one counts as negative. So compare each symbol with the next.",
+   "title": "Look one symbol ahead",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Add each symbol's value, except when a smaller symbol comes before a bigger one (like IV or CM): then it's subtracted.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "M",
+        "C",
+        "M",
+        "X",
+        "C",
+        "I",
+        "V"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "I",
+         "1"
+        ],
+        [
+         "V",
+         "5"
+        ],
+        [
+         "X",
+         "10"
+        ],
+        [
+         "L",
+         "50"
+        ],
+        [
+         "C",
+         "100"
+        ],
+        [
+         "D",
+         "500"
+        ],
+        [
+         "M",
+         "1000"
+        ]
+       ],
+       "kind": "map",
+       "label": "values"
+      }
+     ]
+    },
+    {
+     "caption": "M = 1000: add.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "M",
+        "C",
+        "M",
+        "X",
+        "C",
+        "I",
+        "V"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "1000",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "C = 100 is before a bigger M = 1000: subtract.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "bad"
+       },
+       "values": [
+        "M",
+        "C",
+        "M",
+        "X",
+        "C",
+        "I",
+        "V"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "900",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "M = 1000: add.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "M",
+        "C",
+        "M",
+        "X",
+        "C",
+        "I",
+        "V"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "1900",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "X = 10 is before a bigger C = 100: subtract.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "bad"
+       },
+       "values": [
+        "M",
+        "C",
+        "M",
+        "X",
+        "C",
+        "I",
+        "V"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "1890",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "C = 100: add.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "M",
+        "C",
+        "M",
+        "X",
+        "C",
+        "I",
+        "V"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "1990",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "I = 1 is before a bigger V = 5: subtract.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "5": "bad"
+       },
+       "values": [
+        "M",
+        "C",
+        "M",
+        "X",
+        "C",
+        "I",
+        "V"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "1989",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "V = 5: add.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "6": "good"
+       },
+       "values": [
+        "M",
+        "C",
+        "M",
+        "X",
+        "C",
+        "I",
+        "V"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "1994",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def romanToInt(self, s: str) -> int:\n        value = {\"I\": 1, \"V\": 5, \"X\": 10, \"L\": 50, \"C\": 100, \"D\": 500, \"M\": 1000}\n        total = 0\n        for i, c in enumerate(s):\n            if i + 1 < len(s) and value[c] < value[s[i + 1]]:\n                total -= value[c]\n            else:\n                total += value[c]\n        return total",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "A smaller symbol before a bigger one is subtracted."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When an item's meaning depends on its neighbour, compare with `s[i + 1]` in the same pass. Integer to Roman goes the other way, greedily from the biggest value.",
+   "title": "Pattern: look ahead one element",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "49: XL (40) + IX (9).",
+   "question": "What is XLIX?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Math",
+ "minutes": 5,
+ "patterns": [
+  "Math",
+  "String"
+ ],
+ "schema": 2,
+ "signals": [
+  "roman numeral",
+  "subtractive notation"
+ ],
+ "slug": "roman-to-integer",
+ "tagline": "Add each value, but subtract one that comes before a bigger one.",
+ "title": "Roman to Integer"
+}

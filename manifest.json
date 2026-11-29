@@ -1,8 +1,16 @@
 {
  "files": {
+  "articles/01-matrix.json": {
+   "bytes": 5444,
+   "sha256": "e0f4ff093d167154d9bd7a73969c992cfcab1e31ca436896b36c4bd537b9e85c"
+  },
   "articles/3sum.json": {
    "bytes": 24618,
    "sha256": "2247c6fb9ee11bd16ed13c4d2db0c4c7410608658cb3ba8d5ac6fb1b07ea1969"
+  },
+  "articles/add-binary.json": {
+   "bytes": 7439,
+   "sha256": "0b2a97284120ee137ece1c108155b0f5bfe103fb6a7047700baf9e151bc0497d"
   },
   "articles/add-two-numbers.json": {
    "bytes": 8909,
@@ -11,6 +19,10 @@
   "articles/alien-dictionary.json": {
    "bytes": 15221,
    "sha256": "bd0300780b4fb375453b321b9f31540e4909a05dfef59231a415af3e3f36a3f1"
+  },
+  "articles/backspace-string-compare.json": {
+   "bytes": 6944,
+   "sha256": "44c931a0e996e1c6f488f1fe25a82862b27ba8231ac3d83ca1f1fbc35f21eb38"
   },
   "articles/balanced-binary-tree.json": {
    "bytes": 4730,
@@ -88,6 +100,10 @@
    "bytes": 7116,
    "sha256": "eaa0799cdbfb95393c39e47be29a8755ae21125d452872da2426d508504aec40"
   },
+  "articles/convert-sorted-array-to-binary-search-tree.json": {
+   "bytes": 7423,
+   "sha256": "0e9b5b70ddf5c1c3b5b8394f2ad11d9d0bff7a281e3b5eb96929a101c3968509"
+  },
   "articles/copy-list-with-random-pointer.json": {
    "bytes": 15419,
    "sha256": "e1a071ca359a22b169a55848e6d1c338377a793d2709002d4b8e0fcf1e7c980b"
@@ -160,6 +176,14 @@
    "bytes": 7522,
    "sha256": "8185c9a1fd325155c0c8fd37bee0d1668bf8f98980839ae0a5e205c6d180f0c8"
   },
+  "articles/first-bad-version.json": {
+   "bytes": 5513,
+   "sha256": "7d0516a4777020cf09ecdca5b3e4b25c931bf3d7ddc8d942e8393c86347a93c7"
+  },
+  "articles/flood-fill.json": {
+   "bytes": 5123,
+   "sha256": "2a1dd80e07cc5906fe8d073bfbb2b80eee36557dfd173ea8c43822fb8a699876"
+  },
   "articles/gas-station.json": {
    "bytes": 6346,
    "sha256": "febe553a108dfcea8b6287e043da424cc02548d7c595072871c08d481be70b6e"
@@ -191,6 +215,10 @@
   "articles/house-robber.json": {
    "bytes": 8039,
    "sha256": "d1a16c06f7796ec7edd25aa8a650c7703c67505d68799238932c5abc258f85ed"
+  },
+  "articles/implement-queue-using-stacks.json": {
+   "bytes": 5763,
+   "sha256": "683d84476a37f2157cc4a4ff8aaac6d04c542e5fc10b5d5de21b160d2a93b467"
   },
   "articles/implement-trie-prefix-tree.json": {
    "bytes": 13710,
@@ -252,6 +280,10 @@
    "bytes": 7568,
    "sha256": "717d77ded09abaec9f7d07c3479f7c0bb99e7ac34a8bc5cb34cb239e329a6aee"
   },
+  "articles/longest-common-prefix.json": {
+   "bytes": 5758,
+   "sha256": "fb137b513375b91e1dd92f0cab153e09dd6160ab2f2eca2496ee11a97017bb55"
+  },
   "articles/longest-common-subsequence.json": {
    "bytes": 19971,
    "sha256": "fb1659d25590532e4dfe827f1caf6b5f61825a3525c3b27e0979ee95983b9c5a"
@@ -267,6 +299,10 @@
   "articles/longest-increasing-subsequence.json": {
    "bytes": 22347,
    "sha256": "b6bc965e83df0fa364271e1489215248ee432a8f6a7b1bac3f83141e2454f1d0"
+  },
+  "articles/longest-palindrome.json": {
+   "bytes": 5218,
+   "sha256": "ab36f2d775f2eefc4c0ccf83891b49d9e37386ea412a2ec1766364fd58487829"
   },
   "articles/longest-palindromic-substring.json": {
    "bytes": 7111,
@@ -284,9 +320,17 @@
    "bytes": 4991,
    "sha256": "bd6c2cdd97149c6b491eaed608532d396814aadc448d950a9a68969fa97641ca"
   },
+  "articles/lowest-common-ancestor-of-a-binary-tree.json": {
+   "bytes": 6260,
+   "sha256": "f7feb9118e417dbcbbe71eff18dd4d87fa0ef6cd65f41cdb7f6ccdfeacf76c4e"
+  },
   "articles/lru-cache.json": {
    "bytes": 6819,
    "sha256": "3a5659add285943b96a11cddf1c51d88b783dcf4449d1b1a880230d66691e698"
+  },
+  "articles/majority-element.json": {
+   "bytes": 6827,
+   "sha256": "3e8f2d19b6034fe2491b60343e6b5996b7a0dc26e4f09aaccf6d3175887df04b"
   },
   "articles/max-area-of-island.json": {
    "bytes": 6574,
@@ -332,6 +376,10 @@
    "bytes": 14403,
    "sha256": "7c2eaa9542700c37bdaeeff1a0fc4e28b71f07c61f60de73ca20bb19e95583ce"
   },
+  "articles/middle-of-the-linked-list.json": {
+   "bytes": 6522,
+   "sha256": "a3d75b1a637b4cc52e2007e46fe03465aa43898aadbac4dda9f08964051dfc40"
+  },
   "articles/min-cost-climbing-stairs.json": {
    "bytes": 6441,
    "sha256": "e076524ab849e7bf0d625bf89e60c9910fd82fbadc722ea107f3f2dfaf34309d"
@@ -356,6 +404,10 @@
    "bytes": 6906,
    "sha256": "b078a4dda2595c1e83b801d2672fe9491cd036043803cdb0ab6611dcd960e64d"
   },
+  "articles/move-zeroes.json": {
+   "bytes": 5063,
+   "sha256": "d46c5841aa8addacb49de3ef2f2eb7fe01acf62eef4809a93427bdbd62a207d7"
+  },
   "articles/multiply-strings.json": {
    "bytes": 7857,
    "sha256": "93de61ebac619238b5d325fc057e43881902e6bddc9e2a2db24021bd0316f71d"
@@ -367,6 +419,10 @@
   "articles/network-delay-time.json": {
    "bytes": 13737,
    "sha256": "74e4b0eb4618b91fc3ad197523dec4ffb9dc9fa9893680149d74af56a5e50cc8"
+  },
+  "articles/next-permutation.json": {
+   "bytes": 5207,
+   "sha256": "3125778542500c4cb539e20ebd84249e5a1921e50c42c9bc872b6239fa4f2b6b"
   },
   "articles/non-overlapping-intervals.json": {
    "bytes": 8579,
@@ -384,9 +440,21 @@
    "bytes": 8093,
    "sha256": "7482d8b2e67e28ef87fe87a589b2dfe9c7483dd733ab00eb4c64bc5084e334cf"
   },
+  "articles/odd-even-linked-list.json": {
+   "bytes": 7485,
+   "sha256": "2f6039d824513f1573094ed3db1f0df68dfb9b98497a89069fffe3e38a436088"
+  },
   "articles/pacific-atlantic-water-flow.json": {
    "bytes": 9313,
    "sha256": "8c87a75f4ad448aa244d8ff33164cbae6d347e1d4a53f84a9b4afff1b5ac7d99"
+  },
+  "articles/palindrome-linked-list.json": {
+   "bytes": 7141,
+   "sha256": "3defd754df9b8cb8e11cd25b48190d5726157beaa561cb8df7e3fac4f1ed76b0"
+  },
+  "articles/palindrome-number.json": {
+   "bytes": 3656,
+   "sha256": "f79d7682fef412e6d8818c1d41d74ea3ae910ca2fcc23fa0eb07cc9dcc511b84"
   },
   "articles/palindrome-partitioning.json": {
    "bytes": 7280,
@@ -424,6 +492,10 @@
    "bytes": 12348,
    "sha256": "e59283e2ede23cefe436d6f9283e36627f2fdb9d4429933dd016bcd547cd8f98"
   },
+  "articles/ransom-note.json": {
+   "bytes": 5187,
+   "sha256": "a00afc4b287c8af0b10128dc9d1a280440f5ad6e058813a42925875cf08f2c6d"
+  },
   "articles/reconstruct-itinerary.json": {
    "bytes": 12803,
    "sha256": "5c377c0d7e50ccd682eedcc1159c969869615a9cea9477b05e5a5c5d193ce09e"
@@ -460,9 +532,21 @@
    "bytes": 8141,
    "sha256": "9b9374614c852bd039d481ea2cb9245a75e821ce49f0ca3f19de1854c8acf5a1"
   },
+  "articles/roman-to-integer.json": {
+   "bytes": 6440,
+   "sha256": "93cdbcc73d2c6d58f0b47d4c957b8c7ce8c2ef457c17d33bceeb7ba1e21c198c"
+  },
+  "articles/rotate-array.json": {
+   "bytes": 4204,
+   "sha256": "6e732c07fd115cf313094248d9cd2021dcafb8f9c99cce98cbb3c5087a9bf0b2"
+  },
   "articles/rotate-image.json": {
    "bytes": 7643,
    "sha256": "f954c017ff72dd320bc92dbfde39a00e0a45164ee75b364dc67fd5e521e08f17"
+  },
+  "articles/rotate-list.json": {
+   "bytes": 5020,
+   "sha256": "bfb5347cf248c82c25f0fa47ce55b3e71756848427772c17c4ed9aedb2eed880"
   },
   "articles/rotting-oranges.json": {
    "bytes": 7289,
@@ -496,9 +580,17 @@
    "bytes": 9849,
    "sha256": "a75b0521e26b3c10f2c01d3a51565c3ae13031adeecde11cea0b318a086d7743"
   },
+  "articles/sort-colors.json": {
+   "bytes": 6500,
+   "sha256": "4aae00d11347cc9a6a149af6c53736a14fe75afddc70245a3a1c2a3da76fa236"
+  },
   "articles/spiral-matrix.json": {
    "bytes": 10988,
    "sha256": "74dea5083ac94e4da522c74894c7b31c661867410b220a0491b7cac80c238171"
+  },
+  "articles/squares-of-a-sorted-array.json": {
+   "bytes": 6208,
+   "sha256": "b092ec59e0841828a8e5cbce6ea99dd616a5b278225277ac56c54e2622419a60"
   },
   "articles/subsets-ii.json": {
    "bytes": 5458,
@@ -520,9 +612,17 @@
    "bytes": 6023,
    "sha256": "607e76fe372ae1705f47c604a3704cd4704fc3a746d0a1af66d1787962c2ec5b"
   },
+  "articles/swap-nodes-in-pairs.json": {
+   "bytes": 5342,
+   "sha256": "bf1379a4daaf715fd556d4d03d963a4e48ef92652a1a1387ad0827dbe230c17c"
+  },
   "articles/swim-in-rising-water.json": {
    "bytes": 12985,
    "sha256": "0aaa784cdc799f8f243b2f9d111d40ae688a841c679fe89f23255816b933a2d6"
+  },
+  "articles/symmetric-tree.json": {
+   "bytes": 4303,
+   "sha256": "e5e1c0210523c5447850818dfa445696bc3fd52470a9edd2058b101e23b8e5a9"
   },
   "articles/target-sum.json": {
    "bytes": 6803,
@@ -601,12 +701,20 @@
    "sha256": "a89567f1a500e7a33a7e9f0e1a102adb9aef489cf5906ac359c81f4b6aa807c1"
   },
   "courses.json": {
-   "bytes": 23027,
-   "sha256": "75f5a3dfe871c1a2a0c7186a037c7767056c7d01c6c5b98e21a24e0c030278ee"
+   "bytes": 24405,
+   "sha256": "064732b9c23b17876f17fc2347c2bc83a9af71042fc7ff05596097a5cdb006f8"
+  },
+  "drills/01-matrix.json": {
+   "bytes": 3237,
+   "sha256": "2e65948184bd0ff708a96555f281abb9cac9b91e05cc4784b5ee4a4d4f9ecc29"
   },
   "drills/3sum.json": {
    "bytes": 3487,
    "sha256": "23d2998aeb4bd102c1d0e8c41a25574e1bb57b22ffd449b133a313b301396613"
+  },
+  "drills/add-binary.json": {
+   "bytes": 2377,
+   "sha256": "201f6f41cf2f7da57dd976ec97c23cc80c297d2f3cacb1a4de4b93779f54b590"
   },
   "drills/add-two-numbers.json": {
    "bytes": 2775,
@@ -615,6 +723,10 @@
   "drills/alien-dictionary.json": {
    "bytes": 3746,
    "sha256": "03b70fffb8486260a559df709dc9457d8e4b3dd7105a40ea482447103ad82f4f"
+  },
+  "drills/backspace-string-compare.json": {
+   "bytes": 1854,
+   "sha256": "936a8e5da3eea3cad2a542b4d4ddbe88fbabdb10341fb3ffb74207f869b027f9"
   },
   "drills/balanced-binary-tree.json": {
    "bytes": 2618,
@@ -692,6 +804,10 @@
    "bytes": 1823,
    "sha256": "c2bf8313295669aa15380980865a2d9a389eaae91673a96a5d12a78c3981d949"
   },
+  "drills/convert-sorted-array-to-binary-search-tree.json": {
+   "bytes": 2485,
+   "sha256": "438a58dfdd1d10043e5caa66a2721f14a22b1b3bea81670639fdfe4dcbeee5f1"
+  },
   "drills/copy-list-with-random-pointer.json": {
    "bytes": 2099,
    "sha256": "b1b8bb0307748c6076290efc0e9df6b896846a988f2407b3839805820287d954"
@@ -764,6 +880,14 @@
    "bytes": 2039,
    "sha256": "90831c193b07dd06b41e4acca23124f42074f3f42dd67dc3b0888f1a0a8b9485"
   },
+  "drills/first-bad-version.json": {
+   "bytes": 1480,
+   "sha256": "aab243697231052fcc14ebc6d524f17ba7c06dcc9ad3ca274b42059beaa67317"
+  },
+  "drills/flood-fill.json": {
+   "bytes": 3253,
+   "sha256": "e54ddd64f2a38806eafb17ff64714083e0323dc95895c4fb1ba53a0cabc792ec"
+  },
   "drills/gas-station.json": {
    "bytes": 2409,
    "sha256": "3e5569c471388a5dc4a411fc3c3c9dc02f40e101ef3563300de574c281e12f70"
@@ -795,6 +919,10 @@
   "drills/house-robber.json": {
    "bytes": 1523,
    "sha256": "78604051ade7bfeec5e08c0c49381f2935c33cbb91980c264eca7513c1fab5bf"
+  },
+  "drills/implement-queue-using-stacks.json": {
+   "bytes": 2604,
+   "sha256": "0c35cab9097d0ff3070010f57eed5f9d0b5767789d77a1fb6f102896d951d0bb"
   },
   "drills/implement-trie-prefix-tree.json": {
    "bytes": 3170,
@@ -856,6 +984,10 @@
    "bytes": 2193,
    "sha256": "a8aa20bd61b49bb7f38b4e295575dcd0a24b62be28b5691ad255327c5fb6f29c"
   },
+  "drills/longest-common-prefix.json": {
+   "bytes": 1668,
+   "sha256": "bdb88ef0f89503ff53c531a55c31808a1b9883ac8c7d0c601260a67298adf70f"
+  },
   "drills/longest-common-subsequence.json": {
    "bytes": 2731,
    "sha256": "a949f68f32773d2b1d450a1e3c04fedcffc98b780c54db293ab16f94221f91b9"
@@ -871,6 +1003,10 @@
   "drills/longest-increasing-subsequence.json": {
    "bytes": 2196,
    "sha256": "1bbaaac0841ef0d4ce70f9326158fa1a0875258baeada2bb55d77ecf74f1d5c9"
+  },
+  "drills/longest-palindrome.json": {
+   "bytes": 1660,
+   "sha256": "a1ba4a8a5ab9ebda8f3d7450a4a19bc10801d439af2d504a3a159d0a08aae18f"
   },
   "drills/longest-palindromic-substring.json": {
    "bytes": 2504,
@@ -888,9 +1024,17 @@
    "bytes": 2661,
    "sha256": "e18e06bbfa252af263df4a5919512f5f7451a3eaa4ceea1fd163937f4d182882"
   },
+  "drills/lowest-common-ancestor-of-a-binary-tree.json": {
+   "bytes": 2768,
+   "sha256": "85f08a189ba22c39a7e22b04035ea4e4d24b41604e489f1a191f001dd022b63e"
+  },
   "drills/lru-cache.json": {
    "bytes": 2717,
    "sha256": "624a409ccaf8b4ff2d1c46846bb6e6420d85af999460033fef80943b6b60a429"
+  },
+  "drills/majority-element.json": {
+   "bytes": 1583,
+   "sha256": "1c150e52e2f4a160374d1f7e772ae8a6e0c9c49421430881a88205f22283dfe2"
   },
   "drills/max-area-of-island.json": {
    "bytes": 2855,
@@ -936,6 +1080,10 @@
    "bytes": 2619,
    "sha256": "1018aaf766d4c6df2c10872e6d4f2ba41b5f967d0da08c438703e3bad772decb"
   },
+  "drills/middle-of-the-linked-list.json": {
+   "bytes": 2147,
+   "sha256": "8a109fe0cacbb7b1d8f579e5e911f7c6a794ff1226f504f1315a763e08f99507"
+  },
   "drills/min-cost-climbing-stairs.json": {
    "bytes": 2080,
    "sha256": "b13a9010d582438f24375e8ba55ed52758a96eb74915ef304d7750707c1a4f62"
@@ -960,6 +1108,10 @@
    "bytes": 1236,
    "sha256": "71f4a6aef3f6060a6f71e67e66b1b79c46d641fb766295863fafdec064dc3221"
   },
+  "drills/move-zeroes.json": {
+   "bytes": 1804,
+   "sha256": "4063d53236e35fffd033fd74c720538226d7bba9fd57d3dfc6eb735dc0f40697"
+  },
   "drills/multiply-strings.json": {
    "bytes": 2536,
    "sha256": "ec6d1d8bb42bbefbbf467286b7ae9f0ffcc5a5e47245479bbd0db94ac5bfab2b"
@@ -971,6 +1123,10 @@
   "drills/network-delay-time.json": {
    "bytes": 3051,
    "sha256": "5d0bd818a1c272b459499c66ac400284db344cadb5d14fe95d7b85bd4a0d369b"
+  },
+  "drills/next-permutation.json": {
+   "bytes": 2510,
+   "sha256": "e109a0853d5c1f4238139aab6648ef768571ad093fff0d9bcfbc4f6e74f5a4c7"
   },
   "drills/non-overlapping-intervals.json": {
    "bytes": 2456,
@@ -988,9 +1144,21 @@
    "bytes": 3468,
    "sha256": "e0ac10c4a5c5a3a80c31eb1827745ba0abbac92b56f51dc2b8c8f7c32ddc315a"
   },
+  "drills/odd-even-linked-list.json": {
+   "bytes": 2464,
+   "sha256": "656035f812574336f5cb469e65f85aed68455c67c47d82f579394e7ee9dc47d1"
+  },
   "drills/pacific-atlantic-water-flow.json": {
    "bytes": 4085,
    "sha256": "fa92de241f65193a6daf8e7e74f9d03990f46fcbc43b710858d6eae63ed4b0f4"
+  },
+  "drills/palindrome-linked-list.json": {
+   "bytes": 2631,
+   "sha256": "a4c4214e37d759a2b9f189e15a29736931d7dde835a6ed8fe3755e6f5f7d4dec"
+  },
+  "drills/palindrome-number.json": {
+   "bytes": 2172,
+   "sha256": "4b979f0e6192f9701dafa849333f74306d145c63edba1d1c8ff975f119f81d35"
   },
   "drills/palindrome-partitioning.json": {
    "bytes": 2631,
@@ -1028,6 +1196,10 @@
    "bytes": 2227,
    "sha256": "e60b58515f490f6962c93a16cc23cfadd534aff28c264bdb12eaf7f16c661cfd"
   },
+  "drills/ransom-note.json": {
+   "bytes": 2220,
+   "sha256": "934dfaf1a24f29f37db16f92a20aa7130ea1a5dcdd9dff9285cd9df2bb50b476"
+  },
   "drills/reconstruct-itinerary.json": {
    "bytes": 3051,
    "sha256": "b89d6fdcf0d72ee26f89fb6b61e18b3c3a8d580980303e15a86c5feed68892e1"
@@ -1064,9 +1236,21 @@
    "bytes": 3087,
    "sha256": "82686840fc3aa68741010764c82595305aac1c57bdef84e3294c63f228b43e64"
   },
+  "drills/roman-to-integer.json": {
+   "bytes": 2230,
+   "sha256": "0acd2f7d6b6990b67a89d7cc23b53d12fb47be72868523794f713afcc3db9d1e"
+  },
+  "drills/rotate-array.json": {
+   "bytes": 2363,
+   "sha256": "0fe4a5fc32cb0404b593631280e9d8455252ae1da1d0eb54bcc0fa205973b7c7"
+  },
   "drills/rotate-image.json": {
    "bytes": 1753,
    "sha256": "2729b51eb4e1f5d37395909f3bf48e5bdad6411233f0218fd4075f45139cf8e6"
+  },
+  "drills/rotate-list.json": {
+   "bytes": 2626,
+   "sha256": "952f90c7fabc2eba60db320edcdb2a87e8733408f4bc9ce218a7e7dc30b9f2b1"
   },
   "drills/rotting-oranges.json": {
    "bytes": 3478,
@@ -1100,9 +1284,17 @@
    "bytes": 2647,
    "sha256": "6e91aa84279bb1e00292a4207f324a168fceb684a35de651b3be25312e8e71b2"
   },
+  "drills/sort-colors.json": {
+   "bytes": 2487,
+   "sha256": "bbd2a8ea84fd8db32be757195dc12f02bdaa28f0950f7857d612faef027ac36c"
+  },
   "drills/spiral-matrix.json": {
    "bytes": 3532,
    "sha256": "8912439aebdaae58b98ec872351e11244a730cce229f841bf61f69ea76137ba6"
+  },
+  "drills/squares-of-a-sorted-array.json": {
+   "bytes": 2488,
+   "sha256": "db31aa47007ede5766fbd0689882e1013f3ac3b17925a337907b5c7d9405a92a"
   },
   "drills/subsets-ii.json": {
    "bytes": 1968,
@@ -1124,9 +1316,17 @@
    "bytes": 3666,
    "sha256": "d809df1ba58a63c13fb437ed885a73f12a012fe10f269595a42770d257a36c1c"
   },
+  "drills/swap-nodes-in-pairs.json": {
+   "bytes": 1792,
+   "sha256": "355522a3cff9a0a31fe3e2a5cb1584200d84e30bc9f412eabed1f33b42006cda"
+  },
   "drills/swim-in-rising-water.json": {
    "bytes": 2973,
    "sha256": "8e1c7b7fcaa1f6814df76a1d156ea934e99c201f4b46f4369b6eafceade030c9"
+  },
+  "drills/symmetric-tree.json": {
+   "bytes": 2271,
+   "sha256": "6fd61620ccbeeca8d46c226c6bcb2fbab9dad6f719312bffff59fe8de9b4a117"
   },
   "drills/target-sum.json": {
    "bytes": 2247,
@@ -1209,8 +1409,8 @@
    "sha256": "f85249a1c035ae6c4365d45e4c25fbb5d5e82deaa96226494129625e068768e2"
   },
   "index.json": {
-   "bytes": 74572,
-   "sha256": "c51dcb4274615e3836f853d1cfe9c1b484e02f9e7fe59f49ba84caa0b6bb97bb"
+   "bytes": 96329,
+   "sha256": "044f648e0a191d213f77cfaa62cc22eac835cbf5bc43277c1f4a9ca9328d53e2"
   },
   "lessons/backtracking.json": {
    "bytes": 16089,
@@ -1309,20 +1509,20 @@
    "sha256": "d2bfbd795cb0e46117dc5b2c3307c7e9dbc22d9596513e63814213b75bf5be0e"
   },
   "lessons/sheet-all.json": {
-   "bytes": 14987,
-   "sha256": "0cfc420622e38c2a29112a3aced13e4630156c96ed33d3370a8321e8eec10689"
+   "bytes": 17050,
+   "sha256": "9ecb429278c416918e227bba374edb02221b3379f33f0128d4008c6509df4f90"
   },
   "lessons/sheet-backtracking.json": {
    "bytes": 2448,
    "sha256": "78fb6d1c80a12f693dd94d1bbf09d6e20b315b8a8fcee07af20f1914a37314be"
   },
   "lessons/sheet-binary-search.json": {
-   "bytes": 2065,
-   "sha256": "3358cbc96137a7931a543645ac39b2b3c55a6481895d990ebd8713c577f74ca8"
+   "bytes": 2125,
+   "sha256": "daa09d79801c9210f6d9a60134cbe2d4bfbd06f3ab4fb520898d837299c930d3"
   },
   "lessons/sheet-bits.json": {
-   "bytes": 1435,
-   "sha256": "dd9fd9a9b32d59ef845748b9dd9b9cd720b2cf45c5d3118cbc251b63d6a34b06"
+   "bytes": 1500,
+   "sha256": "41f111a98646558219405c82f31b0cf5a79d3cdf40e35332ed7b6fa43d6bdda2"
   },
   "lessons/sheet-dp-1d.json": {
    "bytes": 2258,
@@ -1333,16 +1533,16 @@
    "sha256": "933b1f43c54206784f7d1486c372f8192059387a3644c1faf773b4c755dce535"
   },
   "lessons/sheet-graph-traversal.json": {
-   "bytes": 2378,
-   "sha256": "0aab31d897357f050e3e5ccc6ec3ae0ff18b851c589d259e6cb9d9b030d10cd6"
+   "bytes": 2519,
+   "sha256": "7bab0de08e0b25984ff781710c0383646409fe8b55f20f1d38073ccb9d5d9d62"
   },
   "lessons/sheet-greedy.json": {
    "bytes": 1995,
    "sha256": "3c0a4cb9d8f65ffb76bdebe1b48ea51755b9dab6e429c1f17caf6b1e85615636"
   },
   "lessons/sheet-hash-map.json": {
-   "bytes": 2229,
-   "sha256": "e0bbb55d71268413dc58fe693790b537c0c5468ce195600986ae126367c63d22"
+   "bytes": 2395,
+   "sha256": "9fbc4bb7e4136516d7b912b36a482c91f02cda5c1d253a107c918f5bbbe9e66b"
   },
   "lessons/sheet-heap.json": {
    "bytes": 2350,
@@ -1353,8 +1553,8 @@
    "sha256": "ff391b0bca257e80d13906286ae1b1aa47eedec44237787ecec75536cf321001"
   },
   "lessons/sheet-linked-list.json": {
-   "bytes": 2126,
-   "sha256": "4372485f7598d51ac14a2221576f8ff45f84365e434fad51367864943e20f0fb"
+   "bytes": 2418,
+   "sha256": "bd3122c0f35404358316bae303850d32208ce00add2a867af35be65c626a3a5a"
   },
   "lessons/sheet-prefix-sums.json": {
    "bytes": 1631,
@@ -1365,16 +1565,16 @@
    "sha256": "50534bcee63352d94c745d2999384e98871eebe96ff668fb839dcb8ca81aa07f"
   },
   "lessons/sheet-simulation.json": {
-   "bytes": 2032,
-   "sha256": "d131d213959ee1cb79b032df14efd5b3c2cbf03891ab61e2d79e95adf88ca366"
+   "bytes": 2147,
+   "sha256": "f4f9c7f5616973a8648c89c49977d3a60e6c35e9a18b56e9fee1be199ef80bfe"
   },
   "lessons/sheet-sliding-window.json": {
    "bytes": 2007,
    "sha256": "eab03ae4eda3c4d9e7d311c895f760d850f26a6ab988959e0ae17cebb8578547"
   },
   "lessons/sheet-stack.json": {
-   "bytes": 1884,
-   "sha256": "00024cca831513bf40dce2638f32d7b1c0668259f85ce8285684d5e2c59f08de"
+   "bytes": 2032,
+   "sha256": "c2a7e761d279d223e996701f9a3fba4a656d1e011ec4b3828c48b7d2bef5c771"
   },
   "lessons/sheet-topological-sort.json": {
    "bytes": 1921,
@@ -1385,16 +1585,16 @@
    "sha256": "36214c72f1c450158d85516550dd093967c262d3c1fa612e3ba2d35744e5741f"
   },
   "lessons/sheet-tree-dfs.json": {
-   "bytes": 2226,
-   "sha256": "c5e10b20bad3988c3b2a538a422436ac54e756bcc06a829a9ceaead2121b7e12"
+   "bytes": 2442,
+   "sha256": "60e5a61b6a9632b5ab156a3525893b80d6f2b9ad180c43df3b8e08dc8a1e4cbd"
   },
   "lessons/sheet-trie.json": {
-   "bytes": 1686,
-   "sha256": "f3692c9c180ce65e7cc1f0a7d6191478b5af6c4294bf2b543da430925930b842"
+   "bytes": 1758,
+   "sha256": "0298a1e98e533d5391e283e9d6f1af604f02a446d01f0eacc357372dcb0ddf49"
   },
   "lessons/sheet-two-pointers.json": {
-   "bytes": 1948,
-   "sha256": "1407e1d8dac3ef61b2ed81841f70fba5fb35f57f87d42e854bcbdbcd73bf3cb8"
+   "bytes": 2218,
+   "sha256": "987b90bb7dc7885f99d691f95b50e52868ce58b639e589c68c4926ee0011c2b3"
   },
   "lessons/sheet-union-find.json": {
    "bytes": 1879,
@@ -1437,13 +1637,13 @@
    "sha256": "aef37aa75d3075ffa2cbcf39e64d3c07bb9f4c40081bfaf88684761e1ebb8d0c"
   },
   "lists.json": {
-   "bytes": 8846,
-   "sha256": "09f88de1e7d869d162ba679a787d4704fe991bbaa98c87e9ef3bd2a647467caf"
+   "bytes": 15091,
+   "sha256": "6ca6acfdce1f34f7d11373ff4d6d5f67057d871a45b21178e94af02e17a64087"
   }
  },
  "flags": {},
- "hash": "f8c4f52fbdcfa94d",
+ "hash": "71ae27b604ffd1c4",
  "minApp": 2,
  "schema": 2,
- "version": 46
+ "version": 48
 }

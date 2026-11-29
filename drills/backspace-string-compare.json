@@ -1,0 +1,70 @@
+{
+ "bugs": [
+  {
+   "buggy": "return typed(s) != typed(t)",
+   "got": "True",
+   "input": "s = 'a#c', t = 'b'",
+   "kind": "comparison",
+   "line": 11,
+   "want": "False",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def backspaceCompare(self, s: str, t: str) -> bool:\n        def typed(text):\n            out = []\n            for c in text:\n                if c != \"#\":\n                    out.append(c)\n                elif out:\n                    out.pop()\n            return out\n        return typed(s) == typed(t)",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(k log n)",
+   "O(n · m)",
+   "O(log n)",
+   "O(m + n)"
+  ],
+  "space": "O(m + n)",
+  "why": "One pass over each string; O(1) with the two-pointer version."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def backspaceCompare(self, s: str, t: str) -> bool:",
+   "        def typed(text):",
+   "            out = []",
+   "            for c in text:",
+   "                if c != \"#\":\n                    out.append(c)",
+   "                elif out:\n                    out.pop()",
+   "            return out",
+   "        return typed(s) == typed(t)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "backspace-string-compare",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Hash maps and sets",
+   "Stack",
+   "Binary search",
+   "Union-find"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Stack",
+   "Two pointers"
+  ],
+  "problem": [
+   {
+    "text": "In strings `s` and `t`, `#` means backspace. Return True if both end up as the same text. Backspace on empty text does nothing.",
+    "type": "p"
+   },
+   {
+    "explain": "both become \"ac\"",
+    "input": "s = \"ab#c\", t = \"ad#c\"",
+    "output": "true",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "# means backspace",
+   "same final text"
+  ]
+ }
+}

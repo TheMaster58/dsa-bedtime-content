@@ -35,7 +35,8 @@
    "items": [
     "**Implement Trie (Prefix Tree)** · O(L) per call time · O(total letters) space",
     "**Add and Search Word** · O(L) add; O(26^d · L) search time · O(total letters) space",
-    "**Word Search II** · O(m · n · 4 · 3^(L-1)) time · O(total letters) space"
+    "**Word Search II** · O(m · n · 4 · 3^(L-1)) time · O(total letters) space",
+    "**Longest Common Prefix** · O(total letters) time · O(1) space"
    ],
    "type": "bullets"
   },

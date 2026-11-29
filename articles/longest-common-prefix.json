@@ -1,0 +1,308 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the longest string that is a prefix of every word in `strs`, or `\"\"` if there's none.",
+   "type": "p"
+  },
+  {
+   "input": "strs = [\"flower\", \"flow\", \"flight\"]",
+   "output": "\"fl\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The prefix can't be longer than any word. Walk the first word's letters by position; stop at the first position where some word is too short or has a different letter.",
+   "title": "Vertical scan",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Check the first word column by column: a column counts if every word has the same letter there.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flower",
+       "values": [
+        "f",
+        "l",
+        "o",
+        "w",
+        "e",
+        "r"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flow",
+       "values": [
+        "f",
+        "l",
+        "o",
+        "w"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flight",
+       "values": [
+        "f",
+        "l",
+        "i",
+        "g",
+        "h",
+        "t"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Column 0: all 'f'.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flower",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "f",
+        "l",
+        "o",
+        "w",
+        "e",
+        "r"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flow",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "f",
+        "l",
+        "o",
+        "w"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flight",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "f",
+        "l",
+        "i",
+        "g",
+        "h",
+        "t"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Column 1: all 'l'.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flower",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "f",
+        "l",
+        "o",
+        "w",
+        "e",
+        "r"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flow",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "f",
+        "l",
+        "o",
+        "w"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flight",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "f",
+        "l",
+        "i",
+        "g",
+        "h",
+        "t"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Column 2: the letters differ (o, o, i). Prefix: \"fl\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flower",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "bad"
+       },
+       "values": [
+        "f",
+        "l",
+        "o",
+        "w",
+        "e",
+        "r"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flow",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "bad"
+       },
+       "values": [
+        "f",
+        "l",
+        "o",
+        "w"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "flight",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "bad"
+       },
+       "values": [
+        "f",
+        "l",
+        "i",
+        "g",
+        "h",
+        "t"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "fl",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def longestCommonPrefix(self, strs: List[str]) -> str:\n        first = strs[0]\n        for i, c in enumerate(first):\n            for w in strs[1:]:\n                if i == len(w) or w[i] != c:\n                    return first[:i]\n        return first",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "A shorter word, or a different letter, ends the prefix."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "Sort the words: the common prefix of the whole list is the common prefix of the first and last words.",
+   "title": "A neat alternative",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(total letters)",
+   "type": "complexity",
+   "why": "At worst every letter is compared once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Many string problems scan all strings at the same index. A trie answers \"common prefix\" questions too.",
+   "title": "Pattern: compare column by column",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"\": the first letters already differ.",
+   "question": "strs = [\"dog\", \"racecar\", \"car\"]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "String"
+ ],
+ "schema": 2,
+ "signals": [
+  "prefix shared by every string"
+ ],
+ "slug": "longest-common-prefix",
+ "tagline": "Scan columns of the first word until some word disagrees or ends.",
+ "title": "Longest Common Prefix"
+}

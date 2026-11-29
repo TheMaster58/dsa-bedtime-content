@@ -1,0 +1,90 @@
+{
+ "bugs": [
+  {
+   "buggy": "if self.outbox:",
+   "detail": "raises IndexError",
+   "kind": "logic",
+   "line": 11,
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "return self.outbox[0]",
+   "detail": "peek returned the wrong item",
+   "kind": "index",
+   "line": 14,
+   "why": "`[-1]` (the last item) became `[0]` (the first)."
+  },
+  {
+   "buggy": "return not self.inbox or not self.outbox",
+   "detail": "empty() wrong",
+   "kind": "logic",
+   "line": 16,
+   "why": "`and` became `or`, so the condition is far too loose."
+  }
+ ],
+ "code": "class MyQueue:\n    def __init__(self):\n        self.inbox = []\n        self.outbox = []\n    def push(self, x: int) -> None:\n        self.inbox.append(x)\n    def pop(self) -> int:\n        self.peek()\n        return self.outbox.pop()\n    def peek(self) -> int:\n        if not self.outbox:\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())\n        return self.outbox[-1]\n    def empty(self) -> bool:\n        return not self.inbox and not self.outbox",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(k log n)",
+   "O(n · m)",
+   "O(1) amortised",
+   "O(n log n)"
+  ],
+  "space": "O(n)",
+  "why": "Each item is pushed and popped at most twice in total."
+ },
+ "order": {
+  "chunks": [
+   "class MyQueue:\n    def __init__(self):",
+   "        self.inbox = []",
+   "        self.outbox = []",
+   "    def push(self, x: int) -> None:\n        self.inbox.append(x)",
+   "    def pop(self) -> int:",
+   "        self.peek()",
+   "        return self.outbox.pop()",
+   "    def peek(self) -> int:",
+   "        if not self.outbox:",
+   "            while self.inbox:\n                self.outbox.append(self.inbox.pop())",
+   "        return self.outbox[-1]",
+   "    def empty(self) -> bool:\n        return not self.inbox and not self.outbox"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "implement-queue-using-stacks",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Sliding window",
+   "Stack",
+   "Hash maps and sets",
+   "Heaps and top-k"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Stack",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Build a first-in-first-out queue (`push`, `pop`, `peek`, `empty`) using only stack operations: push to top, pop from top, look at the top, size. Each operation should be O(1) on average.",
+    "type": "p"
+   },
+   {
+    "input": "push(1), push(2), peek(), pop(), empty()",
+    "output": "1, 1, false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "queue using only stacks",
+   "amortised O(1)"
+  ]
+ }
+}

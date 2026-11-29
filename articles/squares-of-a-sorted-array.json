@@ -1,0 +1,329 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a sorted list (with negatives), return the squares of its numbers, also sorted. Aim for O(n).",
+   "type": "p"
+  },
+  {
+   "input": "nums = [-4, -1, 0, 3, 10]",
+   "output": "[0, 1, 9, 16, 100]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "`sorted(x * x for x in nums)`: O(n log n).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Squaring flips the negatives, so the largest absolute values are at the two ends. Compare the ends, put the bigger square at the back of the result, move that pointer inwards.",
+   "title": "Biggest squares are at the edges",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "The biggest square is at one of the two ends (large negatives or large positives). Fill the result from the back, taking the bigger end each time.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "pointers": {
+        "l": 0,
+        "r": 4
+       },
+       "values": [
+        "-4",
+        "-1",
+        "0",
+        "3",
+        "10"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "·",
+        "·",
+        "·",
+        "·",
+        "·"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "10² = 100 is the bigger end: write it at 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "active"
+       },
+       "pointers": {
+        "l": 0,
+        "r": 3
+       },
+       "values": [
+        "-4",
+        "-1",
+        "0",
+        "3",
+        "10"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "·",
+        "·",
+        "·",
+        "·",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 0,
+      "choices": [
+       "l",
+       "r"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "(-4)² = 16 is the bigger end: write it at 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "l": 1,
+        "r": 3
+       },
+       "values": [
+        "-4",
+        "-1",
+        "0",
+        "3",
+        "10"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "3": "good"
+       },
+       "values": [
+        "·",
+        "·",
+        "·",
+        "16",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "3² = 9 is the bigger end: write it at 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "l": 1,
+        "r": 2
+       },
+       "values": [
+        "-4",
+        "-1",
+        "0",
+        "3",
+        "10"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "·",
+        "·",
+        "9",
+        "16",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 0,
+      "choices": [
+       "l",
+       "r"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "(-1)² = 1 is the bigger end: write it at 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "l": 2,
+        "r": 2
+       },
+       "values": [
+        "-4",
+        "-1",
+        "0",
+        "3",
+        "10"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "·",
+        "1",
+        "9",
+        "16",
+        "100"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "0² = 0 is the bigger end: write it at 0.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "l": 2,
+        "r": 1
+       },
+       "values": [
+        "-4",
+        "-1",
+        "0",
+        "3",
+        "10"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "9",
+        "16",
+        "100"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def sortedSquares(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        res = [0] * n\n        l, r = 0, n - 1\n        for k in range(n - 1, -1, -1):\n            if abs(nums[l]) > abs(nums[r]):\n                res[k] = nums[l] * nums[l]\n                l += 1\n            else:\n                res[k] = nums[r] * nums[r]\n                r -= 1\n        return res",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Fill from the largest end of the result."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass; the result list itself."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When the extremes are at the edges, two pointers moving inward produce sorted output (like merging two sorted lists).",
+   "title": "Pattern: merge from both ends",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[4, 9, 9, 49, 121].",
+   "question": "nums = [-7, -3, 2, 3, 11]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Two Pointers",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "sorted array with negatives",
+  "squares in sorted order"
+ ],
+ "slug": "squares-of-a-sorted-array",
+ "tagline": "Two pointers at the ends; the larger square goes last.",
+ "title": "Squares of a Sorted Array"
+}

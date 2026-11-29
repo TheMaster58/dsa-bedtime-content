@@ -1,0 +1,287 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return True if `ransomNote` can be built from the letters of `magazine`, using each magazine letter at most once.",
+   "type": "p"
+  },
+  {
+   "input": "ransomNote = \"aa\", magazine = \"aab\"",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "input": "ransomNote = \"aa\", magazine = \"ab\"",
+   "output": "false",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Order doesn't matter, only how many of each letter. Count the magazine, then subtract each note letter; going below zero means there aren't enough.",
+   "title": "It's about counts",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Count the letters available in the magazine, then spend them on the note.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "note",
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "magazine",
+       "values": [
+        "b",
+        "a",
+        "a",
+        "c",
+        "x"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a",
+         "2"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "1"
+        ],
+        [
+         "x",
+         "1"
+        ]
+       ],
+       "kind": "map",
+       "label": "available"
+      }
+     ]
+    },
+    {
+     "caption": "'a': available, 1 left.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "note",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a",
+         "1"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "1"
+        ],
+        [
+         "x",
+         "1"
+        ]
+       ],
+       "hot": "a",
+       "kind": "map",
+       "label": "available"
+      }
+     ]
+    },
+    {
+     "caption": "'a': available, 0 left.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "note",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a",
+         "0"
+        ],
+        [
+         "b",
+         "1"
+        ],
+        [
+         "c",
+         "1"
+        ],
+        [
+         "x",
+         "1"
+        ]
+       ],
+       "hot": "a",
+       "kind": "map",
+       "label": "available"
+      }
+     ]
+    },
+    {
+     "caption": "'b': available, 0 left.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "note",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "a",
+        "a",
+        "b"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "a",
+         "0"
+        ],
+        [
+         "b",
+         "0"
+        ],
+        [
+         "c",
+         "1"
+        ],
+        [
+         "x",
+         "1"
+        ]
+       ],
+       "hot": "b",
+       "kind": "map",
+       "label": "available"
+      }
+     ]
+    },
+    {
+     "caption": "Every letter was paid for: True.",
+     "parts": [
+      {
+       "items": [
+        [
+         "answer",
+         "True",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "from collections import Counter\n\nclass Solution:\n    def canConstruct(self, ransomNote: str, magazine: str) -> bool:\n        have = Counter(magazine)\n        for c in ransomNote:\n            if have[c] == 0:\n                return False\n            have[c] -= 1\n        return True",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "A Counter returns 0 for letters it has never seen."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "`return not Counter(ransomNote) - Counter(magazine)`: subtraction keeps only positive counts, the letters that are short.",
+   "title": "One line",
+   "type": "callout"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(m + n)",
+   "type": "complexity",
+   "why": "At most 26 letters to count."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Can A be made from B\", anagrams, permutations → compare letter counts with a Counter or a 26-slot array.",
+   "title": "Pattern: counting",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Yes: nothing needs to be paid for.",
+   "question": "Does an empty note always work?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "Counting"
+ ],
+ "schema": 2,
+ "signals": [
+  "build one string from the letters of another"
+ ],
+ "slug": "ransom-note",
+ "tagline": "Count the magazine's letters, then spend them on the note.",
+ "title": "Ransom Note"
+}

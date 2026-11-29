@@ -1,0 +1,104 @@
+{
+ "bugs": [
+  {
+   "buggy": "if old != color:",
+   "got": "raises RecursionError (it never stops recursing)",
+   "input": "image = [[0, 0, 0], [0, 0, 0]], sr = 0, sc = 0, color = 0",
+   "kind": "comparison",
+   "line": 4,
+   "want": "[[0, 0, 0], [0, 0, 0]]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "if 0 <= r < rows or 0 <= c < cols and image[r][c] == old:",
+   "got": "raises IndexError",
+   "input": "image = [[1, 1, 1], [1, 1, 0], [1, 0, 1]], sr = 1, sc = 1, color = 2",
+   "kind": "logic",
+   "line": 8,
+   "want": "[[2, 2, 2], [2, 2, 0], [2, 0, 1]]",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "paint(r, c)",
+   "got": "[[2, 2, 2], [2, 2, 0], [1, 0, 1]]",
+   "input": "image = [[1, 1, 1], [1, 1, 0], [1, 0, 1]], sr = 1, sc = 1, color = 2",
+   "kind": "off-by-one",
+   "line": 10,
+   "want": "[[2, 2, 2], [2, 2, 0], [2, 0, 1]]",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:\n        old = image[sr][sc]\n        if old == color:\n            return image\n        rows, cols = len(image), len(image[0])\n        def paint(r, c):\n            if 0 <= r < rows and 0 <= c < cols and image[r][c] == old:\n                image[r][c] = color\n                paint(r + 1, c)\n                paint(r - 1, c)\n                paint(r, c + 1)\n                paint(r, c - 1)\n        paint(sr, sc)\n        return image",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(log n)",
+   "O(rows · cols)",
+   "O(2ⁿ)",
+   "O(n log n)"
+  ],
+  "space": "O(rows · cols)",
+  "why": "Each pixel is painted once; recursion can be as deep as the region."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:",
+   "        old = image[sr][sc]",
+   "        if old == color:\n            return image",
+   "        rows, cols = len(image), len(image[0])",
+   "        def paint(r, c):",
+   "            if 0 <= r < rows and 0 <= c < cols and image[r][c] == old:",
+   "                image[r][c] = color",
+   "                paint(r + 1, c)",
+   "                paint(r - 1, c)",
+   "                paint(r, c + 1)",
+   "                paint(r, c - 1)",
+   "        paint(sr, sc)\n        return image"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    8,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "flood-fill",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Graph BFS and DFS",
+   "Linked list techniques",
+   "Tries",
+   "Topological sort"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph DFS",
+   "Grid flood fill"
+  ],
+  "problem": [
+   {
+    "text": "An image is a grid of colours. Starting at `(sr, sc)`, repaint that pixel and every pixel of the same original colour connected to it up, down, left or right, with `color`. Return the image.",
+    "type": "p"
+   },
+   {
+    "input": "image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2",
+    "output": "[[2,2,2],[2,2,0],[2,0,1]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "repaint connected pixels",
+   "same colour"
+  ]
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a binary tree (not a BST) and two of its nodes `p` and `q`, return their lowest common ancestor: the deepest node that has both below it. A node counts as its own descendant.",
+   "type": "p"
+  },
+  {
+   "input": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 5, q = 1",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "explain": "5 is above 4",
+   "input": "same tree, p = 5, q = 4",
+   "output": "5",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Search the tree. A call returns p or q if it is one, otherwise whatever its children found. If both children found something, p and q are on different sides: this node is the LCA, return it. If only one did, pass that up. No values to compare, as in the BST version, so we look everywhere.",
+   "title": "Let results bubble up",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Find the lowest node that has both 7 and 0 below it (or is one of them). Each call reports what it found in its subtree: p, q, or the answer.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "5": "compare",
+        "9": "compare"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "0",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Node 7 is one of the two: return it upwards (anything below doesn't matter).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "9": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "0",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Node 2: only one side found something (7). Pass it up.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "4": "dim",
+        "9": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "0",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Node 5: only one side found something (7). Pass it up.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "dim",
+        "9": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "0",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Node 0 is one of the two: return it upwards (anything below doesn't matter).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "0",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Node 1: only one side found something (0). Pass it up.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "2": "dim",
+        "5": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "0",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Node 3 gets one target from each side: it's the lowest common ancestor.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "5": "compare",
+        "9": "compare"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "0",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n        if root is None or root is p or root is q:\n            return root\n        left = self.lowestCommonAncestor(root.left, p, q)\n        right = self.lowestCommonAncestor(root.right, p, q)\n        if left and right:\n            return root\n        return left or right",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "Found one (or nothing here): report it."
+    },
+    {
+     "line": 14,
+     "text": "One on each side: this is the lowest node above both."
+    },
+    {
+     "line": 16,
+     "text": "Pass up whichever side found something."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each node is visited at most once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Children report upward and the parent combines. For a BST, compare values instead and walk a single path.",
+   "title": "Pattern: post-order reporting",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "If q is below p, p is the answer; if not, q is found elsewhere and the LCA is higher.",
+   "question": "Why can we stop at p without searching below it?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "lowest common ancestor",
+  "not a BST"
+ ],
+ "slug": "lowest-common-ancestor-of-a-binary-tree",
+ "tagline": "Each subtree reports what it found; where both sides report, that's the answer.",
+ "title": "Lowest Common Ancestor of a Binary Tree"
+}

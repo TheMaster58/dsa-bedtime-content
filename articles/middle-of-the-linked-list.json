@@ -1,0 +1,349 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the middle node of a linked list. With two middle nodes, return the second one.",
+   "type": "p"
+  },
+  {
+   "input": "head = [1, 2, 3, 4, 5]",
+   "output": "[3, 4, 5]",
+   "type": "example"
+  },
+  {
+   "input": "head = [1, 2, 3, 4, 5, 6]",
+   "output": "[4, 5, 6]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Move `slow` one step and `fast` two steps at a time. When `fast` reaches the end, `slow` has gone half as far: the middle. One pass, no counting.",
+   "title": "Half speed",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "slow moves 1 step, fast moves 2. When fast runs off the end, slow is in the middle.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ],
+       "pointers": {
+        "fast": "0",
+        "slow": "0"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "slow → 2, fast → 3.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "1": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ],
+       "pointers": {
+        "fast": "2",
+        "slow": "1"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "slow → 3, fast → 5.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "2": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ],
+       "pointers": {
+        "fast": "4",
+        "slow": "2"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "slow → 4, fast → null.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "3": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ],
+       "pointers": {
+        "slow": "3"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "fast can't move again. slow is at 4: with an even length that's the second middle.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "3": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ],
+       "pointers": {
+        "slow": "3"
+       }
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def middleNode(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n        return slow",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 10,
+     "text": "This condition gives the second middle for even lengths."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass, two pointers."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Middle, cycle detection, and the n-th node from the end all use two pointers moving at different speeds or offsets.",
+   "title": "Pattern: fast and slow pointers",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Loop while fast.next and fast.next.next.",
+   "question": "How would you get the first middle instead?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Fast and slow pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "middle node",
+  "second middle if even"
+ ],
+ "slug": "middle-of-the-linked-list",
+ "tagline": "Slow and fast pointers: when fast finishes, slow is halfway.",
+ "title": "Middle of the Linked List"
+}

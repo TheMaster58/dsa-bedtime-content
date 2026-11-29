@@ -1,0 +1,65 @@
+{
+ "bugs": [
+  {
+   "buggy": "if count != 0:",
+   "got": "2",
+   "input": "nums = [3, 2, 3]",
+   "kind": "comparison",
+   "line": 5,
+   "want": "3",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        candidate, count = None, 0\n        for x in nums:\n            if count == 0:\n                candidate = x\n            count += 1 if x == candidate else -1\n        return candidate",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n log n)",
+   "O(k log n)",
+   "O(n)",
+   "O(n³)"
+  ],
+  "space": "O(1)",
+  "why": "One pass, two variables."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def majorityElement(self, nums: List[int]) -> int:",
+   "        candidate, count = None, 0",
+   "        for x in nums:",
+   "            if count == 0:\n                candidate = x",
+   "            count += 1 if x == candidate else -1",
+   "        return candidate"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "majority-element",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Binary search",
+   "Tries",
+   "Hash maps and sets",
+   "Sliding window"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Boyer–Moore voting"
+  ],
+  "problem": [
+   {
+    "text": "Return the element that appears more than ⌊n / 2⌋ times in `nums` (it always exists). Can you do it in O(1) extra space?",
+    "type": "p"
+   },
+   {
+    "input": "nums = [2, 2, 1, 1, 1, 2, 2]",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "appears more than n / 2 times"
+  ]
+ }
+}

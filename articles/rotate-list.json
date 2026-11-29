@@ -1,0 +1,236 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Rotate a linked list to the right by `k` places: the last k nodes move to the front. k may be larger than the length.",
+   "type": "p"
+  },
+  {
+   "input": "head = [1, 2, 3, 4, 5], k = 2",
+   "output": "[4, 5, 1, 2, 3]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Count the length n and find the tail. Rotating by n changes nothing, so use `k % n`. Connect the tail to the head, walk `n − k` steps from the head to the new tail, and cut the ring after it.",
+   "title": "Make a ring, then cut",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Rotate right by 2: the last 2 nodes move to the front. First find the length and the tail.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "4": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ],
+       "pointers": {
+        "tail": "4"
+       }
+      },
+      {
+       "items": [
+        [
+         "length",
+         "5"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Link the tail to the head, making a circle. The new head is 4, 2 from the end; the node before it, 3, becomes the new tail.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "circle",
+       "marks": {
+        "2": "bad",
+        "3": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "0"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "4"
+        },
+        {
+         "id": "4",
+         "value": "5"
+        }
+       ],
+       "pointers": {
+        "new head": "3",
+        "new tail": "2"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Cut after the new tail: [4, 5, 1, 2, 3].",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "result",
+       "marks": {
+        "0": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "4"
+        },
+        {
+         "id": "1",
+         "value": "5"
+        },
+        {
+         "id": "2",
+         "value": "1"
+        },
+        {
+         "id": "3",
+         "value": "2"
+        },
+        {
+         "id": "4",
+         "value": "3"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        if not head:\n            return None\n        n, tail = 1, head\n        while tail.next:\n            tail = tail.next\n            n += 1\n        k %= n\n        if k == 0:\n            return head\n        tail.next = head\n        new_tail = head\n        for _ in range(n - k - 1):\n            new_tail = new_tail.next\n        new_head = new_tail.next\n        new_tail.next = None\n        return new_head",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 15,
+     "text": "Full turns don't change anything."
+    },
+    {
+     "line": 18,
+     "text": "Close the ring."
+    },
+    {
+     "line": 20,
+     "text": "The new tail is n − k nodes from the start."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Two passes at most."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Rotations by k only depend on `k % n`; handle k = 0 separately.",
+   "title": "Pattern: reduce k modulo the length",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[2, 0, 1]: 4 % 3 = 1.",
+   "question": "head = [0, 1, 2], k = 4?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Linked list"
+ ],
+ "schema": 2,
+ "signals": [
+  "rotate right by k places"
+ ],
+ "slug": "rotate-list",
+ "tagline": "Close the list into a ring, then cut it at length − k.",
+ "title": "Rotate List"
+}

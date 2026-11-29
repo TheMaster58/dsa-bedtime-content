@@ -1,0 +1,387 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Reorder a linked list so all nodes at odd positions (1st, 3rd, …) come first, then the even positions, each group in its original order. O(1) extra space, O(n) time.",
+   "type": "p"
+  },
+  {
+   "input": "head = [2, 1, 3, 5, 6, 4, 7]",
+   "output": "[2, 3, 6, 7, 1, 5, 4]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Keep `odd` and `even` pointers to the tail of each chain. Each step, link `odd` to the node after `even`, and `even` to the node after the new `odd`. At the end, attach the saved even head after the last odd node.",
+   "title": "Weave two lists apart",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Group nodes by position: 1st, 3rd, 5th, … then 2nd, 4th, …. Build two chains as you walk, then join the odd chain's tail to the even chain's head.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "1"
+        },
+        {
+         "id": "2",
+         "value": "3"
+        },
+        {
+         "id": "3",
+         "value": "5"
+        },
+        {
+         "id": "4",
+         "value": "6"
+        },
+        {
+         "id": "5",
+         "value": "4"
+        },
+        {
+         "id": "6",
+         "value": "7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Position 1 (2) is odd: add it to that chain.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "odd",
+       "next": {
+        "0": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "even",
+       "next": {},
+       "nodes": []
+      }
+     ]
+    },
+    {
+     "caption": "Position 2 (1) is even: add it to that chain.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "odd",
+       "next": {
+        "0": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "even",
+       "next": {
+        "0": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Position 3 (3) is odd: add it to that chain.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "odd",
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "3"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "even",
+       "next": {
+        "0": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Position 4 (5) is even: add it to that chain.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "odd",
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "3"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "even",
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "5"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Position 7 (7) is odd: add it to that chain.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "odd",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "3"
+        },
+        {
+         "id": "2",
+         "value": "6"
+        },
+        {
+         "id": "3",
+         "value": "7"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "even",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "5"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Join: odd chain → even chain.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "result",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "2"
+        },
+        {
+         "id": "1",
+         "value": "3"
+        },
+        {
+         "id": "2",
+         "value": "6"
+        },
+        {
+         "id": "3",
+         "value": "7"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        },
+        {
+         "id": "5",
+         "value": "5"
+        },
+        {
+         "id": "6",
+         "value": "4"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def oddEvenList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        if not head:\n            return None\n        odd, even = head, head.next\n        even_head = even\n        while even and even.next:\n            odd.next = even.next\n            odd = odd.next\n            even.next = odd.next\n            even = even.next\n        odd.next = even_head\n        return head",
+   "lang": "python",
+   "notes": [
+    {
+     "line": 12,
+     "text": "Remember where the even chain starts."
+    },
+    {
+     "line": 13,
+     "text": "Stop when there's no next odd node."
+    },
+    {
+     "line": 18,
+     "text": "Odd chain, then even chain."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass, relinking in place."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Partition List and this problem build separate chains in one pass and connect them at the end.",
+   "title": "Pattern: split into chains",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Positions: the values don't matter.",
+   "question": "Is it about odd values or odd positions?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Linked list"
+ ],
+ "schema": 2,
+ "signals": [
+  "odd positions first",
+  "O(1) extra space"
+ ],
+ "slug": "odd-even-linked-list",
+ "tagline": "Two chains, odd positions and even positions, then join them.",
+ "title": "Odd Even Linked List"
+}

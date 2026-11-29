@@ -1,0 +1,92 @@
+{
+ "bugs": [
+  {
+   "buggy": "i, j, carry = len(a), len(b) - 1, 0",
+   "got": "raises IndexError",
+   "input": "a = '0', b = '0'",
+   "kind": "off-by-one",
+   "line": 3,
+   "want": "'0'",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "while i >= 0 or j >= 0 and carry:",
+   "got": "'00'",
+   "input": "a = '11', b = '1'",
+   "kind": "logic",
+   "line": 5,
+   "want": "'100'",
+   "why": "`or` became `and`, so the condition is far too strict."
+  }
+ ],
+ "code": "class Solution:\n    def addBinary(self, a: str, b: str) -> str:\n        i, j, carry = len(a) - 1, len(b) - 1, 0\n        out = []\n        while i >= 0 or j >= 0 or carry:\n            total = carry\n            if i >= 0:\n                total += int(a[i])\n                i -= 1\n            if j >= 0:\n                total += int(b[j])\n                j -= 1\n            out.append(str(total % 2))\n            carry = total // 2\n        return \"\".join(reversed(out))",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(1)",
+   "O(n · m)",
+   "O(2ⁿ)",
+   "O(max(m, n))"
+  ],
+  "space": "O(max(m, n))",
+  "why": "One step per column."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def addBinary(self, a: str, b: str) -> str:",
+   "        i, j, carry = len(a) - 1, len(b) - 1, 0",
+   "        out = []\n        while i >= 0 or j >= 0 or carry:",
+   "            total = carry\n            if i >= 0:",
+   "                total += int(a[i])",
+   "                i -= 1",
+   "            if j >= 0:",
+   "                total += int(b[j])",
+   "                j -= 1",
+   "            out.append(str(total % 2))",
+   "            carry = total // 2",
+   "        return \"\".join(reversed(out))"
+  ],
+  "groups": [
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "add-binary",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Tree BFS",
+   "Tries",
+   "Topological sort",
+   "Bit manipulation"
+  ],
+  "lesson": "bits",
+  "patterns": [
+   "Math",
+   "String"
+  ],
+  "problem": [
+   {
+    "text": "Given two binary strings, return their sum as a binary string.",
+    "type": "p"
+   },
+   {
+    "input": "a = \"11\", b = \"1\"",
+    "output": "\"100\"",
+    "type": "example"
+   },
+   {
+    "input": "a = \"1010\", b = \"1011\"",
+    "output": "\"10101\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "binary strings",
+   "sum as a string"
+  ]
+ }
+}

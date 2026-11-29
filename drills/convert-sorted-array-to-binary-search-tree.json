@@ -1,0 +1,91 @@
+{
+ "bugs": [
+  {
+   "buggy": "if lo >= hi:",
+   "got": "[1]",
+   "input": "nums = [1, 3]",
+   "kind": "comparison",
+   "line": 4,
+   "want": "[1, 3]",
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "mid = (lo - hi) // 2",
+   "got": "raises RecursionError (it never stops recursing)",
+   "input": "nums = [1, 3]",
+   "kind": "arithmetic",
+   "line": 6,
+   "want": "[1, 3]",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  },
+  {
+   "buggy": "return TreeNode(nums[mid], build(lo, mid - 1), build(mid, hi))",
+   "got": "raises RecursionError (it never stops recursing)",
+   "input": "nums = [1, 3]",
+   "kind": "off-by-one",
+   "line": 7,
+   "want": "[1, 3]",
+   "why": "A `+ 1` went missing: an off-by-one error."
+  }
+ ],
+ "code": "class Solution:\n    def sortedArrayToBST(self, nums: List[int]) -> Optional[TreeNode]:\n        def build(lo, hi):\n            if lo > hi:\n                return None\n            mid = (lo + hi) // 2\n            return TreeNode(nums[mid], build(lo, mid - 1), build(mid + 1, hi))\n        return build(0, len(nums) - 1)",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n³)",
+   "O(2ⁿ)",
+   "O(n + m)",
+   "O(n)"
+  ],
+  "space": "O(log n)",
+  "why": "Each element becomes one node; recursion depth is the tree height."
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def sortedArrayToBST(self, nums: List[int]) -> Optional[TreeNode]:",
+   "        def build(lo, hi):",
+   "            if lo > hi:\n                return None",
+   "            mid = (lo + hi) // 2",
+   "            return TreeNode(nums[mid], build(lo, mid - 1), build(mid + 1, hi))",
+   "        return build(0, len(nums) - 1)"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "convert-sorted-array-to-binary-search-tree",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Heaps and top-k",
+   "Tree DFS (and BSTs)",
+   "Intervals",
+   "Topological sort"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "Divide and conquer",
+   "BST"
+  ],
+  "problem": [
+   {
+    "text": "Given a sorted list, build a **height-balanced** binary search tree from it: for every node, the two subtrees' heights differ by at most one.",
+    "type": "p"
+   },
+   {
+    "explain": "any balanced BST is accepted",
+    "input": "nums = [-10, -3, 0, 5, 9]",
+    "output": "[0, -3, 9, -10, null, 5]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "sorted array",
+   "height-balanced BST"
+  ]
+ }
+}
