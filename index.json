@@ -8,6 +8,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 1,
   "leetcode": "https://leetcode.com/problems/two-sum/",
@@ -29,6 +30,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 2,
   "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
@@ -51,6 +53,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 3,
   "leetcode": "https://leetcode.com/problems/contains-duplicate/",
@@ -72,6 +75,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 4,
   "leetcode": "https://leetcode.com/problems/product-of-array-except-self/",
@@ -93,6 +97,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 5,
   "leetcode": "https://leetcode.com/problems/maximum-subarray/",
@@ -114,6 +119,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 6,
   "leetcode": "https://leetcode.com/problems/maximum-product-subarray/",
@@ -135,6 +141,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 7,
   "leetcode": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
@@ -156,6 +163,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 8,
   "leetcode": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
@@ -177,6 +185,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 9,
   "leetcode": "https://leetcode.com/problems/3sum/",
@@ -198,6 +207,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 10,
   "leetcode": "https://leetcode.com/problems/container-with-most-water/",
@@ -219,6 +229,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 11,
   "leetcode": "https://leetcode.com/problems/sum-of-two-integers/",
@@ -240,6 +251,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 12,
   "leetcode": "https://leetcode.com/problems/number-of-1-bits/",
@@ -261,6 +273,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 13,
   "leetcode": "https://leetcode.com/problems/counting-bits/",
@@ -283,6 +296,7 @@
    "order": false,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 14,
   "leetcode": "https://leetcode.com/problems/missing-number/",
@@ -304,6 +318,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 15,
   "leetcode": "https://leetcode.com/problems/reverse-bits/",
@@ -325,6 +340,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 16,
   "leetcode": "https://leetcode.com/problems/climbing-stairs/",
@@ -346,6 +362,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 17,
   "leetcode": "https://leetcode.com/problems/coin-change/",
@@ -368,6 +385,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 18,
   "leetcode": "https://leetcode.com/problems/longest-increasing-subsequence/",
@@ -390,6 +408,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 19,
   "leetcode": "https://leetcode.com/problems/longest-common-subsequence/",
@@ -411,6 +430,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 20,
   "leetcode": "https://leetcode.com/problems/word-break/",
@@ -432,6 +452,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 21,
   "leetcode": "https://leetcode.com/problems/combination-sum/",
@@ -453,6 +474,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 22,
   "leetcode": "https://leetcode.com/problems/house-robber/",
@@ -474,6 +496,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 23,
   "leetcode": "https://leetcode.com/problems/house-robber-ii/",
@@ -495,6 +518,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 24,
   "leetcode": "https://leetcode.com/problems/decode-ways/",
@@ -516,6 +540,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 25,
   "leetcode": "https://leetcode.com/problems/unique-paths/",
@@ -537,6 +562,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 26,
   "leetcode": "https://leetcode.com/problems/jump-game/",
@@ -558,6 +584,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 27,
   "leetcode": "https://leetcode.com/problems/clone-graph/",
@@ -580,6 +607,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 28,
   "leetcode": "https://leetcode.com/problems/course-schedule/",
@@ -601,6 +629,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 29,
   "leetcode": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
@@ -623,6 +652,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 30,
   "leetcode": "https://leetcode.com/problems/number-of-islands/",
@@ -645,6 +675,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 31,
   "leetcode": "https://leetcode.com/problems/longest-consecutive-sequence/",
@@ -666,6 +697,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 32,
   "leetcode": "https://leetcode.com/problems/alien-dictionary/",
@@ -687,6 +719,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 33,
   "leetcode": "https://leetcode.com/problems/graph-valid-tree/",
@@ -708,6 +741,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 34,
   "leetcode": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
@@ -729,6 +763,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 35,
   "leetcode": "https://leetcode.com/problems/insert-interval/",
@@ -750,6 +785,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 36,
   "leetcode": "https://leetcode.com/problems/merge-intervals/",
@@ -772,6 +808,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 37,
   "leetcode": "https://leetcode.com/problems/non-overlapping-intervals/",
@@ -794,6 +831,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 38,
   "leetcode": "https://leetcode.com/problems/meeting-rooms/",
@@ -816,6 +854,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 39,
   "leetcode": "https://leetcode.com/problems/meeting-rooms-ii/",
@@ -838,6 +877,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 40,
   "leetcode": "https://leetcode.com/problems/reverse-linked-list/",
@@ -859,6 +899,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 41,
   "leetcode": "https://leetcode.com/problems/linked-list-cycle/",
@@ -880,6 +921,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 42,
   "leetcode": "https://leetcode.com/problems/merge-two-sorted-lists/",
@@ -902,6 +944,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 43,
   "leetcode": "https://leetcode.com/problems/merge-k-sorted-lists/",
@@ -924,6 +967,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 44,
   "leetcode": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
@@ -945,6 +989,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 45,
   "leetcode": "https://leetcode.com/problems/reorder-list/",
@@ -967,6 +1012,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 46,
   "leetcode": "https://leetcode.com/problems/set-matrix-zeroes/",
@@ -989,6 +1035,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 47,
   "leetcode": "https://leetcode.com/problems/spiral-matrix/",
@@ -1011,6 +1058,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 48,
   "leetcode": "https://leetcode.com/problems/rotate-image/",
@@ -1032,6 +1080,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 49,
   "leetcode": "https://leetcode.com/problems/word-search/",
@@ -1054,6 +1103,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 50,
   "leetcode": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
@@ -1075,6 +1125,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 51,
   "leetcode": "https://leetcode.com/problems/longest-repeating-character-replacement/",
@@ -1096,6 +1147,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 52,
   "leetcode": "https://leetcode.com/problems/minimum-window-substring/",
@@ -1117,6 +1169,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 53,
   "leetcode": "https://leetcode.com/problems/valid-anagram/",
@@ -1139,6 +1192,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 54,
   "leetcode": "https://leetcode.com/problems/group-anagrams/",
@@ -1161,6 +1215,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 55,
   "leetcode": "https://leetcode.com/problems/valid-parentheses/",
@@ -1182,6 +1237,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 56,
   "leetcode": "https://leetcode.com/problems/valid-palindrome/",
@@ -1203,6 +1259,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 57,
   "leetcode": "https://leetcode.com/problems/longest-palindromic-substring/",
@@ -1224,6 +1281,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 58,
   "leetcode": "https://leetcode.com/problems/palindromic-substrings/",
@@ -1245,6 +1303,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 59,
   "leetcode": "https://leetcode.com/problems/encode-and-decode-strings/",
@@ -1266,6 +1325,7 @@
    "order": false,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 60,
   "leetcode": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
@@ -1287,6 +1347,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 61,
   "leetcode": "https://leetcode.com/problems/same-tree/",
@@ -1308,6 +1369,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 62,
   "leetcode": "https://leetcode.com/problems/invert-binary-tree/",
@@ -1329,6 +1391,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 63,
   "leetcode": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
@@ -1351,6 +1414,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 64,
   "leetcode": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
@@ -1372,6 +1436,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 65,
   "leetcode": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
@@ -1394,6 +1459,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 66,
   "leetcode": "https://leetcode.com/problems/subtree-of-another-tree/",
@@ -1415,6 +1481,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 67,
   "leetcode": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
@@ -1437,6 +1504,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 68,
   "leetcode": "https://leetcode.com/problems/validate-binary-search-tree/",
@@ -1459,6 +1527,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 69,
   "leetcode": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
@@ -1481,6 +1550,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 70,
   "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
@@ -1502,6 +1572,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 71,
   "leetcode": "https://leetcode.com/problems/implement-trie-prefix-tree/",
@@ -1523,6 +1594,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 72,
   "leetcode": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
@@ -1545,6 +1617,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 73,
   "leetcode": "https://leetcode.com/problems/word-search-ii/",
@@ -1567,6 +1640,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 74,
   "leetcode": "https://leetcode.com/problems/top-k-frequent-elements/",
@@ -1589,6 +1663,7 @@
    "order": true,
    "spot": true
   },
+  "free": true,
   "hasArticle": true,
   "id": 75,
   "leetcode": "https://leetcode.com/problems/find-median-from-data-stream/",
@@ -1610,6 +1685,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 76,
   "leetcode": "https://leetcode.com/problems/valid-sudoku/",
@@ -1630,6 +1706,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 77,
   "leetcode": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
@@ -1650,6 +1727,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 78,
   "leetcode": "https://leetcode.com/problems/trapping-rain-water/",
@@ -1671,6 +1749,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 79,
   "leetcode": "https://leetcode.com/problems/permutation-in-string/",
@@ -1692,6 +1771,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 80,
   "leetcode": "https://leetcode.com/problems/sliding-window-maximum/",
@@ -1713,6 +1793,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 81,
   "leetcode": "https://leetcode.com/problems/min-stack/",
@@ -1734,6 +1815,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 82,
   "leetcode": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
@@ -1754,6 +1836,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 83,
   "leetcode": "https://leetcode.com/problems/generate-parentheses/",
@@ -1774,6 +1857,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 84,
   "leetcode": "https://leetcode.com/problems/daily-temperatures/",
@@ -1794,6 +1878,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 85,
   "leetcode": "https://leetcode.com/problems/car-fleet/",
@@ -1815,6 +1900,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 86,
   "leetcode": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
@@ -1835,6 +1921,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 87,
   "leetcode": "https://leetcode.com/problems/binary-search/",
@@ -1855,6 +1942,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 88,
   "leetcode": "https://leetcode.com/problems/search-a-2d-matrix/",
@@ -1876,6 +1964,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 89,
   "leetcode": "https://leetcode.com/problems/koko-eating-bananas/",
@@ -1896,6 +1985,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 90,
   "leetcode": "https://leetcode.com/problems/time-based-key-value-store/",
@@ -1918,6 +2008,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 91,
   "leetcode": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
@@ -1939,6 +2030,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 92,
   "leetcode": "https://leetcode.com/problems/copy-list-with-random-pointer/",
@@ -1960,6 +2052,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 93,
   "leetcode": "https://leetcode.com/problems/add-two-numbers/",
@@ -1981,6 +2074,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 94,
   "leetcode": "https://leetcode.com/problems/find-the-duplicate-number/",
@@ -2002,6 +2096,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 95,
   "leetcode": "https://leetcode.com/problems/lru-cache/",
@@ -2024,6 +2119,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 96,
   "leetcode": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
@@ -2044,6 +2140,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 97,
   "leetcode": "https://leetcode.com/problems/diameter-of-binary-tree/",
@@ -2064,6 +2161,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 98,
   "leetcode": "https://leetcode.com/problems/balanced-binary-tree/",
@@ -2084,6 +2182,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 99,
   "leetcode": "https://leetcode.com/problems/binary-tree-right-side-view/",
@@ -2104,6 +2203,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 100,
   "leetcode": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
@@ -2124,6 +2224,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 101,
   "leetcode": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
@@ -2145,6 +2246,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 102,
   "leetcode": "https://leetcode.com/problems/last-stone-weight/",
@@ -2165,6 +2267,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 103,
   "leetcode": "https://leetcode.com/problems/k-closest-points-to-origin/",
@@ -2185,6 +2288,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 104,
   "leetcode": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
@@ -2206,6 +2310,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 105,
   "leetcode": "https://leetcode.com/problems/task-scheduler/",
@@ -2227,6 +2332,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 106,
   "leetcode": "https://leetcode.com/problems/design-twitter/",
@@ -2249,6 +2355,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 107,
   "leetcode": "https://leetcode.com/problems/subsets/",
@@ -2269,6 +2376,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 108,
   "leetcode": "https://leetcode.com/problems/permutations/",
@@ -2289,6 +2397,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 109,
   "leetcode": "https://leetcode.com/problems/subsets-ii/",
@@ -2310,6 +2419,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 110,
   "leetcode": "https://leetcode.com/problems/combination-sum-ii/",
@@ -2331,6 +2441,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 111,
   "leetcode": "https://leetcode.com/problems/palindrome-partitioning/",
@@ -2351,6 +2462,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 112,
   "leetcode": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
@@ -2371,6 +2483,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 113,
   "leetcode": "https://leetcode.com/problems/n-queens/",
@@ -2391,6 +2504,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 114,
   "leetcode": "https://leetcode.com/problems/max-area-of-island/",
@@ -2412,6 +2526,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 115,
   "leetcode": "https://leetcode.com/problems/surrounded-regions/",
@@ -2433,6 +2548,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 116,
   "leetcode": "https://leetcode.com/problems/rotting-oranges/",
@@ -2454,6 +2570,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 117,
   "leetcode": "https://leetcode.com/problems/walls-and-gates/",
@@ -2475,6 +2592,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 118,
   "leetcode": "https://leetcode.com/problems/course-schedule-ii/",
@@ -2495,6 +2613,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 119,
   "leetcode": "https://leetcode.com/problems/redundant-connection/",
@@ -2515,6 +2634,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 120,
   "leetcode": "https://leetcode.com/problems/word-ladder/",
@@ -2535,6 +2655,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 121,
   "leetcode": "https://leetcode.com/problems/reconstruct-itinerary/",
@@ -2556,6 +2677,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 122,
   "leetcode": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
@@ -2577,6 +2699,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 123,
   "leetcode": "https://leetcode.com/problems/network-delay-time/",
@@ -2598,6 +2721,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 124,
   "leetcode": "https://leetcode.com/problems/swim-in-rising-water/",
@@ -2619,6 +2743,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 125,
   "leetcode": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
@@ -2639,6 +2764,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 126,
   "leetcode": "https://leetcode.com/problems/min-cost-climbing-stairs/",
@@ -2659,6 +2785,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 127,
   "leetcode": "https://leetcode.com/problems/partition-equal-subset-sum/",
@@ -2680,6 +2807,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 128,
   "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
@@ -2700,6 +2828,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 129,
   "leetcode": "https://leetcode.com/problems/coin-change-ii/",
@@ -2721,6 +2850,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 130,
   "leetcode": "https://leetcode.com/problems/target-sum/",
@@ -2741,6 +2871,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 131,
   "leetcode": "https://leetcode.com/problems/interleaving-string/",
@@ -2761,6 +2892,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 132,
   "leetcode": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
@@ -2782,6 +2914,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 133,
   "leetcode": "https://leetcode.com/problems/distinct-subsequences/",
@@ -2802,6 +2935,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 134,
   "leetcode": "https://leetcode.com/problems/edit-distance/",
@@ -2822,6 +2956,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 135,
   "leetcode": "https://leetcode.com/problems/burst-balloons/",
@@ -2842,6 +2977,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 136,
   "leetcode": "https://leetcode.com/problems/regular-expression-matching/",
@@ -2862,6 +2998,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 137,
   "leetcode": "https://leetcode.com/problems/jump-game-ii/",
@@ -2883,6 +3020,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 138,
   "leetcode": "https://leetcode.com/problems/gas-station/",
@@ -2903,6 +3041,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 139,
   "leetcode": "https://leetcode.com/problems/hand-of-straights/",
@@ -2924,6 +3063,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 140,
   "leetcode": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/",
@@ -2944,6 +3084,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 141,
   "leetcode": "https://leetcode.com/problems/partition-labels/",
@@ -2965,6 +3106,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 142,
   "leetcode": "https://leetcode.com/problems/valid-parenthesis-string/",
@@ -2985,6 +3127,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 143,
   "leetcode": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
@@ -3007,6 +3150,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 144,
   "leetcode": "https://leetcode.com/problems/happy-number/",
@@ -3028,6 +3172,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 145,
   "leetcode": "https://leetcode.com/problems/plus-one/",
@@ -3049,6 +3194,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 146,
   "leetcode": "https://leetcode.com/problems/powx-n/",
@@ -3070,6 +3216,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 147,
   "leetcode": "https://leetcode.com/problems/multiply-strings/",
@@ -3091,6 +3238,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 148,
   "leetcode": "https://leetcode.com/problems/detect-squares/",
@@ -3112,6 +3260,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 149,
   "leetcode": "https://leetcode.com/problems/single-number/",
@@ -3132,6 +3281,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 150,
   "leetcode": "https://leetcode.com/problems/reverse-integer/",
@@ -3152,6 +3302,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 151,
   "leetcode": "https://leetcode.com/problems/implement-queue-using-stacks/",
@@ -3173,6 +3324,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 152,
   "leetcode": "https://leetcode.com/problems/first-bad-version/",
@@ -3193,6 +3345,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 153,
   "leetcode": "https://leetcode.com/problems/ransom-note/",
@@ -3214,6 +3367,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 154,
   "leetcode": "https://leetcode.com/problems/longest-palindrome/",
@@ -3235,6 +3389,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 155,
   "leetcode": "https://leetcode.com/problems/flood-fill/",
@@ -3256,6 +3411,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 156,
   "leetcode": "https://leetcode.com/problems/roman-to-integer/",
@@ -3277,6 +3433,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 157,
   "leetcode": "https://leetcode.com/problems/longest-common-prefix/",
@@ -3297,6 +3454,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 158,
   "leetcode": "https://leetcode.com/problems/add-binary/",
@@ -3318,6 +3476,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 159,
   "leetcode": "https://leetcode.com/problems/majority-element/",
@@ -3338,6 +3497,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 160,
   "leetcode": "https://leetcode.com/problems/palindrome-linked-list/",
@@ -3359,6 +3519,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 161,
   "leetcode": "https://leetcode.com/problems/backspace-string-compare/",
@@ -3380,6 +3541,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 162,
   "leetcode": "https://leetcode.com/problems/middle-of-the-linked-list/",
@@ -3400,6 +3562,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 163,
   "leetcode": "https://leetcode.com/problems/palindrome-number/",
@@ -3420,6 +3583,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 164,
   "leetcode": "https://leetcode.com/problems/symmetric-tree/",
@@ -3440,6 +3604,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 165,
   "leetcode": "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/",
@@ -3461,6 +3626,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 166,
   "leetcode": "https://leetcode.com/problems/move-zeroes/",
@@ -3481,6 +3647,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 167,
   "leetcode": "https://leetcode.com/problems/squares-of-a-sorted-array/",
@@ -3501,6 +3668,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 168,
   "leetcode": "https://leetcode.com/problems/01-matrix/",
@@ -3522,6 +3690,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 169,
   "leetcode": "https://leetcode.com/problems/sort-colors/",
@@ -3543,6 +3712,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 170,
   "leetcode": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
@@ -3563,6 +3733,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 171,
   "leetcode": "https://leetcode.com/problems/accounts-merge/",
@@ -3584,6 +3755,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 172,
   "leetcode": "https://leetcode.com/problems/string-to-integer-atoi/",
@@ -3605,6 +3777,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 173,
   "leetcode": "https://leetcode.com/problems/next-permutation/",
@@ -3626,6 +3799,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 174,
   "leetcode": "https://leetcode.com/problems/minimum-height-trees/",
@@ -3647,6 +3821,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 175,
   "leetcode": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
@@ -3668,6 +3843,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 176,
   "leetcode": "https://leetcode.com/problems/top-k-frequent-words/",
@@ -3690,6 +3866,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 177,
   "leetcode": "https://leetcode.com/problems/shortest-path-to-get-food/",
@@ -3710,6 +3887,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 178,
   "leetcode": "https://leetcode.com/problems/swap-nodes-in-pairs/",
@@ -3730,6 +3908,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 179,
   "leetcode": "https://leetcode.com/problems/path-sum-ii/",
@@ -3751,6 +3930,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 180,
   "leetcode": "https://leetcode.com/problems/rotate-array/",
@@ -3772,6 +3952,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 181,
   "leetcode": "https://leetcode.com/problems/odd-even-linked-list/",
@@ -3792,6 +3973,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 182,
   "leetcode": "https://leetcode.com/problems/decode-string/",
@@ -3812,6 +3994,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 183,
   "leetcode": "https://leetcode.com/problems/contiguous-array/",
@@ -3833,6 +4016,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 184,
   "leetcode": "https://leetcode.com/problems/find-k-closest-elements/",
@@ -3854,6 +4038,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 185,
   "leetcode": "https://leetcode.com/problems/maximum-width-of-binary-tree/",
@@ -3874,6 +4059,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 186,
   "leetcode": "https://leetcode.com/problems/sort-list/",
@@ -3895,6 +4081,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 187,
   "leetcode": "https://leetcode.com/problems/inorder-successor-in-bst/",
@@ -3916,6 +4103,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 188,
   "leetcode": "https://leetcode.com/problems/random-pick-with-weight/",
@@ -3937,6 +4125,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 189,
   "leetcode": "https://leetcode.com/problems/subarray-sum-equals-k/",
@@ -3958,6 +4147,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 190,
   "leetcode": "https://leetcode.com/problems/asteroid-collision/",
@@ -3978,6 +4168,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 191,
   "leetcode": "https://leetcode.com/problems/minimum-knight-moves/",
@@ -3998,6 +4189,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 192,
   "leetcode": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
@@ -4018,6 +4210,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 193,
   "leetcode": "https://leetcode.com/problems/largest-number/",
@@ -4039,6 +4232,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 194,
   "leetcode": "https://leetcode.com/problems/maximal-square/",
@@ -4059,6 +4253,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 195,
   "leetcode": "https://leetcode.com/problems/design-hit-counter/",
@@ -4080,6 +4275,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 196,
   "leetcode": "https://leetcode.com/problems/path-sum-iii/",
@@ -4101,6 +4297,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 197,
   "leetcode": "https://leetcode.com/problems/3sum-closest/",
@@ -4122,6 +4319,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 198,
   "leetcode": "https://leetcode.com/problems/rotate-list/",
@@ -4142,6 +4340,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 199,
   "leetcode": "https://leetcode.com/problems/basic-calculator-ii/",
@@ -4162,6 +4361,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 200,
   "leetcode": "https://leetcode.com/problems/all-nodes-distance-k-in-binary-tree/",
@@ -4183,6 +4383,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 201,
   "leetcode": "https://leetcode.com/problems/combination-sum-iv/",
@@ -4203,6 +4404,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 202,
   "leetcode": "https://leetcode.com/problems/insert-delete-getrandom-o1/",
@@ -4224,6 +4426,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 203,
   "leetcode": "https://leetcode.com/problems/basic-calculator/",
@@ -4244,6 +4447,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 204,
   "leetcode": "https://leetcode.com/problems/longest-valid-parentheses/",
@@ -4264,6 +4468,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 205,
   "leetcode": "https://leetcode.com/problems/maximum-frequency-stack/",
@@ -4286,6 +4491,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 206,
   "leetcode": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/",
@@ -4307,6 +4513,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 207,
   "leetcode": "https://leetcode.com/problems/palindrome-pairs/",
@@ -4328,6 +4535,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 208,
   "leetcode": "https://leetcode.com/problems/design-in-memory-file-system/",
@@ -4349,6 +4557,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 209,
   "leetcode": "https://leetcode.com/problems/employee-free-time/",
@@ -4370,6 +4579,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 210,
   "leetcode": "https://leetcode.com/problems/bus-routes/",
@@ -4390,6 +4600,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 211,
   "leetcode": "https://leetcode.com/problems/sudoku-solver/",
@@ -4410,6 +4621,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 212,
   "leetcode": "https://leetcode.com/problems/first-missing-positive/",
@@ -4430,6 +4642,7 @@
    "order": true,
    "spot": true
   },
+  "free": false,
   "hasArticle": true,
   "id": 213,
   "leetcode": "https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",

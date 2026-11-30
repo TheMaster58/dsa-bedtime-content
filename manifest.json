@@ -1713,8 +1713,8 @@
    "sha256": "f85249a1c035ae6c4365d45e4c25fbb5d5e82deaa96226494129625e068768e2"
   },
   "index.json": {
-   "bytes": 103614,
-   "sha256": "044f55471d7423082f1a3c18d52d31cde491047f707816f54b261e80f1869147"
+   "bytes": 107160,
+   "sha256": "f671336a45f420e91463bef4dee6d7026b44501f2a2bd0d73fe1ef77a4f70dd4"
   },
   "lessons/backtracking.json": {
    "bytes": 16089,
@@ -1946,8 +1946,8 @@
   }
  },
  "flags": {},
- "hash": "f02c1a4492f935e7",
+ "hash": "069d85f137c09b6d",
  "minApp": 2,
  "schema": 2,
- "version": 51
+ "version": 52
 }
