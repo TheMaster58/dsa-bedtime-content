@@ -23,6 +23,10 @@
   },
   {
    "code": "class DSU:\n    def __init__(self, n):\n        self.parent = list(range(n))\n\n    def find(self, x):\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]   # path compression\n            x = self.parent[x]\n        return x\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False       # already together (in a graph: a cycle)\n        self.parent[ra] = rb\n        return True",
+   "java": {
+    "code": "class DSU {\n    int[] parent;\n\n    DSU(int n) {\n        parent = new int[n];\n        for (int i = 0; i < n; i++) {\n            parent[i] = i;\n        }\n    }\n\n    int find(int x) {\n        while (parent[x] != x) {\n            parent[x] = parent[parent[x]];   // path compression\n            x = parent[x];\n        }\n        return x;\n    }\n\n    boolean union(int a, int b) {\n        int ra = find(a), rb = find(b);\n        if (ra == rb) {\n            return false;  // together already (a cycle)\n        }\n        parent[ra] = rb;\n        return true;\n    }\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"

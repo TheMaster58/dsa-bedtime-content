@@ -1,0 +1,128 @@
+{
+ "bugs": [
+  {
+   "buggy": "window += nums[i] - nums[i + k]",
+   "got": "raises IndexError",
+   "input": "nums = [-1, -2, -3], k = 2",
+   "kind": "arithmetic",
+   "line": 6,
+   "want": "-1.5",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "best = min(best, window)",
+   "got": "-2.5",
+   "input": "nums = [-1, -2, -3], k = 2",
+   "kind": "min-max",
+   "line": 7,
+   "want": "-1.5",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def findMaxAverage(self, nums: List[int], k: int) -> float:\n        window = sum(nums[:k])\n        best = window\n        for i in range(k, len(nums)):\n            window += nums[i] - nums[i - k]\n            best = max(best, window)\n        return best / k",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(1)",
+   "O(k log n)",
+   "O(n)",
+   "O(n³)"
+  ],
+  "space": "O(1)",
+  "why": "Each number enters and leaves the window once."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int window = 1;",
+    "got": "6.0",
+    "input": "nums = [5], k = 1",
+    "kind": "start-value",
+    "line": 3,
+    "want": "5.0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 0; i <= k; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [5], k = 1",
+    "kind": "comparison",
+    "line": 4,
+    "want": "5.0",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "window += nums[i] - nums[i + k];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [-1, -2, -3], k = 2",
+    "kind": "arithmetic",
+    "line": 9,
+    "want": "-1.5",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public double findMaxAverage(int[] nums, int k) {\n        int window = 0;\n        for (int i = 0; i < k; i++) {\n            window += nums[i];\n        }\n        int best = window;\n        for (int i = k; i < nums.length; i++) {\n            window += nums[i] - nums[i - k];\n            best = Math.max(best, window);\n        }\n        return (double) best / k;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public double findMaxAverage(int[] nums, int k) {",
+    "        int window = 0;",
+    "        for (int i = 0; i < k; i++) {\n            window += nums[i];\n        }",
+    "        int best = window;",
+    "        for (int i = k; i < nums.length; i++) {",
+    "            window += nums[i] - nums[i - k];",
+    "            best = Math.max(best, window);\n        }",
+    "        return (double) best / k;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def findMaxAverage(self, nums: List[int], k: int) -> float:",
+   "        window = sum(nums[:k])",
+   "        best = window",
+   "        for i in range(k, len(nums)):",
+   "            window += nums[i] - nums[i - k]",
+   "            best = max(best, window)",
+   "        return best / k"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "maximum-average-subarray-i",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Stack",
+   "Sliding window",
+   "Greedy",
+   "Binary search"
+  ],
+  "lesson": "sliding-window",
+  "patterns": [
+   "Sliding window"
+  ],
+  "problem": [
+   {
+    "text": "Find the contiguous subarray of length `k` with the largest average and return that average.",
+    "type": "p"
+   },
+   {
+    "explain": "(12 − 5 − 6 + 50) / 4 = 51 / 4.",
+    "input": "nums = [1,12,-5,-6,50,3], k = 4",
+    "output": "12.75",
+    "type": "example"
+   },
+   {
+    "input": "nums = [5], k = 1",
+    "output": "5.0",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "length k",
+   "largest average"
+  ]
+ }
+}

@@ -40,6 +40,60 @@
   "space": "O(1)",
   "why": "log m guesses (m = the biggest pile), each summing n piles."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "hi = Math.min(hi, p);",
+    "got": "1",
+    "input": "piles = [3, 6, 7, 11], h = 8",
+    "kind": "min-max",
+    "line": 5,
+    "want": "4",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   },
+   {
+    "buggy": "long hours = 1;",
+    "got": "6",
+    "input": "piles = [3, 6, 7, 11], h = 8",
+    "kind": "start-value",
+    "line": 9,
+    "want": "4",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "hours += (p + mid + 1) / mid;",
+    "got": "5",
+    "input": "piles = [3, 6, 7, 11], h = 8",
+    "kind": "arithmetic",
+    "line": 11,
+    "want": "4",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int minEatingSpeed(int[] piles, int h) {\n        int lo = 1, hi = 0;\n        for (int p : piles) {\n            hi = Math.max(hi, p);\n        }\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            long hours = 0;\n            for (int p : piles) {\n                hours += (p + mid - 1) / mid;\n            }\n            if (hours <= h) {\n                hi = mid;\n            } else {\n                lo = mid + 1;\n            }\n        }\n        return lo;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int minEatingSpeed(int[] piles, int h) {",
+    "        int lo = 1, hi = 0;",
+    "        for (int p : piles) {\n            hi = Math.max(hi, p);\n        }",
+    "        while (lo < hi) {",
+    "            int mid = lo + (hi - lo) / 2;",
+    "            long hours = 0;",
+    "            for (int p : piles) {\n                hours += (p + mid - 1) / mid;\n            }",
+    "            if (hours <= h) {",
+    "                hi = mid;\n            } else {",
+    "                lo = mid + 1;\n            }\n        }",
+    "        return lo;\n    }\n}"
+   ],
+   "groups": [
+    [
+     4,
+     5
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:",

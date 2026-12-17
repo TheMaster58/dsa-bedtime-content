@@ -5,12 +5,18 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "A phrase is a palindrome if, after **lower-casing** it and **removing everything except letters and digits**, it reads the same forwards and backwards. Return `true` if `s` is one."
+   },
    "text": "A phrase is a palindrome if, after **lower-casing** it and **removing everything except letters and digits**, it reads the same forwards and backwards. Return `True` if `s` is one.",
    "type": "p"
   },
   {
    "explain": "\"amanaplanacanalpanama\".",
    "input": "s = \"A man, a plan, a canal: Panama\"",
+   "javaText": {
+    "output": "true"
+   },
    "output": "True",
    "type": "example"
   },
@@ -19,6 +25,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Build the cleaned string and compare it with its reverse: keep only letters and digits, lowercased, in a StringBuilder, then compare it with its `reverse()`. O(n) time and O(n) extra space. Perfectly fine; interviewers often then ask for O(1) space."
+   },
    "text": "Build the cleaned string and compare it with its reverse: `t = [c.lower() for c in s if c.isalnum()]; return t == t[::-1]`. O(n) time and O(n) extra space. Perfectly fine; interviewers often then ask for O(1) space.",
    "type": "p"
   },
@@ -362,6 +371,9 @@
     },
     {
      "caption": "The pointers met without a mismatch: **True**.",
+     "javaText": {
+      "caption": "The pointers met without a mismatch: **true**."
+     },
      "parts": [
       {
        "compact": true,
@@ -410,11 +422,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def isPalindrome(self, s: str) -> bool:\n        l, r = 0, len(s) - 1\n        while l < r:\n            while l < r and not s[l].isalnum():\n                l += 1\n            while l < r and not s[r].isalnum():\n                r -= 1\n            if s[l].lower() != s[r].lower():\n                return False\n            l, r = l + 1, r - 1\n        return True",
+   "java": {
+    "code": "class Solution {\n    public boolean isPalindrome(String s) {\n        char[] c = s.toCharArray();\n        int l = 0, r = c.length - 1;\n        while (l < r) {\n            while (l < r && !Character.isLetterOrDigit(c[l])) {\n                l++;\n            }\n            while (l < r && !Character.isLetterOrDigit(c[r])) {\n                r--;\n            }\n            char a = Character.toLowerCase(c[l]);\n            char b = Character.toLowerCase(c[r]);\n            if (a != b) {\n                return false;\n            }\n            l++;\n            r--;\n        }\n        return true;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Skip anything that isn't a letter or a digit."
+     },
+     {
+      "line": 9,
+      "text": "Keep `l < r` in the skipping loops so the pointers can't cross."
+     },
+     {
+      "line": 12,
+      "text": "Case doesn't matter."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -458,11 +488,17 @@
   },
   {
    "answer": "False. \"raceacar\" fails at e vs c.",
+   "javaText": {
+    "answer": "false. \"raceacar\" fails at e vs c."
+   },
    "question": "\"race a car\"?",
    "type": "quiz"
   },
   {
    "answer": "True. Nothing is left after cleaning, and an empty string is a palindrome.",
+   "javaText": {
+    "answer": "true. Nothing is left after cleaning, and an empty string is a palindrome."
+   },
    "question": "\" \" (just a space)?",
    "type": "quiz"
   }

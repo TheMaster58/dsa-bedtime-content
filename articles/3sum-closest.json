@@ -296,11 +296,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def threeSumClosest(self, nums: List[int], target: int) -> int:\n        nums.sort()\n        best = nums[0] + nums[1] + nums[2]\n        for i in range(len(nums) - 2):\n            l, r = i + 1, len(nums) - 1\n            while l < r:\n                s = nums[i] + nums[l] + nums[r]\n                if abs(s - target) < abs(best - target):\n                    best = s\n                if s < target:\n                    l += 1\n                elif s > target:\n                    r -= 1\n                else:\n                    return s\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int threeSumClosest(int[] nums, int target) {\n        Arrays.sort(nums);\n        int best = nums[0] + nums[1] + nums[2];\n        for (int i = 0; i < nums.length - 2; i++) {\n            int l = i + 1, r = nums.length - 1;\n            while (l < r) {\n                int s = nums[i] + nums[l] + nums[r];\n                if (Math.abs(s - target)\n                        < Math.abs(best - target)) {\n                    best = s;\n                }\n                if (s < target) {\n                    l++;\n                } else if (s > target) {\n                    r--;\n                } else {\n                    return s;\n                }\n            }\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 11,
+      "text": "Closer than anything so far."
+     },
+     {
+      "line": 18,
+      "text": "Distance 0 can't be beaten."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

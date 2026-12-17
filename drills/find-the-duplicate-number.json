@@ -22,6 +22,25 @@
   "space": "O(1)",
   "why": "Both phases take at most a few laps of a loop no longer than n."
  },
+ "java": {
+  "code": "class Solution {\n    public int findDuplicate(int[] nums) {\n        int slow = 0, fast = 0;\n        do {\n            slow = nums[slow];\n            fast = nums[nums[fast]];\n        } while (slow != fast);\n        slow = 0;\n        while (slow != fast) {\n            slow = nums[slow];\n            fast = nums[fast];\n        }\n        return slow;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int findDuplicate(int[] nums) {",
+    "        int slow = 0, fast = 0;",
+    "        do {",
+    "            slow = nums[slow];",
+    "            fast = nums[nums[fast]];\n        } while (slow != fast);",
+    "        slow = 0;",
+    "        while (slow != fast) {",
+    "            slow = nums[slow];",
+    "            fast = nums[fast];\n        }",
+    "        return slow;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def findDuplicate(self, nums: List[int]) -> int:",

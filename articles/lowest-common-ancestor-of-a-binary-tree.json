@@ -226,11 +226,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':\n        if root is None or root is p or root is q:\n            return root\n        left = self.lowestCommonAncestor(root.left, p, q)\n        right = self.lowestCommonAncestor(root.right, p, q)\n        if left and right:\n            return root\n        return left or right",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public TreeNode lowestCommonAncestor(\n            TreeNode root, TreeNode p, TreeNode q) {\n        if (root == null || root == p || root == q) {\n            return root;\n        }\n        TreeNode left = lowestCommonAncestor(root.left, p, q);\n        TreeNode right = lowestCommonAncestor(root.right, p, q);\n        if (left != null && right != null) {\n            return root;\n        }\n        return left != null ? left : right;\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Found one (or nothing here): report it. `==` on nodes compares identity, which is what we want."
+     },
+     {
+      "line": 13,
+      "text": "One on each side: this is the lowest node above both."
+     },
+     {
+      "line": 15,
+      "text": "Pass up whichever side found something."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

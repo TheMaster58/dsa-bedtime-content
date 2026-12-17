@@ -5,11 +5,17 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Given a string of `()[]{}`, return `true` if every bracket is closed by the same type of bracket, in the right order."
+   },
    "text": "Given a string of `()[]{}`, return `True` if every bracket is closed by the same type of bracket, in the right order.",
    "type": "p"
   },
   {
    "input": "s = \"([]{})\"",
+   "javaText": {
+    "output": "true"
+   },
    "output": "True",
    "type": "example"
   },
@@ -258,6 +264,9 @@
     },
     {
      "caption": "End of string and the stack is empty: every bracket was closed in the right order. **True**.",
+     "javaText": {
+      "caption": "End of string and the stack is empty: every bracket was closed in the right order. **true**."
+     },
      "parts": [
       {
        "compact": true,
@@ -291,11 +300,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def isValid(self, s: str) -> bool:\n        pairs = {')': '(', ']': '[', '}': '{'}\n        stack = []\n        for ch in s:\n            if ch in pairs:                       # closing bracket\n                if not stack or stack[-1] != pairs[ch]:\n                    return False\n                stack.pop()\n            else:                                 # opening bracket\n                stack.append(ch)\n        return not stack",
+   "java": {
+    "code": "class Solution {\n    public boolean isValid(String s) {\n        Map<Character, Character> pairs =\n                Map.of(')', '(', ']', '[', '}', '{');\n        Deque<Character> stack = new ArrayDeque<>();\n        for (char ch : s.toCharArray()) {\n            if (pairs.containsKey(ch)) {\n                char open = pairs.get(ch);\n                if (stack.isEmpty() || stack.peek() != open) {\n                    return false;\n                }\n                stack.pop();\n            } else {\n                stack.push(ch);\n            }\n        }\n        return stack.isEmpty();\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Each closer mapped to its opener, so one lookup answers \"is this a closer?\" and \"what does it need?\"."
+     },
+     {
+      "line": 5,
+      "text": "ArrayDeque as a stack: `push`, `peek` and `pop` work at the top."
+     },
+     {
+      "line": 8,
+      "text": "Unboxed to a plain `char`, so `!=` below compares letters. Two `Character` objects compared with `!=` would compare identity instead."
+     },
+     {
+      "line": 9,
+      "text": "A closer with nothing open, or the wrong opener on top."
+     },
+     {
+      "line": 17,
+      "text": "Anything still open at the end makes it invalid, e.g. \"((\"."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -339,11 +374,17 @@
   },
   {
    "answer": "False. ']' arrives while '(' is on top.",
+   "javaText": {
+    "answer": "false. ']' arrives while '(' is on top."
+   },
    "question": "\"(]\"?",
    "type": "quiz"
   },
   {
    "answer": "False. The loop finishes, but the stack isn't empty.",
+   "javaText": {
+    "answer": "false. The loop finishes, but the stack isn't empty."
+   },
    "question": "\"((\"?",
    "type": "quiz"
   }

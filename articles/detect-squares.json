@@ -149,11 +149,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import Counter\n\nclass DetectSquares:\n    def __init__(self):\n        self.points = Counter()\n\n    def add(self, point: List[int]) -> None:\n        self.points[tuple(point)] += 1\n\n    def count(self, point: List[int]) -> int:\n        qx, qy = point\n        total = 0\n        for (x, y), c in list(self.points.items()):\n            if abs(x - qx) != abs(y - qy) or x == qx:\n                continue\n            total += c * self.points[(x, qy)] * self.points[(qx, y)]\n        return total",
+   "java": {
+    "code": "class DetectSquares {\n    private Map<List<Integer>, Integer> points =\n            new HashMap<>();\n\n    public void add(int[] point) {\n        List<Integer> key = List.of(point[0], point[1]);\n        points.merge(key, 1, Integer::sum);\n    }\n\n    public int count(int[] point) {\n        int qx = point[0], qy = point[1];\n        int total = 0;\n        for (List<Integer> p : points.keySet()) {\n            int x = p.get(0), y = p.get(1);\n            if (Math.abs(x - qx) != Math.abs(y - qy)\n                    || x == qx) {\n                continue;\n            }\n            int c1 = points.getOrDefault(List.of(x, qy), 0);\n            int c2 = points.getOrDefault(List.of(qx, y), 0);\n            total += points.get(p) * c1 * c2;\n        }\n        return total;\n    }\n}",
+    "notes": [
+     {
+      "line": 2,
+      "text": "`List.of(x, y)` works as a key because lists compare by contents. An int[] wouldn't: arrays compare by identity."
+     },
+     {
+      "line": 17,
+      "text": "Only true diagonals of a square with some area."
+     },
+     {
+      "line": 21,
+      "text": "Every combination of duplicate points counts."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -398,6 +398,15 @@
       },
       {
        "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        for i in range(len(nums)):\n            for j in range(i + 1, len(nums)):\n                if nums[i] + nums[j] == target:\n                    return [i, j]\n        return []",
+       "java": {
+        "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = i + 1; j < nums.length; j++) {\n                if (nums[i] + nums[j] == target) {\n                    return new int[] {i, j};\n                }\n            }\n        }\n        return new int[0];\n    }\n}",
+        "notes": [
+         {
+          "line": 4,
+          "text": "Start after i, so each pair is checked once and never with itself."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -578,6 +587,19 @@
       },
       {
        "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        pairs = sorted((x, i) for i, x in enumerate(nums))\n        l, r = 0, len(pairs) - 1\n        while l < r:\n            s = pairs[l][0] + pairs[r][0]\n            if s == target:\n                return sorted([pairs[l][1], pairs[r][1]])\n            if s < target:\n                l += 1\n            else:\n                r -= 1\n        return []",
+       "java": {
+        "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        int n = nums.length;\n        int[][] pairs = new int[n][];\n        for (int i = 0; i < n; i++) {\n            pairs[i] = new int[] {nums[i], i};\n        }\n        Arrays.sort(pairs, Comparator.comparingInt(p -> p[0]));\n        int l = 0, r = n - 1;\n        while (l < r) {\n            int s = pairs[l][0] + pairs[r][0];\n            if (s == target) {\n                int a = pairs[l][1], b = pairs[r][1];\n                int lo = Math.min(a, b), hi = Math.max(a, b);\n                return new int[] {lo, hi};\n            }\n            if (s < target) {\n                l++;\n            } else {\n                r--;\n            }\n        }\n        return new int[0];\n    }\n}",
+        "notes": [
+         {
+          "line": 6,
+          "text": "Keep the original index with each value; sorting would lose it otherwise."
+         },
+         {
+          "line": 15,
+          "text": "The smaller index first."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -1039,6 +1061,15 @@
     "If `need` is already in `seen`, return `[seen[need], i]`.",
     "Otherwise store `seen[x] = i` and keep going."
    ],
+   "javaText": {
+    "items": [
+     "Create an empty HashMap `seen` that maps value → index.",
+     "Loop over the list, getting index `i` and value `x`.",
+     "Work out `need = target - x`.",
+     "If `need` is already in `seen`, return `[seen[need], i]`.",
+     "Otherwise store `seen[x] = i` and keep going."
+    ]
+   },
    "type": "steps"
   },
   {
@@ -1048,11 +1079,33 @@
    "type": "callout"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        seen = {}  # value -> index\n        for i, x in enumerate(nums):\n            need = target - x\n            if need in seen:\n                return [seen[need], i]\n            seen[x] = i\n        return []",
+   "java": {
+    "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            int need = target - nums[i];\n            if (seen.containsKey(need)) {\n                return new int[] {seen.get(need), i};\n            }\n            seen.put(nums[i], i);\n        }\n        return new int[0];\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "A HashMap from value to index gives O(1) average lookup. This line is the whole trick."
+     },
+     {
+      "line": 4,
+      "text": "Java has no `enumerate`: loop over the index and read the value as `nums[i]`."
+     },
+     {
+      "line": 6,
+      "text": "`containsKey` checks the keys in O(1). Searching the array would be O(n)."
+     },
+     {
+      "line": 9,
+      "text": "Store *after* checking, so a number never pairs with itself."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -1079,6 +1132,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "why": "One pass through the list, and each HashMap lookup and insert is O(1) on average. The HashMap can hold up to n entries. We traded memory for speed, which is the classic hash-map trade."
+   },
    "space": "O(n)",
    "time": "O(n)",
    "type": "complexity",
@@ -1100,6 +1156,10 @@
   },
   {
    "answer": "A set tells you *whether* the partner exists, but the answer needs its **index**. The dict stores value → index.",
+   "javaText": {
+    "answer": "A set tells you *whether* the partner exists, but the answer needs its **index**. The HashMap stores value → index.",
+    "question": "Why can't we use a set instead of a HashMap?"
+   },
    "question": "Why can't we use a set instead of a dict?",
    "type": "quiz"
   },

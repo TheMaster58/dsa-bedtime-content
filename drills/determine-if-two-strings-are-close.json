@@ -1,0 +1,156 @@
+{
+ "bugs": [
+  {
+   "buggy": "same_letters = c1.keys() != c2.keys()",
+   "got": "False",
+   "input": "word1 = 'abc', word2 = 'bca'",
+   "kind": "comparison",
+   "line": 4,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "same_counts = sorted(c1.values()) != sorted(c2.values())",
+   "got": "True",
+   "input": "word1 = 'a', word2 = 'aa'",
+   "kind": "comparison",
+   "line": 5,
+   "want": "False",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "return same_letters or same_counts",
+   "got": "True",
+   "input": "word1 = 'a', word2 = 'aa'",
+   "kind": "logic",
+   "line": 6,
+   "want": "False",
+   "why": "`and` became `or`, so the condition is far too loose."
+  }
+ ],
+ "code": "class Solution:\n    def closeStrings(self, word1: str, word2: str) -> bool:\n        c1, c2 = Counter(word1), Counter(word2)\n        same_letters = c1.keys() == c2.keys()\n        same_counts = sorted(c1.values()) == sorted(c2.values())\n        return same_letters and same_counts",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n + m)",
+   "O(k log n)",
+   "O(1)",
+   "O(n)"
+  ],
+  "space": "O(1)",
+  "why": "Counting is one pass; there are at most 26 counts to sort."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= 26; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "word1 = \"a\", word2 = \"aa\"",
+    "kind": "comparison",
+    "line": 11,
+    "want": "false",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if ((c1[i] != 0) != (c2[i] == 0)) {",
+    "got": "false",
+    "input": "word1 = \"abc\", word2 = \"bca\"",
+    "kind": "comparison",
+    "line": 12,
+    "want": "true",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "return true;",
+    "got": "true",
+    "input": "word1 = \"uau\", word2 = \"ssx\"",
+    "kind": "return",
+    "line": 13,
+    "want": "false",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    public boolean closeStrings(String word1, String word2) {\n        int[] c1 = new int[26];\n        int[] c2 = new int[26];\n        for (char ch : word1.toCharArray()) {\n            c1[ch - 'a']++;\n        }\n        for (char ch : word2.toCharArray()) {\n            c2[ch - 'a']++;\n        }\n        for (int i = 0; i < 26; i++) {\n            if ((c1[i] == 0) != (c2[i] == 0)) {\n                return false;\n            }\n        }\n        Arrays.sort(c1);\n        Arrays.sort(c2);\n        return Arrays.equals(c1, c2);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean closeStrings(String word1, String word2) {",
+    "        int[] c1 = new int[26];",
+    "        int[] c2 = new int[26];",
+    "        for (char ch : word1.toCharArray()) {\n            c1[ch - 'a']++;\n        }",
+    "        for (char ch : word2.toCharArray()) {\n            c2[ch - 'a']++;\n        }",
+    "        for (int i = 0; i < 26; i++) {",
+    "            if ((c1[i] == 0) != (c2[i] == 0)) {",
+    "                return false;\n            }\n        }",
+    "        Arrays.sort(c1);",
+    "        Arrays.sort(c2);",
+    "        return Arrays.equals(c1, c2);\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def closeStrings(self, word1: str, word2: str) -> bool:",
+   "        c1, c2 = Counter(word1), Counter(word2)",
+   "        same_letters = c1.keys() == c2.keys()",
+   "        same_counts = sorted(c1.values()) == sorted(c2.values())",
+   "        return same_letters and same_counts"
+  ],
+  "groups": [
+   [
+    2,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "determine-if-two-strings-are-close",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "1-D dynamic programming",
+   "Union-find",
+   "Hash maps and sets",
+   "Tries"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Counting"
+  ],
+  "problem": [
+   {
+    "text": "Two strings are close if you can turn one into the other with two moves, used any number of times: swap any two letters, or change every copy of one existing letter into another existing letter and the other way round at once. Are `word1` and `word2` close?",
+    "type": "p"
+   },
+   {
+    "input": "word1 = \"abc\", word2 = \"bca\"",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "input": "word1 = \"a\", word2 = \"aa\"",
+    "output": "false",
+    "type": "example"
+   },
+   {
+    "input": "word1 = \"cabbba\", word2 = \"abbccc\"",
+    "output": "true",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "swap letters",
+   "rename letters"
+  ]
+ }
+}

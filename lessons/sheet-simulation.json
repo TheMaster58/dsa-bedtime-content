@@ -23,6 +23,10 @@
   },
   {
    "code": "def rotate_clockwise(m):\n    n = len(m)\n    for i in range(n):\n        for j in range(i + 1, n):\n            m[i][j], m[j][i] = m[j][i], m[i][j]   # transpose\n    for row in m:\n        row.reverse()                             # mirror left-right",
+   "java": {
+    "code": "void rotateClockwise(int[][] m) {\n    int n = m.length;\n    for (int i = 0; i < n; i++) {              // transpose\n        for (int j = i + 1; j < n; j++) {\n            int t = m[i][j];\n            m[i][j] = m[j][i];\n            m[j][i] = t;\n        }\n    }\n    for (int[] row : m) {  // mirror left-right\n        for (int l = 0, r = row.length - 1; l < r; l++, r--) {\n            int t = row[l];\n            row[l] = row[r];\n            row[r] = t;\n        }\n    }\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -44,7 +48,11 @@
     "**Reverse Integer** · O(log x) time · O(1) space",
     "**Roman to Integer** · O(n) time · O(1) space",
     "**Palindrome Number** · O(log x) time · O(1) space",
-    "**String to Integer (atoi)** · O(n) time · O(1) space"
+    "**String to Integer (atoi)** · O(n) time · O(1) space",
+    "**Greatest Common Divisor of Strings** · O(m + n) time · O(m + n) space",
+    "**Kids With the Greatest Number of Candies** · O(n) time · O(n) space",
+    "**Number of Recent Calls** · O(1) on average time · O(w) space",
+    "**Dota2 Senate** · O(n) time · O(n) space"
    ],
    "type": "bullets"
   },

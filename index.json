@@ -5,6 +5,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -27,6 +29,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -50,6 +54,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -72,6 +78,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -94,6 +102,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -116,6 +126,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -138,6 +150,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -160,6 +174,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -182,6 +198,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -204,6 +222,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -226,6 +246,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -248,6 +270,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -270,6 +294,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -293,6 +319,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": false,
    "spot": true
   },
@@ -315,6 +343,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -337,6 +367,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -359,6 +391,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -382,6 +416,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -405,6 +441,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -427,6 +465,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -449,6 +489,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -471,6 +513,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -493,6 +537,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -515,6 +561,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -537,6 +585,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -559,6 +609,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -581,6 +633,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -604,6 +658,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -626,6 +682,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -649,6 +707,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -672,6 +732,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -694,6 +756,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -716,6 +780,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -738,6 +804,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -760,6 +828,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -782,6 +852,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -805,6 +877,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -828,6 +902,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -851,6 +927,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -874,6 +952,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -896,6 +976,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -918,6 +1000,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -941,6 +1025,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -964,6 +1050,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -986,6 +1074,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1009,6 +1099,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1032,6 +1124,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1055,6 +1149,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1077,6 +1173,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1100,6 +1198,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1122,6 +1222,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1144,6 +1246,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1166,6 +1270,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1189,6 +1295,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1212,6 +1320,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1234,6 +1344,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1256,6 +1368,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1278,6 +1392,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1300,6 +1416,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1322,6 +1440,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": false,
    "spot": true
   },
@@ -1344,6 +1464,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1366,6 +1488,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1388,6 +1512,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1411,6 +1537,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1433,6 +1561,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1456,6 +1586,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1478,6 +1610,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1501,6 +1635,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1524,6 +1660,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1547,6 +1685,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1569,6 +1709,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": false,
    "order": true,
    "spot": true
   },
@@ -1591,6 +1733,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1614,6 +1758,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1637,6 +1783,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1660,6 +1808,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1682,6 +1832,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1703,6 +1855,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1724,6 +1878,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1746,6 +1902,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1768,6 +1926,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1790,6 +1950,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1812,6 +1974,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1833,6 +1997,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1854,6 +2020,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1875,6 +2043,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1897,6 +2067,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1918,6 +2090,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1939,6 +2113,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1961,6 +2137,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -1982,6 +2160,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2005,6 +2185,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2027,6 +2209,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2049,6 +2233,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2071,6 +2257,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2093,6 +2281,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2116,6 +2306,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2137,6 +2329,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2158,6 +2352,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2179,6 +2375,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2200,6 +2398,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2221,6 +2421,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2243,6 +2445,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2264,6 +2468,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2285,6 +2491,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2307,6 +2515,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2329,6 +2539,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2352,6 +2564,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2373,6 +2587,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2394,6 +2610,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2416,6 +2634,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2438,6 +2658,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2459,6 +2681,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2480,6 +2704,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2501,6 +2727,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2523,6 +2751,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2545,6 +2775,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2567,6 +2799,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2589,6 +2823,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2610,6 +2846,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2631,6 +2869,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2652,6 +2892,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2674,6 +2916,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2696,6 +2940,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2718,6 +2964,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2740,6 +2988,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2761,6 +3011,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2782,6 +3034,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2804,6 +3058,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2825,6 +3081,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2847,6 +3105,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2868,6 +3128,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2889,6 +3151,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2911,6 +3175,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2932,6 +3198,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2953,6 +3221,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2974,6 +3244,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -2995,6 +3267,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3017,6 +3291,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3038,6 +3314,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3060,6 +3338,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3081,6 +3361,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3103,6 +3385,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3124,6 +3408,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3147,6 +3433,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3169,6 +3457,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3191,6 +3481,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3213,6 +3505,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3235,6 +3529,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3257,6 +3553,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3278,6 +3576,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3299,6 +3599,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3321,6 +3623,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": false,
    "order": true,
    "spot": true
   },
@@ -3342,6 +3646,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3364,6 +3670,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3386,6 +3694,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3408,6 +3718,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3430,6 +3742,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3451,6 +3765,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3473,6 +3789,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3494,6 +3812,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3516,6 +3836,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3538,6 +3860,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3559,6 +3883,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3580,6 +3906,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3601,6 +3929,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3623,6 +3953,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3644,6 +3976,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3665,6 +3999,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3687,6 +4023,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3709,6 +4047,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3730,6 +4070,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3752,6 +4094,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3774,6 +4118,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3796,6 +4142,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3818,6 +4166,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3840,6 +4190,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3863,6 +4215,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3884,6 +4238,8 @@
   "drills": {
    "bugs": 1,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3905,6 +4261,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3927,6 +4285,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3949,6 +4309,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3970,6 +4332,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -3991,6 +4355,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4013,6 +4379,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4035,6 +4403,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4056,6 +4426,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4078,6 +4450,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4100,6 +4474,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4122,6 +4498,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4144,6 +4522,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4165,6 +4545,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4186,6 +4568,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4207,6 +4591,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4229,6 +4615,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4250,6 +4638,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4272,6 +4662,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4294,6 +4686,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4316,6 +4710,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4337,6 +4733,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4358,6 +4756,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4380,6 +4780,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4401,6 +4803,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4423,6 +4827,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4444,6 +4850,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4465,6 +4873,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4488,6 +4898,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4510,6 +4922,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4532,6 +4946,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4554,6 +4970,8 @@
   "drills": {
    "bugs": 2,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4576,6 +4994,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4597,6 +5017,8 @@
   "drills": {
    "bugs": 0,
    "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4618,6 +5040,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4639,6 +5063,8 @@
   "drills": {
    "bugs": 3,
    "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
    "order": true,
    "spot": true
   },
@@ -4653,5 +5079,1157 @@
   "slug": "smallest-range-covering-elements-from-k-lists",
   "tagline": "A min-heap of one pointer per list; always advance the minimum.",
   "title": "Smallest Range Covering Elements from K Lists"
+ },
+ {
+  "category": "String",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 214,
+  "leetcode": "https://leetcode.com/problems/merge-strings-alternately/",
+  "patterns": [
+   "Two pointers",
+   "String"
+  ],
+  "premium": false,
+  "slug": "merge-strings-alternately",
+  "tagline": "One index, two words: take a letter from each while they last.",
+  "title": "Merge Strings Alternately"
+ },
+ {
+  "category": "String",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 215,
+  "leetcode": "https://leetcode.com/problems/greatest-common-divisor-of-strings/",
+  "patterns": [
+   "Math",
+   "String"
+  ],
+  "premium": false,
+  "slug": "greatest-common-divisor-of-strings",
+  "tagline": "If s1 + s2 equals s2 + s1, the answer is the first gcd(len1, len2) letters.",
+  "title": "Greatest Common Divisor of Strings"
+ },
+ {
+  "category": "Arrays",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
+   "order": false,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 216,
+  "leetcode": "https://leetcode.com/problems/kids-with-the-greatest-number-of-candies/",
+  "patterns": [
+   "Array"
+  ],
+  "premium": false,
+  "slug": "kids-with-the-greatest-number-of-candies",
+  "tagline": "Find the maximum once, then compare each kid plus the extra.",
+  "title": "Kids With the Greatest Number of Candies"
+ },
+ {
+  "category": "Arrays",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 217,
+  "leetcode": "https://leetcode.com/problems/can-place-flowers/",
+  "patterns": [
+   "Greedy"
+  ],
+  "premium": false,
+  "slug": "can-place-flowers",
+  "tagline": "Greedy: plant in the first empty plot with empty neighbours.",
+  "title": "Can Place Flowers"
+ },
+ {
+  "category": "String",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 218,
+  "leetcode": "https://leetcode.com/problems/reverse-vowels-of-a-string/",
+  "patterns": [
+   "Two pointers",
+   "String"
+  ],
+  "premium": false,
+  "slug": "reverse-vowels-of-a-string",
+  "tagline": "Two pointers skip consonants and swap vowels.",
+  "title": "Reverse Vowels of a String"
+ },
+ {
+  "category": "String",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 0,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 219,
+  "leetcode": "https://leetcode.com/problems/reverse-words-in-a-string/",
+  "patterns": [
+   "String"
+  ],
+  "premium": false,
+  "slug": "reverse-words-in-a-string",
+  "tagline": "Split on spaces, then join the words back to front.",
+  "title": "Reverse Words in a String"
+ },
+ {
+  "category": "Arrays",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 220,
+  "leetcode": "https://leetcode.com/problems/increasing-triplet-subsequence/",
+  "patterns": [
+   "Greedy"
+  ],
+  "premium": false,
+  "slug": "increasing-triplet-subsequence",
+  "tagline": "Track the smallest and the smallest with something smaller before it.",
+  "title": "Increasing Triplet Subsequence"
+ },
+ {
+  "category": "String",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 221,
+  "leetcode": "https://leetcode.com/problems/string-compression/",
+  "patterns": [
+   "Two pointers",
+   "String"
+  ],
+  "premium": false,
+  "slug": "string-compression",
+  "tagline": "Read pointer finds a run; write pointer writes the letter and its count.",
+  "title": "String Compression"
+ },
+ {
+  "category": "Two Pointers",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 222,
+  "leetcode": "https://leetcode.com/problems/is-subsequence/",
+  "patterns": [
+   "Two pointers"
+  ],
+  "premium": false,
+  "slug": "is-subsequence",
+  "tagline": "Walk t once; move in s on every match.",
+  "title": "Is Subsequence"
+ },
+ {
+  "category": "Two Pointers",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 223,
+  "leetcode": "https://leetcode.com/problems/max-number-of-k-sum-pairs/",
+  "patterns": [
+   "Hash map",
+   "Two pointers"
+  ],
+  "premium": false,
+  "slug": "max-number-of-k-sum-pairs",
+  "tagline": "Count map: pair x with a waiting k − x, or let x wait.",
+  "title": "Max Number of K-Sum Pairs"
+ },
+ {
+  "category": "Sliding Window",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 224,
+  "leetcode": "https://leetcode.com/problems/maximum-average-subarray-i/",
+  "patterns": [
+   "Sliding window"
+  ],
+  "premium": false,
+  "slug": "maximum-average-subarray-i",
+  "tagline": "Fixed-size window: add the new number, drop the old one.",
+  "title": "Maximum Average Subarray I"
+ },
+ {
+  "category": "Sliding Window",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 225,
+  "leetcode": "https://leetcode.com/problems/maximum-number-of-vowels-in-a-substring-of-given-length/",
+  "patterns": [
+   "Sliding window"
+  ],
+  "premium": false,
+  "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+  "tagline": "Fixed window: count vowels in, count vowels out.",
+  "title": "Maximum Number of Vowels in a Substring of Given Length"
+ },
+ {
+  "category": "Sliding Window",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 226,
+  "leetcode": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+  "patterns": [
+   "Sliding window"
+  ],
+  "premium": false,
+  "slug": "max-consecutive-ones-iii",
+  "tagline": "Longest window with at most k zeros.",
+  "title": "Max Consecutive Ones III"
+ },
+ {
+  "category": "Sliding Window",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 227,
+  "leetcode": "https://leetcode.com/problems/longest-subarray-of-1s-after-deleting-one-element/",
+  "patterns": [
+   "Sliding window"
+  ],
+  "premium": false,
+  "slug": "longest-subarray-of-1s-after-deleting-one-element",
+  "tagline": "Window with at most one zero; the answer is its length minus one.",
+  "title": "Longest Subarray of 1's After Deleting One Element"
+ },
+ {
+  "category": "Arrays",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 228,
+  "leetcode": "https://leetcode.com/problems/find-the-highest-altitude/",
+  "patterns": [
+   "Prefix sums"
+  ],
+  "premium": false,
+  "slug": "find-the-highest-altitude",
+  "tagline": "Running total of the gains; keep its maximum, starting from 0.",
+  "title": "Find the Highest Altitude"
+ },
+ {
+  "category": "Arrays",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 229,
+  "leetcode": "https://leetcode.com/problems/find-pivot-index/",
+  "patterns": [
+   "Prefix sums"
+  ],
+  "premium": false,
+  "slug": "find-pivot-index",
+  "tagline": "Left sum and total: right = total − left − nums[i].",
+  "title": "Find Pivot Index"
+ },
+ {
+  "category": "Arrays",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": true,
+   "order": false,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 230,
+  "leetcode": "https://leetcode.com/problems/find-the-difference-of-two-arrays/",
+  "patterns": [
+   "Hash set"
+  ],
+  "premium": false,
+  "slug": "find-the-difference-of-two-arrays",
+  "tagline": "Two sets; keep what each has that the other doesn't.",
+  "title": "Find the Difference of Two Arrays"
+ },
+ {
+  "category": "Arrays",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
+   "order": false,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 231,
+  "leetcode": "https://leetcode.com/problems/unique-number-of-occurrences/",
+  "patterns": [
+   "Hash map",
+   "Counting"
+  ],
+  "premium": false,
+  "slug": "unique-number-of-occurrences",
+  "tagline": "Count each value, then check no two counts are the same.",
+  "title": "Unique Number of Occurrences"
+ },
+ {
+  "category": "String",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 232,
+  "leetcode": "https://leetcode.com/problems/determine-if-two-strings-are-close/",
+  "patterns": [
+   "Counting"
+  ],
+  "premium": false,
+  "slug": "determine-if-two-strings-are-close",
+  "tagline": "Same set of letters, and the same counts once sorted.",
+  "title": "Determine if Two Strings Are Close"
+ },
+ {
+  "category": "Matrix",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 233,
+  "leetcode": "https://leetcode.com/problems/equal-row-and-column-pairs/",
+  "patterns": [
+   "Hash map",
+   "Matrix"
+  ],
+  "premium": false,
+  "slug": "equal-row-and-column-pairs",
+  "tagline": "Count rows as keys; look up each column.",
+  "title": "Equal Row and Column Pairs"
+ },
+ {
+  "category": "Stack",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 234,
+  "leetcode": "https://leetcode.com/problems/removing-stars-from-a-string/",
+  "patterns": [
+   "Stack"
+  ],
+  "premium": false,
+  "slug": "removing-stars-from-a-string",
+  "tagline": "A stack: letters go on, each star takes the top one off.",
+  "title": "Removing Stars From a String"
+ },
+ {
+  "category": "Queue",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 235,
+  "leetcode": "https://leetcode.com/problems/number-of-recent-calls/",
+  "patterns": [
+   "Queue",
+   "Design"
+  ],
+  "premium": false,
+  "slug": "number-of-recent-calls",
+  "tagline": "A queue of times; drop the front while it's too old.",
+  "title": "Number of Recent Calls"
+ },
+ {
+  "category": "Queue",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 236,
+  "leetcode": "https://leetcode.com/problems/dota2-senate/",
+  "patterns": [
+   "Queue",
+   "Greedy"
+  ],
+  "premium": false,
+  "slug": "dota2-senate",
+  "tagline": "Two queues of turns: the earlier senator bans the other and goes round again.",
+  "title": "Dota2 Senate"
+ },
+ {
+  "category": "Linked List",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 237,
+  "leetcode": "https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/",
+  "patterns": [
+   "Fast & slow pointers",
+   "Linked list"
+  ],
+  "premium": false,
+  "slug": "delete-the-middle-node-of-a-linked-list",
+  "tagline": "Fast pointer starts two ahead, so slow stops just before the middle.",
+  "title": "Delete the Middle Node of a Linked List"
+ },
+ {
+  "category": "Linked List",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 238,
+  "leetcode": "https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/",
+  "patterns": [
+   "Fast & slow pointers",
+   "Linked list"
+  ],
+  "premium": false,
+  "slug": "maximum-twin-sum-of-a-linked-list",
+  "tagline": "Reverse the second half, then walk both halves together.",
+  "title": "Maximum Twin Sum of a Linked List"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 239,
+  "leetcode": "https://leetcode.com/problems/leaf-similar-trees/",
+  "patterns": [
+   "Tree DFS"
+  ],
+  "premium": false,
+  "slug": "leaf-similar-trees",
+  "tagline": "List each tree's leaves left to right, then compare the lists.",
+  "title": "Leaf-Similar Trees"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 240,
+  "leetcode": "https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/",
+  "patterns": [
+   "Tree DFS"
+  ],
+  "premium": false,
+  "slug": "longest-zigzag-path-in-a-binary-tree",
+  "tagline": "Carry two lengths down: last step left, last step right.",
+  "title": "Longest ZigZag Path in a Binary Tree"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 241,
+  "leetcode": "https://leetcode.com/problems/maximum-level-sum-of-a-binary-tree/",
+  "patterns": [
+   "Tree BFS"
+  ],
+  "premium": false,
+  "slug": "maximum-level-sum-of-a-binary-tree",
+  "tagline": "BFS one level at a time; keep the first level with the biggest sum.",
+  "title": "Maximum Level Sum of a Binary Tree"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 2,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 242,
+  "leetcode": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+  "patterns": [
+   "BST"
+  ],
+  "premium": false,
+  "slug": "search-in-a-binary-search-tree",
+  "tagline": "Go left if smaller, right if larger, until you find it or run out.",
+  "title": "Search in a Binary Search Tree"
+ },
+ {
+  "category": "Tree",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 243,
+  "leetcode": "https://leetcode.com/problems/delete-node-in-a-bst/",
+  "patterns": [
+   "BST",
+   "Tree DFS"
+  ],
+  "premium": false,
+  "slug": "delete-node-in-a-bst",
+  "tagline": "Find it; with two children, copy in the successor and delete that instead.",
+  "title": "Delete Node in a BST"
+ },
+ {
+  "category": "Graph",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 244,
+  "leetcode": "https://leetcode.com/problems/keys-and-rooms/",
+  "patterns": [
+   "Graph DFS"
+  ],
+  "premium": false,
+  "slug": "keys-and-rooms",
+  "tagline": "DFS from room 0 using keys as edges; check every room was reached.",
+  "title": "Keys and Rooms"
+ },
+ {
+  "category": "Graph",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 245,
+  "leetcode": "https://leetcode.com/problems/number-of-provinces/",
+  "patterns": [
+   "Graph DFS",
+   "Union-Find"
+  ],
+  "premium": false,
+  "slug": "number-of-provinces",
+  "tagline": "Count connected components: one new DFS per unvisited city.",
+  "title": "Number of Provinces"
+ },
+ {
+  "category": "Graph",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 246,
+  "leetcode": "https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/",
+  "patterns": [
+   "Graph DFS"
+  ],
+  "premium": false,
+  "slug": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+  "tagline": "Walk the tree from 0 both ways; count roads you walk forward.",
+  "title": "Reorder Routes to Make All Paths Lead to the City Zero"
+ },
+ {
+  "category": "Graph",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 247,
+  "leetcode": "https://leetcode.com/problems/evaluate-division/",
+  "patterns": [
+   "Graph DFS",
+   "Weighted graph"
+  ],
+  "premium": false,
+  "slug": "evaluate-division",
+  "tagline": "Ratios are weighted edges; multiply along a path from top to bottom.",
+  "title": "Evaluate Division"
+ },
+ {
+  "category": "Graph",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 248,
+  "leetcode": "https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/",
+  "patterns": [
+   "Graph BFS",
+   "Matrix"
+  ],
+  "premium": false,
+  "slug": "nearest-exit-from-entrance-in-maze",
+  "tagline": "BFS from the entrance; the first border cell reached is the answer.",
+  "title": "Nearest Exit from Entrance in Maze"
+ },
+ {
+  "category": "Heap",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 249,
+  "leetcode": "https://leetcode.com/problems/smallest-number-in-infinite-set/",
+  "patterns": [
+   "Heap",
+   "Design"
+  ],
+  "premium": false,
+  "slug": "smallest-number-in-infinite-set",
+  "tagline": "A counter for the untouched numbers, plus a min-heap for ones added back.",
+  "title": "Smallest Number in Infinite Set"
+ },
+ {
+  "category": "Heap",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 250,
+  "leetcode": "https://leetcode.com/problems/maximum-subsequence-score/",
+  "patterns": [
+   "Heap",
+   "Greedy",
+   "Sorting"
+  ],
+  "premium": false,
+  "slug": "maximum-subsequence-score",
+  "tagline": "Sort by nums2 descending; keep the k largest nums1 in a min-heap.",
+  "title": "Maximum Subsequence Score"
+ },
+ {
+  "category": "Heap",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 251,
+  "leetcode": "https://leetcode.com/problems/total-cost-to-hire-k-workers/",
+  "patterns": [
+   "Heap",
+   "Two pointers"
+  ],
+  "premium": false,
+  "slug": "total-cost-to-hire-k-workers",
+  "tagline": "Two min-heaps, one per end; hire the cheaper top and refill its side.",
+  "title": "Total Cost to Hire K Workers"
+ },
+ {
+  "category": "Binary Search",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "javaBugs": 0,
+   "javaOrder": false,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 252,
+  "leetcode": "https://leetcode.com/problems/guess-number-higher-or-lower/",
+  "patterns": [
+   "Binary search"
+  ],
+  "premium": false,
+  "slug": "guess-number-higher-or-lower",
+  "tagline": "Binary search, with the API telling you which half.",
+  "title": "Guess Number Higher or Lower"
+ },
+ {
+  "category": "Binary Search",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 253,
+  "leetcode": "https://leetcode.com/problems/successful-pairs-of-spells-and-potions/",
+  "patterns": [
+   "Binary search",
+   "Sorting"
+  ],
+  "premium": false,
+  "slug": "successful-pairs-of-spells-and-potions",
+  "tagline": "Sort potions; binary search each spell's weakest working potion.",
+  "title": "Successful Pairs of Spells and Potions"
+ },
+ {
+  "category": "Binary Search",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 254,
+  "leetcode": "https://leetcode.com/problems/find-peak-element/",
+  "patterns": [
+   "Binary search"
+  ],
+  "premium": false,
+  "slug": "find-peak-element",
+  "tagline": "Binary search uphill: compare mid with its right neighbour.",
+  "title": "Find Peak Element"
+ },
+ {
+  "category": "Backtracking",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 255,
+  "leetcode": "https://leetcode.com/problems/combination-sum-iii/",
+  "patterns": [
+   "Backtracking"
+  ],
+  "premium": false,
+  "slug": "combination-sum-iii",
+  "tagline": "Backtrack through 1..9 in increasing order; stop when a number is too big.",
+  "title": "Combination Sum III"
+ },
+ {
+  "category": "Dynamic Programming",
+  "difficulty": "Easy",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 256,
+  "leetcode": "https://leetcode.com/problems/n-th-tribonacci-number/",
+  "patterns": [
+   "1-D DP"
+  ],
+  "premium": false,
+  "slug": "n-th-tribonacci-number",
+  "tagline": "Keep the last three numbers and roll them forward.",
+  "title": "N-th Tribonacci Number"
+ },
+ {
+  "category": "Dynamic Programming",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 257,
+  "leetcode": "https://leetcode.com/problems/domino-and-tromino-tiling/",
+  "patterns": [
+   "1-D DP"
+  ],
+  "premium": false,
+  "slug": "domino-and-tromino-tiling",
+  "tagline": "dp[i] = 2·dp[i − 1] + dp[i − 3].",
+  "title": "Domino and Tromino Tiling"
+ },
+ {
+  "category": "Dynamic Programming",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 258,
+  "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-transaction-fee/",
+  "patterns": [
+   "DP",
+   "State machine"
+  ],
+  "premium": false,
+  "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
+  "tagline": "Two states, cash and hold, updated each day.",
+  "title": "Best Time to Buy and Sell Stock with Transaction Fee"
+ },
+ {
+  "category": "Binary",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 3,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 259,
+  "leetcode": "https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/",
+  "patterns": [
+   "Bit manipulation"
+  ],
+  "premium": false,
+  "slug": "minimum-flips-to-make-a-or-b-equal-to-c",
+  "tagline": "Bit by bit: a 1 in c needs one 1; a 0 in c needs both 0.",
+  "title": "Minimum Flips to Make a OR b Equal to c"
+ },
+ {
+  "category": "String",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 260,
+  "leetcode": "https://leetcode.com/problems/search-suggestions-system/",
+  "patterns": [
+   "Sorting",
+   "Binary search",
+   "Trie"
+  ],
+  "premium": false,
+  "slug": "search-suggestions-system",
+  "tagline": "Sort, then binary search each prefix and take up to three.",
+  "title": "Search Suggestions System"
+ },
+ {
+  "category": "Interval",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 2,
+   "complexity": true,
+   "javaBugs": 3,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 261,
+  "leetcode": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
+  "patterns": [
+   "Greedy",
+   "Intervals"
+  ],
+  "premium": false,
+  "slug": "minimum-number-of-arrows-to-burst-balloons",
+  "tagline": "Sort by end; shoot at the end of each balloon not yet burst.",
+  "title": "Minimum Number of Arrows to Burst Balloons"
+ },
+ {
+  "category": "Stack",
+  "difficulty": "Medium",
+  "drills": {
+   "bugs": 1,
+   "complexity": true,
+   "javaBugs": 1,
+   "javaOrder": true,
+   "order": true,
+   "spot": true
+  },
+  "free": false,
+  "hasArticle": true,
+  "id": 262,
+  "leetcode": "https://leetcode.com/problems/online-stock-span/",
+  "patterns": [
+   "Monotonic stack",
+   "Design"
+  ],
+  "premium": false,
+  "slug": "online-stock-span",
+  "tagline": "A falling stack of (price, span); each new price absorbs the smaller ones.",
+  "title": "Online Stock Span"
  }
 ]

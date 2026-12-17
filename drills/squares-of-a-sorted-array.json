@@ -40,6 +40,60 @@
   "space": "O(n)",
   "why": "One pass; the result list itself."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int l = 0, r = n;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [-4, -1, 0, 3, 10]",
+    "kind": "off-by-one",
+    "line": 5,
+    "want": "[0, 1, 9, 16, 100]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int k = n - 1; k > 0; k--) {",
+    "got": "[0, 9, 9, 49, 121]",
+    "input": "nums = [-7, -3, 2, 3, 11]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "[4, 9, 9, 49, 121]",
+    "why": "`>=` became `>`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "l += 2;",
+    "got": "[1, 0, 9, 16, 100]",
+    "input": "nums = [-4, -1, 0, 3, 10]",
+    "kind": "step",
+    "line": 9,
+    "want": "[0, 1, 9, 16, 100]",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   }
+  ],
+  "code": "class Solution {\n    public int[] sortedSquares(int[] nums) {\n        int n = nums.length;\n        int[] res = new int[n];\n        int l = 0, r = n - 1;\n        for (int k = n - 1; k >= 0; k--) {\n            if (Math.abs(nums[l]) > Math.abs(nums[r])) {\n                res[k] = nums[l] * nums[l];\n                l++;\n            } else {\n                res[k] = nums[r] * nums[r];\n                r--;\n            }\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] sortedSquares(int[] nums) {",
+    "        int n = nums.length;",
+    "        int[] res = new int[n];",
+    "        int l = 0, r = n - 1;",
+    "        for (int k = n - 1; k >= 0; k--) {",
+    "            if (Math.abs(nums[l]) > Math.abs(nums[r])) {",
+    "                res[k] = nums[l] * nums[l];",
+    "                l++;\n            } else {",
+    "                res[k] = nums[r] * nums[r];",
+    "                r--;\n            }\n        }",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def sortedSquares(self, nums: List[int]) -> List[int]:",

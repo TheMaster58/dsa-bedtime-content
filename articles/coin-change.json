@@ -134,6 +134,19 @@
       },
       {
        "code": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        def f(a):\n            if a == 0:\n                return 0\n            best = float(\"inf\")\n            for c in coins:\n                if c <= a:\n                    best = min(best, f(a - c) + 1)\n            return best\n\n        ans = f(amount)\n        return ans if ans != float(\"inf\") else -1",
+       "java": {
+        "code": "class Solution {\n    private static final int INF = Integer.MAX_VALUE;\n    private int[] coins;\n\n    public int coinChange(int[] coins, int amount) {\n        this.coins = coins;\n        int ans = f(amount);\n        return ans == INF ? -1 : ans;\n    }\n\n    private int f(int a) {\n        if (a == 0) {\n            return 0;\n        }\n        int best = INF;\n        for (int c : coins) {\n            if (c <= a) {\n                int rest = f(a - c);\n                if (rest != INF) {\n                    best = Math.min(best, rest + 1);\n                }\n            }\n        }\n        return best;\n    }\n}",
+        "notes": [
+         {
+          "line": 19,
+          "text": "INF + 1 would overflow, so check first."
+         },
+         {
+          "line": 20,
+          "text": "Use coin c, then solve what's left. This is the whole recurrence."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -414,6 +427,15 @@
       },
       {
        "code": "from functools import cache\n\nclass Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        @cache\n        def f(a):\n            if a == 0:\n                return 0\n            best = float(\"inf\")\n            for c in coins:\n                if c <= a:\n                    best = min(best, f(a - c) + 1)\n            return best\n\n        ans = f(amount)\n        return ans if ans != float(\"inf\") else -1",
+       "java": {
+        "code": "class Solution {\n    private static final int INF = Integer.MAX_VALUE;\n    private int[] coins;\n    private Map<Integer, Integer> memo;\n\n    public int coinChange(int[] coins, int amount) {\n        this.coins = coins;\n        memo = new HashMap<>();\n        int ans = f(amount);\n        return ans == INF ? -1 : ans;\n    }\n\n    private int f(int a) {\n        if (a == 0) {\n            return 0;\n        }\n        Integer known = memo.get(a);\n        if (known != null) {\n            return known;\n        }\n        int best = INF;\n        for (int c : coins) {\n            if (c <= a) {\n                int rest = f(a - c);\n                if (rest != INF) {\n                    best = Math.min(best, rest + 1);\n                }\n            }\n        }\n        memo.put(a, best);\n        return best;\n    }\n}",
+        "notes": [
+         {
+          "line": 8,
+          "text": "Remembers f(a) for each a, so repeats cost O(1)."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -659,11 +681,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:\n        INF = amount + 1  # more coins than could ever be needed\n        dp = [0] + [INF] * amount\n        for a in range(1, amount + 1):\n            for c in coins:\n                if c <= a:\n                    dp[a] = min(dp[a], dp[a - c] + 1)\n        return dp[amount] if dp[amount] != INF else -1",
+   "java": {
+    "code": "class Solution {\n    public int coinChange(int[] coins, int amount) {\n        int inf = amount + 1;\n        int[] dp = new int[amount + 1];\n        Arrays.fill(dp, inf);\n        dp[0] = 0;\n        for (int a = 1; a <= amount; a++) {\n            for (int c : coins) {\n                if (c <= a) {\n                    dp[a] = Math.min(dp[a], dp[a - c] + 1);\n                }\n            }\n        }\n        return dp[amount] == inf ? -1 : dp[amount];\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "amount + 1 works as infinity: the answer never needs more coins than the amount itself (all 1s)."
+     },
+     {
+      "line": 6,
+      "text": "Base case: zero coins make amount 0."
+     },
+     {
+      "line": 10,
+      "text": "If dp[a - c] is unreachable (inf), inf + 1 never wins the minimum, so no special case is needed."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

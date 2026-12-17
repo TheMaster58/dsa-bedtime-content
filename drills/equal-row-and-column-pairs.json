@@ -1,0 +1,137 @@
+{
+ "bugs": [
+  {
+   "buggy": "pairs = 1",
+   "got": "5",
+   "input": "grid = [[1, 1], [1, 1]]",
+   "kind": "start-value",
+   "line": 5,
+   "want": "4",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  }
+ ],
+ "code": "class Solution:\n    def equalPairs(self, grid: List[List[int]]) -> int:\n        rows = Counter(tuple(r) for r in grid)\n        n = len(grid)\n        pairs = 0\n        for c in range(n):\n            col = tuple(grid[r][c] for r in range(n))\n            pairs += rows[col]\n        return pairs",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(k log n)",
+   "O(n²)",
+   "O(n³)",
+   "O(n · m)"
+  ],
+  "space": "O(n²)",
+  "why": "Each of the n rows and n columns is built and hashed in O(n)."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int pairs = 1;",
+    "got": "5",
+    "input": "grid = [[1, 1], [1, 1]]",
+    "kind": "start-value",
+    "line": 8,
+    "want": "4",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int c = 0; c <= n; c++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "grid = [[1, 1], [1, 1]]",
+    "kind": "comparison",
+    "line": 9,
+    "want": "4",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "for (int r = 0; r <= n; r++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "grid = [[1, 1], [1, 1]]",
+    "kind": "comparison",
+    "line": 11,
+    "want": "4",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public int equalPairs(int[][] grid) {\n        int n = grid.length;\n        Map<String, Integer> rows = new HashMap<>();\n        for (int[] row : grid) {\n            rows.merge(Arrays.toString(row), 1, Integer::sum);\n        }\n        int pairs = 0;\n        for (int c = 0; c < n; c++) {\n            int[] col = new int[n];\n            for (int r = 0; r < n; r++) {\n                col[r] = grid[r][c];\n            }\n            pairs += rows.getOrDefault(Arrays.toString(col), 0);\n        }\n        return pairs;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int equalPairs(int[][] grid) {",
+    "        int n = grid.length;",
+    "        Map<String, Integer> rows = new HashMap<>();",
+    "        for (int[] row : grid) {\n            rows.merge(Arrays.toString(row), 1, Integer::sum);\n        }",
+    "        int pairs = 0;",
+    "        for (int c = 0; c < n; c++) {",
+    "            int[] col = new int[n];",
+    "            for (int r = 0; r < n; r++) {\n                col[r] = grid[r][c];\n            }",
+    "            pairs += rows.getOrDefault(Arrays.toString(col), 0);\n        }",
+    "        return pairs;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def equalPairs(self, grid: List[List[int]]) -> int:",
+   "        rows = Counter(tuple(r) for r in grid)",
+   "        n = len(grid)",
+   "        pairs = 0",
+   "        for c in range(n):",
+   "            col = tuple(grid[r][c] for r in range(n))",
+   "            pairs += rows[col]",
+   "        return pairs"
+  ],
+  "groups": [
+   [
+    1,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "equal-row-and-column-pairs",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Hash maps and sets",
+   "Union-find",
+   "Graph BFS and DFS",
+   "Simulation and in-place tricks"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map",
+   "Matrix"
+  ],
+  "problem": [
+   {
+    "text": "Given an n × n grid, return the number of pairs (row `r`, column `c`) where row `r` and column `c` hold the same numbers in the same order.",
+    "type": "p"
+   },
+   {
+    "explain": "Row 2 and column 1 are both [2,7,7].",
+    "input": "grid = [[3,2,1],[1,7,6],[2,7,7]]",
+    "output": "1",
+    "type": "example"
+   },
+   {
+    "input": "grid = [[3,1,2,2],[1,4,4,5],[2,4,2,2],[2,4,2,2]]",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "row equals column",
+   "count pairs"
+  ]
+ }
+}

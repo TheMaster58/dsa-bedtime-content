@@ -34,6 +34,50 @@
   "space": "O(users + tweets + follows)",
   "why": "f = number of followees; post, follow and unfollow are O(1)."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (!heap.isEmpty() && feed.size() <= 10) {",
+    "detail": "getNewsFeed(1) wrong",
+    "kind": "comparison",
+    "line": 28,
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "int[] t = tweets.get(u).get(i);",
+    "detail": "getNewsFeed(1) wrong",
+    "kind": "off-by-one",
+    "line": 33,
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "heap.add(new int[] {t[0], t[1], u, i + 1});",
+    "detail": "raises IndexOutOfBoundsException (Index 2 out of bounds for length 2)",
+    "kind": "arithmetic",
+    "line": 34,
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Twitter {\n    private int time = 0;\n    private Map<Integer, List<int[]>> tweets = new HashMap<>();\n    private Map<Integer, Set<Integer>> follows =\n            new HashMap<>();\n\n    public void postTweet(int userId, int tweetId) {\n        time++;\n        tweets.computeIfAbsent(userId, k -> new ArrayList<>())\n                .add(new int[] {time, tweetId});\n    }\n\n    public List<Integer> getNewsFeed(int userId) {\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(b[0], a[0]));\n        Set<Integer> users = new HashSet<>(\n                follows.getOrDefault(userId, Set.of()));\n        users.add(userId);\n        for (int u : users) {\n            List<int[]> ts = tweets.getOrDefault(u, List.of());\n            if (!ts.isEmpty()) {\n                int i = ts.size() - 1;\n                int[] t = ts.get(i);\n                heap.add(new int[] {t[0], t[1], u, i});\n            }\n        }\n        List<Integer> feed = new ArrayList<>();\n        while (!heap.isEmpty() && feed.size() < 10) {\n            int[] top = heap.poll();\n            feed.add(top[1]);\n            int u = top[2], i = top[3];\n            if (i > 0) {\n                int[] t = tweets.get(u).get(i - 1);\n                heap.add(new int[] {t[0], t[1], u, i - 1});\n            }\n        }\n        return feed;\n    }\n\n    public void follow(int followerId, int followeeId) {\n        if (followerId != followeeId) {\n            follows.computeIfAbsent(followerId,\n                    k -> new HashSet<>()).add(followeeId);\n        }\n    }\n\n    public void unfollow(int followerId, int followeeId) {\n        Set<Integer> set = follows.get(followerId);\n        if (set != null) {\n            set.remove(followeeId);\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Twitter {\n    private int time = 0;\n    private Map<Integer, List<int[]>> tweets = new HashMap<>();\n    private Map<Integer, Set<Integer>> follows =\n            new HashMap<>();\n    public void postTweet(int userId, int tweetId) {",
+    "        time++;\n        tweets.computeIfAbsent(userId, k -> new ArrayList<>())\n                .add(new int[] {time, tweetId});\n    }",
+    "    public List<Integer> getNewsFeed(int userId) {\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(b[0], a[0]));",
+    "        Set<Integer> users = new HashSet<>(\n                follows.getOrDefault(userId, Set.of()));",
+    "        users.add(userId);\n        for (int u : users) {\n            List<int[]> ts = tweets.getOrDefault(u, List.of());",
+    "            if (!ts.isEmpty()) {\n                int i = ts.size() - 1;\n                int[] t = ts.get(i);\n                heap.add(new int[] {t[0], t[1], u, i});\n            }\n        }",
+    "        List<Integer> feed = new ArrayList<>();\n        while (!heap.isEmpty() && feed.size() < 10) {\n            int[] top = heap.poll();\n            feed.add(top[1]);",
+    "            int u = top[2], i = top[3];\n            if (i > 0) {\n                int[] t = tweets.get(u).get(i - 1);\n                heap.add(new int[] {t[0], t[1], u, i - 1});\n            }\n        }",
+    "        return feed;\n    }",
+    "    public void follow(int followerId, int followeeId) {\n        if (followerId != followeeId) {",
+    "            follows.computeIfAbsent(followerId,\n                    k -> new HashSet<>()).add(followeeId);\n        }\n    }",
+    "    public void unfollow(int followerId, int followeeId) {\n        Set<Integer> set = follows.get(followerId);\n        if (set != null) {\n            set.remove(followeeId);\n        }\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import heapq",

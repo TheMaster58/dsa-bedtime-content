@@ -40,6 +40,61 @@
   "space": "O(1)",
   "why": "One pass over `s2`, with a constant 26-slot comparison per step."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "return true;",
+    "got": "true",
+    "input": "s1 = \"abc\", s2 = \"ab\"",
+    "kind": "return",
+    "line": 5,
+    "want": "false",
+    "why": "The method returns the opposite answer here."
+   },
+   {
+    "buggy": "for (int i = 0; i <= m; i++) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s1 = \"ab\", s2 = \"eidbaooo\"",
+    "kind": "comparison",
+    "line": 8,
+    "want": "true",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "have[s2.charAt(i + m) - 'a']--;",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s1 = \"ab\", s2 = \"eidbaooo\"",
+    "kind": "arithmetic",
+    "line": 17,
+    "want": "true",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public boolean checkInclusion(String s1, String s2) {\n        int m = s1.length();\n        if (m > s2.length()) {\n            return false;\n        }\n        int[] need = new int[26], have = new int[26];\n        for (int i = 0; i < m; i++) {\n            need[s1.charAt(i) - 'a']++;\n            have[s2.charAt(i) - 'a']++;\n        }\n        if (Arrays.equals(need, have)) {\n            return true;\n        }\n        for (int i = m; i < s2.length(); i++) {\n            have[s2.charAt(i) - 'a']++;\n            have[s2.charAt(i - m) - 'a']--;\n            if (Arrays.equals(need, have)) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean checkInclusion(String s1, String s2) {",
+    "        int m = s1.length();",
+    "        if (m > s2.length()) {\n            return false;\n        }",
+    "        int[] need = new int[26], have = new int[26];",
+    "        for (int i = 0; i < m; i++) {\n            need[s1.charAt(i) - 'a']++;",
+    "            have[s2.charAt(i) - 'a']++;\n        }",
+    "        if (Arrays.equals(need, have)) {\n            return true;\n        }",
+    "        for (int i = m; i < s2.length(); i++) {",
+    "            have[s2.charAt(i) - 'a']++;\n            have[s2.charAt(i - m) - 'a']--;",
+    "            if (Arrays.equals(need, have)) {",
+    "                return true;\n            }\n        }",
+    "        return false;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def checkInclusion(self, s1: str, s2: str) -> bool:",
@@ -83,6 +138,9 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Given strings `s1` and `s2` (lowercase letters), return true if some rearrangement of `s1` appears as a contiguous piece of `s2`."
+    },
     "text": "Given strings `s1` and `s2` (lowercase letters), return True if some rearrangement of `s1` appears as a contiguous piece of `s2`.",
     "type": "p"
    },

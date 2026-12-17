@@ -236,11 +236,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def calculate(self, s: str) -> int:\n        stack = []\n        num, op = 0, \"+\"\n        for i, c in enumerate(s):\n            if c.isdigit():\n                num = num * 10 + int(c)\n            if (not c.isdigit() and c != \" \") or i == len(s) - 1:\n                if op == \"+\":\n                    stack.append(num)\n                elif op == \"-\":\n                    stack.append(-num)\n                elif op == \"*\":\n                    stack.append(stack.pop() * num)\n                else:\n                    stack.append(int(stack.pop() / num))\n                op, num = c, 0\n        return sum(stack)",
+   "java": {
+    "code": "class Solution {\n    public int calculate(String s) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        int num = 0;\n        char op = '+';\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            if (Character.isDigit(c)) {\n                num = num * 10 + (c - '0');\n            }\n            boolean end = i == s.length() - 1;\n            if ((!Character.isDigit(c) && c != ' ') || end) {\n                switch (op) {\n                    case '+' -> stack.push(num);\n                    case '-' -> stack.push(-num);\n                    case '*' -> stack.push(stack.pop() * num);\n                    default -> stack.push(stack.pop() / num);\n                }\n                op = c;\n                num = 0;\n            }\n        }\n        int sum = 0;\n        for (int v : stack) {\n            sum += v;\n        }\n        return sum;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Pretend the expression starts with +."
+     },
+     {
+      "line": 12,
+      "text": "The last number has no operator after it, so flush at the end."
+     },
+     {
+      "line": 17,
+      "text": "Java's int division already truncates toward zero, as the problem wants."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

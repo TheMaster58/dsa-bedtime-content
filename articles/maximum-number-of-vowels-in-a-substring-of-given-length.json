@@ -1,0 +1,397 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the largest number of vowels (a, e, i, o, u) in any substring of `s` of length `k`.",
+   "type": "p"
+  },
+  {
+   "explain": "\"iii\" has three vowels.",
+   "input": "s = \"abciiidef\", k = 3",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "input": "s = \"leetcode\", k = 3",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Count the vowels in the first `k` letters. When the window moves one step, one letter enters and one leaves: add 1 if the new one is a vowel, subtract 1 if the old one was.",
+   "title": "Only the ends change",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Count the vowels in the first 3 letters: 1. Slide the window one letter at a time.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "i",
+        "i",
+        "i",
+        "d",
+        "e",
+        "f"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "1",
+         "hot"
+        ],
+        [
+         "best",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'i' comes in, 'a' leaves: 1 vowels.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "window",
+        "2": "window",
+        "3": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "i",
+        "i",
+        "i",
+        "d",
+        "e",
+        "f"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "1",
+         "hot"
+        ],
+        [
+         "best",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'i' comes in, 'b' leaves: 2 vowels.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "i",
+        "i",
+        "i",
+        "d",
+        "e",
+        "f"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "2",
+         "hot"
+        ],
+        [
+         "best",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'i' comes in, 'c' leaves: 3 vowels.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "window",
+        "4": "window",
+        "5": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "i",
+        "i",
+        "i",
+        "d",
+        "e",
+        "f"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "3",
+         "hot"
+        ],
+        [
+         "best",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'d' comes in, 'i' leaves: 2 vowels.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "4": "window",
+        "5": "window",
+        "6": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "i",
+        "i",
+        "i",
+        "d",
+        "e",
+        "f"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "2",
+         "hot"
+        ],
+        [
+         "best",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'e' comes in, 'i' leaves: 2 vowels.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "5": "window",
+        "6": "window",
+        "7": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "i",
+        "i",
+        "i",
+        "d",
+        "e",
+        "f"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "2",
+         "hot"
+        ],
+        [
+         "best",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "'f' comes in, 'i' leaves: 1 vowels.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "6": "window",
+        "7": "window",
+        "8": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "i",
+        "i",
+        "i",
+        "d",
+        "e",
+        "f"
+       ]
+      },
+      {
+       "items": [
+        [
+         "count",
+         "1",
+         "hot"
+        ],
+        [
+         "best",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def maxVowels(self, s: str, k: int) -> int:\n        vowels = set(\"aeiou\")\n        count = sum(c in vowels for c in s[:k])\n        best = count\n        for i in range(k, len(s)):\n            count += (s[i] in vowels) - (s[i - k] in vowels)\n            best = max(best, count)\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int maxVowels(String s, int k) {\n        int count = 0;\n        for (int i = 0; i < k; i++) {\n            count += isVowel(s.charAt(i));\n        }\n        int best = count;\n        for (int i = k; i < s.length(); i++) {\n            count += isVowel(s.charAt(i));\n            count -= isVowel(s.charAt(i - k));\n            best = Math.max(best, count);\n        }\n        return best;\n    }\n\n    private int isVowel(char c) {\n        return \"aeiou\".indexOf(c) >= 0 ? 1 : 0;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "The first window, counted once."
+     },
+     {
+      "line": 9,
+      "text": "In minus out."
+     },
+     {
+      "line": 17,
+      "text": "1 for a vowel, 0 otherwise, so it can be added."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "The first window, counted once."
+    },
+    {
+     "line": 7,
+     "text": "Each test is 1 or 0: in minus out."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass; the vowel set has five letters."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Any count over every window of size k: start with the first, then add what enters and remove what leaves. You can stop early once the count reaches k.",
+   "title": "Pattern: fixed-size sliding window",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: there are no vowels.",
+   "question": "s = \"rhythms\", k = 4?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Sliding Window",
+ "minutes": 5,
+ "patterns": [
+  "Sliding window"
+ ],
+ "schema": 2,
+ "signals": [
+  "substring of length k",
+  "most vowels"
+ ],
+ "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+ "tagline": "Fixed window: count vowels in, count vowels out.",
+ "title": "Maximum Number of Vowels in a Substring of Given Length"
+}

@@ -5,6 +5,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Return true if `ransomNote` can be built from the letters of `magazine`, using each magazine letter at most once."
+   },
    "text": "Return True if `ransomNote` can be built from the letters of `magazine`, using each magazine letter at most once.",
    "type": "p"
   },
@@ -204,6 +207,21 @@
     },
     {
      "caption": "Every letter was paid for: True.",
+     "javaText": {
+      "caption": "Every letter was paid for: true.",
+      "parts": [
+       {
+        "items": [
+         [
+          "answer",
+          "true",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "items": [
@@ -221,11 +239,21 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import Counter\n\nclass Solution:\n    def canConstruct(self, ransomNote: str, magazine: str) -> bool:\n        have = Counter(magazine)\n        for c in ransomNote:\n            if have[c] == 0:\n                return False\n            have[c] -= 1\n        return True",
+   "java": {
+    "code": "class Solution {\n    public boolean canConstruct(\n            String ransomNote, String magazine) {\n        int[] have = new int[26];\n        for (char c : magazine.toCharArray()) {\n            have[c - 'a']++;\n        }\n        for (char c : ransomNote.toCharArray()) {\n            if (have[c - 'a'] == 0) {\n                return false;\n            }\n            have[c - 'a']--;\n        }\n        return true;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Lowercase letters only, so 26 counters."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -236,6 +264,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "Counting both strings into maps and comparing each letter's counts works too, but the array of 26 is simpler."
+   },
    "style": "tip",
    "text": "`return not Counter(ransomNote) - Counter(magazine)`: subtraction keeps only positive counts, the letters that are short.",
    "title": "One line",
@@ -256,6 +287,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "\"Can A be made from B\", anagrams, permutations → compare letter counts with a HashMap or a 26-slot array."
+   },
    "style": "remember",
    "text": "\"Can A be made from B\", anagrams, permutations → compare letter counts with a Counter or a 26-slot array.",
    "title": "Pattern: counting",

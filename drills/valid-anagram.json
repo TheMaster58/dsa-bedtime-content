@@ -40,6 +40,60 @@
   "space": "O(1)",
   "why": "At most 26 different letters for lowercase input, so the dict stays small."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "return true;",
+    "got": "true",
+    "input": "s = \"a\", t = \"ab\"",
+    "kind": "return",
+    "line": 4,
+    "want": "false",
+    "why": "The method returns the opposite answer here."
+   },
+   {
+    "buggy": "for (int i = 0; i <= s.length(); i++) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"rat\", t = \"car\"",
+    "kind": "comparison",
+    "line": 7,
+    "want": "false",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "return true;",
+    "got": "true",
+    "input": "s = \"rat\", t = \"car\"",
+    "kind": "return",
+    "line": 13,
+    "want": "false",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isAnagram(String s, String t) {\n        if (s.length() != t.length()) {\n            return false;\n        }\n        Map<Character, Integer> count = new HashMap<>();\n        for (int i = 0; i < s.length(); i++) {\n            count.merge(s.charAt(i), 1, Integer::sum);\n            count.merge(t.charAt(i), -1, Integer::sum);\n        }\n        for (int v : count.values()) {\n            if (v != 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isAnagram(String s, String t) {",
+    "        if (s.length() != t.length()) {\n            return false;\n        }",
+    "        Map<Character, Integer> count = new HashMap<>();",
+    "        for (int i = 0; i < s.length(); i++) {",
+    "            count.merge(s.charAt(i), 1, Integer::sum);",
+    "            count.merge(t.charAt(i), -1, Integer::sum);\n        }",
+    "        for (int v : count.values()) {",
+    "            if (v != 0) {",
+    "                return false;\n            }\n        }",
+    "        return true;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  },
+  "why": "At most 26 different letters for lowercase input, so the HashMap stays small."
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def isAnagram(self, s: str, t: str) -> bool:",
@@ -78,11 +132,17 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Return `true` if `t` is an **anagram** of `s`: the same letters, each used the same number of times, in any order."
+    },
     "text": "Return `True` if `t` is an **anagram** of `s`: the same letters, each used the same number of times, in any order.",
     "type": "p"
    },
    {
     "input": "s = \"anagram\", t = \"nagaram\"",
+    "javaText": {
+     "output": "true"
+    },
     "output": "True",
     "type": "example"
    }

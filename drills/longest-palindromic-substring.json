@@ -40,6 +40,56 @@
   "space": "O(1)",
   "why": "2n - 1 centres, each expanding at most n/2 steps."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int bestL = 0, bestR = 1;",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"a\"",
+    "kind": "start-value",
+    "line": 3,
+    "want": "\"a\"",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "int[] even = expand(s, i, i - 1);",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"a\"",
+    "kind": "arithmetic",
+    "line": 10,
+    "want": "\"a\"",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   },
+   {
+    "buggy": "return s.substring(bestL, bestR);",
+    "got": "\"\"",
+    "input": "s = \"a\"",
+    "kind": "off-by-one",
+    "line": 16,
+    "want": "\"a\"",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public String longestPalindrome(String s) {\n        int bestL = 0, bestR = 0;\n        for (int i = 0; i < s.length(); i++) {\n            int[] odd = expand(s, i, i);\n            if (odd[1] - odd[0] > bestR - bestL) {\n                bestL = odd[0];\n                bestR = odd[1];\n            }\n            int[] even = expand(s, i, i + 1);\n            if (even[1] - even[0] > bestR - bestL) {\n                bestL = even[0];\n                bestR = even[1];\n            }\n        }\n        return s.substring(bestL, bestR + 1);\n    }\n\n    private int[] expand(String s, int l, int r) {\n        while (l >= 0 && r < s.length()\n                && s.charAt(l) == s.charAt(r)) {\n            l--;\n            r++;\n        }\n        return new int[] {l + 1, r - 1};\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public String longestPalindrome(String s) {",
+    "        int bestL = 0, bestR = 0;\n        for (int i = 0; i < s.length(); i++) {",
+    "            int[] odd = expand(s, i, i);\n            if (odd[1] - odd[0] > bestR - bestL) {",
+    "                bestL = odd[0];\n                bestR = odd[1];\n            }",
+    "            int[] even = expand(s, i, i + 1);",
+    "            if (even[1] - even[0] > bestR - bestL) {\n                bestL = even[0];",
+    "                bestR = even[1];\n            }\n        }",
+    "        return s.substring(bestL, bestR + 1);\n    }",
+    "    private int[] expand(String s, int l, int r) {",
+    "        while (l >= 0 && r < s.length()\n                && s.charAt(l) == s.charAt(r)) {",
+    "            l--;\n            r++;\n        }",
+    "        return new int[] {l + 1, r - 1};\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def longestPalindrome(self, s: str) -> str:",

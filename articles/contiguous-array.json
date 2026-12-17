@@ -497,11 +497,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def findMaxLength(self, nums: List[int]) -> int:\n        first = {0: -1}\n        balance = best = 0\n        for i, x in enumerate(nums):\n            balance += 1 if x == 1 else -1\n            if balance in first:\n                best = max(best, i - first[balance])\n            else:\n                first[balance] = i\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int findMaxLength(int[] nums) {\n        Map<Integer, Integer> first = new HashMap<>();\n        first.put(0, -1);\n        int balance = 0, best = 0;\n        for (int i = 0; i < nums.length; i++) {\n            balance += nums[i] == 1 ? 1 : -1;\n            Integer at = first.get(balance);\n            if (at != null) {\n                best = Math.max(best, i - at);\n            } else {\n                first.put(balance, i);\n            }\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Balance 0 before the start lets runs begin at index 0."
+     },
+     {
+      "line": 12,
+      "text": "Keep only the first index: it gives the longest run."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

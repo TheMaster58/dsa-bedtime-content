@@ -23,6 +23,10 @@
   },
   {
    "code": "def lcs(a, b):\n    m, n = len(a), len(b)\n    dp = [[0] * (n + 1) for _ in range(m + 1)]   # extra row/col = empty prefix\n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if a[i - 1] == b[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    return dp[m][n]",
+   "java": {
+    "code": "int lcs(String a, String b) {\n    int m = a.length(), n = b.length();\n    // row 0 and column 0 stand for an empty prefix\n    int[][] dp = new int[m + 1][n + 1];\n    for (int i = 1; i <= m; i++) {\n        for (int j = 1; j <= n; j++) {\n            if (a.charAt(i - 1) == b.charAt(j - 1)) {\n                dp[i][j] = dp[i - 1][j - 1] + 1;\n            } else {\n                dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);\n            }\n        }\n    }\n    return dp[m][n];\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -54,6 +58,12 @@
     "`[[0] * n] * m` shares one row m times.",
     "Off-by-one between dp indexes (prefix lengths) and string indexes."
    ],
+   "javaText": {
+    "items": [
+     "`Arrays.fill(dp, row)` puts the same row array in every slot: make each row with `new int[n]`.",
+     "Off-by-one between dp indexes (prefix lengths) and string indexes."
+    ]
+   },
    "type": "bullets"
   }
  ],

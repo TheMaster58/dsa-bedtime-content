@@ -40,6 +40,53 @@
   "space": "O(1) extra",
   "why": "At worst every digit is a 9."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = digits.length; i >= 0; i--) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "digits = [9]",
+    "kind": "off-by-one",
+    "line": 3,
+    "want": "[1, 0]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "if (digits[i] <= 9) {",
+    "got": "[10]",
+    "input": "digits = [9]",
+    "kind": "comparison",
+    "line": 4,
+    "want": "[1, 0]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "int[] res = new int[digits.length - 1];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "digits = [9]",
+    "kind": "arithmetic",
+    "line": 10,
+    "want": "[1, 0]",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int[] plusOne(int[] digits) {\n        for (int i = digits.length - 1; i >= 0; i--) {\n            if (digits[i] < 9) {\n                digits[i]++;\n                return digits;\n            }\n            digits[i] = 0;\n        }\n        int[] res = new int[digits.length + 1];\n        res[0] = 1;\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] plusOne(int[] digits) {",
+    "        for (int i = digits.length - 1; i >= 0; i--) {",
+    "            if (digits[i] < 9) {",
+    "                digits[i]++;",
+    "                return digits;\n            }",
+    "            digits[i] = 0;\n        }",
+    "        int[] res = new int[digits.length + 1];",
+    "        res[0] = 1;",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:",

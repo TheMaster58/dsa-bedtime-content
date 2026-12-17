@@ -20,6 +20,24 @@
   "space": "O(V)",
   "why": "Each node is copied once and each edge followed once (twice, being undirected)."
  },
+ "java": {
+  "code": "class Solution {\n    public Node cloneGraph(Node node) {\n        if (node == null) {\n            return null;\n        }\n        return clone(node, new HashMap<>());\n    }\n\n    private Node clone(Node n, Map<Node, Node> copies) {\n        if (copies.containsKey(n)) {\n            return copies.get(n);\n        }\n        Node copy = new Node(n.val);\n        copies.put(n, copy);\n        for (Node nb : n.neighbors) {\n            copy.neighbors.add(clone(nb, copies));\n        }\n        return copy;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public Node cloneGraph(Node node) {",
+    "        if (node == null) {\n            return null;\n        }",
+    "        return clone(node, new HashMap<>());\n    }",
+    "    private Node clone(Node n, Map<Node, Node> copies) {",
+    "        if (copies.containsKey(n)) {\n            return copies.get(n);\n        }",
+    "        Node copy = new Node(n.val);",
+    "        copies.put(n, copy);",
+    "        for (Node nb : n.neighbors) {\n            copy.neighbors.add(clone(nb, copies));\n        }",
+    "        return copy;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:",

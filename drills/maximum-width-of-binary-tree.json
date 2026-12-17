@@ -40,6 +40,56 @@
   "space": "O(w)",
   "why": "Each node is visited once; one level is held at a time."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (level.isEmpty()) {",
+    "got": "0",
+    "input": "root = [1, 3, 2, 5]",
+    "kind": "logic",
+    "line": 7,
+    "want": "2",
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "long last = level.get(level.size()).pos();",
+    "got": "raises IndexOutOfBoundsException",
+    "input": "root = [1, 3, 2, 5]",
+    "kind": "off-by-one",
+    "line": 9,
+    "want": "2",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "best = Math.min(best, last - first + 1);",
+    "got": "0",
+    "input": "root = [1, 3, 2, 5]",
+    "kind": "min-max",
+    "line": 10,
+    "want": "2",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    private record Item(TreeNode node, long pos) {}\n\n    public int widthOfBinaryTree(TreeNode root) {\n        long best = 0;\n        List<Item> level = List.of(new Item(root, 0));\n        while (!level.isEmpty()) {\n            long first = level.get(0).pos();\n            long last = level.get(level.size() - 1).pos();\n            best = Math.max(best, last - first + 1);\n            List<Item> next = new ArrayList<>();\n            for (Item it : level) {\n                long pos = it.pos() - first;\n                TreeNode n = it.node();\n                if (n.left != null) {\n                    next.add(new Item(n.left, 2 * pos));\n                }\n                if (n.right != null) {\n                    next.add(new Item(n.right, 2 * pos + 1));\n                }\n            }\n            level = next;\n        }\n        return (int) best;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private record Item(TreeNode node, long pos) {}\n    public int widthOfBinaryTree(TreeNode root) {",
+    "        long best = 0;\n        List<Item> level = List.of(new Item(root, 0));",
+    "        while (!level.isEmpty()) {\n            long first = level.get(0).pos();",
+    "            long last = level.get(level.size() - 1).pos();",
+    "            best = Math.max(best, last - first + 1);\n            List<Item> next = new ArrayList<>();",
+    "            for (Item it : level) {\n                long pos = it.pos() - first;",
+    "                TreeNode n = it.node();",
+    "                if (n.left != null) {\n                    next.add(new Item(n.left, 2 * pos));\n                }",
+    "                if (n.right != null) {",
+    "                    next.add(new Item(n.right, 2 * pos + 1));\n                }\n            }",
+    "            level = next;\n        }",
+    "        return (int) best;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def widthOfBinaryTree(self, root: Optional[TreeNode]) -> int:",

@@ -26,6 +26,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "If a new number is bigger than an older one still in the window, the older one can **never** be a maximum again: the new one is bigger and stays in the window longer. So throw it away. What's left is a ArrayDeque of indexes with decreasing values, and the front is the maximum."
+   },
    "style": "insight",
    "text": "If a new number is bigger than an older one still in the window, the older one can **never** be a maximum again: the new one is bigger and stays in the window longer. So throw it away. What's left is a deque of indexes with decreasing values, and the front is the maximum.",
    "title": "A smaller, older number is useless",
@@ -35,6 +38,30 @@
    "frames": [
     {
      "caption": "Keep a deque of indexes whose values are decreasing. Its front is always the window's maximum. k = 3.",
+     "javaText": {
+      "caption": "Keep a ArrayDeque of indexes whose values are decreasing. Its front is always the window's maximum. k = 3.",
+      "parts": [
+       {
+        "kind": "array",
+        "label": "nums",
+        "values": [
+         "1",
+         "3",
+         "-1",
+         "-3",
+         "5",
+         "3",
+         "6",
+         "7"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "ArrayDeque (values)",
+        "values": []
+       }
+      ]
+     },
      "parts": [
       {
        "kind": "array",
@@ -59,6 +86,45 @@
     },
     {
      "caption": "Add 1.",
+     "javaText": {
+      "parts": [
+       {
+        "kind": "array",
+        "label": "nums",
+        "marks": {
+         "0": "good"
+        },
+        "pointers": {
+         "i": 0
+        },
+        "values": [
+         "1",
+         "3",
+         "-1",
+         "-3",
+         "5",
+         "3",
+         "6",
+         "7"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "ArrayDeque (values)",
+        "marks": {
+         "0": "good"
+        },
+        "values": [
+         "1"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "result",
+        "values": []
+       }
+      ]
+     },
      "parts": [
       {
        "kind": "array",
@@ -99,6 +165,46 @@
     },
     {
      "caption": "Add 3. It beats 1, which can never be the maximum again, so it is removed.",
+     "javaText": {
+      "parts": [
+       {
+        "kind": "array",
+        "label": "nums",
+        "marks": {
+         "0": "window",
+         "1": "good"
+        },
+        "pointers": {
+         "i": 1
+        },
+        "values": [
+         "1",
+         "3",
+         "-1",
+         "-3",
+         "5",
+         "3",
+         "6",
+         "7"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "ArrayDeque (values)",
+        "marks": {
+         "0": "good"
+        },
+        "values": [
+         "3"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "result",
+        "values": []
+       }
+      ]
+     },
      "parts": [
       {
        "kind": "array",
@@ -140,6 +246,51 @@
     },
     {
      "caption": "Add -1. Window max = front of the deque = 3.",
+     "javaText": {
+      "caption": "Add -1. Window max = front of the ArrayDeque = 3.",
+      "parts": [
+       {
+        "kind": "array",
+        "label": "nums",
+        "marks": {
+         "0": "window",
+         "1": "good",
+         "2": "window"
+        },
+        "pointers": {
+         "i": 2
+        },
+        "values": [
+         "1",
+         "3",
+         "-1",
+         "-3",
+         "5",
+         "3",
+         "6",
+         "7"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "ArrayDeque (values)",
+        "marks": {
+         "0": "good"
+        },
+        "values": [
+         "3",
+         "-1"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "result",
+        "values": [
+         "3"
+        ]
+       }
+      ]
+     },
      "parts": [
       {
        "kind": "array",
@@ -185,6 +336,53 @@
     },
     {
      "caption": "Add -3. Window max = front of the deque = 3.",
+     "javaText": {
+      "caption": "Add -3. Window max = front of the ArrayDeque = 3.",
+      "parts": [
+       {
+        "kind": "array",
+        "label": "nums",
+        "marks": {
+         "1": "good",
+         "2": "window",
+         "3": "window"
+        },
+        "pointers": {
+         "i": 3
+        },
+        "values": [
+         "1",
+         "3",
+         "-1",
+         "-3",
+         "5",
+         "3",
+         "6",
+         "7"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "ArrayDeque (values)",
+        "marks": {
+         "0": "good"
+        },
+        "values": [
+         "3",
+         "-1",
+         "-3"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "result",
+        "values": [
+         "3",
+         "3"
+        ]
+       }
+      ]
+     },
      "parts": [
       {
        "kind": "array",
@@ -232,6 +430,52 @@
     },
     {
      "caption": "Add 5. It beats -3, -1, 3, which can never be the maximum again, so they are removed. Window max = front of the deque = 5.",
+     "javaText": {
+      "caption": "Add 5. It beats -3, -1, 3, which can never be the maximum again, so they are removed. Window max = front of the ArrayDeque = 5.",
+      "parts": [
+       {
+        "kind": "array",
+        "label": "nums",
+        "marks": {
+         "2": "window",
+         "3": "window",
+         "4": "good"
+        },
+        "pointers": {
+         "i": 4
+        },
+        "values": [
+         "1",
+         "3",
+         "-1",
+         "-3",
+         "5",
+         "3",
+         "6",
+         "7"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "ArrayDeque (values)",
+        "marks": {
+         "0": "good"
+        },
+        "values": [
+         "5"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "result",
+        "values": [
+         "3",
+         "3",
+         "5"
+        ]
+       }
+      ]
+     },
      "parts": [
       {
        "kind": "array",
@@ -278,6 +522,54 @@
     },
     {
      "caption": "Add 3. Window max = front of the deque = 5.",
+     "javaText": {
+      "caption": "Add 3. Window max = front of the ArrayDeque = 5.",
+      "parts": [
+       {
+        "kind": "array",
+        "label": "nums",
+        "marks": {
+         "3": "window",
+         "4": "good",
+         "5": "window"
+        },
+        "pointers": {
+         "i": 5
+        },
+        "values": [
+         "1",
+         "3",
+         "-1",
+         "-3",
+         "5",
+         "3",
+         "6",
+         "7"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "ArrayDeque (values)",
+        "marks": {
+         "0": "good"
+        },
+        "values": [
+         "5",
+         "3"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "result",
+        "values": [
+         "3",
+         "3",
+         "5",
+         "5"
+        ]
+       }
+      ]
+     },
      "parts": [
       {
        "kind": "array",
@@ -326,6 +618,54 @@
     },
     {
      "caption": "Add 6. It beats 3, 5, which can never be the maximum again, so they are removed. Window max = front of the deque = 6.",
+     "javaText": {
+      "caption": "Add 6. It beats 3, 5, which can never be the maximum again, so they are removed. Window max = front of the ArrayDeque = 6.",
+      "parts": [
+       {
+        "kind": "array",
+        "label": "nums",
+        "marks": {
+         "4": "window",
+         "5": "window",
+         "6": "good"
+        },
+        "pointers": {
+         "i": 6
+        },
+        "values": [
+         "1",
+         "3",
+         "-1",
+         "-3",
+         "5",
+         "3",
+         "6",
+         "7"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "ArrayDeque (values)",
+        "marks": {
+         "0": "good"
+        },
+        "values": [
+         "6"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "result",
+        "values": [
+         "3",
+         "3",
+         "5",
+         "5",
+         "6"
+        ]
+       }
+      ]
+     },
      "parts": [
       {
        "kind": "array",
@@ -374,6 +714,55 @@
     },
     {
      "caption": "Add 7. It beats 6, which can never be the maximum again, so it is removed. Window max = front of the deque = 7.",
+     "javaText": {
+      "caption": "Add 7. It beats 6, which can never be the maximum again, so it is removed. Window max = front of the ArrayDeque = 7.",
+      "parts": [
+       {
+        "kind": "array",
+        "label": "nums",
+        "marks": {
+         "5": "window",
+         "6": "window",
+         "7": "good"
+        },
+        "pointers": {
+         "i": 7
+        },
+        "values": [
+         "1",
+         "3",
+         "-1",
+         "-3",
+         "5",
+         "3",
+         "6",
+         "7"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "ArrayDeque (values)",
+        "marks": {
+         "0": "good"
+        },
+        "values": [
+         "7"
+        ]
+       },
+       {
+        "kind": "array",
+        "label": "result",
+        "values": [
+         "3",
+         "3",
+         "5",
+         "5",
+         "6",
+         "7"
+        ]
+       }
+      ]
+     },
      "parts": [
       {
        "kind": "array",
@@ -437,11 +826,29 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import deque\n\nclass Solution:\n    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:\n        dq = deque()  # indexes, values decreasing\n        res = []\n        for i, x in enumerate(nums):\n            while dq and nums[dq[-1]] <= x:\n                dq.pop()\n            dq.append(i)\n            if dq[0] <= i - k:\n                dq.popleft()\n            if i >= k - 1:\n                res.append(nums[dq[0]])\n        return res",
+   "java": {
+    "code": "class Solution {\n    public int[] maxSlidingWindow(int[] nums, int k) {\n        Deque<Integer> dq = new ArrayDeque<>();\n        int[] res = new int[nums.length - k + 1];\n        for (int i = 0; i < nums.length; i++) {\n            int x = nums[i];\n            while (!dq.isEmpty() && nums[dq.peekLast()] <= x) {\n                dq.pollLast();\n            }\n            dq.addLast(i);\n            if (dq.peekFirst() <= i - k) {\n                dq.pollFirst();\n            }\n            if (i >= k - 1) {\n                res[i - k + 1] = nums[dq.peekFirst()];\n            }\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Indexes, with their values decreasing from front to back."
+     },
+     {
+      "line": 8,
+      "text": "Smaller (or equal) older values are now useless."
+     },
+     {
+      "line": 12,
+      "text": "Indexes, not values, tell us when the front has slid out."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -460,6 +867,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "why": "Every index is pushed once and popped at most once. The ArrayDeque never holds more than k indexes."
+   },
    "space": "O(k)",
    "time": "O(n)",
    "type": "complexity",
@@ -470,6 +880,10 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Max (or min) of every sliding window → a ArrayDeque kept monotonic. It's the sliding-window cousin of the monotonic stack.",
+    "title": "Pattern: monotonic ArrayDeque"
+   },
    "style": "remember",
    "text": "Max (or min) of every sliding window → a deque kept monotonic. It's the sliding-window cousin of the monotonic stack.",
    "title": "Pattern: monotonic deque",

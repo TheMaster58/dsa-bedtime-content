@@ -1,0 +1,160 @@
+{
+ "bugs": [
+  {
+   "buggy": "pairs = sorted(zip(nums2, nums1), reverse=False)",
+   "got": "32",
+   "input": "nums1 = [1, 3, 3, 2], nums2 = [2, 1, 3, 4], k = 3",
+   "kind": "flag",
+   "line": 3,
+   "want": "12",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "if len(heap) >= k:",
+   "got": "0",
+   "input": "nums1 = [5], nums2 = [3], k = 1",
+   "kind": "comparison",
+   "line": 8,
+   "want": "15",
+   "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "best = min(best, total * m)",
+   "got": "0",
+   "input": "nums1 = [5], nums2 = [3], k = 1",
+   "kind": "min-max",
+   "line": 11,
+   "want": "15",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def maxScore(self, nums1: List[int], nums2: List[int], k: int) -> int:\n        pairs = sorted(zip(nums2, nums1), reverse=True)\n        heap, total, best = [], 0, 0\n        for m, x in pairs:\n            heapq.heappush(heap, x)\n            total += x\n            if len(heap) > k:\n                total -= heapq.heappop(heap)\n            if len(heap) == k:\n                best = max(best, total * m)\n        return best",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n²)",
+   "O(log n)",
+   "O(n log n)",
+   "O(n³)"
+  ],
+  "space": "O(n)",
+  "why": "Sorting, then one heap step per pair."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= n; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums1 = [5], nums2 = [3], k = 1",
+    "kind": "comparison",
+    "line": 5,
+    "want": "15",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "long total = 0, best = 1;",
+    "got": "1",
+    "input": "nums1 = [0], nums2 = [9], k = 1",
+    "kind": "start-value",
+    "line": 10,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "best = Math.min(best, total * nums2[i]);",
+    "got": "0",
+    "input": "nums1 = [5], nums2 = [3], k = 1",
+    "kind": "min-max",
+    "line": 18,
+    "want": "15",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public long maxScore(int[] nums1, int[] nums2, int k) {\n        int n = nums1.length;\n        Integer[] order = new Integer[n];\n        for (int i = 0; i < n; i++) {\n            order[i] = i;\n        }\n        Arrays.sort(order, (a, b) -> nums2[b] - nums2[a]);\n        PriorityQueue<Integer> heap = new PriorityQueue<>();\n        long total = 0, best = 0;\n        for (int i : order) {\n            heap.add(nums1[i]);\n            total += nums1[i];\n            if (heap.size() > k) {\n                total -= heap.poll();\n            }\n            if (heap.size() == k) {\n                best = Math.max(best, total * nums2[i]);\n            }\n        }\n        return best;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public long maxScore(int[] nums1, int[] nums2, int k) {",
+    "        int n = nums1.length;\n        Integer[] order = new Integer[n];",
+    "        for (int i = 0; i < n; i++) {\n            order[i] = i;\n        }",
+    "        Arrays.sort(order, (a, b) -> nums2[b] - nums2[a]);",
+    "        PriorityQueue<Integer> heap = new PriorityQueue<>();",
+    "        long total = 0, best = 0;",
+    "        for (int i : order) {\n            heap.add(nums1[i]);",
+    "            total += nums1[i];",
+    "            if (heap.size() > k) {\n                total -= heap.poll();\n            }",
+    "            if (heap.size() == k) {",
+    "                best = Math.max(best, total * nums2[i]);\n            }\n        }",
+    "        return best;\n    }\n}"
+   ],
+   "groups": [
+    [
+     3,
+     5
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def maxScore(self, nums1: List[int], nums2: List[int], k: int) -> int:",
+   "        pairs = sorted(zip(nums2, nums1), reverse=True)",
+   "        heap, total, best = [], 0, 0",
+   "        for m, x in pairs:",
+   "            heapq.heappush(heap, x)",
+   "            total += x",
+   "            if len(heap) > k:\n                total -= heapq.heappop(heap)",
+   "            if len(heap) == k:\n                best = max(best, total * m)",
+   "        return best"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "maximum-subsequence-score",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Two pointers",
+   "Tree BFS",
+   "Heaps and top-k",
+   "Simulation and in-place tricks"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Heap",
+   "Greedy",
+   "Sorting"
+  ],
+  "problem": [
+   {
+    "text": "Pick `k` indexes. The score is (sum of their `nums1` values) × (minimum of their `nums2` values). Return the largest possible score.",
+    "type": "p"
+   },
+   {
+    "explain": "Indexes 0, 2, 3: (1 + 3 + 2) × min(2, 3, 4) = 12.",
+    "input": "nums1 = [1,3,3,2], nums2 = [2,1,3,4], k = 3",
+    "output": "12",
+    "type": "example"
+   },
+   {
+    "explain": "Index 2: 3 × 10.",
+    "input": "nums1 = [4,2,3,1,1], nums2 = [7,5,10,9,6], k = 1",
+    "output": "30",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "sum times minimum",
+   "pick k indexes"
+  ]
+ }
+}

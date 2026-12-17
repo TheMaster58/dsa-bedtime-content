@@ -141,6 +141,20 @@
     },
     {
      "caption": "Reached 1: happy.",
+     "javaText": {
+      "parts": [
+       {
+        "items": [
+         [
+          "answer",
+          "true",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "items": [
@@ -158,11 +172,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def isHappy(self, n: int) -> bool:\n        seen = set()\n        while n != 1 and n not in seen:\n            seen.add(n)\n            n = sum(int(d) ** 2 for d in str(n))\n        return n == 1",
+   "java": {
+    "code": "class Solution {\n    public boolean isHappy(int n) {\n        Set<Integer> seen = new HashSet<>();\n        while (n != 1 && seen.add(n)) {\n            int next = 0;\n            while (n > 0) {\n                int d = n % 10;\n                next += d * d;\n                n /= 10;\n            }\n            n = next;\n        }\n        return n == 1;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Stop at 1 (happy) or at a repeat (a loop): `add` returns false for a number already seen."
+     },
+     {
+      "line": 7,
+      "text": "The last digit…"
+     },
+     {
+      "line": 9,
+      "text": "…then drop it."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

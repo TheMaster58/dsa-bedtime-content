@@ -40,6 +40,61 @@
   "space": "O(n²)",
   "why": "n² ranges, each trying up to n last balloons."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int n = nums.length - 2;",
+    "got": "raises NegativeArraySizeException",
+    "input": "nums = [5]",
+    "kind": "arithmetic",
+    "line": 3,
+    "want": "5",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   },
+   {
+    "buggy": "v[0] = v[n] = 1;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [5]",
+    "kind": "off-by-one",
+    "line": 5,
+    "want": "5",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int i = 0; i <= nums.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [5]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "5",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public int maxCoins(int[] nums) {\n        int n = nums.length + 2;\n        int[] v = new int[n];\n        v[0] = v[n - 1] = 1;\n        for (int i = 0; i < nums.length; i++) {\n            v[i + 1] = nums[i];\n        }\n        int[][] dp = new int[n][n];\n        for (int length = 2; length < n; length++) {\n            for (int l = 0; l + length < n; l++) {\n                int r = l + length;\n                for (int k = l + 1; k < r; k++) {\n                    int coins = dp[l][k] + v[l] * v[k] * v[r]\n                            + dp[k][r];\n                    dp[l][r] = Math.max(dp[l][r], coins);\n                }\n            }\n        }\n        return dp[0][n - 1];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int maxCoins(int[] nums) {",
+    "        int n = nums.length + 2;",
+    "        int[] v = new int[n];\n        v[0] = v[n - 1] = 1;",
+    "        for (int i = 0; i < nums.length; i++) {\n            v[i + 1] = nums[i];\n        }",
+    "        int[][] dp = new int[n][n];",
+    "        for (int length = 2; length < n; length++) {",
+    "            for (int l = 0; l + length < n; l++) {",
+    "                int r = l + length;",
+    "                for (int k = l + 1; k < r; k++) {",
+    "                    int coins = dp[l][k] + v[l] * v[k] * v[r]\n                            + dp[k][r];",
+    "                    dp[l][r] = Math.max(dp[l][r], coins);\n                }\n            }\n        }",
+    "        return dp[0][n - 1];\n    }\n}"
+   ],
+   "groups": [
+    [
+     3,
+     4
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def maxCoins(self, nums: List[int]) -> int:",

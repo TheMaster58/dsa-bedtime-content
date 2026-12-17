@@ -18,6 +18,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Running totals split `1..total` into pieces whose lengths are the weights. Draw a random integer in `1..total` and find the first prefix sum ≥ it with binary search. Heavier indexes own longer pieces, so they're hit more often."
+   },
    "style": "insight",
    "text": "Running totals split `1..total` into pieces whose lengths are the weights. Draw a random integer in `1..total` and find the first prefix sum ≥ it with binary search (`bisect_left`). Heavier indexes own longer pieces, so they're hit more often.",
    "title": "Turn weights into ranges",
@@ -162,11 +165,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import bisect\nimport random\n\nclass Solution:\n    def __init__(self, w: List[int]):\n        self.prefix = []\n        total = 0\n        for x in w:\n            total += x\n            self.prefix.append(total)\n\n    def pickIndex(self) -> int:\n        target = random.randint(1, self.prefix[-1])\n        return bisect.bisect_left(self.prefix, target)",
+   "java": {
+    "code": "class Solution {\n    private final int[] prefix;\n    private final Random rand = new Random();\n\n    public Solution(int[] w) {\n        prefix = new int[w.length];\n        int total = 0;\n        for (int i = 0; i < w.length; i++) {\n            total += w[i];\n            prefix[i] = total;\n        }\n    }\n\n    public int pickIndex() {\n        int total = prefix[prefix.length - 1];\n        int target = rand.nextInt(total) + 1;\n        int lo = 0, hi = prefix.length - 1;\n        while (lo < hi) {\n            int mid = (lo + hi) / 2;\n            if (prefix[mid] < target) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        return lo;\n    }\n}",
+    "notes": [
+     {
+      "line": 16,
+      "text": "A point from 1 to the total, inclusive: `nextInt(n)` gives 0 to n − 1."
+     },
+     {
+      "line": 18,
+      "text": "The first running total that reaches the point."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -195,6 +212,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Prefix sums map weights to ranges; binary search maps a random number to its range."
+   },
    "style": "remember",
    "text": "Prefix sums map weights to ranges; binary search maps a random number to its range. (`random.choices(range(n), weights=w)` does it in one call.)",
    "title": "Pattern: weighted sampling",
@@ -206,6 +226,10 @@
   },
   {
    "answer": "Point 1 belongs to the first non-zero stretch; bisect_left returns the first prefix ≥ the point, which owns it.",
+   "javaText": {
+    "answer": "Point 1 belongs to the first non-zero stretch; the first prefix ≥ the point is the one that owns it.",
+    "question": "Why the first prefix ≥ the point, not the first prefix > it?"
+   },
    "question": "Why bisect_left and not bisect_right?",
    "type": "quiz"
   }

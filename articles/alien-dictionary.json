@@ -730,11 +730,41 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import deque\n\nclass Solution:\n    def alienOrder(self, words: List[str]) -> str:\n        adj = {ch: set() for w in words for ch in w}\n        indegree = {ch: 0 for ch in adj}\n        for a, b in zip(words, words[1:]):\n            for x, y in zip(a, b):\n                if x != y:\n                    if y not in adj[x]:\n                        adj[x].add(y)\n                        indegree[y] += 1\n                    break\n            else:                      # no difference found\n                if len(a) > len(b):    # \"abc\" before \"ab\"\n                    return \"\"\n        queue = deque(ch for ch in indegree if indegree[ch] == 0)\n        order = []\n        while queue:\n            ch = queue.popleft()\n            order.append(ch)\n            for nxt in adj[ch]:\n                indegree[nxt] -= 1\n                if indegree[nxt] == 0:\n                    queue.append(nxt)\n        return \"\".join(order) if len(order) == len(indegree) else \"\"",
+   "java": {
+    "code": "class Solution {\n    public String alienOrder(String[] words) {\n        Map<Character, Set<Character>> adj = new HashMap<>();\n        Map<Character, Integer> indegree = new HashMap<>();\n        for (String w : words) {\n            for (char ch : w.toCharArray()) {\n                adj.putIfAbsent(ch, new HashSet<>());\n                indegree.putIfAbsent(ch, 0);\n            }\n        }\n        for (int i = 0; i + 1 < words.length; i++) {\n            String a = words[i], b = words[i + 1];\n            int len = Math.min(a.length(), b.length());\n            int k = 0;\n            while (k < len && a.charAt(k) == b.charAt(k)) {\n                k++;\n            }\n            if (k == len) {\n                if (a.length() > b.length()) {\n                    return \"\";\n                }\n                continue;\n            }\n            char x = a.charAt(k), y = b.charAt(k);\n            if (adj.get(x).add(y)) {\n                indegree.put(y, indegree.get(y) + 1);\n            }\n        }\n        Deque<Character> queue = new ArrayDeque<>();\n        for (char ch : indegree.keySet()) {\n            if (indegree.get(ch) == 0) {\n                queue.add(ch);\n            }\n        }\n        StringBuilder order = new StringBuilder();\n        while (!queue.isEmpty()) {\n            char ch = queue.poll();\n            order.append(ch);\n            for (char next : adj.get(ch)) {\n                indegree.put(next, indegree.get(next) - 1);\n                if (indegree.get(next) == 0) {\n                    queue.add(next);\n                }\n            }\n        }\n        boolean all = order.length() == indegree.size();\n        return all ? order.toString() : \"\";\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Every letter that appears gets a node, even with no rules."
+     },
+     {
+      "line": 16,
+      "text": "Skip the shared start of the two words."
+     },
+     {
+      "line": 20,
+      "text": "No difference found and the longer word came first, like \"abc\" before \"ab\": impossible."
+     },
+     {
+      "line": 25,
+      "text": "The same rule can appear twice; `add` returns false then, so it's counted once."
+     },
+     {
+      "line": 35,
+      "text": "StringBuilder grows a string without copying it each time."
+     },
+     {
+      "line": 46,
+      "text": "Letters left out are stuck in a cycle: the rules contradict each other."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

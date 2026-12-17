@@ -293,11 +293,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def findCheapestPrice(self, n: int, flights: List[List[int]], src: int, dst: int, k: int) -> int:\n        INF = float(\"inf\")\n        price = [INF] * n\n        price[src] = 0\n        for _ in range(k + 1):\n            new = price[:]\n            for a, b, cost in flights:\n                if price[a] + cost < new[b]:\n                    new[b] = price[a] + cost\n            price = new\n        return price[dst] if price[dst] < INF else -1",
+   "java": {
+    "code": "class Solution {\n    public int findCheapestPrice(int n, int[][] flights,\n            int src, int dst, int k) {\n        final int inf = Integer.MAX_VALUE;\n        int[] price = new int[n];\n        Arrays.fill(price, inf);\n        price[src] = 0;\n        for (int round = 0; round <= k; round++) {\n            int[] next = price.clone();\n            for (int[] f : flights) {\n                int a = f[0], b = f[1], cost = f[2];\n                if (price[a] == inf) {\n                    continue;\n                }\n                if (price[a] + cost < next[b]) {\n                    next[b] = price[a] + cost;\n                }\n            }\n            price = next;\n        }\n        return price[dst] == inf ? -1 : price[dst];\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "k stops = k + 1 flights = k + 1 rounds."
+     },
+     {
+      "line": 9,
+      "text": "Read old prices, write new ones: no chaining two flights in one round."
+     },
+     {
+      "line": 13,
+      "text": "Not reached yet. Skipping it also stops MAX_VALUE + cost overflowing."
+     },
+     {
+      "line": 15,
+      "text": "price[a], not next[a]: that keeps the flight count honest."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

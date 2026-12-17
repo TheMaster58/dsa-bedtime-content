@@ -40,6 +40,61 @@
   "space": "O(n)",
   "why": "Sorting dominates; the walk is O(n)."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= n; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "target = 10, position = [3], speed = [3]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "1",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "int fleets = 1;",
+    "got": "2",
+    "input": "target = 10, position = [3], speed = [3]",
+    "kind": "start-value",
+    "line": 11,
+    "want": "1",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "fleets += 2;",
+    "got": "2",
+    "input": "target = 10, position = [3], speed = [3]",
+    "kind": "step",
+    "line": 16,
+    "want": "1",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   }
+  ],
+  "code": "class Solution {\n    public int carFleet(\n            int target, int[] position, int[] speed) {\n        int n = position.length;\n        int[][] cars = new int[n][];\n        for (int i = 0; i < n; i++) {\n            cars[i] = new int[] {position[i], speed[i]};\n        }\n        Arrays.sort(cars,\n                (a, b) -> Integer.compare(b[0], a[0]));\n        int fleets = 0;\n        double last = -1;\n        for (int[] car : cars) {\n            double t = (double) (target - car[0]) / car[1];\n            if (t > last) {\n                fleets++;\n                last = t;\n            }\n        }\n        return fleets;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int carFleet(\n            int target, int[] position, int[] speed) {",
+    "        int n = position.length;",
+    "        int[][] cars = new int[n][];",
+    "        for (int i = 0; i < n; i++) {\n            cars[i] = new int[] {position[i], speed[i]};\n        }",
+    "        Arrays.sort(cars,\n                (a, b) -> Integer.compare(b[0], a[0]));",
+    "        int fleets = 0;\n        double last = -1;",
+    "        for (int[] car : cars) {",
+    "            double t = (double) (target - car[0]) / car[1];",
+    "            if (t > last) {",
+    "                fleets++;",
+    "                last = t;\n            }\n        }",
+    "        return fleets;\n    }\n}"
+   ],
+   "groups": [
+    [
+     4,
+     5
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:",

@@ -301,11 +301,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import Counter, defaultdict\n\nclass FreqStack:\n    def __init__(self):\n        self.freq = Counter()\n        self.group = defaultdict(list)\n        self.max = 0\n\n    def push(self, val: int) -> None:\n        self.freq[val] += 1\n        f = self.freq[val]\n        self.max = max(self.max, f)\n        self.group[f].append(val)\n\n    def pop(self) -> int:\n        val = self.group[self.max].pop()\n        self.freq[val] -= 1\n        if not self.group[self.max]:\n            self.max -= 1\n        return val",
+   "java": {
+    "code": "class FreqStack {\n    private Map<Integer, Integer> freq = new HashMap<>();\n    private Map<Integer, Deque<Integer>> group =\n            new HashMap<>();\n    private int max = 0;\n\n    public void push(int val) {\n        int f = freq.merge(val, 1, Integer::sum);\n        max = Math.max(max, f);\n        group.computeIfAbsent(f, k -> new ArrayDeque<>())\n                .push(val);\n    }\n\n    public int pop() {\n        Deque<Integer> top = group.get(max);\n        int val = top.pop();\n        freq.merge(val, -1, Integer::sum);\n        if (top.isEmpty()) {\n            max--;\n        }\n        return val;\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "The f-th copy goes on stack f."
+     },
+     {
+      "line": 19,
+      "text": "Counts only change by one, so the next highest stack is max − 1."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

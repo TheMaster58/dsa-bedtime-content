@@ -275,14 +275,49 @@
     "Otherwise the min is at m or left of it: `r = m` (keep m, it might be the min).",
     "When `l == r`, that's the minimum."
    ],
+   "javaText": {
+    "items": [
+     "`l = 0`, `r = nums.length - 1`.",
+     "While `l < r`: `m = (l + r) / 2`.",
+     "If `nums[m] > nums[r]`, the min is right of m: `l = m + 1`.",
+     "Otherwise the min is at m or left of it: `r = m` (keep m, it might be the min).",
+     "When `l == r`, that's the minimum."
+    ]
+   },
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def findMin(self, nums: List[int]) -> int:\n        l, r = 0, len(nums) - 1\n        while l < r:\n            m = (l + r) // 2\n            if nums[m] > nums[r]:\n                l = m + 1\n            else:\n                r = m\n        return nums[l]",
+   "java": {
+    "code": "class Solution {\n    public int findMin(int[] nums) {\n        int l = 0, r = nums.length - 1;\n        while (l < r) {\n            int m = l + (r - l) / 2;\n            if (nums[m] > nums[r]) {\n                l = m + 1;\n            } else {\n                r = m;\n            }\n        }\n        return nums[l];\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "`<`, not `<=`. We stop when one candidate remains."
+     },
+     {
+      "line": 5,
+      "text": "The middle, written so `l + r` can never overflow an int."
+     },
+     {
+      "line": 6,
+      "text": "Compare with the *right* end. That comparison is never ambiguous here."
+     },
+     {
+      "line": 7,
+      "text": "m can't be the min (something to its right is smaller), so skip it."
+     },
+     {
+      "line": 9,
+      "text": "m might be the min, so keep it in range: `r = m`, not `m - 1`."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -40,6 +40,50 @@
   "space": "O(h)",
   "why": "Up to m nodes of root, each compared against n nodes of subRoot. (Serializing both trees and searching for one string in the other gets O(m + n).)"
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (root != null) {",
+    "got": "false",
+    "input": "root = [3, 4, 5, 1, 2], subRoot = [4, 1, 2]",
+    "kind": "comparison",
+    "line": 3,
+    "want": "true",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "&& isSubtree(root.left, subRoot)",
+    "got": "false",
+    "input": "root = [3, 4, 5, 1, 2], subRoot = [4, 1, 2]",
+    "kind": "logic",
+    "line": 7,
+    "want": "true",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   },
+   {
+    "buggy": "return a.val == b.val && same(a.right, b.left)",
+    "got": "false",
+    "input": "root = [3, 4, 5, 1, 2], subRoot = [4, 1, 2]",
+    "kind": "left-right",
+    "line": 15,
+    "want": "true",
+    "why": "`.left` became `.right`: it follows the wrong child."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isSubtree(TreeNode root, TreeNode subRoot) {\n        if (root == null) {\n            return false;\n        }\n        return same(root, subRoot)\n                || isSubtree(root.left, subRoot)\n                || isSubtree(root.right, subRoot);\n    }\n\n    private boolean same(TreeNode a, TreeNode b) {\n        if (a == null || b == null) {\n            return a == b;\n        }\n        return a.val == b.val && same(a.left, b.left)\n                && same(a.right, b.right);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isSubtree(TreeNode root, TreeNode subRoot) {",
+    "        if (root == null) {\n            return false;\n        }",
+    "        return same(root, subRoot)\n                || isSubtree(root.left, subRoot)\n                || isSubtree(root.right, subRoot);\n    }",
+    "    private boolean same(TreeNode a, TreeNode b) {",
+    "        if (a == null || b == null) {\n            return a == b;\n        }",
+    "        return a.val == b.val && same(a.left, b.left)\n                && same(a.right, b.right);\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:",
@@ -69,11 +113,17 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Return `true` if `subRoot` appears in `root` as a **subtree**: some node of root together with *all* of its descendants is identical to subRoot."
+    },
     "text": "Return `True` if `subRoot` appears in `root` as a **subtree**: some node of root together with *all* of its descendants is identical to subRoot.",
     "type": "p"
    },
    {
     "input": "root = [3,4,5,1,2], subRoot = [4,1,2]",
+    "javaText": {
+     "output": "true"
+    },
     "output": "True",
     "type": "example"
    }

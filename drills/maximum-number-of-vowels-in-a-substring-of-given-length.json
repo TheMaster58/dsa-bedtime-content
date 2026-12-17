@@ -1,0 +1,137 @@
+{
+ "bugs": [
+  {
+   "buggy": "count += (s[i] in vowels) - (s[i + k] in vowels)",
+   "got": "raises IndexError",
+   "input": "s = 'aeiou', k = 2",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "2",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "best = min(best, count)",
+   "got": "0",
+   "input": "s = 'tryhard', k = 4",
+   "kind": "min-max",
+   "line": 8,
+   "want": "1",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def maxVowels(self, s: str, k: int) -> int:\n        vowels = set(\"aeiou\")\n        count = sum(c in vowels for c in s[:k])\n        best = count\n        for i in range(k, len(s)):\n            count += (s[i] in vowels) - (s[i - k] in vowels)\n            best = max(best, count)\n        return best",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n · m)",
+   "O(n log n)",
+   "O(n)",
+   "O(n²)"
+  ],
+  "space": "O(1)",
+  "why": "One pass; the vowel set has five letters."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int count = 1;",
+    "got": "3",
+    "input": "s = \"aeiou\", k = 2",
+    "kind": "start-value",
+    "line": 3,
+    "want": "2",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 0; i <= k; i++) {",
+    "got": "3",
+    "input": "s = \"aeiou\", k = 2",
+    "kind": "comparison",
+    "line": 4,
+    "want": "2",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "count -= isVowel(s.charAt(i + k));",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"aeiou\", k = 2",
+    "kind": "arithmetic",
+    "line": 10,
+    "want": "2",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int maxVowels(String s, int k) {\n        int count = 0;\n        for (int i = 0; i < k; i++) {\n            count += isVowel(s.charAt(i));\n        }\n        int best = count;\n        for (int i = k; i < s.length(); i++) {\n            count += isVowel(s.charAt(i));\n            count -= isVowel(s.charAt(i - k));\n            best = Math.max(best, count);\n        }\n        return best;\n    }\n\n    private int isVowel(char c) {\n        return \"aeiou\".indexOf(c) >= 0 ? 1 : 0;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int maxVowels(String s, int k) {",
+    "        int count = 0;",
+    "        for (int i = 0; i < k; i++) {\n            count += isVowel(s.charAt(i));\n        }",
+    "        int best = count;",
+    "        for (int i = k; i < s.length(); i++) {",
+    "            count += isVowel(s.charAt(i));",
+    "            count -= isVowel(s.charAt(i - k));",
+    "            best = Math.max(best, count);\n        }",
+    "        return best;\n    }",
+    "    private int isVowel(char c) {",
+    "        return \"aeiou\".indexOf(c) >= 0 ? 1 : 0;\n    }\n}"
+   ],
+   "groups": [
+    [
+     5,
+     6
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def maxVowels(self, s: str, k: int) -> int:",
+   "        vowels = set(\"aeiou\")",
+   "        count = sum(c in vowels for c in s[:k])",
+   "        best = count",
+   "        for i in range(k, len(s)):",
+   "            count += (s[i] in vowels) - (s[i - k] in vowels)",
+   "            best = max(best, count)",
+   "        return best"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "maximum-number-of-vowels-in-a-substring-of-given-length",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Sliding window",
+   "Linked list techniques",
+   "Tree BFS",
+   "Prefix and suffix"
+  ],
+  "lesson": "sliding-window",
+  "patterns": [
+   "Sliding window"
+  ],
+  "problem": [
+   {
+    "text": "Return the largest number of vowels (a, e, i, o, u) in any substring of `s` of length `k`.",
+    "type": "p"
+   },
+   {
+    "explain": "\"iii\" has three vowels.",
+    "input": "s = \"abciiidef\", k = 3",
+    "output": "3",
+    "type": "example"
+   },
+   {
+    "input": "s = \"leetcode\", k = 3",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "substring of length k",
+   "most vowels"
+  ]
+ }
+}

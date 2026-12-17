@@ -1,0 +1,222 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return two lists: the distinct numbers in `nums1` that aren't in `nums2`, and the distinct numbers in `nums2` that aren't in `nums1`. Each list can be in any order.",
+   "type": "p"
+  },
+  {
+   "input": "nums1 = [1,2,3], nums2 = [2,4,6]",
+   "output": "[[1,3],[4,6]]",
+   "type": "example"
+  },
+  {
+   "input": "nums1 = [1,2,3,3], nums2 = [1,1,2,2]",
+   "output": "[[3],[]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Putting each array in a set removes repeats and makes \"is x in the other array?\" an O(1) question. Then keep each set's numbers that the other set lacks.",
+   "title": "Sets do both jobs",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Turn each array into a set: duplicates go, and asking whether a number is in a set is O(1).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums1",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "nums2",
+       "values": [
+        "1",
+        "1",
+        "2",
+        "4",
+        "6"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "set1",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "set2",
+       "values": [
+        "1",
+        "2",
+        "4",
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "In set1 but not set2: [3].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "set1",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "set2",
+       "values": [
+        "1",
+        "2",
+        "4",
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "In set2 but not set1: [4, 6].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "set1",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "set2",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "good",
+        "3": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "4",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "[[3],[4,6]]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def findDifference(self, nums1: List[int], nums2: List[int]) -> List[List[int]]:\n        s1, s2 = set(nums1), set(nums2)\n        return [list(s1 - s2), list(s2 - s1)]",
+   "java": {
+    "code": "class Solution {\n    public List<List<Integer>> findDifference(int[] nums1,\n                                              int[] nums2) {\n        Set<Integer> s1 = new HashSet<>();\n        Set<Integer> s2 = new HashSet<>();\n        for (int x : nums1) {\n            s1.add(x);\n        }\n        for (int x : nums2) {\n            s2.add(x);\n        }\n        List<Integer> only1 = new ArrayList<>(s1);\n        only1.removeAll(s2);\n        List<Integer> only2 = new ArrayList<>(s2);\n        only2.removeAll(s1);\n        return List.of(only1, only2);\n    }\n}",
+    "notes": [
+     {
+      "line": 13,
+      "text": "What s1 has and s2 doesn't."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Repeats go; lookups become O(1)."
+    },
+    {
+     "line": 4,
+     "text": "Set difference: what one has and the other doesn't."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n + m)",
+   "time": "O(n + m)",
+   "type": "complexity",
+   "why": "Building the sets and checking each number once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Is this in that other collection?\" asked many times means: put that collection in a set first.",
+   "title": "Pattern: hash set membership",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[[],[]]: neither has anything the other lacks.",
+   "question": "nums1 = [1], nums2 = [1]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Hash set"
+ ],
+ "schema": 2,
+ "signals": [
+  "distinct numbers",
+  "in one array but not the other"
+ ],
+ "slug": "find-the-difference-of-two-arrays",
+ "tagline": "Two sets; keep what each has that the other doesn't.",
+ "title": "Find the Difference of Two Arrays"
+}

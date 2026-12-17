@@ -31,6 +31,41 @@
   "space": "O(1)",
   "why": "k is the number of 1 bits, at most 32. The space is a single counter."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int count = 1;",
+    "got": "4",
+    "input": "n = 11",
+    "kind": "start-value",
+    "line": 3,
+    "want": "3",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "count += 2;",
+    "got": "6",
+    "input": "n = 11",
+    "kind": "step",
+    "line": 6,
+    "want": "3",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   }
+  ],
+  "code": "class Solution {\n    public int hammingWeight(int n) {\n        int count = 0;\n        while (n != 0) {\n            n &= n - 1;\n            count++;\n        }\n        return count;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int hammingWeight(int n) {",
+    "        int count = 0;",
+    "        while (n != 0) {",
+    "            n &= n - 1;",
+    "            count++;\n        }",
+    "        return count;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def hammingWeight(self, n: int) -> int:",

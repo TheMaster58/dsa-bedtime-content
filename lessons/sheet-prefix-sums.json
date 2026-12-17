@@ -23,6 +23,10 @@
   },
   {
    "code": "def build_prefix(nums):\n    prefix = [0] * (len(nums) + 1)   # prefix[i] = sum of nums[:i]\n    for i, x in enumerate(nums):\n        prefix[i + 1] = prefix[i] + x\n    return prefix\n\ndef range_sum(prefix, i, j):          # sum of nums[i:j]\n    return prefix[j] - prefix[i]",
+   "java": {
+    "code": "int[] buildPrefix(int[] nums) {\n    int[] prefix = new int[nums.length + 1];  // sum of first i\n    for (int i = 0; i < nums.length; i++) {\n        prefix[i + 1] = prefix[i] + nums[i];\n    }\n    return prefix;\n}\n\nint rangeSum(int[] prefix, int i, int j) {    // nums[i..j-1]\n    return prefix[j] - prefix[i];\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -38,7 +42,9 @@
     "**Trapping Rain Water** · O(n) time · O(1) space",
     "**Contiguous Array** · O(n) time · O(n) space",
     "**Subarray Sum Equals K** · O(n) time · O(n) space",
-    "**Path Sum III** · O(n) time · O(h) space"
+    "**Path Sum III** · O(n) time · O(h) space",
+    "**Find the Highest Altitude** · O(n) time · O(1) space",
+    "**Find Pivot Index** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

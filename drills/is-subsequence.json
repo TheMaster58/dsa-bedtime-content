@@ -1,0 +1,132 @@
+{
+ "bugs": [
+  {
+   "buggy": "i = 1",
+   "got": "True",
+   "input": "s = 'a', t = ''",
+   "kind": "start-value",
+   "line": 3,
+   "want": "False",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "if i < len(s) or s[i] == c:",
+   "got": "raises IndexError",
+   "input": "s = '', t = 'abc'",
+   "kind": "logic",
+   "line": 5,
+   "want": "True",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "return i != len(s)",
+   "got": "True",
+   "input": "s = 'a', t = ''",
+   "kind": "comparison",
+   "line": 7,
+   "want": "False",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def isSubsequence(self, s: str, t: str) -> bool:\n        i = 0\n        for c in t:\n            if i < len(s) and s[i] == c:\n                i += 1\n        return i == len(s)",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n log n)",
+   "O(1)",
+   "O(|t|)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(1)",
+  "why": "One pass over t."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int i = 1;",
+    "got": "true",
+    "input": "s = \"a\", t = \"\"",
+    "kind": "start-value",
+    "line": 3,
+    "want": "false",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int j = 0; j <= t.length(); j++) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"a\", t = \"\"",
+    "kind": "comparison",
+    "line": 4,
+    "want": "false",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (i < s.length() || s.charAt(i) == t.charAt(j)) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"\", t = \"abc\"",
+    "kind": "logic",
+    "line": 5,
+    "want": "true",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isSubsequence(String s, String t) {\n        int i = 0;\n        for (int j = 0; j < t.length(); j++) {\n            if (i < s.length() && s.charAt(i) == t.charAt(j)) {\n                i++;\n            }\n        }\n        return i == s.length();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isSubsequence(String s, String t) {",
+    "        int i = 0;",
+    "        for (int j = 0; j < t.length(); j++) {",
+    "            if (i < s.length() && s.charAt(i) == t.charAt(j)) {",
+    "                i++;\n            }\n        }",
+    "        return i == s.length();\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def isSubsequence(self, s: str, t: str) -> bool:",
+   "        i = 0",
+   "        for c in t:",
+   "            if i < len(s) and s[i] == c:\n                i += 1",
+   "        return i == len(s)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "is-subsequence",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Binary search",
+   "Sliding window",
+   "Two pointers",
+   "Hash maps and sets"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Two pointers"
+  ],
+  "problem": [
+   {
+    "text": "Return true if `s` is a subsequence of `t`: you can delete some letters of `t` (possibly none) and get `s`, without changing the order of the rest.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"abc\", t = \"ahbgdc\"",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "input": "s = \"axc\", t = \"ahbgdc\"",
+    "output": "false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "delete letters, keep order",
+   "s inside t"
+  ]
+ }
+}

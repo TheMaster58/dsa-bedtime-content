@@ -445,11 +445,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def maximalSquare(self, matrix: List[List[str]]) -> int:\n        rows, cols = len(matrix), len(matrix[0])\n        dp = [[0] * (cols + 1) for _ in range(rows + 1)]\n        best = 0\n        for r in range(1, rows + 1):\n            for c in range(1, cols + 1):\n                if matrix[r - 1][c - 1] == \"1\":\n                    dp[r][c] = 1 + min(dp[r - 1][c], dp[r][c - 1], dp[r - 1][c - 1])\n                    best = max(best, dp[r][c])\n        return best * best",
+   "java": {
+    "code": "class Solution {\n    public int maximalSquare(char[][] matrix) {\n        int rows = matrix.length, cols = matrix[0].length;\n        int[][] dp = new int[rows + 1][cols + 1];\n        int best = 0;\n        for (int r = 1; r <= rows; r++) {\n            for (int c = 1; c <= cols; c++) {\n                if (matrix[r - 1][c - 1] == '1') {\n                    int up = dp[r - 1][c], left = dp[r][c - 1];\n                    int diag = dp[r - 1][c - 1];\n                    int m = Math.min(diag, Math.min(up, left));\n                    dp[r][c] = 1 + m;\n                    best = Math.max(best, dp[r][c]);\n                }\n            }\n        }\n        return best * best;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "An extra zero row and column remove the edge cases."
+     },
+     {
+      "line": 11,
+      "text": "Limited by the smallest of the three neighbours."
+     },
+     {
+      "line": 17,
+      "text": "Area, not side."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

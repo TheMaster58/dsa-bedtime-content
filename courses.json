@@ -22,7 +22,12 @@
      "majority-element",
      "insert-delete-getrandom-o1",
      "palindrome-pairs",
-     "first-missing-positive"
+     "first-missing-positive",
+     "max-number-of-k-sum-pairs",
+     "find-the-difference-of-two-arrays",
+     "unique-number-of-occurrences",
+     "determine-if-two-strings-are-close",
+     "equal-row-and-column-pairs"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -43,7 +48,12 @@
      "sort-colors",
      "next-permutation",
      "rotate-array",
-     "3sum-closest"
+     "3sum-closest",
+     "merge-strings-alternately",
+     "reverse-vowels-of-a-string",
+     "reverse-words-in-a-string",
+     "string-compression",
+     "is-subsequence"
     ],
     "summary": "Two indexes moving towards each other (or in step) replace a nested loop.",
     "title": "Two pointers"
@@ -58,7 +68,11 @@
      "permutation-in-string",
      "sliding-window-maximum",
      "find-all-anagrams-in-a-string",
-     "design-hit-counter"
+     "design-hit-counter",
+     "maximum-average-subarray-i",
+     "maximum-number-of-vowels-in-a-substring-of-given-length",
+     "max-consecutive-ones-iii",
+     "longest-subarray-of-1s-after-deleting-one-element"
     ],
     "summary": "Grow a window on the right, shrink it on the left, and never move backwards.",
     "title": "Sliding window"
@@ -71,7 +85,9 @@
      "trapping-rain-water",
      "contiguous-array",
      "subarray-sum-equals-k",
-     "path-sum-iii"
+     "path-sum-iii",
+     "find-the-highest-altitude",
+     "find-pivot-index"
     ],
     "summary": "Precompute running totals from the left (and right) so any range or \"everything except me\" is O(1).",
     "title": "Prefix and suffix"
@@ -89,7 +105,11 @@
      "median-of-two-sorted-arrays",
      "first-bad-version",
      "find-k-closest-elements",
-     "random-pick-with-weight"
+     "random-pick-with-weight",
+     "guess-number-higher-or-lower",
+     "successful-pairs-of-spells-and-potions",
+     "find-peak-element",
+     "search-suggestions-system"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -111,7 +131,9 @@
      "basic-calculator-ii",
      "basic-calculator",
      "longest-valid-parentheses",
-     "maximum-frequency-stack"
+     "maximum-frequency-stack",
+     "removing-stars-from-a-string",
+     "online-stock-span"
     ],
     "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
     "title": "Stack"
@@ -135,7 +157,9 @@
      "swap-nodes-in-pairs",
      "odd-even-linked-list",
      "rotate-list",
-     "sort-list"
+     "sort-list",
+     "delete-the-middle-node-of-a-linked-list",
+     "maximum-twin-sum-of-a-linked-list"
     ],
     "summary": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
     "title": "Linked list techniques"
@@ -149,7 +173,8 @@
      "meeting-rooms",
      "meeting-rooms-ii",
      "minimum-interval-to-include-each-query",
-     "employee-free-time"
+     "employee-free-time",
+     "minimum-number-of-arrows-to-burst-balloons"
     ],
     "summary": "Sort by start (or end), then compare each interval only with the last one kept.",
     "title": "Intervals"
@@ -168,7 +193,9 @@
      "merge-triplets-to-form-target-triplet",
      "partition-labels",
      "valid-parenthesis-string",
-     "largest-number"
+     "largest-number",
+     "can-place-flowers",
+     "increasing-triplet-subsequence"
     ],
     "summary": "Make the locally best choice at each step, when you can argue it never hurts.",
     "title": "Greedy"
@@ -182,7 +209,8 @@
      "missing-number",
      "sum-of-two-integers",
      "single-number",
-     "add-binary"
+     "add-binary",
+     "minimum-flips-to-make-a-or-b-equal-to-c"
     ],
     "summary": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
     "title": "Bit manipulation"
@@ -206,7 +234,11 @@
      "symmetric-tree",
      "convert-sorted-array-to-binary-search-tree",
      "lowest-common-ancestor-of-a-binary-tree",
-     "inorder-successor-in-bst"
+     "inorder-successor-in-bst",
+     "leaf-similar-trees",
+     "longest-zigzag-path-in-a-binary-tree",
+     "search-in-a-binary-search-tree",
+     "delete-node-in-a-bst"
     ],
     "summary": "Trust the recursive call for each subtree, then combine at the node.",
     "title": "Tree DFS (and BSTs)"
@@ -218,7 +250,8 @@
      "maximum-depth-of-binary-tree",
      "binary-tree-right-side-view",
      "maximum-width-of-binary-tree",
-     "binary-tree-zigzag-level-order-traversal"
+     "binary-tree-zigzag-level-order-traversal",
+     "maximum-level-sum-of-a-binary-tree"
     ],
     "summary": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
     "title": "Tree BFS"
@@ -240,7 +273,10 @@
      "network-delay-time",
      "swim-in-rising-water",
      "top-k-frequent-words",
-     "smallest-range-covering-elements-from-k-lists"
+     "smallest-range-covering-elements-from-k-lists",
+     "smallest-number-in-infinite-set",
+     "maximum-subsequence-score",
+     "total-cost-to-hire-k-workers"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -276,7 +312,12 @@
      "shortest-path-to-get-food",
      "minimum-knight-moves",
      "all-nodes-distance-k-in-binary-tree",
-     "bus-routes"
+     "bus-routes",
+     "keys-and-rooms",
+     "number-of-provinces",
+     "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+     "evaluate-division",
+     "nearest-exit-from-entrance-in-maze"
     ],
     "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
     "title": "Graph BFS and DFS"
@@ -319,7 +360,8 @@
      "letter-combinations-of-a-phone-number",
      "n-queens",
      "path-sum-ii",
-     "sudoku-solver"
+     "sudoku-solver",
+     "combination-sum-iii"
     ],
     "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
     "title": "Backtracking"
@@ -342,7 +384,10 @@
      "coin-change-ii",
      "target-sum",
      "combination-sum-iv",
-     "maximum-profit-in-job-scheduling"
+     "maximum-profit-in-job-scheduling",
+     "n-th-tribonacci-number",
+     "domino-and-tromino-tiling",
+     "best-time-to-buy-and-sell-stock-with-transaction-fee"
     ],
     "summary": "Define dp[i] in words, write it from smaller i, fill from small to large.",
     "title": "1-D dynamic programming"
@@ -377,7 +422,11 @@
      "reverse-integer",
      "roman-to-integer",
      "palindrome-number",
-     "string-to-integer-atoi"
+     "string-to-integer-atoi",
+     "greatest-common-divisor-of-strings",
+     "kids-with-the-greatest-number-of-candies",
+     "number-of-recent-calls",
+     "dota2-senate"
     ],
     "summary": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
     "title": "Simulation and in-place tricks"
@@ -537,6 +586,165 @@
   "title": "Python for interviews"
  },
  {
+  "icon": "java",
+  "id": "java",
+  "items": [
+   {
+    "id": "java-collections",
+    "problems": [
+     "two-sum",
+     "contains-duplicate",
+     "valid-anagram",
+     "product-of-array-except-self",
+     "top-k-frequent-elements"
+    ],
+    "summary": "Arrays, lists, sets, maps and queues: which one to reach for, and what each costs.",
+    "title": "Collections at a glance"
+   },
+   {
+    "id": "java-hashmap",
+    "problems": [
+     "two-sum",
+     "contains-duplicate",
+     "valid-anagram",
+     "group-anagrams",
+     "longest-consecutive-sequence"
+    ],
+    "summary": "O(1) lookups, and getOrDefault, merge and computeIfAbsent to skip the boilerplate.",
+    "title": "HashMap and HashSet"
+   },
+   {
+    "id": "java-deque",
+    "problems": [
+     "valid-parentheses",
+     "min-stack",
+     "daily-temperatures",
+     "binary-tree-level-order-traversal",
+     "number-of-islands",
+     "sliding-window-maximum"
+    ],
+    "summary": "One class for both: push and pop for a stack, offer and poll for a queue.",
+    "title": "ArrayDeque as a stack and a queue"
+   },
+   {
+    "id": "java-priorityqueue",
+    "problems": [
+     "kth-largest-element-in-an-array",
+     "top-k-frequent-elements",
+     "k-closest-points-to-origin",
+     "merge-k-sorted-lists",
+     "find-median-from-data-stream",
+     "task-scheduler"
+    ],
+    "summary": "A min-heap by default; a comparator turns it into a max-heap or orders anything.",
+    "title": "PriorityQueue and comparators"
+   },
+   {
+    "id": "java-strings",
+    "problems": [
+     "valid-anagram",
+     "valid-palindrome",
+     "longest-substring-without-repeating-characters",
+     "group-anagrams",
+     "encode-and-decode-strings",
+     "longest-palindromic-substring"
+    ],
+    "summary": "Strings can't change, StringBuilder can, and a char is a small number.",
+    "title": "String, StringBuilder and char maths"
+   },
+   {
+    "id": "java-numbers",
+    "problems": [
+     "reverse-integer",
+     "binary-search",
+     "maximum-product-subarray",
+     "unique-paths",
+     "string-to-integer-atoi",
+     "powx-n"
+    ],
+    "summary": "Java's ints wrap around silently; know when to reach for long.",
+    "title": "int, long and overflow"
+   },
+   {
+    "id": "java-sorting",
+    "problems": [
+     "merge-intervals",
+     "meeting-rooms",
+     "non-overlapping-intervals",
+     "3sum",
+     "largest-number",
+     "car-fleet"
+    ],
+    "summary": "Arrays.sort, sorting objects and 2D arrays, and comparators that read well.",
+    "title": "Sorting with comparators"
+   },
+   {
+    "id": "java-recursion",
+    "problems": [
+     "maximum-depth-of-binary-tree",
+     "subsets",
+     "combination-sum",
+     "climbing-stairs",
+     "coin-change",
+     "number-of-islands"
+    ],
+    "summary": "Helper methods, fields or parameters, memo tables, and how deep Java can go.",
+    "title": "Recursion and stack depth"
+   },
+   {
+    "id": "java-boxing",
+    "problems": [
+     "two-sum",
+     "majority-element",
+     "min-stack",
+     "top-k-frequent-elements"
+    ],
+    "summary": "int and Integer look alike but compare, default and remove differently.",
+    "title": "Boxing traps"
+   },
+   {
+    "id": "java-iteration",
+    "problems": [
+     "two-sum",
+     "group-anagrams",
+     "valid-sudoku",
+     "word-break",
+     "clone-graph"
+    ],
+    "summary": "for-each, index loops, map entries, and changing a collection while you walk it.",
+    "title": "Iterating safely"
+   },
+   {
+    "id": "java-bits",
+    "problems": [
+     "number-of-1-bits",
+     "counting-bits",
+     "reverse-bits",
+     "missing-number",
+     "sum-of-two-integers",
+     "single-number"
+    ],
+    "summary": "The operators, the helpers in Integer, and why Java has two right shifts.",
+    "title": "Bits, including >>>"
+   },
+   {
+    "id": "java-grids",
+    "problems": [
+     "number-of-islands",
+     "rotate-image",
+     "spiral-matrix",
+     "set-matrix-zeroes",
+     "word-search",
+     "unique-paths"
+    ],
+    "summary": "Making, copying and walking 2D arrays, with a dirs array for neighbours.",
+    "title": "Grids and 2D arrays"
+   }
+  ],
+  "subtitle": "12 short lessons on the Java LeetCode needs",
+  "title": "Java for interviews"
+ },
+ {
   "icon": "cheatsheets",
   "id": "cheatsheets",
   "items": [
@@ -544,13 +752,19 @@
     "id": "sheet-all",
     "problems": [],
     "summary": "Pattern and complexity for every problem, by category.",
-    "title": "All 213 problems at a glance"
+    "title": "All 262 problems at a glance"
    },
    {
     "id": "sheet-python",
     "problems": [],
     "summary": "Lists, dicts, heapq, deque, bisect, strings and the classic traps.",
     "title": "Python toolkit"
+   },
+   {
+    "id": "sheet-java",
+    "problems": [],
+    "summary": "ArrayList, HashMap, PriorityQueue, ArrayDeque, strings, int overflow and the classic traps.",
+    "title": "Java toolkit"
    },
    {
     "id": "sheet-hash-map",
@@ -571,7 +785,12 @@
      "majority-element",
      "insert-delete-getrandom-o1",
      "palindrome-pairs",
-     "first-missing-positive"
+     "first-missing-positive",
+     "max-number-of-k-sum-pairs",
+     "find-the-difference-of-two-arrays",
+     "unique-number-of-occurrences",
+     "determine-if-two-strings-are-close",
+     "equal-row-and-column-pairs"
     ],
     "summary": "Trade memory for speed: remember what you've seen and look it up in O(1).",
     "title": "Hash maps and sets"
@@ -592,7 +811,12 @@
      "sort-colors",
      "next-permutation",
      "rotate-array",
-     "3sum-closest"
+     "3sum-closest",
+     "merge-strings-alternately",
+     "reverse-vowels-of-a-string",
+     "reverse-words-in-a-string",
+     "string-compression",
+     "is-subsequence"
     ],
     "summary": "Two indexes moving towards each other (or in step) replace a nested loop.",
     "title": "Two pointers"
@@ -607,7 +831,11 @@
      "permutation-in-string",
      "sliding-window-maximum",
      "find-all-anagrams-in-a-string",
-     "design-hit-counter"
+     "design-hit-counter",
+     "maximum-average-subarray-i",
+     "maximum-number-of-vowels-in-a-substring-of-given-length",
+     "max-consecutive-ones-iii",
+     "longest-subarray-of-1s-after-deleting-one-element"
     ],
     "summary": "Grow a window on the right, shrink it on the left, and never move backwards.",
     "title": "Sliding window"
@@ -620,7 +848,9 @@
      "trapping-rain-water",
      "contiguous-array",
      "subarray-sum-equals-k",
-     "path-sum-iii"
+     "path-sum-iii",
+     "find-the-highest-altitude",
+     "find-pivot-index"
     ],
     "summary": "Precompute running totals from the left (and right) so any range or \"everything except me\" is O(1).",
     "title": "Prefix and suffix"
@@ -638,7 +868,11 @@
      "median-of-two-sorted-arrays",
      "first-bad-version",
      "find-k-closest-elements",
-     "random-pick-with-weight"
+     "random-pick-with-weight",
+     "guess-number-higher-or-lower",
+     "successful-pairs-of-spells-and-potions",
+     "find-peak-element",
+     "search-suggestions-system"
     ],
     "summary": "Halve the search space with every comparison, whenever a yes/no question splits it cleanly.",
     "title": "Binary search"
@@ -660,7 +894,9 @@
      "basic-calculator-ii",
      "basic-calculator",
      "longest-valid-parentheses",
-     "maximum-frequency-stack"
+     "maximum-frequency-stack",
+     "removing-stars-from-a-string",
+     "online-stock-span"
     ],
     "summary": "Last in, first out: for nesting, matching, and \"the most recent thing still open\".",
     "title": "Stack"
@@ -684,7 +920,9 @@
      "swap-nodes-in-pairs",
      "odd-even-linked-list",
      "rotate-list",
-     "sort-list"
+     "sort-list",
+     "delete-the-middle-node-of-a-linked-list",
+     "maximum-twin-sum-of-a-linked-list"
     ],
     "summary": "A dummy head, fast and slow pointers, and in-place reversal solve most list problems.",
     "title": "Linked list techniques"
@@ -698,7 +936,8 @@
      "meeting-rooms",
      "meeting-rooms-ii",
      "minimum-interval-to-include-each-query",
-     "employee-free-time"
+     "employee-free-time",
+     "minimum-number-of-arrows-to-burst-balloons"
     ],
     "summary": "Sort by start (or end), then compare each interval only with the last one kept.",
     "title": "Intervals"
@@ -717,7 +956,9 @@
      "merge-triplets-to-form-target-triplet",
      "partition-labels",
      "valid-parenthesis-string",
-     "largest-number"
+     "largest-number",
+     "can-place-flowers",
+     "increasing-triplet-subsequence"
     ],
     "summary": "Make the locally best choice at each step, when you can argue it never hurts.",
     "title": "Greedy"
@@ -731,7 +972,8 @@
      "missing-number",
      "sum-of-two-integers",
      "single-number",
-     "add-binary"
+     "add-binary",
+     "minimum-flips-to-make-a-or-b-equal-to-c"
     ],
     "summary": "Treat numbers as rows of bits: XOR cancels pairs, n & (n - 1) drops the lowest 1.",
     "title": "Bit manipulation"
@@ -755,7 +997,11 @@
      "symmetric-tree",
      "convert-sorted-array-to-binary-search-tree",
      "lowest-common-ancestor-of-a-binary-tree",
-     "inorder-successor-in-bst"
+     "inorder-successor-in-bst",
+     "leaf-similar-trees",
+     "longest-zigzag-path-in-a-binary-tree",
+     "search-in-a-binary-search-tree",
+     "delete-node-in-a-bst"
     ],
     "summary": "Trust the recursive call for each subtree, then combine at the node.",
     "title": "Tree DFS (and BSTs)"
@@ -767,7 +1013,8 @@
      "maximum-depth-of-binary-tree",
      "binary-tree-right-side-view",
      "maximum-width-of-binary-tree",
-     "binary-tree-zigzag-level-order-traversal"
+     "binary-tree-zigzag-level-order-traversal",
+     "maximum-level-sum-of-a-binary-tree"
     ],
     "summary": "A queue visits a tree level by level; read the queue's length to know where a level ends.",
     "title": "Tree BFS"
@@ -789,7 +1036,10 @@
      "network-delay-time",
      "swim-in-rising-water",
      "top-k-frequent-words",
-     "smallest-range-covering-elements-from-k-lists"
+     "smallest-range-covering-elements-from-k-lists",
+     "smallest-number-in-infinite-set",
+     "maximum-subsequence-score",
+     "total-cost-to-hire-k-workers"
     ],
     "summary": "A heap hands you the smallest (or largest) item in O(1) and updates in O(log n).",
     "title": "Heaps and top-k"
@@ -825,7 +1075,12 @@
      "shortest-path-to-get-food",
      "minimum-knight-moves",
      "all-nodes-distance-k-in-binary-tree",
-     "bus-routes"
+     "bus-routes",
+     "keys-and-rooms",
+     "number-of-provinces",
+     "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+     "evaluate-division",
+     "nearest-exit-from-entrance-in-maze"
     ],
     "summary": "Visit every reachable node once, with a visited set; grids are graphs too.",
     "title": "Graph BFS and DFS"
@@ -868,7 +1123,8 @@
      "letter-combinations-of-a-phone-number",
      "n-queens",
      "path-sum-ii",
-     "sudoku-solver"
+     "sudoku-solver",
+     "combination-sum-iii"
     ],
     "summary": "Build answers one choice at a time; undo the last choice when it can't lead anywhere.",
     "title": "Backtracking"
@@ -891,7 +1147,10 @@
      "coin-change-ii",
      "target-sum",
      "combination-sum-iv",
-     "maximum-profit-in-job-scheduling"
+     "maximum-profit-in-job-scheduling",
+     "n-th-tribonacci-number",
+     "domino-and-tromino-tiling",
+     "best-time-to-buy-and-sell-stock-with-transaction-fee"
     ],
     "summary": "Define dp[i] in words, write it from smaller i, fill from small to large.",
     "title": "1-D dynamic programming"
@@ -926,14 +1185,18 @@
      "reverse-integer",
      "roman-to-integer",
      "palindrome-number",
-     "string-to-integer-atoi"
+     "string-to-integer-atoi",
+     "greatest-common-divisor-of-strings",
+     "kids-with-the-greatest-number-of-candies",
+     "number-of-recent-calls",
+     "dota2-senate"
     ],
     "summary": "When there's no clever algorithm, do exactly what's asked, carefully: boundaries, reflections, markers.",
     "title": "Simulation and in-place tricks"
    }
   ],
   "reference": true,
-  "subtitle": "23 one-page summaries for quick review",
+  "subtitle": "24 one-page summaries for quick review",
   "title": "Cheat sheets"
  }
 ]

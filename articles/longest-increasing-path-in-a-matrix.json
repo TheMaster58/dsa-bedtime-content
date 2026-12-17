@@ -586,11 +586,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from functools import cache\n\nclass Solution:\n    def longestIncreasingPath(self, matrix: List[List[int]]) -> int:\n        rows, cols = len(matrix), len(matrix[0])\n\n        @cache\n        def longest(r, c):\n            best = 1\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < rows and 0 <= y < cols and matrix[x][y] > matrix[r][c]:\n                    best = max(best, 1 + longest(x, y))\n            return best\n\n        return max(longest(r, c) for r in range(rows) for c in range(cols))",
+   "java": {
+    "code": "class Solution {\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n    private int[][] matrix, memo;\n\n    public int longestIncreasingPath(int[][] matrix) {\n        this.matrix = matrix;\n        memo = new int[matrix.length][matrix[0].length];\n        int best = 0;\n        for (int r = 0; r < matrix.length; r++) {\n            for (int c = 0; c < matrix[0].length; c++) {\n                best = Math.max(best, longest(r, c));\n            }\n        }\n        return best;\n    }\n\n    private int longest(int r, int c) {\n        if (memo[r][c] != 0) {\n            return memo[r][c];\n        }\n        int best = 1;\n        for (int[] d : DIRS) {\n            int x = r + d[0], y = c + d[1];\n            if (x >= 0 && x < matrix.length && y >= 0\n                    && y < matrix[0].length\n                    && matrix[x][y] > matrix[r][c]) {\n                best = Math.max(best, 1 + longest(x, y));\n            }\n        }\n        memo[r][c] = best;\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Each cell's answer is computed once and stored here; 0 means not yet."
+     },
+     {
+      "line": 27,
+      "text": "Strictly bigger: this rules out cycles, so no visited set."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

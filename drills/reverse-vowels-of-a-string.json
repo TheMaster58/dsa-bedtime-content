@@ -1,0 +1,163 @@
+{
+ "bugs": [
+  {
+   "buggy": "i, j = 0, len(chars)",
+   "got": "raises IndexError",
+   "input": "s = ' '",
+   "kind": "off-by-one",
+   "line": 5,
+   "want": "' '",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "while i < j or chars[i] not in vowels:",
+   "got": "'aA'",
+   "input": "s = 'aA'",
+   "kind": "logic",
+   "line": 7,
+   "want": "'Aa'",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "while i <= j and chars[j] not in vowels:",
+   "got": "'bdc'",
+   "input": "s = 'bcd'",
+   "kind": "comparison",
+   "line": 9,
+   "want": "'bcd'",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "class Solution:\n    def reverseVowels(self, s: str) -> str:\n        vowels = set(\"aeiouAEIOU\")\n        chars = list(s)\n        i, j = 0, len(chars) - 1\n        while i < j:\n            while i < j and chars[i] not in vowels:\n                i += 1\n            while i < j and chars[j] not in vowels:\n                j -= 1\n            chars[i], chars[j] = chars[j], chars[i]\n            i += 1\n            j -= 1\n        return \"\".join(chars)",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n²)",
+   "O(n + m)",
+   "O(log n)",
+   "O(n)"
+  ],
+  "space": "O(n)",
+  "why": "Each pointer moves at most n steps; the character list is a copy of s."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int i = 0, j = a.length;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "s = \" \"",
+    "kind": "off-by-one",
+    "line": 4,
+    "want": "\" \"",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "while (i < j || !isVowel(a[i])) {",
+    "got": "\"aA\"",
+    "input": "s = \"aA\"",
+    "kind": "logic",
+    "line": 6,
+    "want": "\"Aa\"",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "return \"aeiouAEIOU\".indexOf(c) > 0;",
+    "got": "\"aA\"",
+    "input": "s = \"aA\"",
+    "kind": "comparison",
+    "line": 22,
+    "want": "\"Aa\"",
+    "why": "`>=` became `>`, so the case where the two sides are equal is handled wrongly."
+   }
+  ],
+  "code": "class Solution {\n    public String reverseVowels(String s) {\n        char[] a = s.toCharArray();\n        int i = 0, j = a.length - 1;\n        while (i < j) {\n            while (i < j && !isVowel(a[i])) {\n                i++;\n            }\n            while (i < j && !isVowel(a[j])) {\n                j--;\n            }\n            char t = a[i];\n            a[i] = a[j];\n            a[j] = t;\n            i++;\n            j--;\n        }\n        return new String(a);\n    }\n\n    private boolean isVowel(char c) {\n        return \"aeiouAEIOU\".indexOf(c) >= 0;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public String reverseVowels(String s) {",
+    "        char[] a = s.toCharArray();",
+    "        int i = 0, j = a.length - 1;",
+    "        while (i < j) {",
+    "            while (i < j && !isVowel(a[i])) {\n                i++;\n            }",
+    "            while (i < j && !isVowel(a[j])) {\n                j--;\n            }",
+    "            char t = a[i];\n            a[i] = a[j];",
+    "            a[j] = t;\n            i++;",
+    "            j--;\n        }",
+    "        return new String(a);\n    }",
+    "    private boolean isVowel(char c) {",
+    "        return \"aeiouAEIOU\".indexOf(c) >= 0;\n    }\n}"
+   ],
+   "groups": [
+    [
+     4,
+     5
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def reverseVowels(self, s: str) -> str:",
+   "        vowels = set(\"aeiouAEIOU\")",
+   "        chars = list(s)",
+   "        i, j = 0, len(chars) - 1",
+   "        while i < j:",
+   "            while i < j and chars[i] not in vowels:\n                i += 1",
+   "            while i < j and chars[j] not in vowels:\n                j -= 1",
+   "            chars[i], chars[j] = chars[j], chars[i]",
+   "            i += 1",
+   "            j -= 1",
+   "        return \"\".join(chars)"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    8,
+    9
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "reverse-vowels-of-a-string",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Tries",
+   "Linked list techniques",
+   "Graph BFS and DFS",
+   "Two pointers"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Two pointers",
+   "String"
+  ],
+  "problem": [
+   {
+    "text": "Reverse only the vowels of a string and return it. The vowels are a, e, i, o and u, in lower or upper case. Every other character stays where it is.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"IceCreAm\"",
+    "output": "\"AceCreIm\"",
+    "type": "example"
+   },
+   {
+    "input": "s = \"leetcode\"",
+    "output": "\"leotcede\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "reverse only vowels",
+   "both cases"
+  ]
+ }
+}

@@ -40,6 +40,56 @@
   "space": "O(k)",
   "why": "N = total numbers; each enters the heap once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= nums.size(); i++) {",
+    "got": "raises IndexOutOfBoundsException",
+    "input": "nums = [[1, 2, 3], [1, 2, 3], [1, 2, 3]]",
+    "kind": "comparison",
+    "line": 7,
+    "want": "[1, 1]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "hi = Math.min(hi, v);",
+    "got": "[2, 2]",
+    "input": "nums = [[1, 2, 3], [1, 2, 3], [1, 2, 3]]",
+    "kind": "min-max",
+    "line": 10,
+    "want": "[1, 1]",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   },
+   {
+    "buggy": "if (j == nums.get(i).size()) {",
+    "got": "raises IndexOutOfBoundsException",
+    "input": "nums = [[1, 2, 3], [1, 2, 3], [1, 2, 3]]",
+    "kind": "off-by-one",
+    "line": 19,
+    "want": "[1, 1]",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public int[] smallestRange(List<List<Integer>> nums) {\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                Comparator.<int[]>comparingInt(e -> e[0])\n                        .thenComparingInt(e -> e[1]));\n        int hi = Integer.MIN_VALUE;\n        for (int i = 0; i < nums.size(); i++) {\n            int v = nums.get(i).get(0);\n            heap.add(new int[] {v, i, 0});\n            hi = Math.max(hi, v);\n        }\n        int[] best = {heap.peek()[0], hi};\n        while (true) {\n            int[] top = heap.poll();\n            int lo = top[0], i = top[1], j = top[2];\n            if (hi - lo < best[1] - best[0]) {\n                best = new int[] {lo, hi};\n            }\n            if (j + 1 == nums.get(i).size()) {\n                return best;\n            }\n            int next = nums.get(i).get(j + 1);\n            heap.add(new int[] {next, i, j + 1});\n            hi = Math.max(hi, next);\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] smallestRange(List<List<Integer>> nums) {",
+    "        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                Comparator.<int[]>comparingInt(e -> e[0])\n                        .thenComparingInt(e -> e[1]));",
+    "        int hi = Integer.MIN_VALUE;\n        for (int i = 0; i < nums.size(); i++) {",
+    "            int v = nums.get(i).get(0);\n            heap.add(new int[] {v, i, 0});",
+    "            hi = Math.max(hi, v);\n        }",
+    "        int[] best = {heap.peek()[0], hi};",
+    "        while (true) {\n            int[] top = heap.poll();",
+    "            int lo = top[0], i = top[1], j = top[2];",
+    "            if (hi - lo < best[1] - best[0]) {\n                best = new int[] {lo, hi};\n            }",
+    "            if (j + 1 == nums.get(i).size()) {\n                return best;\n            }",
+    "            int next = nums.get(i).get(j + 1);\n            heap.add(new int[] {next, i, j + 1});",
+    "            hi = Math.max(hi, next);\n        }\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import heapq",

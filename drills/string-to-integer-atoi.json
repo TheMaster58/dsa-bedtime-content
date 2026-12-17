@@ -40,6 +40,61 @@
   "space": "O(1)",
   "why": "One pass."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (i <= n && s.charAt(i) == ' ') {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"\"",
+    "kind": "comparison",
+    "line": 4,
+    "want": "0",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (i < n || (s.charAt(i) == '+'",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"\"",
+    "kind": "logic",
+    "line": 8,
+    "want": "0",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "long num = 1;",
+    "got": "1",
+    "input": "s = \"\"",
+    "kind": "start-value",
+    "line": 15,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   }
+  ],
+  "code": "class Solution {\n    public int myAtoi(String s) {\n        int i = 0, n = s.length();\n        while (i < n && s.charAt(i) == ' ') {\n            i++;\n        }\n        int sign = 1;\n        if (i < n && (s.charAt(i) == '+'\n                || s.charAt(i) == '-')) {\n            if (s.charAt(i) == '-') {\n                sign = -1;\n            }\n            i++;\n        }\n        long num = 0;\n        while (i < n && s.charAt(i) >= '0'\n                && s.charAt(i) <= '9') {\n            num = num * 10 + (s.charAt(i) - '0');\n            if (num * sign > Integer.MAX_VALUE) {\n                return Integer.MAX_VALUE;\n            }\n            if (num * sign < Integer.MIN_VALUE) {\n                return Integer.MIN_VALUE;\n            }\n            i++;\n        }\n        return (int) (num * sign);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int myAtoi(String s) {",
+    "        int i = 0, n = s.length();",
+    "        while (i < n && s.charAt(i) == ' ') {\n            i++;\n        }\n        int sign = 1;",
+    "        if (i < n && (s.charAt(i) == '+'\n                || s.charAt(i) == '-')) {",
+    "            if (s.charAt(i) == '-') {\n                sign = -1;\n            }\n            i++;\n        }",
+    "        long num = 0;",
+    "        while (i < n && s.charAt(i) >= '0'\n                && s.charAt(i) <= '9') {",
+    "            num = num * 10 + (s.charAt(i) - '0');",
+    "            if (num * sign > Integer.MAX_VALUE) {\n                return Integer.MAX_VALUE;\n            }",
+    "            if (num * sign < Integer.MIN_VALUE) {\n                return Integer.MIN_VALUE;\n            }",
+    "            i++;\n        }",
+    "        return (int) (num * sign);\n    }\n}"
+   ],
+   "groups": [
+    [
+     8,
+     10
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def myAtoi(self, s: str) -> int:",

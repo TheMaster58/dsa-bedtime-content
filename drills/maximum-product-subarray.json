@@ -40,6 +40,63 @@
   "space": "O(1)",
   "why": "One pass, three variables."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int res = 0;",
+    "got": "0",
+    "input": "nums = [-3]",
+    "kind": "start-value",
+    "line": 3,
+    "want": "-3",
+    "why": "The starting value should be the smallest int; with `0`, all-negative inputs go wrong."
+   },
+   {
+    "buggy": "curMax = Math.min(x, Math.max(a, b));",
+    "got": "4",
+    "input": "nums = [2, 3, -2, 4, -1]",
+    "kind": "min-max",
+    "line": 10,
+    "want": "48",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   },
+   {
+    "buggy": "res = Math.min(res, curMax);",
+    "got": "-2",
+    "input": "nums = [-2, 0, -1]",
+    "kind": "min-max",
+    "line": 12,
+    "want": "0",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int maxProduct(int[] nums) {\n        int res = Integer.MIN_VALUE;\n        for (int x : nums) {\n            res = Math.max(res, x);\n        }\n        int curMax = 1, curMin = 1;\n        for (int x : nums) {\n            int a = x * curMax, b = x * curMin;\n            curMax = Math.max(x, Math.max(a, b));\n            curMin = Math.min(x, Math.min(a, b));\n            res = Math.max(res, curMax);\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int maxProduct(int[] nums) {",
+    "        int res = Integer.MIN_VALUE;",
+    "        for (int x : nums) {\n            res = Math.max(res, x);\n        }",
+    "        int curMax = 1, curMin = 1;",
+    "        for (int x : nums) {",
+    "            int a = x * curMax, b = x * curMin;",
+    "            curMax = Math.max(x, Math.max(a, b));",
+    "            curMin = Math.min(x, Math.min(a, b));",
+    "            res = Math.max(res, curMax);\n        }",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:",

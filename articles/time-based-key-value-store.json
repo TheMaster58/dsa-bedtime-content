@@ -26,6 +26,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Because timestamps only grow, appending each `set` keeps every key's list sorted by time for free. \"Largest timestamp ≤ t\" is then a binary search: find the first time later than t, and step back one."
+   },
    "style": "insight",
    "text": "Because timestamps only grow, appending each `set` keeps every key's list sorted by time for free. \"Largest timestamp ≤ t\" is then a binary search: `bisect_right(times, t) - 1`.",
    "title": "Appends arrive sorted, so search instead of scan",
@@ -152,11 +155,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from bisect import bisect_right\nfrom collections import defaultdict\n\nclass TimeMap:\n    def __init__(self):\n        self.times = defaultdict(list)\n        self.values = defaultdict(list)\n\n    def set(self, key: str, value: str, timestamp: int) -> None:\n        self.times[key].append(timestamp)\n        self.values[key].append(value)\n\n    def get(self, key: str, timestamp: int) -> str:\n        i = bisect_right(self.times[key], timestamp)\n        return self.values[key][i - 1] if i else \"\"",
+   "java": {
+    "code": "class TimeMap {\n    private Map<String, List<Integer>> times = new HashMap<>();\n    private Map<String, List<String>> values = new HashMap<>();\n\n    public void set(String key, String value, int timestamp) {\n        times.computeIfAbsent(key, k -> new ArrayList<>())\n                .add(timestamp);\n        values.computeIfAbsent(key, k -> new ArrayList<>())\n                .add(value);\n    }\n\n    public String get(String key, int timestamp) {\n        List<Integer> ts = times.getOrDefault(key, List.of());\n        int lo = 0, hi = ts.size();\n        while (lo < hi) {\n            int mid = (lo + hi) / 2;\n            if (ts.get(mid) <= timestamp) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        return lo > 0 ? values.get(key).get(lo - 1) : \"\";\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Appending keeps the list sorted, because timestamps only grow."
+     },
+     {
+      "line": 14,
+      "text": "Binary search for the first stored time later than t."
+     },
+     {
+      "line": 23,
+      "text": "The one before it is the answer; 0 means every stored time is later than t."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -189,6 +210,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "\"Latest version at or before time t\" → per-key sorted history + binary search. Two parallel lists keep the binary search simple."
+   },
    "style": "remember",
    "text": "\"Latest version at or before time t\" → per-key sorted history + binary search. Two parallel lists keep `bisect` simple.",
    "title": "Pattern: hash map of sorted lists",
@@ -200,6 +224,10 @@
   },
   {
    "answer": "With an exact match, bisect_right lands just after it, so i - 1 is that match. bisect_left would land on it and i - 1 would be one too early.",
+   "javaText": {
+    "answer": "With an exact match, the first later time is just after it, so one back is that match. The first time at or after t would be the match itself, and one back would be one too early.",
+    "question": "Why search for the first time *later* than t, rather than the first at or after t?"
+   },
    "question": "Why `bisect_right` and not `bisect_left`?",
    "type": "quiz"
   }

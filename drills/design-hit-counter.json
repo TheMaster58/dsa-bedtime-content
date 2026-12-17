@@ -27,6 +27,44 @@
   "space": "O(hits in the window)",
   "why": "Each hit is added and removed once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (hits.isEmpty()",
+    "detail": "getHits(310) wrong",
+    "kind": "logic",
+    "line": 9,
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "&& hits.peekFirst() <= timestamp + 300) {",
+    "detail": "getHits(310) wrong",
+    "kind": "arithmetic",
+    "line": 10,
+    "why": "A `-` became `+`, so the computed value is wrong."
+   },
+   {
+    "buggy": "hits.pollLast();",
+    "detail": "getHits(310) wrong",
+    "kind": "order",
+    "line": 11,
+    "why": "`pollFirst()` became `pollLast()`, so the queue behaves like a stack."
+   }
+  ],
+  "code": "class HitCounter {\n    private final Deque<Integer> hits = new ArrayDeque<>();\n\n    public void hit(int timestamp) {\n        hits.addLast(timestamp);\n    }\n\n    public int getHits(int timestamp) {\n        while (!hits.isEmpty()\n                && hits.peekFirst() <= timestamp - 300) {\n            hits.pollFirst();\n        }\n        return hits.size();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class HitCounter {\n    private final Deque<Integer> hits = new ArrayDeque<>();\n    public void hit(int timestamp) {",
+    "        hits.addLast(timestamp);\n    }",
+    "    public int getHits(int timestamp) {",
+    "        while (!hits.isEmpty()\n                && hits.peekFirst() <= timestamp - 300) {",
+    "            hits.pollFirst();\n        }",
+    "        return hits.size();\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import deque",

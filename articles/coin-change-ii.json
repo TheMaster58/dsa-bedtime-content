@@ -177,11 +177,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def change(self, amount: int, coins: List[int]) -> int:\n        dp = [1] + [0] * amount\n        for c in coins:\n            for a in range(c, amount + 1):\n                dp[a] += dp[a - c]\n        return dp[amount]",
+   "java": {
+    "code": "class Solution {\n    public int change(int amount, int[] coins) {\n        int[] dp = new int[amount + 1];\n        dp[0] = 1;\n        for (int c : coins) {\n            for (int a = c; a <= amount; a++) {\n                dp[a] += dp[a - c];\n            }\n        }\n        return dp[amount];\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "One way to make 0: take nothing."
+     },
+     {
+      "line": 5,
+      "text": "Outer loop over coins → combinations, not orderings."
+     },
+     {
+      "line": 6,
+      "text": "Upwards, so the same coin can be used again (unlimited supply)."
+     },
+     {
+      "line": 7,
+      "text": "Entries the answer doesn't need can pass the int range and wrap; the answer itself always fits."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

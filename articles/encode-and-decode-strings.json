@@ -312,11 +312,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Codec:\n    def encode(self, strs: List[str]) -> str:\n        return \"\".join(f\"{len(s)}#{s}\" for s in strs)\n\n    def decode(self, s: str) -> List[str]:\n        res, i = [], 0\n        while i < len(s):\n            j = s.index('#', i)            # end of the length digits\n            length = int(s[i:j])\n            res.append(s[j + 1:j + 1 + length])\n            i = j + 1 + length             # jump past this string\n        return res",
+   "java": {
+    "code": "class Codec {\n    public String encode(List<String> strs) {\n        StringBuilder sb = new StringBuilder();\n        for (String s : strs) {\n            sb.append(s.length()).append('#').append(s);\n        }\n        return sb.toString();\n    }\n\n    public List<String> decode(String s) {\n        List<String> res = new ArrayList<>();\n        int i = 0;\n        while (i < s.length()) {\n            int j = s.indexOf('#', i);\n            int length = Integer.parseInt(s.substring(i, j));\n            res.add(s.substring(j + 1, j + 1 + length));\n            i = j + 1 + length;\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Length first, then a '#', then the raw text."
+     },
+     {
+      "line": 14,
+      "text": "The first '#' after i must end the length, because digits come first."
+     },
+     {
+      "line": 17,
+      "text": "Skip the whole string by count, never by searching inside it."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

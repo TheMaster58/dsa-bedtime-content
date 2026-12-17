@@ -11,6 +11,9 @@
   "space": "O(1)",
   "why": "Each call halves the range."
  },
+ "java": {
+  "code": "class Solution extends VersionControl {\n    public int firstBadVersion(int n) {\n        int lo = 1, hi = n;\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (isBadVersion(mid)) {\n                hi = mid;\n            } else {\n                lo = mid + 1;\n            }\n        }\n        return lo;\n    }\n}"
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def firstBadVersion(self, n: int) -> int:",

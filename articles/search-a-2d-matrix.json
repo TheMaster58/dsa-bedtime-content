@@ -26,6 +26,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Under these rules, reading the cells row by row gives a single sorted list of `m · n` numbers. Binary search positions `0` to `m·n - 1` and turn each position `k` into a cell with `divmod(k, n)`: row `k / n`, column `k % n`. No copying needed."
+   },
    "style": "insight",
    "text": "Under these rules, reading the cells row by row gives a single sorted list of `m · n` numbers. Binary search positions `0` to `m·n - 1` and turn each position `k` into a cell with `divmod(k, n)`: row `k // n`, column `k % n`. No copying needed.",
    "title": "Pretend it's flat",
@@ -180,6 +183,9 @@
     },
     {
      "caption": "mid = 6 → row 6 // 4 = 1, col 6 % 4 = 2: value 16. Found it.",
+     "javaText": {
+      "caption": "mid = 6 → row 6 / 4 = 1, col 6 % 4 = 2: value 16. Found it."
+     },
      "parts": [
       {
        "kind": "grid",
@@ -241,11 +247,21 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def searchMatrix(self, matrix: List[List[int]], target: int) -> bool:\n        rows, cols = len(matrix), len(matrix[0])\n        lo, hi = 0, rows * cols - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            r, c = divmod(mid, cols)\n            v = matrix[r][c]\n            if v == target:\n                return True\n            if v < target:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return False",
+   "java": {
+    "code": "class Solution {\n    public boolean searchMatrix(int[][] matrix, int target) {\n        int rows = matrix.length, cols = matrix[0].length;\n        int lo = 0, hi = rows * cols - 1;\n        while (lo <= hi) {\n            int mid = lo + (hi - lo) / 2;\n            int v = matrix[mid / cols][mid % cols];\n            if (v == target) {\n                return true;\n            }\n            if (v < target) {\n                lo = mid + 1;\n            } else {\n                hi = mid - 1;\n            }\n        }\n        return false;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Position → (row, column) without building a flat array."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -1,0 +1,379 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A string `t` divides `s` if `s` is `t` repeated one or more times. Return the longest string that divides both `str1` and `str2`, or an empty string if none does.",
+   "type": "p"
+  },
+  {
+   "input": "str1 = \"ABCABC\", str2 = \"ABC\"",
+   "output": "\"ABC\"",
+   "type": "example"
+  },
+  {
+   "input": "str1 = \"ABABAB\", str2 = \"ABAB\"",
+   "output": "\"AB\"",
+   "type": "example"
+  },
+  {
+   "input": "str1 = \"LEET\", str2 = \"CODE\"",
+   "output": "\"\"",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Try every prefix of the shorter string, longest first, and check whether repeating it builds both strings. That works, but each check costs O(m + n), so the whole search is O(min(m, n) · (m + n)).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "If both strings are copies of one block, gluing them in either order gives the same string. If `str1 + str2` differs from `str2 + str1`, there is no answer. If they match, the longest block has the greatest common divisor of the two lengths as its length, just like with numbers.",
+   "title": "Same block both ways round",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "First the test: if both strings are made of the same repeated block, then s1 + s2 and s2 + s1 are the same string.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s1 + s2",
+       "values": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2 + s1",
+       "values": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "They match, so a common block exists. Its length must divide both lengths, and the longest one has length gcd(6, 4).",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s1 + s2",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good",
+        "6": "good",
+        "7": "good",
+        "8": "good",
+        "9": "good"
+       },
+       "values": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2 + s1",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good",
+        "6": "good",
+        "7": "good",
+        "8": "good",
+        "9": "good"
+       },
+       "values": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Euclid: gcd(6, 4) = gcd(4, 6 mod 4) = gcd(4, 2).",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s1",
+       "values": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2",
+       "values": [
+        "A",
+        "B",
+        "A",
+        "B"
+       ]
+      },
+      {
+       "items": [
+        [
+         "a",
+         "6"
+        ],
+        [
+         "b",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "2",
+       "4",
+       "6",
+       "7"
+      ],
+      "question": "What is a after this step?"
+     },
+     "caption": "Euclid: gcd(4, 2) = gcd(2, 4 mod 2) = gcd(2, 0).",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s1",
+       "values": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2",
+       "values": [
+        "A",
+        "B",
+        "A",
+        "B"
+       ]
+      },
+      {
+       "items": [
+        [
+         "a",
+         "4"
+        ],
+        [
+         "b",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "b is 0, so the gcd is 2. The answer is the first 2 letters: \"AB\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s1",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "A",
+        "B"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s2",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "values": [
+        "A",
+        "B",
+        "A",
+        "B"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "\"AB\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def gcdOfStrings(self, str1: str, str2: str) -> str:\n        if str1 + str2 != str2 + str1:\n            return \"\"\n        a, b = len(str1), len(str2)\n        while b:\n            a, b = b, a % b\n        return str1[:a]",
+   "java": {
+    "code": "class Solution {\n    public String gcdOfStrings(String str1, String str2) {\n        if (!(str1 + str2).equals(str2 + str1)) {\n            return \"\";\n        }\n        int a = str1.length(), b = str2.length();\n        while (b != 0) {\n            int t = a % b;\n            a = b;\n            b = t;\n        }\n        return str1.substring(0, a);\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Compare with equals: == only checks whether they are the same object."
+     },
+     {
+      "line": 7,
+      "text": "Euclid's algorithm for the gcd of the two lengths."
+     },
+     {
+      "line": 12,
+      "text": "The block is the first gcd letters of either string."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Different strings means no block builds both."
+    },
+    {
+     "line": 7,
+     "text": "Euclid's algorithm for the gcd of the two lengths."
+    },
+    {
+     "line": 8,
+     "text": "The block is the first gcd letters of either string."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(m + n)",
+   "time": "O(m + n)",
+   "type": "complexity",
+   "why": "Building and comparing the two joined strings is linear; Euclid adds only O(log) steps."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Rather than search for the block, test a property that holds exactly when one exists. Then the numbers (the gcd) give its size.",
+   "title": "Pattern: a property that only a repeated block has",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"AA\": the joins match and gcd(4, 2) = 2.",
+   "question": "str1 = \"AAAA\", str2 = \"AA\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Math",
+  "String"
+ ],
+ "schema": 2,
+ "signals": [
+  "largest repeated block",
+  "divides both strings"
+ ],
+ "slug": "greatest-common-divisor-of-strings",
+ "tagline": "If s1 + s2 equals s2 + s1, the answer is the first gcd(len1, len2) letters.",
+ "title": "Greatest Common Divisor of Strings"
+}

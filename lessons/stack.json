@@ -22,6 +22,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "A stack answers \"what's the most recent thing I haven't dealt with yet?\" in O(1). Push when something opens, pop when it closes. In Java, use an `ArrayDeque` as the stack: `push`, `pop` and `peek`."
+   },
    "text": "A stack answers \"what's the most recent thing I haven't dealt with yet?\" in O(1). Push when something opens, pop when it closes. Python lists are stacks: `append` and `pop`.",
    "type": "p"
   },
@@ -260,6 +263,9 @@
     },
     {
      "caption": "End of string and the stack is empty: every bracket was closed in the right order. **True**.",
+     "javaText": {
+      "caption": "End of string and the stack is empty: every bracket was closed in the right order. **true**."
+     },
      "parts": [
       {
        "compact": true,
@@ -299,6 +305,10 @@
   },
   {
    "code": "def next_greater(nums):\n    res = [-1] * len(nums)\n    stack = []                     # indexes still waiting for a bigger value\n    for i, x in enumerate(nums):\n        while stack and nums[stack[-1]] < x:\n            res[stack.pop()] = x   # x is the next greater for that index\n        stack.append(i)\n    return res",
+   "java": {
+    "code": "int[] nextGreater(int[] nums) {\n    int[] res = new int[nums.length];\n    Arrays.fill(res, -1);\n    // indexes still waiting for a bigger value\n    Deque<Integer> stack = new ArrayDeque<>();\n    for (int i = 0; i < nums.length; i++) {\n        while (!stack.isEmpty()\n                && nums[stack.peek()] < nums[i]) {\n            res[stack.pop()] = nums[i];  // its next greater\n        }\n        stack.push(i);\n    }\n    return res;\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -318,6 +328,12 @@
     "Popping an empty stack: check `if stack` first.",
     "Forgetting that items still on the stack at the end may mean \"invalid\"."
    ],
+   "javaText": {
+    "items": [
+     "Popping an empty stack: check `!stack.isEmpty()` first (`pop` throws on an empty ArrayDeque).",
+     "Forgetting that items still on the stack at the end may mean \"invalid\"."
+    ]
+   },
    "type": "bullets"
   },
   {
@@ -326,6 +342,9 @@
   },
   {
    "answer": "[3, 3, -1].",
+   "javaText": {
+    "question": "nextGreater([2, 1, 3])?"
+   },
    "question": "next_greater([2, 1, 3])?",
    "type": "quiz"
   }

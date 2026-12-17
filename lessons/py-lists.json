@@ -131,6 +131,7 @@
   },
   {
    "code": "nums = [10, 20, 30, 40, 50, 60]\nprint(nums[1:4])  # [20, 30, 40]\nprint(nums[:2], nums[4:])  # [10, 20] [50, 60]\nprint(nums[-1], nums[-2:])  # 60 [50, 60]\nprint(nums[::-1])  # [60, 50, 40, 30, 20, 10]\nword = \"racecar\"\nprint(word == word[::-1])  # True",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -147,6 +148,7 @@
   },
   {
    "code": "stack = [1, 2]\nstack.append(3)\nprint(stack, stack[-1])  # [1, 2, 3] 3\nprint(stack.pop(), stack)  # 3 [1, 2]\nnums = [5, 1, 4]\nnums.sort()\nprint(nums)  # [1, 4, 5]\nprint(sorted([3, 1, 2], reverse=True))  # [3, 2, 1]\nprint(nums.index(4), 4 in nums)  # 1 True\nprint([0] * 4)  # [0, 0, 0, 0]\nprint([x * x for x in range(5) if x % 2 == 0])  # [0, 4, 16]",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"

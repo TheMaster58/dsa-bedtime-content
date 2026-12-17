@@ -34,6 +34,32 @@
   "space": "O(total letters)",
   "why": "L is the length of the word or prefix."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "node.end = false;",
+    "detail": "search('c') wrong with words ['abaa', 'acb', 'b', 'baa', 'c', 'caab', 'ccbc']",
+    "kind": "flag",
+    "line": 15,
+    "why": "A flag is set to the wrong value."
+   },
+   {
+    "buggy": "return node != null || node.end;",
+    "detail": "raises NullPointerException (Cannot read field \"end\" because \"<local2>\" is null)",
+    "kind": "logic",
+    "line": 20,
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "if (node != null) {",
+    "detail": "raises NullPointerException (Cannot read field \"children\" because \"<local2>\" is null)",
+    "kind": "comparison",
+    "line": 31,
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class TrieNode {\n    Map<Character, TrieNode> children = new HashMap<>();\n    boolean end;\n}\n\nclass Trie {\n    private final TrieNode root = new TrieNode();\n\n    public void insert(String word) {\n        TrieNode node = root;\n        for (char ch : word.toCharArray()) {\n            node = node.children\n                    .computeIfAbsent(ch, c -> new TrieNode());\n        }\n        node.end = true;\n    }\n\n    public boolean search(String word) {\n        TrieNode node = walk(word);\n        return node != null && node.end;\n    }\n\n    public boolean startsWith(String prefix) {\n        return walk(prefix) != null;\n    }\n\n    private TrieNode walk(String s) {\n        TrieNode node = root;\n        for (char ch : s.toCharArray()) {\n            node = node.children.get(ch);\n            if (node == null) {\n                return null;\n            }\n        }\n        return node;\n    }\n}"
+ },
  "order": {
   "chunks": [
    "class TrieNode:\n    def __init__(self):",
@@ -72,6 +98,9 @@
    },
    {
     "input": "insert(\"apple\"), search(\"apple\"), search(\"app\"), startsWith(\"app\")",
+    "javaText": {
+     "output": "true, false, true"
+    },
     "output": "True, False, True",
     "type": "example"
    }

@@ -5,6 +5,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Rearrange `nums` into the next permutation in HashMap order, in place. If it's already the largest (descending), wrap around to the smallest (ascending)."
+   },
    "text": "Rearrange `nums` into the next permutation in dictionary order, in place. If it's already the largest (descending), wrap around to the smallest (ascending).",
    "type": "p"
   },
@@ -161,11 +164,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def nextPermutation(self, nums: List[int]) -> None:\n        i = len(nums) - 2\n        while i >= 0 and nums[i] >= nums[i + 1]:\n            i -= 1\n        if i >= 0:\n            j = len(nums) - 1\n            while nums[j] <= nums[i]:\n                j -= 1\n            nums[i], nums[j] = nums[j], nums[i]\n        nums[i + 1:] = reversed(nums[i + 1:])",
+   "java": {
+    "code": "class Solution {\n    public void nextPermutation(int[] nums) {\n        int i = nums.length - 2;\n        while (i >= 0 && nums[i] >= nums[i + 1]) {\n            i--;\n        }\n        if (i >= 0) {\n            int j = nums.length - 1;\n            while (nums[j] <= nums[i]) {\n                j--;\n            }\n            swap(nums, i, j);\n        }\n        int l = i + 1, r = nums.length - 1;\n        while (l < r) {\n            swap(nums, l++, r--);\n        }\n    }\n\n    private void swap(int[] a, int i, int j) {\n        int tmp = a[i];\n        a[i] = a[j];\n        a[j] = tmp;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Skip the descending tail."
+     },
+     {
+      "line": 10,
+      "text": "The tail is descending, so the first from the right that's bigger is the smallest bigger."
+     },
+     {
+      "line": 16,
+      "text": "Descending → ascending: the smallest tail. With i = −1 this reverses everything."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -40,6 +40,55 @@
   "space": "O(1) extra",
   "why": "Sorting dominates."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 1; i <= intervals.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "intervals = [[7, 10], [2, 4]]",
+    "kind": "comparison",
+    "line": 5,
+    "want": "true",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (intervals[i][0] < intervals[i][1]) {",
+    "got": "false",
+    "input": "intervals = [[7, 10], [2, 4]]",
+    "kind": "off-by-one",
+    "line": 6,
+    "want": "true",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "return false;",
+    "got": "false",
+    "input": "intervals = []",
+    "kind": "return",
+    "line": 10,
+    "want": "true",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    public boolean canAttendMeetings(int[][] intervals) {\n        Arrays.sort(intervals,\n                Comparator.comparingInt(a -> a[0]));\n        for (int i = 1; i < intervals.length; i++) {\n            if (intervals[i][0] < intervals[i - 1][1]) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean canAttendMeetings(int[][] intervals) {",
+    "        Arrays.sort(intervals,\n                Comparator.comparingInt(a -> a[0]));",
+    "        for (int i = 1; i < intervals.length; i++) {",
+    "            if (intervals[i][0] < intervals[i - 1][1]) {",
+    "                return false;\n            }\n        }",
+    "        return true;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def canAttendMeetings(self, intervals: List[List[int]]) -> bool:",
@@ -73,6 +122,9 @@
    {
     "explain": "[0, 30] clashes with both others.",
     "input": "intervals = [[0,30],[5,10],[15,20]]",
+    "javaText": {
+     "output": "false"
+    },
     "output": "False",
     "type": "example"
    }

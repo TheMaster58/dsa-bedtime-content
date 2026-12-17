@@ -40,6 +40,65 @@
   "space": "O(1) extra",
   "why": "One step per digit of the longer number; the output list itself isn't counted."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int carry = 1;",
+    "got": "[1]",
+    "input": "l1 = [0], l2 = [0]",
+    "kind": "start-value",
+    "line": 4,
+    "want": "[0]",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "while (l1 != null || l2 != null && carry != 0) {",
+    "got": "[0, 0]",
+    "input": "l1 = [9, 9], l2 = [1]",
+    "kind": "logic",
+    "line": 5,
+    "want": "[0, 0, 1]",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   },
+   {
+    "buggy": "tail = tail;",
+    "got": "[1]",
+    "input": "l1 = [9, 9], l2 = [1]",
+    "kind": "pointer",
+    "line": 17,
+    "want": "[0, 0, 1]",
+    "why": "The pointer no longer moves forward."
+   }
+  ],
+  "code": "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        ListNode dummy = new ListNode(), tail = dummy;\n        int carry = 0;\n        while (l1 != null || l2 != null || carry != 0) {\n            int total = carry;\n            if (l1 != null) {\n                total += l1.val;\n                l1 = l1.next;\n            }\n            if (l2 != null) {\n                total += l2.val;\n                l2 = l2.next;\n            }\n            carry = total / 10;\n            tail.next = new ListNode(total % 10);\n            tail = tail.next;\n        }\n        return dummy.next;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {",
+    "        ListNode dummy = new ListNode(), tail = dummy;",
+    "        int carry = 0;",
+    "        while (l1 != null || l2 != null || carry != 0) {",
+    "            int total = carry;\n            if (l1 != null) {",
+    "                total += l1.val;\n                l1 = l1.next;\n            }",
+    "            if (l2 != null) {\n                total += l2.val;",
+    "                l2 = l2.next;\n            }",
+    "            carry = total / 10;",
+    "            tail.next = new ListNode(total % 10);",
+    "            tail = tail.next;\n        }",
+    "        return dummy.next;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:",

@@ -1,0 +1,152 @@
+{
+ "bugs": [
+  {
+   "buggy": "flips = 1",
+   "got": "4",
+   "input": "a = 2, b = 6, c = 5",
+   "kind": "start-value",
+   "line": 3,
+   "want": "3",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "while a and b or c:",
+   "got": "0",
+   "input": "a = 7, b = 0, c = 0",
+   "kind": "logic",
+   "line": 4,
+   "want": "3",
+   "why": "`or` became `and`, so the condition is far too strict."
+  },
+  {
+   "buggy": "flips += 1 if x != 0 and y == 0 else 0",
+   "got": "2",
+   "input": "a = 2, b = 6, c = 5",
+   "kind": "comparison",
+   "line": 7,
+   "want": "3",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def minFlips(self, a: int, b: int, c: int) -> int:\n        flips = 0\n        while a or b or c:\n            x, y, z = a & 1, b & 1, c & 1\n            if z:\n                flips += 1 if x == 0 and y == 0 else 0\n            else:\n                flips += x + y\n            a, b, c = a >> 1, b >> 1, c >> 1\n        return flips",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n · m)",
+   "O(log max)",
+   "O(log n)",
+   "O(1)"
+  ],
+  "space": "O(1)",
+  "why": "One step per bit, at most 31."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int flips = 1;",
+    "got": "4",
+    "input": "a = 2, b = 6, c = 5",
+    "kind": "start-value",
+    "line": 3,
+    "want": "3",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "while (a != 0 && b != 0 || c != 0) {",
+    "got": "0",
+    "input": "a = 7, b = 0, c = 0",
+    "kind": "logic",
+    "line": 4,
+    "want": "3",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   },
+   {
+    "buggy": "if (z != 1) {",
+    "got": "1",
+    "input": "a = 2, b = 6, c = 5",
+    "kind": "comparison",
+    "line": 6,
+    "want": "3",
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class Solution {\n    public int minFlips(int a, int b, int c) {\n        int flips = 0;\n        while (a != 0 || b != 0 || c != 0) {\n            int x = a & 1, y = b & 1, z = c & 1;\n            if (z == 1) {\n                if (x == 0 && y == 0) {\n                    flips++;\n                }\n            } else {\n                flips += x + y;\n            }\n            a >>= 1;\n            b >>= 1;\n            c >>= 1;\n        }\n        return flips;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int minFlips(int a, int b, int c) {",
+    "        int flips = 0;",
+    "        while (a != 0 || b != 0 || c != 0) {",
+    "            int x = a & 1, y = b & 1, z = c & 1;",
+    "            if (z == 1) {",
+    "                if (x == 0 && y == 0) {",
+    "                    flips++;\n                }\n            } else {",
+    "                flips += x + y;\n            }",
+    "            a >>= 1;",
+    "            b >>= 1;",
+    "            c >>= 1;\n        }",
+    "        return flips;\n    }\n}"
+   ],
+   "groups": [
+    [
+     8,
+     9
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def minFlips(self, a: int, b: int, c: int) -> int:",
+   "        flips = 0",
+   "        while a or b or c:",
+   "            x, y, z = a & 1, b & 1, c & 1",
+   "            if z:\n                flips += 1 if x == 0 and y == 0 else 0",
+   "            else:\n                flips += x + y",
+   "            a, b, c = a >> 1, b >> 1, c >> 1",
+   "        return flips"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "minimum-flips-to-make-a-or-b-equal-to-c",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Simulation and in-place tricks",
+   "Intervals",
+   "Heaps and top-k",
+   "Bit manipulation"
+  ],
+  "lesson": "bits",
+  "patterns": [
+   "Bit manipulation"
+  ],
+  "problem": [
+   {
+    "text": "A flip changes one bit of `a` or `b` from 0 to 1 or 1 to 0. Return the fewest flips so that `a OR b` equals `c`.",
+    "type": "p"
+   },
+   {
+    "explain": "010 | 110 must become 101.",
+    "input": "a = 2, b = 6, c = 5",
+    "output": "3",
+    "type": "example"
+   },
+   {
+    "input": "a = 4, b = 2, c = 7",
+    "output": "1",
+    "type": "example"
+   },
+   {
+    "input": "a = 1, b = 2, c = 3",
+    "output": "0",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "a OR b",
+   "fewest bit flips"
+  ]
+ }
+}

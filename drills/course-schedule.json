@@ -40,6 +40,56 @@
   "space": "O(V + E)",
   "why": "Each course and prerequisite is handled once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int c = 0; c <= numCourses; c++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "numCourses = 2, prerequisites = [[1, 0]]",
+    "kind": "comparison",
+    "line": 14,
+    "want": "true",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "int taken = 1;",
+    "got": "false",
+    "input": "numCourses = 2, prerequisites = [[1, 0]]",
+    "kind": "start-value",
+    "line": 19,
+    "want": "true",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "while (queue.isEmpty()) {",
+    "got": "false",
+    "input": "numCourses = 2, prerequisites = [[1, 0]]",
+    "kind": "logic",
+    "line": 20,
+    "want": "true",
+    "why": "A `!` went missing, so the test is inverted."
+   }
+  ],
+  "code": "class Solution {\n    public boolean canFinish(\n            int numCourses, int[][] prerequisites) {\n        List<List<Integer>> after = new ArrayList<>();\n        for (int i = 0; i < numCourses; i++) {\n            after.add(new ArrayList<>());\n        }\n        int[] indegree = new int[numCourses];\n        for (int[] p : prerequisites) {\n            after.get(p[1]).add(p[0]);\n            indegree[p[0]]++;\n        }\n        Deque<Integer> queue = new ArrayDeque<>();\n        for (int c = 0; c < numCourses; c++) {\n            if (indegree[c] == 0) {\n                queue.add(c);\n            }\n        }\n        int taken = 0;\n        while (!queue.isEmpty()) {\n            int c = queue.poll();\n            taken++;\n            for (int next : after.get(c)) {\n                indegree[next]--;\n                if (indegree[next] == 0) {\n                    queue.add(next);\n                }\n            }\n        }\n        return taken == numCourses;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean canFinish(\n            int numCourses, int[][] prerequisites) {",
+    "        List<List<Integer>> after = new ArrayList<>();",
+    "        for (int i = 0; i < numCourses; i++) {\n            after.add(new ArrayList<>());\n        }",
+    "        int[] indegree = new int[numCourses];\n        for (int[] p : prerequisites) {",
+    "            after.get(p[1]).add(p[0]);\n            indegree[p[0]]++;\n        }",
+    "        Deque<Integer> queue = new ArrayDeque<>();\n        for (int c = 0; c < numCourses; c++) {\n            if (indegree[c] == 0) {",
+    "                queue.add(c);\n            }\n        }",
+    "        int taken = 0;\n        while (!queue.isEmpty()) {",
+    "            int c = queue.poll();\n            taken++;\n            for (int next : after.get(c)) {",
+    "                indegree[next]--;\n                if (indegree[next] == 0) {",
+    "                    queue.add(next);\n                }\n            }\n        }",
+    "        return taken == numCourses;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import deque",
@@ -73,12 +123,18 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "There are `numCourses` courses. `prerequisites[i] = [a, b]` means you must take b before a. Return `true` if you can finish every course."
+    },
     "text": "There are `numCourses` courses. `prerequisites[i] = [a, b]` means you must take b before a. Return `True` if you can finish every course.",
     "type": "p"
    },
    {
     "explain": "0 needs 1 and 1 needs 0: a cycle.",
     "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+    "javaText": {
+     "output": "false"
+    },
     "output": "False",
     "type": "example"
    }

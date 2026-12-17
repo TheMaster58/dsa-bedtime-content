@@ -1,0 +1,160 @@
+{
+ "bugs": [
+  {
+   "buggy": "best, best_level = 0, 0",
+   "got": "0",
+   "input": "root = [-1, -2, -3]",
+   "kind": "start-value",
+   "line": 3,
+   "want": "1",
+   "why": "The starting value should be minus infinity; with `0`, all-negative inputs go wrong."
+  },
+  {
+   "buggy": "level += 2",
+   "got": "2",
+   "input": "root = [-1, -2, -3]",
+   "kind": "step",
+   "line": 6,
+   "want": "1",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  },
+  {
+   "buggy": "queue.append(node.right)",
+   "got": "1",
+   "input": "root = [1, 7, 0, 7, -8, None, None]",
+   "kind": "left-right",
+   "line": 12,
+   "want": "2",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  }
+ ],
+ "code": "class Solution:\n    def maxLevelSum(self, root: Optional[TreeNode]) -> int:\n        best, best_level = float(\"-inf\"), 0\n        queue, level = deque([root]), 0\n        while queue:\n            level += 1\n            total = 0\n            for _ in range(len(queue)):\n                node = queue.popleft()\n                total += node.val\n                if node.left:\n                    queue.append(node.left)\n                if node.right:\n                    queue.append(node.right)\n            if total > best:\n                best, best_level = total, level\n        return best_level",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n²)",
+   "O(n · m)",
+   "O(log n)",
+   "O(n)"
+  ],
+  "space": "O(w)",
+  "why": "Each node once; w is the widest level."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int best = 0;",
+    "got": "0",
+    "input": "root = [-1, -2, -3]",
+    "kind": "start-value",
+    "line": 3,
+    "want": "1",
+    "why": "The starting value should be the smallest int; with `0`, all-negative inputs go wrong."
+   },
+   {
+    "buggy": "while (queue.isEmpty()) {",
+    "got": "0",
+    "input": "root = [-1, -2, -3]",
+    "kind": "logic",
+    "line": 8,
+    "want": "1",
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "level += 2;",
+    "got": "2",
+    "input": "root = [-1, -2, -3]",
+    "kind": "step",
+    "line": 9,
+    "want": "1",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   }
+  ],
+  "code": "class Solution {\n    public int maxLevelSum(TreeNode root) {\n        int best = Integer.MIN_VALUE;\n        int bestLevel = 0;\n        int level = 0;\n        Deque<TreeNode> queue = new ArrayDeque<>();\n        queue.add(root);\n        while (!queue.isEmpty()) {\n            level++;\n            int total = 0;\n            int size = queue.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode node = queue.poll();\n                total += node.val;\n                if (node.left != null) {\n                    queue.add(node.left);\n                }\n                if (node.right != null) {\n                    queue.add(node.right);\n                }\n            }\n            if (total > best) {\n                best = total;\n                bestLevel = level;\n            }\n        }\n        return bestLevel;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int maxLevelSum(TreeNode root) {",
+    "        int best = Integer.MIN_VALUE;\n        int bestLevel = 0;\n        int level = 0;",
+    "        Deque<TreeNode> queue = new ArrayDeque<>();",
+    "        queue.add(root);\n        while (!queue.isEmpty()) {\n            level++;\n            int total = 0;",
+    "            int size = queue.size();\n            for (int i = 0; i < size; i++) {",
+    "                TreeNode node = queue.poll();\n                total += node.val;",
+    "                if (node.left != null) {\n                    queue.add(node.left);\n                }",
+    "                if (node.right != null) {",
+    "                    queue.add(node.right);\n                }\n            }",
+    "            if (total > best) {\n                best = total;",
+    "                bestLevel = level;\n            }\n        }",
+    "        return bestLevel;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def maxLevelSum(self, root: Optional[TreeNode]) -> int:",
+   "        best, best_level = float(\"-inf\"), 0",
+   "        queue, level = deque([root]), 0",
+   "        while queue:\n            level += 1",
+   "            total = 0",
+   "            for _ in range(len(queue)):",
+   "                node = queue.popleft()",
+   "                total += node.val",
+   "                if node.left:\n                    queue.append(node.left)",
+   "                if node.right:\n                    queue.append(node.right)",
+   "            if total > best:\n                best, best_level = total, level",
+   "        return best_level"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    7,
+    9
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "maximum-level-sum-of-a-binary-tree",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Tree BFS",
+   "Intervals",
+   "Tries",
+   "Linked list techniques"
+  ],
+  "lesson": "tree-bfs",
+  "patterns": [
+   "Tree BFS"
+  ],
+  "problem": [
+   {
+    "text": "The root is on level 1, its children on level 2, and so on. Return the smallest level number whose values have the largest sum.",
+    "type": "p"
+   },
+   {
+    "explain": "Level sums are 1, 7 and −1.",
+    "input": "root = [1,7,0,7,-8,null,null]",
+    "output": "2",
+    "type": "example"
+   },
+   {
+    "input": "root = [989,null,10250,98693,-89388,null,null,null,-32127]",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "sum of each level",
+   "smallest level"
+  ]
+ }
+}

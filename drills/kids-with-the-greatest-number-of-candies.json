@@ -1,0 +1,108 @@
+{
+ "bugs": [
+  {
+   "buggy": "most = min(candies)",
+   "got": "[True, True, True]",
+   "input": "candies = [12, 1, 12], extraCandies = 10",
+   "kind": "min-max",
+   "line": 3,
+   "want": "[True, False, True]",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "return [c - extraCandies >= most for c in candies]",
+   "got": "[False, False, False]",
+   "input": "candies = [12, 1, 12], extraCandies = 10",
+   "kind": "arithmetic",
+   "line": 4,
+   "want": "[True, False, True]",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def kidsWithCandies(self, candies: List[int], extraCandies: int) -> List[bool]:\n        most = max(candies)\n        return [c + extraCandies >= most for c in candies]",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n log n)",
+   "O(n)",
+   "O(n³)",
+   "O(n · m)"
+  ],
+  "space": "O(n)",
+  "why": "Two passes; the answer list holds n values."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "most = Math.min(most, c);",
+    "got": "[true, true, true]",
+    "input": "candies = [12, 1, 12], extraCandies = 10",
+    "kind": "min-max",
+    "line": 6,
+    "want": "[true, false, true]",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   },
+   {
+    "buggy": "result.add(c - extraCandies >= most);",
+    "got": "[false, false, false]",
+    "input": "candies = [12, 1, 12], extraCandies = 10",
+    "kind": "arithmetic",
+    "line": 10,
+    "want": "[true, false, true]",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public List<Boolean> kidsWithCandies(int[] candies,\n                                         int extraCandies) {\n        int most = 0;\n        for (int c : candies) {\n            most = Math.max(most, c);\n        }\n        List<Boolean> result = new ArrayList<>();\n        for (int c : candies) {\n            result.add(c + extraCandies >= most);\n        }\n        return result;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<Boolean> kidsWithCandies(int[] candies,\n                                         int extraCandies) {",
+    "        int most = 0;",
+    "        for (int c : candies) {\n            most = Math.max(most, c);\n        }",
+    "        List<Boolean> result = new ArrayList<>();",
+    "        for (int c : candies) {\n            result.add(c + extraCandies >= most);\n        }",
+    "        return result;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "slug": "kids-with-the-greatest-number-of-candies",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Simulation and in-place tricks",
+   "Tree DFS (and BSTs)",
+   "Graph BFS and DFS",
+   "Tries"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Array"
+  ],
+  "problem": [
+   {
+    "text": "`candies[i]` is how many candies kid `i` has. For each kid, say whether giving them all `extraCandies` would leave them with at least as many candies as every other kid.",
+    "type": "p"
+   },
+   {
+    "input": "candies = [2,3,5,1,3], extraCandies = 3",
+    "output": "[true,true,true,false,true]",
+    "type": "example"
+   },
+   {
+    "input": "candies = [4,2,1,1,2], extraCandies = 1",
+    "output": "[true,false,false,false,false]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "compare with the maximum",
+   "extra candies"
+  ]
+ }
+}

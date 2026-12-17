@@ -210,11 +210,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def solve(self, board: List[List[str]]) -> None:\n        rows, cols = len(board), len(board[0])\n\n        def save(r, c):\n            if 0 <= r < rows and 0 <= c < cols and board[r][c] == \"O\":\n                board[r][c] = \"S\"\n                save(r + 1, c)\n                save(r - 1, c)\n                save(r, c + 1)\n                save(r, c - 1)\n\n        for r in range(rows):\n            save(r, 0)\n            save(r, cols - 1)\n        for c in range(cols):\n            save(0, c)\n            save(rows - 1, c)\n        for r in range(rows):\n            for c in range(cols):\n                if board[r][c] == \"O\":\n                    board[r][c] = \"X\"\n                elif board[r][c] == \"S\":\n                    board[r][c] = \"O\"",
+   "java": {
+    "code": "class Solution {\n    private char[][] board;\n\n    public void solve(char[][] board) {\n        this.board = board;\n        int rows = board.length, cols = board[0].length;\n        for (int r = 0; r < rows; r++) {\n            save(r, 0);\n            save(r, cols - 1);\n        }\n        for (int c = 0; c < cols; c++) {\n            save(0, c);\n            save(rows - 1, c);\n        }\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                if (board[r][c] == 'O') {\n                    board[r][c] = 'X';\n                } else if (board[r][c] == 'S') {\n                    board[r][c] = 'O';\n                }\n            }\n        }\n    }\n\n    private void save(int r, int c) {\n        if (r < 0 || c < 0 || r >= board.length\n                || c >= board[0].length || board[r][c] != 'O') {\n            return;\n        }\n        board[r][c] = 'S';\n        save(r + 1, c);\n        save(r - 1, c);\n        save(r, c + 1);\n        save(r, c - 1);\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Start a flood from every cell on the left and right edges…"
+     },
+     {
+      "line": 12,
+      "text": "…and on the top and bottom edges."
+     },
+     {
+      "line": 20,
+      "text": "Restore the safe cells."
+     },
+     {
+      "line": 31,
+      "text": "A temporary mark: safe, and already visited."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

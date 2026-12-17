@@ -31,6 +31,26 @@
   "space": "O(n · 4ⁿ)",
   "why": "Up to 4 letters per digit, and each word is n long."
  },
+ "java": {
+  "code": "class Solution {\n    private static final String[] KEYS = {\"\", \"\", \"abc\", \"def\",\n            \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n\n    public List<String> letterCombinations(String digits) {\n        List<String> words = new ArrayList<>();\n        if (digits.isEmpty()) {\n            return words;\n        }\n        words.add(\"\");\n        for (char d : digits.toCharArray()) {\n            List<String> next = new ArrayList<>();\n            for (String w : words) {\n                for (char c : KEYS[d - '0'].toCharArray()) {\n                    next.add(w + c);\n                }\n            }\n            words = next;\n        }\n        return words;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private static final String[] KEYS = {\"\", \"\", \"abc\", \"def\",\n            \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n    public List<String> letterCombinations(String digits) {",
+    "        List<String> words = new ArrayList<>();",
+    "        if (digits.isEmpty()) {\n            return words;\n        }",
+    "        words.add(\"\");",
+    "        for (char d : digits.toCharArray()) {",
+    "            List<String> next = new ArrayList<>();",
+    "            for (String w : words) {",
+    "                for (char c : KEYS[d - '0'].toCharArray()) {",
+    "                    next.add(w + c);\n                }\n            }",
+    "            words = next;\n        }",
+    "        return words;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def letterCombinations(self, digits: str) -> List[str]:",

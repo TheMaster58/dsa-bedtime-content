@@ -1,0 +1,123 @@
+{
+ "blocks": [
+  {
+   "text": "The Java you need for interview solutions, with costs.",
+   "type": "p"
+  },
+  {
+   "text": "arrays and ArrayList",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`a[i]`, `list.get(i)`, `list.add(x)` at the end: O(1)",
+    "`list.add(0, x)`, `remove(0)`, `contains`, `indexOf`: O(n)",
+    "`Arrays.toString(a)`, `Arrays.deepToString(grid)` to print",
+    "`List.of(...)` can't change: wrap in `new ArrayList<>(...)`"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "HashMap / HashSet",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`get`, `put`, `containsKey`, `add`, `contains`: O(1) average",
+    "`getOrDefault(k, 0)`; `merge(k, 1, Integer::sum)` to count",
+    "`computeIfAbsent(k, x -> new ArrayList<>()).add(v)` to group",
+    "`set.add(x)` returns false if x was there; no `int[]` keys",
+    "`TreeMap`: sorted keys, `floorKey`, `ceilingKey`: O(log n)"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "PriorityQueue",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`offer`, `poll`: O(log n); `peek`: O(1); smallest first",
+    "max-heap: `new PriorityQueue<>(Collections.reverseOrder())`",
+    "`Comparator.comparingInt(a -> a[1])`; never `a - b`",
+    "with `.reversed()`, give the type: `(int[] a) -> a[1]`"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "ArrayDeque",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "stack: `push`, `pop`, `peek`; queue: `offer`, `poll`, `peek`",
+    "`offerFirst/Last`, `pollFirst/Last`: O(1); no nulls",
+    "skip `Stack` and `LinkedList`"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "strings and chars",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "immutable: build with `StringBuilder`, then `toString()`",
+    "`s.charAt(i)`, `s.toCharArray()`, `new String(chars)`",
+    "`c - 'a'` = 0..25, `(char) ('a' + i)`; compare with `equals`"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "numbers",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "int ≈ ±2.1 × 10⁹ and wraps silently; long ≈ ±9.2 × 10¹⁸",
+    "`(long) a * b`; mid = `lo + (hi - lo) / 2`",
+    "`-7 / 2` = -3, `-7 % 3` = -1, `Math.floorMod(-7, 3)` = 2",
+    "`>>>` for unsigned shifts; `1L << 40`; `Integer.bitCount`"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "sorting",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`Arrays.sort(int[])`: no comparator; box to `Integer[]` for one",
+    "`Arrays.sort(iv, (x, y) -> Integer.compare(x[0], y[0]))`",
+    "`.reversed()`, `.thenComparing(...)`; object sorts are stable"
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "traps",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "`Integer` `==` fails outside -128..127: use `equals`",
+    "`list.remove(1)` is an index; `remove(Integer.valueOf(1))`",
+    "save `new ArrayList<>(path)`, not `path`",
+    "changing a collection in its for-each: `removeIf` instead",
+    "recursion: a few thousand deep is safe; 10⁵ needs a loop"
+   ],
+   "type": "bullets"
+  }
+ ],
+ "category": "Cheat sheets",
+ "minutes": 5,
+ "patterns": [
+  "Java toolkit"
+ ],
+ "schema": 2,
+ "signals": [
+  "Java toolkit"
+ ],
+ "slug": "sheet-java",
+ "tagline": "ArrayList, HashMap, PriorityQueue, ArrayDeque, strings, int overflow and the classic traps.",
+ "title": "Java toolkit"
+}

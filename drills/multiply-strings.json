@@ -40,6 +40,61 @@
   "space": "O(m + n)",
   "why": "Every digit pair once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int[] res = new int[m - n];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "num1 = \"2\", num2 = \"3\"",
+    "kind": "arithmetic",
+    "line": 4,
+    "want": "\"6\"",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   },
+   {
+    "buggy": "for (int i = m - 1; i > 0; i--) {",
+    "got": "\"0\"",
+    "input": "num1 = \"2\", num2 = \"3\"",
+    "kind": "comparison",
+    "line": 5,
+    "want": "\"6\"",
+    "why": "`>=` became `>`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "for (int j = n; j >= 0; j--) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "num1 = \"2\", num2 = \"3\"",
+    "kind": "off-by-one",
+    "line": 6,
+    "want": "\"6\"",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public String multiply(String num1, String num2) {\n        int m = num1.length(), n = num2.length();\n        int[] res = new int[m + n];\n        for (int i = m - 1; i >= 0; i--) {\n            for (int j = n - 1; j >= 0; j--) {\n                int a = num1.charAt(i) - '0';\n                int b = num2.charAt(j) - '0';\n                int p = a * b + res[i + j + 1];\n                res[i + j + 1] = p % 10;\n                res[i + j] += p / 10;\n            }\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int d : res) {\n            if (sb.length() > 0 || d != 0) {\n                sb.append(d);\n            }\n        }\n        return sb.length() == 0 ? \"0\" : sb.toString();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public String multiply(String num1, String num2) {",
+    "        int m = num1.length(), n = num2.length();",
+    "        int[] res = new int[m + n];\n        for (int i = m - 1; i >= 0; i--) {",
+    "            for (int j = n - 1; j >= 0; j--) {",
+    "                int a = num1.charAt(i) - '0';",
+    "                int b = num2.charAt(j) - '0';",
+    "                int p = a * b + res[i + j + 1];\n                res[i + j + 1] = p % 10;",
+    "                res[i + j] += p / 10;\n            }\n        }",
+    "        StringBuilder sb = new StringBuilder();",
+    "        for (int d : res) {\n            if (sb.length() > 0 || d != 0) {",
+    "                sb.append(d);\n            }\n        }",
+    "        return sb.length() == 0 ? \"0\" : sb.toString();\n    }\n}"
+   ],
+   "groups": [
+    [
+     4,
+     5
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:",

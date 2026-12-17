@@ -254,14 +254,36 @@
     "If `s == target`, return `[l + 1, r + 1]`.",
     "If `s < target`, move `l` right; otherwise move `r` left."
    ],
+   "javaText": {
+    "items": [
+     "Set `l = 0` and `r = numbers.length - 1`.",
+     "While `l < r`, compute `s = numbers[l] + numbers[r]`.",
+     "If `s == target`, return `[l + 1, r + 1]`.",
+     "If `s < target`, move `l` right; otherwise move `r` left."
+    ]
+   },
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def twoSum(self, numbers: List[int], target: int) -> List[int]:\n        l, r = 0, len(numbers) - 1\n        while l < r:\n            s = numbers[l] + numbers[r]\n            if s == target:\n                return [l + 1, r + 1]\n            if s < target:\n                l += 1\n            else:\n                r -= 1\n        return []",
+   "java": {
+    "code": "class Solution {\n    public int[] twoSum(int[] numbers, int target) {\n        int l = 0, r = numbers.length - 1;\n        while (l < r) {\n            int s = numbers[l] + numbers[r];\n            if (s == target) {\n                return new int[] {l + 1, r + 1};\n            }\n            if (s < target) {\n                l++;\n            } else {\n                r--;\n            }\n        }\n        return new int[0];\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "The problem counts positions from 1."
+     },
+     {
+      "line": 10,
+      "text": "Too small: the smallest number can't be part of the answer."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

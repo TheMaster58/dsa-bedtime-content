@@ -24,6 +24,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Let `dp(i, j)` mean \"s from i onwards matches p from j onwards\". If `p[j + 1]` is `*`, either use zero copies, `dp(i, j + 2)`, or, if `s[i]` matches `p[j]`, eat one letter and keep the star: `dp(i + 1, j)`. Otherwise the letters must match and both move: `dp(i + 1, j + 1)`."
+   },
    "style": "insight",
    "text": "Let `dp(i, j)` mean \"s[i:] matches p[j:]\". If `p[j + 1]` is `*`, either use zero copies, `dp(i, j + 2)`, or, if `s[i]` matches `p[j]`, eat one letter and keep the star: `dp(i + 1, j)`. Otherwise the letters must match and both move: `dp(i + 1, j + 1)`.",
    "title": "Two moves for a star",
@@ -33,6 +36,9 @@
    "frames": [
     {
      "caption": "dp[i][j] = does s[i:] match p[j:]? Fill from the bottom-right (both empty: True). A letter followed by * is handled as one unit: skip it (zero copies) or use one copy and stay on it.",
+     "javaText": {
+      "caption": "dp[i][j] = does s from i match p from j? Fill from the bottom-right (both empty: true). A letter followed by * is handled as one unit: skip it (zero copies) or use one copy and stay on it."
+     },
      "parts": [
       {
        "colLabels": [
@@ -353,6 +359,21 @@
     },
     {
      "caption": "dp[0][0] = True: \"aab\" matches \"c*a*b\".",
+     "javaText": {
+      "caption": "dp[0][0] = true: \"aab\" matches \"c*a*b\".",
+      "parts": [
+       {
+        "items": [
+         [
+          "answer",
+          "true",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "items": [
@@ -370,11 +391,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from functools import cache\n\nclass Solution:\n    def isMatch(self, s: str, p: str) -> bool:\n        @cache\n        def dp(i, j):\n            if j == len(p):\n                return i == len(s)\n            first = i < len(s) and p[j] in (s[i], \".\")\n            if j + 1 < len(p) and p[j + 1] == \"*\":\n                return dp(i, j + 2) or (first and dp(i + 1, j))\n            return first and dp(i + 1, j + 1)\n\n        return dp(0, 0)",
+   "java": {
+    "code": "class Solution {\n    private String s, p;\n    private Boolean[][] memo;\n\n    public boolean isMatch(String s, String p) {\n        this.s = s;\n        this.p = p;\n        memo = new Boolean[s.length() + 1][p.length() + 1];\n        return dp(0, 0);\n    }\n\n    private boolean dp(int i, int j) {\n        if (memo[i][j] != null) {\n            return memo[i][j];\n        }\n        boolean ans;\n        if (j == p.length()) {\n            ans = i == s.length();\n        } else {\n            char pc = p.charAt(j);\n            boolean first = i < s.length()\n                    && (pc == s.charAt(i) || pc == '.');\n            if (j + 1 < p.length() && p.charAt(j + 1) == '*') {\n                ans = dp(i, j + 2)\n                        || (first && dp(i + 1, j));\n            } else {\n                ans = first && dp(i + 1, j + 1);\n            }\n        }\n        memo[i][j] = ans;\n        return ans;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "`Boolean`, not `boolean`, so null can mean \"not worked out yet\"."
+     },
+     {
+      "line": 18,
+      "text": "An empty pattern matches only an empty string."
+     },
+     {
+      "line": 21,
+      "text": "Does the current letter match?"
+     },
+     {
+      "line": 24,
+      "text": "Zero copies, or one copy and the star stays available."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -418,6 +461,9 @@
   },
   {
    "answer": "True: .* matches any string.",
+   "javaText": {
+    "answer": "true: .* matches any string."
+   },
    "question": "s = \"ab\", p = \".*\"?",
    "type": "quiz"
   }

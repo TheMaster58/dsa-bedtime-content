@@ -40,6 +40,61 @@
   "space": "O(h)",
   "why": "Each node once; the counter holds one path."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (node != null) {",
+    "got": "raises NullPointerException",
+    "input": "root = [], targetSum = 0",
+    "kind": "comparison",
+    "line": 13,
+    "want": "0",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "int count = seen.getOrDefault(total + targetSum, 0);",
+    "got": "0",
+    "input": "root = [10, 5, -3, 3, 2, null, 11, 3, -2, null, 1], targetSum = 8",
+    "kind": "arithmetic",
+    "line": 17,
+    "want": "3",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   },
+   {
+    "buggy": "count += go(node.right, total) + go(node.right, total);",
+    "got": "4",
+    "input": "root = [10, 5, -3, 3, 2, null, 11, 3, -2, null, 1], targetSum = 8",
+    "kind": "left-right",
+    "line": 19,
+    "want": "3",
+    "why": "`.left` became `.right`: it follows the wrong child."
+   }
+  ],
+  "code": "class Solution {\n    private Map<Long, Integer> seen;\n    private int targetSum;\n\n    public int pathSum(TreeNode root, int targetSum) {\n        this.targetSum = targetSum;\n        seen = new HashMap<>();\n        seen.put(0L, 1);\n        return go(root, 0);\n    }\n\n    private int go(TreeNode node, long total) {\n        if (node == null) {\n            return 0;\n        }\n        total += node.val;\n        int count = seen.getOrDefault(total - targetSum, 0);\n        seen.merge(total, 1, Integer::sum);\n        count += go(node.left, total) + go(node.right, total);\n        seen.merge(total, -1, Integer::sum);\n        return count;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private Map<Long, Integer> seen;\n    private int targetSum;\n    public int pathSum(TreeNode root, int targetSum) {",
+    "        this.targetSum = targetSum;",
+    "        seen = new HashMap<>();\n        seen.put(0L, 1);",
+    "        return go(root, 0);\n    }",
+    "    private int go(TreeNode node, long total) {",
+    "        if (node == null) {\n            return 0;\n        }",
+    "        total += node.val;",
+    "        int count = seen.getOrDefault(total - targetSum, 0);",
+    "        seen.merge(total, 1, Integer::sum);",
+    "        count += go(node.left, total) + go(node.right, total);",
+    "        seen.merge(total, -1, Integer::sum);",
+    "        return count;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import Counter",

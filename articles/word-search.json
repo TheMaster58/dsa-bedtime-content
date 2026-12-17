@@ -5,11 +5,17 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Given a grid of letters and a `word`, return `true` if the word can be spelled by moving between **adjacent** cells (up, down, left, right). A cell can't be used twice in the same word."
+   },
    "text": "Given a grid of letters and a `word`, return `True` if the word can be spelled by moving between **adjacent** cells (up, down, left, right). A cell can't be used twice in the same word.",
    "type": "p"
   },
   {
    "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"",
+   "javaText": {
+    "output": "true"
+   },
    "output": "True",
    "type": "example"
   },
@@ -544,6 +550,9 @@
     },
     {
      "caption": "All 6 letters matched: **True**.",
+     "javaText": {
+      "caption": "All 6 letters matched: **true**."
+     },
      "parts": [
       {
        "compact": true,
@@ -604,11 +613,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:\n        rows, cols = len(board), len(board[0])\n\n        def dfs(r, c, i):\n            if i == len(word):\n                return True\n            if (r < 0 or c < 0 or r >= rows or c >= cols\n                    or board[r][c] != word[i]):\n                return False\n            board[r][c] = '#'          # used on this path\n            found = (dfs(r + 1, c, i + 1) or dfs(r - 1, c, i + 1) or\n                     dfs(r, c + 1, i + 1) or dfs(r, c - 1, i + 1))\n            board[r][c] = word[i]      # free it again\n            return found\n\n        for r in range(rows):\n            for c in range(cols):\n                if dfs(r, c, 0):\n                    return True\n        return False",
+   "java": {
+    "code": "class Solution {\n    private char[][] board;\n    private String word;\n\n    public boolean exist(char[][] board, String word) {\n        this.board = board;\n        this.word = word;\n        for (int r = 0; r < board.length; r++) {\n            for (int c = 0; c < board[0].length; c++) {\n                if (dfs(r, c, 0)) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n\n    private boolean dfs(int r, int c, int i) {\n        if (i == word.length()) {\n            return true;\n        }\n        if (r < 0 || c < 0 || r >= board.length\n                || c >= board[0].length\n                || board[r][c] != word.charAt(i)) {\n            return false;\n        }\n        board[r][c] = '#';\n        boolean found = dfs(r + 1, c, i + 1)\n                || dfs(r - 1, c, i + 1)\n                || dfs(r, c + 1, i + 1)\n                || dfs(r, c - 1, i + 1);\n        board[r][c] = word.charAt(i);\n        return found;\n    }\n}",
+    "notes": [
+     {
+      "line": 20,
+      "text": "Every letter matched."
+     },
+     {
+      "line": 24,
+      "text": "Off the grid, wrong letter, or '#' (already on this path)."
+     },
+     {
+      "line": 27,
+      "text": "Marking in place avoids a separate visited array."
+     },
+     {
+      "line": 28,
+      "text": "`||` stops at the first path that works."
+     },
+     {
+      "line": 32,
+      "text": "Restore on the way back: another path may need this cell."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -641,6 +676,9 @@
    "why": "Up to m × n starting cells; each search branches up to 4 ways (really 3 after the first step) for L letters. The recursion is L deep."
   },
   {
+   "javaText": {
+    "text": "If the word has more of some letter than the board does, return false before searching. And if the word's last letter is rarer on the board than its first, search for the reversed word."
+   },
    "style": "tip",
    "text": "If the word has more of some letter than the board does, return False before searching. And if the word's last letter is rarer on the board than its first, search for the reversed word.",
    "title": "Cheap speed-ups",
@@ -662,6 +700,9 @@
   },
   {
    "answer": "False. The only B next to the C at (0, 2) is the one already used at (0, 1).",
+   "javaText": {
+    "answer": "false. The only B next to the C at (0, 2) is the one already used at (0, 1)."
+   },
    "question": "Same board, word \"ABCB\"?",
    "type": "quiz"
   },

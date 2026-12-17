@@ -707,19 +707,47 @@
    "type": "viz"
   },
   {
+   "javaText": {
+    "text": "The Java catch: the carry has to run out"
+   },
    "text": "The Python catch: numbers never overflow",
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "In Java an `int` is 32 bits, so a carry that keeps moving left eventually shifts out of bit 31 and the loop stops. That's why the Java loop needs no mask."
+   },
    "text": "In Java or C++ an `int` is 32 bits, so a negative carry eventually shifts out and the loop stops. Python integers grow forever, so with a negative number the carry keeps moving left **and the loop never ends**. The fix is to keep every value inside 32 bits with a mask, then turn the result back into a signed number at the end.",
    "type": "p"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def getSum(self, a: int, b: int) -> int:\n        MASK = 0xFFFFFFFF  # 32 ones\n        a, b = a & MASK, b & MASK\n        while b:\n            a, b = (a ^ b) & MASK, ((a & b) << 1) & MASK\n        # Bit 31 set means the 32-bit answer is negative.\n        return a if a < 0x80000000 else a - 0x100000000",
+   "java": {
+    "code": "class Solution {\n    public int getSum(int a, int b) {\n        while (b != 0) {\n            int carry = (a & b) << 1;\n            a = a ^ b;\n            b = carry;\n        }\n        return a;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "No masking needed: a Java int is already 32 bits, negatives are two's complement and overflow wraps around."
+     },
+     {
+      "line": 4,
+      "text": "The carries: bits set in both, moved one place left."
+     },
+     {
+      "line": 5,
+      "text": "The sum without the carries."
+     },
+     {
+      "line": 6,
+      "text": "The carry was saved first, so both updates use the *old* a and b."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -756,6 +784,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "XOR shows up whenever you need \"add, but forget the carry\": toggling flags, finding the odd one out (Missing Number), and here. In Java, negatives are 32-bit two's complement, so these tricks work on them as they are."
+   },
    "style": "remember",
    "text": "XOR shows up whenever you need \"add, but forget the carry\": toggling flags, finding the odd one out (Missing Number), and here. And in Python, any bit trick with negative numbers needs a 32-bit mask.",
    "title": "XOR is addition without carry",
@@ -772,6 +803,10 @@
   },
   {
    "answer": "Java ints are fixed at 32 bits, so the carry eventually shifts out of bit 31. Python ints have no fixed size, so without the mask a negative carry keeps growing forever.",
+   "javaText": {
+    "answer": "Java ints are fixed at 32 bits, so the carry eventually shifts out of bit 31 and becomes 0.",
+    "question": "Why does the Java loop stop even with negative numbers?"
+   },
    "question": "Why does the loop stop in Java but not in plain Python?",
    "type": "quiz"
   }

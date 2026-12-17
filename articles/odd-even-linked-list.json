@@ -319,11 +319,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def oddEvenList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        if not head:\n            return None\n        odd, even = head, head.next\n        even_head = even\n        while even and even.next:\n            odd.next = even.next\n            odd = odd.next\n            even.next = odd.next\n            even = even.next\n        odd.next = even_head\n        return head",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public ListNode oddEvenList(ListNode head) {\n        if (head == null) {\n            return null;\n        }\n        ListNode odd = head, even = head.next;\n        ListNode evenHead = even;\n        while (even != null && even.next != null) {\n            odd.next = even.next;\n            odd = odd.next;\n            even.next = odd.next;\n            even = even.next;\n        }\n        odd.next = evenHead;\n        return head;\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Remember where the even chain starts."
+     },
+     {
+      "line": 11,
+      "text": "Stop when there's no next odd node."
+     },
+     {
+      "line": 17,
+      "text": "Odd chain, then even chain."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

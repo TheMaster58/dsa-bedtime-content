@@ -40,6 +40,56 @@
   "space": "O(E)",
   "why": "Sorting the tickets; then each ticket is pushed and popped once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (stack.isEmpty()) {",
+    "got": "[]",
+    "input": "tickets = [[\"JFK\", \"KUL\"], [\"JFK\", \"NRT\"], [\"NRT\", \"JFK\"]]",
+    "kind": "logic",
+    "line": 17,
+    "want": "[\"JFK\", \"NRT\", \"JFK\", \"KUL\"]",
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "if (dests != null || !dests.isEmpty()) {",
+    "got": "raises NullPointerException",
+    "input": "tickets = [[\"JFK\", \"KUL\"], [\"JFK\", \"NRT\"], [\"NRT\", \"JFK\"]]",
+    "kind": "logic",
+    "line": 19,
+    "want": "[\"JFK\", \"NRT\", \"JFK\", \"KUL\"]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "stack.push(dests.remove(dests.size()));",
+    "got": "raises IndexOutOfBoundsException",
+    "input": "tickets = [[\"JFK\", \"KUL\"], [\"JFK\", \"NRT\"], [\"NRT\", \"JFK\"]]",
+    "kind": "off-by-one",
+    "line": 20,
+    "want": "[\"JFK\", \"NRT\", \"JFK\", \"KUL\"]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public List<String> findItinerary(\n            List<List<String>> tickets) {\n        List<List<String>> sorted = new ArrayList<>(tickets);\n        sorted.sort((a, b) -> {\n            int c = b.get(0).compareTo(a.get(0));\n            return c != 0 ? c : b.get(1).compareTo(a.get(1));\n        });\n        Map<String, List<String>> adj = new HashMap<>();\n        for (List<String> t : sorted) {\n            adj.computeIfAbsent(t.get(0),\n                    k -> new ArrayList<>()).add(t.get(1));\n        }\n        Deque<String> stack = new ArrayDeque<>();\n        stack.push(\"JFK\");\n        List<String> route = new ArrayList<>();\n        while (!stack.isEmpty()) {\n            List<String> dests = adj.get(stack.peek());\n            if (dests != null && !dests.isEmpty()) {\n                stack.push(dests.remove(dests.size() - 1));\n            } else {\n                route.add(stack.pop());\n            }\n        }\n        Collections.reverse(route);\n        return route;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<String> findItinerary(\n            List<List<String>> tickets) {",
+    "        List<List<String>> sorted = new ArrayList<>(tickets);",
+    "        sorted.sort((a, b) -> {\n            int c = b.get(0).compareTo(a.get(0));",
+    "            return c != 0 ? c : b.get(1).compareTo(a.get(1));\n        });",
+    "        Map<String, List<String>> adj = new HashMap<>();\n        for (List<String> t : sorted) {",
+    "            adj.computeIfAbsent(t.get(0),\n                    k -> new ArrayList<>()).add(t.get(1));\n        }",
+    "        Deque<String> stack = new ArrayDeque<>();\n        stack.push(\"JFK\");\n        List<String> route = new ArrayList<>();",
+    "        while (!stack.isEmpty()) {\n            List<String> dests = adj.get(stack.peek());",
+    "            if (dests != null && !dests.isEmpty()) {",
+    "                stack.push(dests.remove(dests.size() - 1));\n            } else {",
+    "                route.add(stack.pop());\n            }\n        }",
+    "        Collections.reverse(route);\n        return route;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import defaultdict",

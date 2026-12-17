@@ -1,0 +1,393 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Merge two strings by adding letters in alternating order, starting with `word1`. If one string is longer, add its extra letters to the end of the merged string.",
+   "type": "p"
+  },
+  {
+   "input": "word1 = \"abc\", word2 = \"pqr\"",
+   "output": "\"apbqcr\"",
+   "type": "example"
+  },
+  {
+   "explain": "After \"ab\" runs out, \"rs\" goes on the end.",
+   "input": "word1 = \"ab\", word2 = \"pqrs\"",
+   "output": "\"apbqrs\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Run an index `i` up to the longer word's length. At each step, add `word1[i]` if `word1` still has a letter there, then `word2[i]` if `word2` does. The leftovers take care of themselves.",
+   "title": "One loop to the longer length",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Take one letter from each word in turn. When one word runs out, the rest of the other goes on the end.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word1",
+       "values": [
+        "a",
+        "b",
+        "c"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word2",
+       "values": [
+        "p",
+        "q",
+        "r",
+        "s",
+        "t"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "\"\""
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "i = 0: take 'a' from word1 and 'p' from word2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word1",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "c"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word2",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "p",
+        "q",
+        "r",
+        "s",
+        "t"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "\"ap\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "i = 1: take 'b' from word1 and 'q' from word2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word1",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "c"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word2",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "p",
+        "q",
+        "r",
+        "s",
+        "t"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "\"apbq\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "i = 2: take 'c' from word1 and 'r' from word2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word1",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "a",
+        "b",
+        "c"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word2",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "p",
+        "q",
+        "r",
+        "s",
+        "t"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "\"apbqcr\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "i = 3: take 's' from word2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word1",
+       "values": [
+        "a",
+        "b",
+        "c"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word2",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "p",
+        "q",
+        "r",
+        "s",
+        "t"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "\"apbqcrs\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "i = 4: take 't' from word2.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word1",
+       "values": [
+        "a",
+        "b",
+        "c"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word2",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "p",
+        "q",
+        "r",
+        "s",
+        "t"
+       ]
+      },
+      {
+       "items": [
+        [
+         "result",
+         "\"apbqcrst\"",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Done: \"apbqcrst\". The leftover \"st\" of word2 came in order at the end.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "result",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good",
+        "6": "good",
+        "7": "good"
+       },
+       "values": [
+        "a",
+        "p",
+        "b",
+        "q",
+        "c",
+        "r",
+        "s",
+        "t"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:\n        out = []\n        for i in range(max(len(word1), len(word2))):\n            if i < len(word1):\n                out.append(word1[i])\n            if i < len(word2):\n                out.append(word2[i])\n        return \"\".join(out)",
+   "java": {
+    "code": "class Solution {\n    public String mergeAlternately(String word1, String word2) {\n        StringBuilder sb = new StringBuilder();\n        int n = Math.max(word1.length(), word2.length());\n        for (int i = 0; i < n; i++) {\n            if (i < word1.length()) {\n                sb.append(word1.charAt(i));\n            }\n            if (i < word2.length()) {\n                sb.append(word2.charAt(i));\n            }\n        }\n        return sb.toString();\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Adding to a String again and again copies it each time."
+     },
+     {
+      "line": 4,
+      "text": "Go as far as the longer word."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Collect letters in a list: adding to a string again and again copies it each time."
+    },
+    {
+     "line": 4,
+     "text": "Go as far as the longer word."
+    },
+    {
+     "line": 9,
+     "text": "One join at the end builds the string once."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(m + n)",
+   "time": "O(m + n)",
+   "type": "complexity",
+   "why": "Every letter is visited once and copied into the answer."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "One index with a bounds check per sequence handles different lengths without a separate clean-up loop.",
+   "title": "Pattern: walk two sequences together",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"apbqcd\": after two rounds, \"cd\" is added on its own.",
+   "question": "word1 = \"abcd\", word2 = \"pq\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers",
+  "String"
+ ],
+ "schema": 2,
+ "signals": [
+  "alternate letters",
+  "leftovers at the end"
+ ],
+ "slug": "merge-strings-alternately",
+ "tagline": "One index, two words: take a letter from each while they last.",
+ "title": "Merge Strings Alternately"
+}

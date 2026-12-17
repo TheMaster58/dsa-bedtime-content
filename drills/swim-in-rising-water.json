@@ -40,6 +40,69 @@
   "space": "O(n²)",
   "why": "Each cell enters the heap once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int t = 1;",
+    "got": "1",
+    "input": "grid = [[0]]",
+    "kind": "start-value",
+    "line": 12,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "while (heap.isEmpty()) {",
+    "got": "0",
+    "input": "grid = [[0, 2], [1, 3]]",
+    "kind": "logic",
+    "line": 13,
+    "want": "3",
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "t = Math.min(t, top[0]);",
+    "got": "0",
+    "input": "grid = [[0, 2], [1, 3]]",
+    "kind": "min-max",
+    "line": 15,
+    "want": "3",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n\n    public int swimInWater(int[][] grid) {\n        int n = grid.length;\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(a[0], b[0]));\n        heap.add(new int[] {grid[0][0], 0, 0});\n        boolean[][] seen = new boolean[n][n];\n        seen[0][0] = true;\n        int t = 0;\n        while (!heap.isEmpty()) {\n            int[] top = heap.poll();\n            t = Math.max(t, top[0]);\n            int r = top[1], c = top[2];\n            if (r == n - 1 && c == n - 1) {\n                return t;\n            }\n            for (int[] d : DIRS) {\n                int x = r + d[0], y = c + d[1];\n                if (x >= 0 && x < n && y >= 0 && y < n\n                        && !seen[x][y]) {\n                    seen[x][y] = true;\n                    heap.add(new int[] {grid[x][y], x, y});\n                }\n            }\n        }\n        return t;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n    public int swimInWater(int[][] grid) {",
+    "        int n = grid.length;",
+    "        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(a[0], b[0]));",
+    "        heap.add(new int[] {grid[0][0], 0, 0});",
+    "        boolean[][] seen = new boolean[n][n];\n        seen[0][0] = true;\n        int t = 0;",
+    "        while (!heap.isEmpty()) {\n            int[] top = heap.poll();",
+    "            t = Math.max(t, top[0]);\n            int r = top[1], c = top[2];",
+    "            if (r == n - 1 && c == n - 1) {\n                return t;\n            }",
+    "            for (int[] d : DIRS) {\n                int x = r + d[0], y = c + d[1];",
+    "                if (x >= 0 && x < n && y >= 0 && y < n\n                        && !seen[x][y]) {\n                    seen[x][y] = true;",
+    "                    heap.add(new int[] {grid[x][y], x, y});\n                }\n            }\n        }",
+    "        return t;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import heapq",

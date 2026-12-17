@@ -22,6 +22,61 @@
   "space": "O(n · 2ⁿ)",
   "why": "Sorting is O(n log n); the output dominates."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= nums.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [0]",
+    "kind": "comparison",
+    "line": 7,
+    "want": "[[], [0]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "boolean repeat = i > 0 || nums[i] == nums[i - 1];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [0]",
+    "kind": "logic",
+    "line": 8,
+    "want": "[[], [0]]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "for (int j = begin; j <= start; j++) {",
+    "got": "[[], [0], [0, 0]]",
+    "input": "nums = [0]",
+    "kind": "comparison",
+    "line": 11,
+    "want": "[[], [0]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public List<List<Integer>> subsetsWithDup(int[] nums) {\n        Arrays.sort(nums);\n        List<List<Integer>> res = new ArrayList<>();\n        res.add(new ArrayList<>());\n        int start = 0;\n        for (int i = 0; i < nums.length; i++) {\n            boolean repeat = i > 0 && nums[i] == nums[i - 1];\n            int begin = repeat ? start : 0;\n            start = res.size();\n            for (int j = begin; j < start; j++) {\n                List<Integer> s = new ArrayList<>(res.get(j));\n                s.add(nums[i]);\n                res.add(s);\n            }\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<List<Integer>> subsetsWithDup(int[] nums) {",
+    "        Arrays.sort(nums);",
+    "        List<List<Integer>> res = new ArrayList<>();",
+    "        res.add(new ArrayList<>());\n        int start = 0;",
+    "        for (int i = 0; i < nums.length; i++) {",
+    "            boolean repeat = i > 0 && nums[i] == nums[i - 1];",
+    "            int begin = repeat ? start : 0;\n            start = res.size();",
+    "            for (int j = begin; j < start; j++) {",
+    "                List<Integer> s = new ArrayList<>(res.get(j));",
+    "                s.add(nums[i]);",
+    "                res.add(s);\n            }\n        }",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:",

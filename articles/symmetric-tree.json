@@ -5,6 +5,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Return true if a binary tree is a mirror image of itself around its centre."
+   },
    "text": "Return True if a binary tree is a mirror image of itself around its centre.",
    "type": "p"
   },
@@ -116,6 +119,20 @@
     },
     {
      "caption": "Every pair matched: symmetric.",
+     "javaText": {
+      "parts": [
+       {
+        "items": [
+         [
+          "answer",
+          "true",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "items": [
@@ -133,11 +150,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSymmetric(self, root: Optional[TreeNode]) -> bool:\n        def mirror(a, b):\n            if not a or not b:\n                return a is b\n            return a.val == b.val and mirror(a.left, b.right) and mirror(a.right, b.left)\n\n        return mirror(root.left, root.right)",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public boolean isSymmetric(TreeNode root) {\n        return mirror(root.left, root.right);\n    }\n\n    private boolean mirror(TreeNode a, TreeNode b) {\n        if (a == null || b == null) {\n            return a == b;\n        }\n        return a.val == b.val && mirror(a.left, b.right)\n                && mirror(a.right, b.left);\n    }\n}",
+    "notes": [
+     {
+      "line": 11,
+      "text": "Both empty → true; only one empty → false."
+     },
+     {
+      "line": 13,
+      "text": "Outer pair and inner pair."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

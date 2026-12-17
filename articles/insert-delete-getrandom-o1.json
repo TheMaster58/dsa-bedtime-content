@@ -18,6 +18,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "A set can't pick a random element in O(1); a list can, but can't find or delete in O(1). Use both: the list holds values, a HashMap maps each value to its index. To delete, copy the last value into the deleted slot, update its index, and pop the end."
+   },
    "style": "insight",
    "text": "A set can't pick a random element in O(1); a list can, but can't find or delete in O(1). Use both: the list holds values, a dict maps each value to its index. To delete, copy the last value into the deleted slot, update its index, and pop the end.",
    "title": "Two structures, kept in sync",
@@ -27,6 +30,9 @@
    "frames": [
     {
      "caption": "A list gives O(1) random picks; a dict value → index gives O(1) lookups. To delete from the middle of the list in O(1), move the last element into the hole and pop the end.",
+     "javaText": {
+      "caption": "A list gives O(1) random picks; a HashMap value → index gives O(1) lookups. To delete from the middle of the list in O(1), move the last element into the hole and pop the end."
+     },
      "parts": [
       {
        "kind": "array",
@@ -218,6 +224,9 @@
     },
     {
      "caption": "Pop the end and delete 8 from the dict. 9 now lives at 1.",
+     "javaText": {
+      "caption": "Pop the end and delete 8 from the HashMap. 9 now lives at 1."
+     },
      "parts": [
       {
        "kind": "array",
@@ -270,11 +279,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import random\n\nclass RandomizedSet:\n    def __init__(self):\n        self.vals = []\n        self.pos = {}\n\n    def insert(self, val: int) -> bool:\n        if val in self.pos:\n            return False\n        self.pos[val] = len(self.vals)\n        self.vals.append(val)\n        return True\n\n    def remove(self, val: int) -> bool:\n        if val not in self.pos:\n            return False\n        i, last = self.pos[val], self.vals[-1]\n        self.vals[i] = last\n        self.pos[last] = i\n        self.vals.pop()\n        del self.pos[val]\n        return True\n\n    def getRandom(self) -> int:\n        return random.choice(self.vals)",
+   "java": {
+    "code": "class RandomizedSet {\n    private final List<Integer> vals = new ArrayList<>();\n    private final Map<Integer, Integer> pos = new HashMap<>();\n    private final Random rand = new Random();\n\n    public boolean insert(int val) {\n        if (pos.containsKey(val)) {\n            return false;\n        }\n        pos.put(val, vals.size());\n        vals.add(val);\n        return true;\n    }\n\n    public boolean remove(int val) {\n        if (!pos.containsKey(val)) {\n            return false;\n        }\n        int i = pos.get(val), last = vals.get(vals.size() - 1);\n        vals.set(i, last);\n        pos.put(last, i);\n        vals.remove(vals.size() - 1);\n        pos.remove(val);\n        return true;\n    }\n\n    public int getRandom() {\n        return vals.get(rand.nextInt(vals.size()));\n    }\n}",
+    "notes": [
+     {
+      "line": 20,
+      "text": "Fill the hole with the last element…"
+     },
+     {
+      "line": 21,
+      "text": "…and record where it moved. (If val is the last one, this is harmless.)"
+     },
+     {
+      "line": 22,
+      "text": "Removing by index from the end is O(1). (With an int argument, `remove` means an index, not a value.)"
+     },
+     {
+      "line": 23,
+      "text": "Delete after updating, in case val and last are the same."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -318,6 +349,9 @@
   },
   {
    "answer": "If val is the last element, updating first and deleting second leaves no stale entry.",
+   "javaText": {
+    "question": "Why delete from the HashMap after updating pos[last]?"
+   },
    "question": "Why delete from the dict after updating pos[last]?",
    "type": "quiz"
   }

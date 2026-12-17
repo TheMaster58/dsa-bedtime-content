@@ -40,6 +40,47 @@
   "space": "O(output length)",
   "why": "Each output character is built a constant number of times per nesting level."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int num = 1;",
+    "got": "\"aaaaaaaaaaaaabcbc\"",
+    "input": "s = \"3[a]2[bc]\"",
+    "kind": "start-value",
+    "line": 7,
+    "want": "\"aaabcbc\"",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "num = 1;",
+    "got": "\"aaabcbcbcbcbcbcbcbcbcbcbcbc\"",
+    "input": "s = \"3[a]2[bc]\"",
+    "kind": "start-value",
+    "line": 14,
+    "want": "\"aaabcbc\"",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   }
+  ],
+  "code": "class Solution {\n    private record Frame(String before, int k) {}\n\n    public String decodeString(String s) {\n        Deque<Frame> stack = new ArrayDeque<>();\n        StringBuilder cur = new StringBuilder();\n        int num = 0;\n        for (char c : s.toCharArray()) {\n            if (Character.isDigit(c)) {\n                num = num * 10 + (c - '0');\n            } else if (c == '[') {\n                stack.push(new Frame(cur.toString(), num));\n                cur = new StringBuilder();\n                num = 0;\n            } else if (c == ']') {\n                Frame f = stack.pop();\n                String inner = cur.toString().repeat(f.k());\n                cur = new StringBuilder(f.before() + inner);\n            } else {\n                cur.append(c);\n            }\n        }\n        return cur.toString();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private record Frame(String before, int k) {}\n    public String decodeString(String s) {",
+    "        Deque<Frame> stack = new ArrayDeque<>();\n        StringBuilder cur = new StringBuilder();",
+    "        int num = 0;\n        for (char c : s.toCharArray()) {",
+    "            if (Character.isDigit(c)) {",
+    "                num = num * 10 + (c - '0');\n            } else if (c == '[') {",
+    "                stack.push(new Frame(cur.toString(), num));",
+    "                cur = new StringBuilder();",
+    "                num = 0;\n            } else if (c == ']') {\n                Frame f = stack.pop();",
+    "                String inner = cur.toString().repeat(f.k());",
+    "                cur = new StringBuilder(f.before() + inner);\n            } else {",
+    "                cur.append(c);\n            }\n        }",
+    "        return cur.toString();\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def decodeString(self, s: str) -> str:",

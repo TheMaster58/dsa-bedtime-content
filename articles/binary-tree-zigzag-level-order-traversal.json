@@ -18,6 +18,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Do a normal BFS one level at a time. Children are always queued left then right; only the list you record for odd levels is reversed. (A ArrayDeque that appends to either end avoids the reverse.)"
+   },
    "style": "insight",
    "text": "Do a normal BFS one level at a time. Children are always queued left then right; only the list you record for odd levels is reversed. (A deque that appends to either end avoids the reverse.)",
    "title": "Don't change the traversal, change the output",
@@ -206,11 +209,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def zigzagLevelOrder(self, root: Optional[TreeNode]) -> List[List[int]]:\n        res = []\n        level = [root] if root else []\n        while level:\n            vals = [n.val for n in level]\n            res.append(vals if len(res) % 2 == 0 else vals[::-1])\n            level = [c for n in level for c in (n.left, n.right) if c]\n        return res",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public List<List<Integer>> zigzagLevelOrder(TreeNode root) {\n        List<List<Integer>> res = new ArrayList<>();\n        List<TreeNode> level = new ArrayList<>();\n        if (root != null) {\n            level.add(root);\n        }\n        while (!level.isEmpty()) {\n            List<Integer> vals = new ArrayList<>();\n            List<TreeNode> next = new ArrayList<>();\n            for (TreeNode n : level) {\n                vals.add(n.val);\n                if (n.left != null) {\n                    next.add(n.left);\n                }\n                if (n.right != null) {\n                    next.add(n.right);\n                }\n            }\n            if (res.size() % 2 == 1) {\n                Collections.reverse(vals);\n            }\n            res.add(vals);\n            level = next;\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 13,
+      "text": "The next level, always left to right."
+     },
+     {
+      "line": 23,
+      "text": "res.size() is the level number; odd levels read right to left."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

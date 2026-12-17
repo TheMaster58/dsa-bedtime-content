@@ -1,0 +1,89 @@
+{
+ "blocks": [
+  {
+   "text": "An `int` holds about ±2.1 billion. Go past that and it wraps around to the other end with no error. A `long` holds about ±9.2 × 10¹⁸. Python never overflows, so this is the trap Java adds.",
+   "type": "p"
+  },
+  {
+   "code": "int big = Integer.MAX_VALUE;\nSystem.out.println(big);  // 2147483647\nSystem.out.println(big + 1);  // -2147483648\nlong safe = (long) big + 1;\nSystem.out.println(safe);  // 2147483648\nSystem.out.println(Math.abs(Integer.MIN_VALUE));  // -2147483648",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Even `Math.abs(Integer.MIN_VALUE)` stays negative: +2,147,483,648 doesn't fit in an int.",
+   "type": "p"
+  },
+  {
+   "style": "warning",
+   "text": "`long x = a * b;` multiplies two ints first, overflows, and only then widens the wrong answer. Write `(long) a * b`.",
+   "title": "Cast before you multiply",
+   "type": "callout"
+  },
+  {
+   "code": "int a = 100_000, b = 100_000;\nlong wrong = a * b;\nlong right = (long) a * b;\nSystem.out.println(wrong);  // 1410065408\nSystem.out.println(right);  // 10000000000",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "The safe midpoint",
+   "type": "heading"
+  },
+  {
+   "text": "`(lo + hi) / 2` overflows when both are large. `lo + (hi - lo) / 2` can't, and gives the same answer.",
+   "type": "p"
+  },
+  {
+   "code": "int lo = 2_000_000_000, hi = 2_100_000_000;\nSystem.out.println((lo + hi) / 2);  // -97483648\nSystem.out.println(lo + (hi - lo) / 2);  // 2050000000",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Division and remainders",
+   "type": "heading"
+  },
+  {
+   "text": "Integer division drops the fraction, rounding towards zero, so `-7 / 2` is -3 (Python's `//` gives -4). The remainder `%` takes the sign of the left side. `Math.floorMod` gives the remainder you want for wrapping around.",
+   "type": "p"
+  },
+  {
+   "code": "System.out.println(7 / 2 + \" \" + -7 / 2);  // 3 -3\nSystem.out.println(7 % 3 + \" \" + -7 % 3);  // 1 -1\nSystem.out.println(Math.floorMod(-7, 3));  // 2\nSystem.out.println(7 / 2.0);  // 3.5\nSystem.out.println(1_000_000_007 % 10);  // 7",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "When a problem says \"return the answer modulo 10⁹ + 7\", take `% MOD` after every addition, and use `long` for any product before taking it.",
+   "title": "Mod as you go",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "`long`. The answer is past `Integer.MAX_VALUE`, so an `int` would wrap around to a wrong, possibly negative, number.",
+   "question": "Counting the ways to climb 50 stairs (about 2 × 10¹⁰). `int` or `long`?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "int, long and overflow"
+ ],
+ "schema": 2,
+ "signals": [
+  "int, long and overflow"
+ ],
+ "slug": "java-numbers",
+ "tagline": "Java's ints wrap around silently; know when to reach for long.",
+ "title": "int, long and overflow"
+}

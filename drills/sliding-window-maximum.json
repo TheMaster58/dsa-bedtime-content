@@ -40,6 +40,65 @@
   "space": "O(k)",
   "why": "Every index is pushed once and popped at most once. The deque never holds more than k indexes."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int[] res = new int[nums.length - k];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [1], k = 1",
+    "kind": "off-by-one",
+    "line": 4,
+    "want": "[1]",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int i = 0; i <= nums.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [1], k = 1",
+    "kind": "comparison",
+    "line": 5,
+    "want": "[1]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "while (!dq.isEmpty() || nums[dq.peekLast()] <= x) {",
+    "got": "raises NullPointerException",
+    "input": "nums = [1], k = 1",
+    "kind": "logic",
+    "line": 7,
+    "want": "[1]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    public int[] maxSlidingWindow(int[] nums, int k) {\n        Deque<Integer> dq = new ArrayDeque<>();\n        int[] res = new int[nums.length - k + 1];\n        for (int i = 0; i < nums.length; i++) {\n            int x = nums[i];\n            while (!dq.isEmpty() && nums[dq.peekLast()] <= x) {\n                dq.pollLast();\n            }\n            dq.addLast(i);\n            if (dq.peekFirst() <= i - k) {\n                dq.pollFirst();\n            }\n            if (i >= k - 1) {\n                res[i - k + 1] = nums[dq.peekFirst()];\n            }\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] maxSlidingWindow(int[] nums, int k) {",
+    "        Deque<Integer> dq = new ArrayDeque<>();",
+    "        int[] res = new int[nums.length - k + 1];",
+    "        for (int i = 0; i < nums.length; i++) {",
+    "            int x = nums[i];",
+    "            while (!dq.isEmpty() && nums[dq.peekLast()] <= x) {\n                dq.pollLast();\n            }",
+    "            dq.addLast(i);",
+    "            if (dq.peekFirst() <= i - k) {\n                dq.pollFirst();\n            }",
+    "            if (i >= k - 1) {",
+    "                res[i - k + 1] = nums[dq.peekFirst()];\n            }\n        }",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "locked": 1
+  },
+  "why": "Every index is pushed once and popped at most once. The ArrayDeque never holds more than k indexes."
+ },
  "order": {
   "chunks": [
    "from collections import deque",

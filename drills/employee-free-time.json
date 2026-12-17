@@ -27,6 +27,27 @@
   "space": "O(n)",
   "why": "n = total intervals; O(n log k) with a heap over k employees."
  },
+ "java": {
+  "code": "class Solution {\n    public List<Interval> employeeFreeTime(\n            List<List<Interval>> schedule) {\n        List<int[]> busy = new ArrayList<>();\n        for (List<Interval> emp : schedule) {\n            for (Interval iv : emp) {\n                busy.add(new int[] {iv.start, iv.end});\n            }\n        }\n        busy.sort(Comparator.comparingInt(b -> b[0]));\n        List<Interval> free = new ArrayList<>();\n        int end = busy.get(0)[1];\n        for (int[] b : busy.subList(1, busy.size())) {\n            if (b[0] > end) {\n                free.add(new Interval(end, b[0]));\n            }\n            end = Math.max(end, b[1]);\n        }\n        return free;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<Interval> employeeFreeTime(\n            List<List<Interval>> schedule) {",
+    "        List<int[]> busy = new ArrayList<>();",
+    "        for (List<Interval> emp : schedule) {",
+    "            for (Interval iv : emp) {",
+    "                busy.add(new int[] {iv.start, iv.end});\n            }\n        }",
+    "        busy.sort(Comparator.comparingInt(b -> b[0]));",
+    "        List<Interval> free = new ArrayList<>();",
+    "        int end = busy.get(0)[1];",
+    "        for (int[] b : busy.subList(1, busy.size())) {",
+    "            if (b[0] > end) {\n                free.add(new Interval(end, b[0]));\n            }",
+    "            end = Math.max(end, b[1]);\n        }",
+    "        return free;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def employeeFreeTime(self, schedule: '[[Interval]]') -> '[Interval]':",

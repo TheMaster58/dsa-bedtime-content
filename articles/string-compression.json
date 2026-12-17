@@ -1,0 +1,299 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Compress an array of characters in place. Each run of the same character becomes the character, followed by the run's length if it is more than 1. A length of 10 or more takes several characters. Return the new length; only the first that many characters matter.",
+   "type": "p"
+  },
+  {
+   "input": "chars = [\"a\",\"a\",\"b\",\"b\",\"c\",\"c\",\"c\"]",
+   "output": "6, with [\"a\",\"2\",\"b\",\"2\",\"c\",\"3\"]",
+   "type": "example"
+  },
+  {
+   "input": "chars = [\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]",
+   "output": "4, with [\"a\",\"b\",\"1\",\"2\"]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Use two pointers. `read` jumps over a whole run; `write` then puts down the letter and the digits of the count. A run of length k takes at most k characters to write, so `write` never passes `read` and never overwrites letters not yet read.",
+   "title": "Writing never overtakes reading",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A read pointer finds each run of the same letter. A write pointer writes the letter, then its count if it's more than 1, back into the same array.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "chars",
+       "pointers": {
+        "read": 0,
+        "write": 0
+       },
+       "values": [
+        "a",
+        "a",
+        "b",
+        "b",
+        "c",
+        "c",
+        "c"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "index 0",
+       "index 2",
+       "index 3",
+       "index 5"
+      ],
+      "question": "Where does read jump to?"
+     },
+     "caption": "Run of 'a' × 2: write \"a2\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "chars",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "pointers": {
+        "read": 2,
+        "write": 2
+       },
+       "values": [
+        "a",
+        "2",
+        "b",
+        "b",
+        "c",
+        "c",
+        "c"
+       ]
+      },
+      {
+       "items": [
+        [
+         "write",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Run of 'b' × 2: write \"b2\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "chars",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good"
+       },
+       "pointers": {
+        "read": 4,
+        "write": 4
+       },
+       "values": [
+        "a",
+        "2",
+        "b",
+        "2",
+        "c",
+        "c",
+        "c"
+       ]
+      },
+      {
+       "items": [
+        [
+         "write",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 3,
+      "choices": [
+       "index 3",
+       "index 4",
+       "index 5",
+       "index 6"
+      ],
+      "question": "Where does read jump to?"
+     },
+     "caption": "Run of 'c' × 3: write \"c3\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "chars",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good"
+       },
+       "pointers": {
+        "read": 6,
+        "write": 6
+       },
+       "values": [
+        "a",
+        "2",
+        "b",
+        "2",
+        "c",
+        "3",
+        "c"
+       ]
+      },
+      {
+       "items": [
+        [
+         "write",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Return 6: the first 6 characters are the answer.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "a",
+        "2",
+        "b",
+        "2",
+        "c",
+        "3"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def compress(self, chars: List[str]) -> int:\n        write = read = 0\n        while read < len(chars):\n            c = chars[read]\n            start = read\n            while read < len(chars) and chars[read] == c:\n                read += 1\n            chars[write] = c\n            write += 1\n            count = read - start\n            if count > 1:\n                for d in str(count):\n                    chars[write] = d\n                    write += 1\n        return write",
+   "java": {
+    "code": "class Solution {\n    public int compress(char[] chars) {\n        int write = 0, read = 0;\n        while (read < chars.length) {\n            char c = chars[read];\n            int start = read;\n            while (read < chars.length && chars[read] == c) {\n                read++;\n            }\n            chars[write++] = c;\n            int count = read - start;\n            if (count > 1) {\n                String digits = Integer.toString(count);\n                for (char d : digits.toCharArray()) {\n                    chars[write++] = d;\n                }\n            }\n        }\n        return write;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Skip the whole run."
+     },
+     {
+      "line": 12,
+      "text": "A single letter is written without a count."
+     },
+     {
+      "line": 14,
+      "text": "A count like 12 is written digit by digit."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Skip the whole run."
+    },
+    {
+     "line": 12,
+     "text": "A single letter is written without a count."
+    },
+    {
+     "line": 13,
+     "text": "A count like 12 is written digit by digit."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each character is read once; everything is written into the same array."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When the output is never longer than what's been read, write it into the same array behind the read pointer (Remove Duplicates, Move Zeroes).",
+   "title": "Pattern: read and write pointers",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1: a single letter stays as it is.",
+   "question": "chars = [\"a\"]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers",
+  "String"
+ ],
+ "schema": 2,
+ "signals": [
+  "run-length in place",
+  "return the new length"
+ ],
+ "slug": "string-compression",
+ "tagline": "Read pointer finds a run; write pointer writes the letter and its count.",
+ "title": "String Compression"
+}

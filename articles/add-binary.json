@@ -23,6 +23,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Walk both strings from the right with a carry. Each column's total is 0 to 3: write `total % 2`, carry `total / 2`. Keep going while either string has digits or the carry is 1; reverse at the end."
+   },
    "style": "insight",
    "text": "Walk both strings from the right with a carry. Each column's total is 0 to 3: write `total % 2`, carry `total // 2`. Keep going while either string has digits or the carry is 1; reverse at the end.",
    "title": "Same as decimal, with base 2",
@@ -350,11 +353,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def addBinary(self, a: str, b: str) -> str:\n        i, j, carry = len(a) - 1, len(b) - 1, 0\n        out = []\n        while i >= 0 or j >= 0 or carry:\n            total = carry\n            if i >= 0:\n                total += int(a[i])\n                i -= 1\n            if j >= 0:\n                total += int(b[j])\n                j -= 1\n            out.append(str(total % 2))\n            carry = total // 2\n        return \"\".join(reversed(out))",
+   "java": {
+    "code": "class Solution {\n    public String addBinary(String a, String b) {\n        int i = a.length() - 1, j = b.length() - 1, carry = 0;\n        StringBuilder out = new StringBuilder();\n        while (i >= 0 || j >= 0 || carry > 0) {\n            int total = carry;\n            if (i >= 0) {\n                total += a.charAt(i--) - '0';\n            }\n            if (j >= 0) {\n                total += b.charAt(j--) - '0';\n            }\n            out.append(total % 2);\n            carry = total / 2;\n        }\n        return out.reverse().toString();\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "A final carry adds one more digit."
+     },
+     {
+      "line": 16,
+      "text": "Digits were collected right to left."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -369,6 +386,10 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "`Integer.toBinaryString(Integer.parseInt(a, 2) + Integer.parseInt(b, 2))` works for short inputs, but overflows once they pass 31 digits, and interviewers want the digit loop anyway.",
+    "title": "In Java"
+   },
    "style": "tip",
    "text": "`bin(int(a, 2) + int(b, 2))[2:]` works, but interviewers want the digit loop.",
    "title": "In Python",
@@ -389,6 +410,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Same loop as Add Two Numbers and Plus One: `while (i >= 0 || j >= 0 || carry > 0)`."
+   },
    "style": "remember",
    "text": "Same loop as Add Two Numbers and Plus One: `while i or j or carry`.",
    "title": "Pattern: digit-by-digit addition",

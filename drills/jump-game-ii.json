@@ -40,6 +40,52 @@
   "space": "O(1)",
   "why": "One pass with three counters."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= nums.length - 1; i++) {",
+    "got": "1",
+    "input": "nums = [1]",
+    "kind": "comparison",
+    "line": 4,
+    "want": "0",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "far = Math.min(far, i + nums[i]);",
+    "got": "1",
+    "input": "nums = [2, 3, 1, 1, 4]",
+    "kind": "min-max",
+    "line": 5,
+    "want": "2",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   },
+   {
+    "buggy": "jumps += 2;",
+    "got": "4",
+    "input": "nums = [2, 3, 1, 1, 4]",
+    "kind": "step",
+    "line": 7,
+    "want": "2",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   }
+  ],
+  "code": "class Solution {\n    public int jump(int[] nums) {\n        int jumps = 0, end = 0, far = 0;\n        for (int i = 0; i < nums.length - 1; i++) {\n            far = Math.max(far, i + nums[i]);\n            if (i == end) {\n                jumps++;\n                end = far;\n            }\n        }\n        return jumps;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int jump(int[] nums) {",
+    "        int jumps = 0, end = 0, far = 0;",
+    "        for (int i = 0; i < nums.length - 1; i++) {",
+    "            far = Math.max(far, i + nums[i]);",
+    "            if (i == end) {",
+    "                jumps++;",
+    "                end = far;\n            }\n        }",
+    "        return jumps;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def jump(self, nums: List[int]) -> int:",

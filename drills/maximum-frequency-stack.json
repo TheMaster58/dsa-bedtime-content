@@ -27,6 +27,39 @@
   "space": "O(n)",
   "why": "Dict and list operations only."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "max = Math.min(max, f);",
+    "detail": "raises NullPointerException (Cannot invoke \"java.util.Deque.pop()\" because \"<local1>\" is null)",
+    "kind": "min-max",
+    "line": 9,
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class FreqStack {\n    private Map<Integer, Integer> freq = new HashMap<>();\n    private Map<Integer, Deque<Integer>> group =\n            new HashMap<>();\n    private int max = 0;\n\n    public void push(int val) {\n        int f = freq.merge(val, 1, Integer::sum);\n        max = Math.max(max, f);\n        group.computeIfAbsent(f, k -> new ArrayDeque<>())\n                .push(val);\n    }\n\n    public int pop() {\n        Deque<Integer> top = group.get(max);\n        int val = top.pop();\n        freq.merge(val, -1, Integer::sum);\n        if (top.isEmpty()) {\n            max--;\n        }\n        return val;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class FreqStack {\n    private Map<Integer, Integer> freq = new HashMap<>();\n    private Map<Integer, Deque<Integer>> group =\n            new HashMap<>();\n    private int max = 0;\n    public void push(int val) {",
+    "        int f = freq.merge(val, 1, Integer::sum);",
+    "        max = Math.max(max, f);",
+    "        group.computeIfAbsent(f, k -> new ArrayDeque<>())\n                .push(val);\n    }",
+    "    public int pop() {",
+    "        Deque<Integer> top = group.get(max);",
+    "        int val = top.pop();",
+    "        freq.merge(val, -1, Integer::sum);",
+    "        if (top.isEmpty()) {\n            max--;\n        }",
+    "        return val;\n    }\n}"
+   ],
+   "groups": [
+    [
+     7,
+     8
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import Counter, defaultdict",

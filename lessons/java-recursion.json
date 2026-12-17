@@ -1,0 +1,78 @@
+{
+ "blocks": [
+  {
+   "text": "A recursive solution is usually a public method LeetCode calls and a private helper that does the work. Shared state goes in fields of `Solution` or in extra parameters.",
+   "type": "p"
+  },
+  {
+   "code": "List<List<Integer>> res;\n\nvoid subsets(int[] nums, int i, List<Integer> path) {\n    if (i == nums.length) {\n        res.add(new ArrayList<>(path));\n        return;\n    }\n    subsets(nums, i + 1, path);\n    path.add(nums[i]);\n    subsets(nums, i + 1, path);\n    path.remove(path.size() - 1);\n}\n\nres = new ArrayList<>();\nsubsets(new int[] {1, 2}, 0, new ArrayList<>());\nSystem.out.println(res);  // [[], [2], [1], [1, 2]]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "`res.add(path)` stores the same list every time, and later changes empty it out. `new ArrayList<>(path)` saves a snapshot.",
+   "title": "Save a copy, not the list",
+   "type": "callout"
+  },
+  {
+   "style": "tip",
+   "text": "LeetCode runs many tests in one program, and a `static` field keeps its value between them. Use plain fields, and give them their starting values in the public method, as `res` is here.",
+   "title": "Set fields up in the public method",
+   "type": "callout"
+  },
+  {
+   "text": "Memo tables",
+   "type": "heading"
+  },
+  {
+   "text": "For memoised recursion, use an array filled with a \"not worked out yet\" value, or a `HashMap` when the states don't fit an array. Here 0 works as that value, since every answer is at least 1.",
+   "type": "p"
+  },
+  {
+   "code": "long[] memo = new long[91];\n\nlong ways(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    if (memo[n] == 0) {\n        memo[n] = ways(n - 1) + ways(n - 2);\n    }\n    return memo[n];\n}\n\nSystem.out.println(ways(10));  // 89\nSystem.out.println(ways(90));  // 4660046610375530309",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "How deep can it go?",
+   "type": "heading"
+  },
+  {
+   "text": "Each call takes room on the call stack, and a `StackOverflowError` ends the program when it runs out. A few thousand levels is always safe; around 10⁴ depends on the method and the machine; a path of 10⁵ nodes needs a loop with your own stack.",
+   "type": "p"
+  },
+  {
+   "code": "int depth(int n) {\n    return n == 0 ? 0 : 1 + depth(n - 1);\n}\n\nSystem.out.println(depth(1_000));  // 1000\nSystem.out.println(depth(1_000_000));\n// throws StackOverflowError",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Make it iterative: an `ArrayDeque` as an explicit stack does the same visits without using Java's call stack.",
+   "question": "Your DFS passes small tests but throws `StackOverflowError` on a 100,000-node linked-list-shaped tree. What do you change?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "Recursion and stack depth"
+ ],
+ "schema": 2,
+ "signals": [
+  "Recursion and stack depth"
+ ],
+ "slug": "java-recursion",
+ "tagline": "Helper methods, fields or parameters, memo tables, and how deep Java can go.",
+ "title": "Recursion and stack depth"
+}

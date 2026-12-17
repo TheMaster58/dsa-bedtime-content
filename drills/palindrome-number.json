@@ -40,6 +40,56 @@
   "space": "O(1)",
   "why": "Half of the digits are moved."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (x <= 0 || (x % 10 == 0 && x != 0)) {",
+    "got": "false",
+    "input": "x = 0",
+    "kind": "comparison",
+    "line": 3,
+    "want": "true",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "return true;",
+    "got": "true",
+    "input": "x = 10",
+    "kind": "return",
+    "line": 4,
+    "want": "false",
+    "why": "The method returns the opposite answer here."
+   },
+   {
+    "buggy": "int rev = 1;",
+    "got": "false",
+    "input": "x = 121",
+    "kind": "start-value",
+    "line": 6,
+    "want": "true",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isPalindrome(int x) {\n        if (x < 0 || (x % 10 == 0 && x != 0)) {\n            return false;\n        }\n        int rev = 0;\n        while (x > rev) {\n            rev = rev * 10 + x % 10;\n            x /= 10;\n        }\n        return x == rev || x == rev / 10;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isPalindrome(int x) {",
+    "        if (x < 0 || (x % 10 == 0 && x != 0)) {\n            return false;\n        }",
+    "        int rev = 0;",
+    "        while (x > rev) {",
+    "            rev = rev * 10 + x % 10;",
+    "            x /= 10;\n        }",
+    "        return x == rev || x == rev / 10;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def isPalindrome(self, x: int) -> bool:",
@@ -73,6 +123,9 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Return true if the integer `x` reads the same backwards. Try it without converting to a string."
+    },
     "text": "Return True if the integer `x` reads the same backwards. Try it without converting to a string.",
     "type": "p"
    },

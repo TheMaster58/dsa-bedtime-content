@@ -40,6 +40,32 @@
   "space": "O(n · d)",
   "why": "d = digits per number; each comparison builds two short strings."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= nums.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [0, 0]",
+    "kind": "comparison",
+    "line": 4,
+    "want": "\"0\"",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public String largestNumber(int[] nums) {\n        String[] s = new String[nums.length];\n        for (int i = 0; i < nums.length; i++) {\n            s[i] = String.valueOf(nums[i]);\n        }\n        Arrays.sort(s, (a, b) -> (b + a).compareTo(a + b));\n        if (s[0].equals(\"0\")) {\n            return \"0\";\n        }\n        return String.join(\"\", s);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public String largestNumber(int[] nums) {",
+    "        String[] s = new String[nums.length];",
+    "        for (int i = 0; i < nums.length; i++) {\n            s[i] = String.valueOf(nums[i]);\n        }",
+    "        Arrays.sort(s, (a, b) -> (b + a).compareTo(a + b));",
+    "        if (s[0].equals(\"0\")) {\n            return \"0\";\n        }",
+    "        return String.join(\"\", s);\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from functools import cmp_to_key",

@@ -349,11 +349,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def multiply(self, num1: str, num2: str) -> str:\n        m, n = len(num1), len(num2)\n        res = [0] * (m + n)\n        for i in range(m - 1, -1, -1):\n            for j in range(n - 1, -1, -1):\n                p = int(num1[i]) * int(num2[j]) + res[i + j + 1]\n                res[i + j + 1] = p % 10\n                res[i + j] += p // 10\n        s = \"\".join(map(str, res)).lstrip(\"0\")\n        return s or \"0\"",
+   "java": {
+    "code": "class Solution {\n    public String multiply(String num1, String num2) {\n        int m = num1.length(), n = num2.length();\n        int[] res = new int[m + n];\n        for (int i = m - 1; i >= 0; i--) {\n            for (int j = n - 1; j >= 0; j--) {\n                int a = num1.charAt(i) - '0';\n                int b = num2.charAt(j) - '0';\n                int p = a * b + res[i + j + 1];\n                res[i + j + 1] = p % 10;\n                res[i + j] += p / 10;\n            }\n        }\n        StringBuilder sb = new StringBuilder();\n        for (int d : res) {\n            if (sb.length() > 0 || d != 0) {\n                sb.append(d);\n            }\n        }\n        return sb.length() == 0 ? \"0\" : sb.toString();\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Big enough for any product."
+     },
+     {
+      "line": 7,
+      "text": "A digit character minus '0' is its value."
+     },
+     {
+      "line": 9,
+      "text": "Add what's already in that slot."
+     },
+     {
+      "line": 16,
+      "text": "Skip zeros until the first non-zero digit."
+     },
+     {
+      "line": 20,
+      "text": "\"0\" × anything leaves nothing: return \"0\"."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

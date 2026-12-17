@@ -133,11 +133,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def rotate(self, nums: List[int], k: int) -> None:\n        n = len(nums)\n        k %= n\n\n        def reverse(i, j):\n            while i < j:\n                nums[i], nums[j] = nums[j], nums[i]\n                i += 1\n                j -= 1\n\n        reverse(0, n - 1)\n        reverse(0, k - 1)\n        reverse(k, n - 1)",
+   "java": {
+    "code": "class Solution {\n    public void rotate(int[] nums, int k) {\n        int n = nums.length;\n        k %= n;\n        reverse(nums, 0, n - 1);\n        reverse(nums, 0, k - 1);\n        reverse(nums, k, n - 1);\n    }\n\n    private void reverse(int[] nums, int i, int j) {\n        while (i < j) {\n            int tmp = nums[i];\n            nums[i] = nums[j];\n            nums[j] = tmp;\n            i++;\n            j--;\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "k can be bigger than the array."
+     },
+     {
+      "line": 5,
+      "text": "Whole array, then the two parts."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

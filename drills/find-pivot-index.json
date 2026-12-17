@@ -1,0 +1,144 @@
+{
+ "bugs": [
+  {
+   "buggy": "left = 1",
+   "got": "-1",
+   "input": "nums = [0]",
+   "kind": "start-value",
+   "line": 4,
+   "want": "0",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "if left != total - left - x:",
+   "got": "-1",
+   "input": "nums = [0]",
+   "kind": "comparison",
+   "line": 6,
+   "want": "0",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def pivotIndex(self, nums: List[int]) -> int:\n        total = sum(nums)\n        left = 0\n        for i, x in enumerate(nums):\n            if left == total - left - x:\n                return i\n            left += x\n        return -1",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n · m)",
+   "O(2ⁿ)",
+   "O(k log n)",
+   "O(n)"
+  ],
+  "space": "O(1)",
+  "why": "Two passes: one for the total, one to find the pivot."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int total = 1;",
+    "got": "-1",
+    "input": "nums = [0]",
+    "kind": "start-value",
+    "line": 3,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "int left = 1;",
+    "got": "-1",
+    "input": "nums = [0]",
+    "kind": "start-value",
+    "line": 7,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "if (left != total - left - nums[i]) {",
+    "got": "-1",
+    "input": "nums = [0]",
+    "kind": "comparison",
+    "line": 9,
+    "want": "0",
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class Solution {\n    public int pivotIndex(int[] nums) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n        int left = 0;\n        for (int i = 0; i < nums.length; i++) {\n            if (left == total - left - nums[i]) {\n                return i;\n            }\n            left += nums[i];\n        }\n        return -1;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int pivotIndex(int[] nums) {",
+    "        int total = 0;",
+    "        for (int x : nums) {\n            total += x;\n        }",
+    "        int left = 0;",
+    "        for (int i = 0; i < nums.length; i++) {",
+    "            if (left == total - left - nums[i]) {\n                return i;\n            }",
+    "            left += nums[i];\n        }",
+    "        return -1;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def pivotIndex(self, nums: List[int]) -> int:",
+   "        total = sum(nums)",
+   "        left = 0",
+   "        for i, x in enumerate(nums):",
+   "            if left == total - left - x:\n                return i",
+   "            left += x",
+   "        return -1"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "find-pivot-index",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Tries",
+   "Heaps and top-k",
+   "Prefix and suffix",
+   "Hash maps and sets"
+  ],
+  "lesson": "prefix-sums",
+  "patterns": [
+   "Prefix sums"
+  ],
+  "problem": [
+   {
+    "text": "Return the leftmost index where the sum of the numbers strictly to its left equals the sum strictly to its right, or −1 if there is none. Past either end the sum is 0.",
+    "type": "p"
+   },
+   {
+    "explain": "1 + 7 + 3 = 11 = 5 + 6.",
+    "input": "nums = [1,7,3,6,5,6]",
+    "output": "3",
+    "type": "example"
+   },
+   {
+    "explain": "Nothing on the left (0) and 1 + (−1) = 0 on the right.",
+    "input": "nums = [2,1,-1]",
+    "output": "0",
+    "type": "example"
+   },
+   {
+    "input": "nums = [1,2,3]",
+    "output": "-1",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "left sum equals right sum",
+   "leftmost index"
+  ]
+ }
+}

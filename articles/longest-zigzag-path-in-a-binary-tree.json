@@ -1,0 +1,457 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A zigzag path starts at any node and goes down, switching between left and right child at every step. Its length is the number of steps. Return the longest zigzag path in the tree.",
+   "type": "p"
+  },
+  {
+   "explain": "Right, left, right.",
+   "input": "root = [1,null,1,1,1,null,null,1,1,null,1,null,null,null,1]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "input": "root = [1]",
+   "output": "0",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Pass two numbers down to each child: the length of a zigzag ending there by a left step, and by a right step. Going left from a node continues a path whose last step was right, so the left child gets `right + 1` (and its right-step count resets to 0). Going right gives the right child `left + 1`.",
+   "title": "The next step must turn",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "At each node keep two numbers: the longest zigzag ending here whose last step went left, and the one whose last step went right.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "6"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "At 1: arrived by a left step making 0, by a right step making 0.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left",
+         "0"
+        ],
+        [
+         "right",
+         "0"
+        ],
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At 2: arrived by a left step making 1, by a right step making 0.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left",
+         "1"
+        ],
+        [
+         "right",
+         "0"
+        ],
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At 3: arrived by a left step making 0, by a right step making 1.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left",
+         "0"
+        ],
+        [
+         "right",
+         "1"
+        ],
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "0",
+       "1",
+       "2",
+       "4"
+      ],
+      "question": "What is left after this step?"
+     },
+     "caption": "At 4: arrived by a left step making 2, by a right step making 0.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "5": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left",
+         "2"
+        ],
+        [
+         "right",
+         "0"
+        ],
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At 6: arrived by a left step making 0, by a right step making 3.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "12": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left",
+         "0"
+        ],
+        [
+         "right",
+         "3"
+        ],
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "At 5: arrived by a left step making 0, by a right step making 1.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "6": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left",
+         "0"
+        ],
+        [
+         "right",
+         "1"
+        ],
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "The longest zigzag has 3 steps.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree",
+       "marks": {
+        "0": "good",
+        "12": "good",
+        "2": "good",
+        "5": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        null,
+        null,
+        "4",
+        "5",
+        null,
+        null,
+        null,
+        null,
+        null,
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def longestZigZag(self, root: Optional[TreeNode]) -> int:\n        best = 0\n        def dfs(node, left, right):\n            nonlocal best\n            if not node:\n                return\n            best = max(best, left, right)\n            dfs(node.left, right + 1, 0)\n            dfs(node.right, 0, left + 1)\n        dfs(root, 0, 0)\n        return best",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    private int best = 0;\n\n    public int longestZigZag(TreeNode root) {\n        dfs(root, 0, 0);\n        return best;\n    }\n\n    private void dfs(TreeNode node, int left, int right) {\n        if (node == null) {\n            return;\n        }\n        best = Math.max(best, Math.max(left, right));\n        dfs(node.left, right + 1, 0);\n        dfs(node.right, 0, left + 1);\n    }\n}",
+    "notes": [
+     {
+      "line": 17,
+      "text": "A left step extends a path that last went right."
+     },
+     {
+      "line": 18,
+      "text": "A right step extends a path that last went left."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 9,
+     "text": "A left step extends a path that last went right; a new path starts too."
+    },
+    {
+     "line": 10,
+     "text": "A right step extends a path that last went left."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each node once; the call stack is as deep as the tree."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When a path's value depends on how you got here, carry that as arguments to the child calls.",
+   "title": "Pattern: pass state down a DFS",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1: left then left isn't a zigzag, so each path is one step.",
+   "question": "root = [1,2,null,3]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "alternate left and right",
+  "longest path"
+ ],
+ "slug": "longest-zigzag-path-in-a-binary-tree",
+ "tagline": "Carry two lengths down: last step left, last step right.",
+ "title": "Longest ZigZag Path in a Binary Tree"
+}

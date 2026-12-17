@@ -300,11 +300,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import deque\n\nclass Solution:\n    def wallsAndGates(self, rooms: List[List[int]]) -> None:\n        EMPTY = 2147483647\n        rows, cols = len(rooms), len(rooms[0])\n        q = deque((r, c) for r in range(rows) for c in range(cols) if rooms[r][c] == 0)\n        while q:\n            r, c = q.popleft()\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < rows and 0 <= y < cols and rooms[x][y] == EMPTY:\n                    rooms[x][y] = rooms[r][c] + 1\n                    q.append((x, y))",
+   "java": {
+    "code": "class Solution {\n    private static final int EMPTY = Integer.MAX_VALUE;\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n\n    public void wallsAndGates(int[][] rooms) {\n        int rows = rooms.length, cols = rooms[0].length;\n        Deque<int[]> q = new ArrayDeque<>();\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                if (rooms[r][c] == 0) {\n                    q.add(new int[] {r, c});\n                }\n            }\n        }\n        while (!q.isEmpty()) {\n            int[] cell = q.poll();\n            int r = cell[0], c = cell[1];\n            for (int[] d : DIRS) {\n                int x = r + d[0], y = c + d[1];\n                if (x >= 0 && x < rows && y >= 0 && y < cols\n                        && rooms[x][y] == EMPTY) {\n                    rooms[x][y] = rooms[r][c] + 1;\n                    q.add(new int[] {x, y});\n                }\n            }\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 2,
+      "text": "An empty room holds 2³¹ − 1, which is Integer.MAX_VALUE."
+     },
+     {
+      "line": 12,
+      "text": "Every gate starts the BFS."
+     },
+     {
+      "line": 22,
+      "text": "Only unreached rooms; walls (−1) and filled rooms are skipped."
+     },
+     {
+      "line": 23,
+      "text": "One step further than the room we came from."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

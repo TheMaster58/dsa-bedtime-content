@@ -40,6 +40,59 @@
   "space": "O(m · n)",
   "why": "One cell per pair of prefixes; one row suffices if you go right to left."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int[][] dp = new int[m][n + 1];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "s = \"a\", t = \"aa\"",
+    "kind": "off-by-one",
+    "line": 4,
+    "want": "0",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int i = 1; i < m; i++) {",
+    "got": "0",
+    "input": "s = \"babgbag\", t = \"bag\"",
+    "kind": "comparison",
+    "line": 6,
+    "want": "5",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "dp[i][j] = dp[i][j + 1];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "s = \"a\", t = \"aa\"",
+    "kind": "arithmetic",
+    "line": 8,
+    "want": "0",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int numDistinct(String s, String t) {\n        int m = t.length(), n = s.length();\n        int[][] dp = new int[m + 1][n + 1];\n        Arrays.fill(dp[0], 1);\n        for (int i = 1; i <= m; i++) {\n            for (int j = 1; j <= n; j++) {\n                dp[i][j] = dp[i][j - 1];\n                if (t.charAt(i - 1) == s.charAt(j - 1)) {\n                    dp[i][j] += dp[i - 1][j - 1];\n                }\n            }\n        }\n        return dp[m][n];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int numDistinct(String s, String t) {",
+    "        int m = t.length(), n = s.length();",
+    "        int[][] dp = new int[m + 1][n + 1];",
+    "        Arrays.fill(dp[0], 1);",
+    "        for (int i = 1; i <= m; i++) {",
+    "            for (int j = 1; j <= n; j++) {",
+    "                dp[i][j] = dp[i][j - 1];",
+    "                if (t.charAt(i - 1) == s.charAt(j - 1)) {",
+    "                    dp[i][j] += dp[i - 1][j - 1];\n                }\n            }\n        }",
+    "        return dp[m][n];\n    }\n}"
+   ],
+   "groups": [
+    [
+     3,
+     4
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def numDistinct(self, s: str, t: str) -> int:",

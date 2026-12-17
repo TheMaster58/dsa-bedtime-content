@@ -40,6 +40,60 @@
   "space": "O(1)",
   "why": "One count over the tasks; at most 26 distinct letters."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (c >= m) {",
+    "got": "7",
+    "input": "tasks = [\"A\", \"A\", \"A\", \"B\", \"B\", \"B\"], n = 2",
+    "kind": "comparison",
+    "line": 9,
+    "want": "8",
+    "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "int frame = (m + 1) * (n + 1) + withM;",
+    "got": "5",
+    "input": "tasks = [\"A\", \"A\", \"B\", \"B\"], n = 0",
+    "kind": "arithmetic",
+    "line": 16,
+    "want": "4",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   },
+   {
+    "buggy": "return Math.min(tasks.length, frame);",
+    "got": "3",
+    "input": "tasks = [\"A\", \"A\", \"B\", \"B\"], n = 0",
+    "kind": "min-max",
+    "line": 17,
+    "want": "4",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int leastInterval(char[] tasks, int n) {\n        int[] counts = new int[26];\n        for (char t : tasks) {\n            counts[t - 'A']++;\n        }\n        int m = 0, withM = 0;\n        for (int c : counts) {\n            if (c > m) {\n                m = c;\n                withM = 1;\n            } else if (c == m) {\n                withM++;\n            }\n        }\n        int frame = (m - 1) * (n + 1) + withM;\n        return Math.max(tasks.length, frame);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int leastInterval(char[] tasks, int n) {",
+    "        int[] counts = new int[26];",
+    "        for (char t : tasks) {\n            counts[t - 'A']++;\n        }",
+    "        int m = 0, withM = 0;",
+    "        for (int c : counts) {",
+    "            if (c > m) {",
+    "                m = c;",
+    "                withM = 1;\n            } else if (c == m) {",
+    "                withM++;\n            }\n        }",
+    "        int frame = (m - 1) * (n + 1) + withM;",
+    "        return Math.max(tasks.length, frame);\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import Counter",

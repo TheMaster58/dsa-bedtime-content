@@ -280,11 +280,29 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def findDuplicate(self, nums: List[int]) -> int:\n        slow = fast = 0\n        while True:\n            slow = nums[slow]\n            fast = nums[nums[fast]]\n            if slow == fast:\n                break\n        slow = 0\n        while slow != fast:\n            slow = nums[slow]\n            fast = nums[fast]\n        return slow",
+   "java": {
+    "code": "class Solution {\n    public int findDuplicate(int[] nums) {\n        int slow = 0, fast = 0;\n        do {\n            slow = nums[slow];\n            fast = nums[nums[fast]];\n        } while (slow != fast);\n        slow = 0;\n        while (slow != fast) {\n            slow = nums[slow];\n            fast = nums[fast];\n        }\n        return slow;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Two links per step."
+     },
+     {
+      "line": 7,
+      "text": "`do … while` runs the body once before testing, since both start equal at 0."
+     },
+     {
+      "line": 8,
+      "text": "The distance from the start to the entrance equals the distance from the meeting point onwards (mod the loop length)."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

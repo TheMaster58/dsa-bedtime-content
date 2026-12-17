@@ -366,11 +366,41 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\n\nclass Solution:\n    def minMeetingRooms(self, intervals: List[List[int]]) -> int:\n        intervals.sort()\n        ends = []  # min-heap: end time of each room in use\n        for start, end in intervals:\n            if ends and ends[0] <= start:\n                heapq.heapreplace(ends, end)  # reuse that room\n            else:\n                heapq.heappush(ends, end)     # open a new room\n        return len(ends)",
+   "java": {
+    "code": "class Solution {\n    public int minMeetingRooms(int[][] intervals) {\n        Arrays.sort(intervals,\n                Comparator.comparingInt(a -> a[0]));\n        PriorityQueue<Integer> ends = new PriorityQueue<>();\n        for (int[] iv : intervals) {\n            if (!ends.isEmpty() && ends.peek() <= iv[0]) {\n                ends.poll();\n            }\n            ends.add(iv[1]);\n        }\n        return ends.size();\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Sort by start time. `comparingInt` builds the comparison from one number per interval."
+     },
+     {
+      "line": 5,
+      "text": "A min-heap of each room's end time. Java's PriorityQueue is smallest-first by default."
+     },
+     {
+      "line": 7,
+      "text": "`peek` is the smallest end time: the room that frees up first."
+     },
+     {
+      "line": 8,
+      "text": "Reuse that room: take its old end time out…"
+     },
+     {
+      "line": 10,
+      "text": "…and put the new meeting's end in, whether the room is reused or new."
+     },
+     {
+      "line": 12,
+      "text": "Rooms are never closed, so the heap's size is the most ever needed."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -684,11 +684,45 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import Counter\n\nclass Solution:\n    def minWindow(self, s: str, t: str) -> str:\n        need = Counter(t)\n        window = {}\n        have, required = 0, len(need)\n        best_len, best_l = float('inf'), 0\n        left = 0\n        for right, ch in enumerate(s):\n            window[ch] = window.get(ch, 0) + 1\n            if ch in need and window[ch] == need[ch]:\n                have += 1\n            while have == required:          # valid: try shrinking\n                if right - left + 1 < best_len:\n                    best_len, best_l = right - left + 1, left\n                out = s[left]\n                window[out] -= 1\n                if out in need and window[out] < need[out]:\n                    have -= 1\n                left += 1\n        return \"\" if best_len == float('inf') else s[best_l:best_l + best_len]",
+   "java": {
+    "code": "class Solution {\n    public String minWindow(String s, String t) {\n        Map<Character, Integer> need = new HashMap<>();\n        for (char ch : t.toCharArray()) {\n            need.merge(ch, 1, Integer::sum);\n        }\n        Map<Character, Integer> window = new HashMap<>();\n        int have = 0, required = need.size();\n        int bestLen = Integer.MAX_VALUE, bestL = 0;\n        int left = 0;\n        for (int right = 0; right < s.length(); right++) {\n            char ch = s.charAt(right);\n            int count = window.merge(ch, 1, Integer::sum);\n            if (need.containsKey(ch) && count == need.get(ch)) {\n                have++;\n            }\n            while (have == required) {\n                if (right - left + 1 < bestLen) {\n                    bestLen = right - left + 1;\n                    bestL = left;\n                }\n                char out = s.charAt(left);\n                int after = window.merge(out, -1, Integer::sum);\n                int needed = need.getOrDefault(out, 0);\n                if (after < needed) {\n                    have--;\n                }\n                left++;\n            }\n        }\n        return bestLen == Integer.MAX_VALUE\n                ? \"\" : s.substring(bestL, bestL + bestLen);\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "`merge` adds 1, or puts 1 if the letter is new."
+     },
+     {
+      "line": 8,
+      "text": "`required` counts distinct letters, so t = \"AAB\" needs 2: two As and one B."
+     },
+     {
+      "line": 13,
+      "text": "`merge` returns the new count."
+     },
+     {
+      "line": 14,
+      "text": "`==`, not `>=`: count the letter once, the moment it's fully covered."
+     },
+     {
+      "line": 17,
+      "text": "Valid: try shrinking, recording the shortest."
+     },
+     {
+      "line": 24,
+      "text": "Letters t doesn't use need 0, so dropping them never breaks the window."
+     },
+     {
+      "line": 26,
+      "text": "Just dropped below what's needed: no longer valid."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

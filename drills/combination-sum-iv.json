@@ -40,6 +40,57 @@
   "space": "O(target)",
   "why": "Each amount looks at every number once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int[] dp = new int[target];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [9], target = 3",
+    "kind": "off-by-one",
+    "line": 3,
+    "want": "0",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int t = 1; t < target; t++) {",
+    "got": "0",
+    "input": "nums = [1, 2, 3], target = 4",
+    "kind": "comparison",
+    "line": 5,
+    "want": "7",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "dp[t] += dp[t + x];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [1, 2, 3], target = 4",
+    "kind": "arithmetic",
+    "line": 8,
+    "want": "7",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int combinationSum4(int[] nums, int target) {\n        int[] dp = new int[target + 1];\n        dp[0] = 1;\n        for (int t = 1; t <= target; t++) {\n            for (int x : nums) {\n                if (x <= t) {\n                    dp[t] += dp[t - x];\n                }\n            }\n        }\n        return dp[target];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int combinationSum4(int[] nums, int target) {",
+    "        int[] dp = new int[target + 1];",
+    "        dp[0] = 1;",
+    "        for (int t = 1; t <= target; t++) {",
+    "            for (int x : nums) {",
+    "                if (x <= t) {",
+    "                    dp[t] += dp[t - x];\n                }\n            }\n        }",
+    "        return dp[target];\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:",

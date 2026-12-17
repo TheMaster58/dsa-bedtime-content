@@ -194,11 +194,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def combinationSum4(self, nums: List[int], target: int) -> int:\n        dp = [1] + [0] * target\n        for t in range(1, target + 1):\n            for x in nums:\n                if x <= t:\n                    dp[t] += dp[t - x]\n        return dp[target]",
+   "java": {
+    "code": "class Solution {\n    public int combinationSum4(int[] nums, int target) {\n        int[] dp = new int[target + 1];\n        dp[0] = 1;\n        for (int t = 1; t <= target; t++) {\n            for (int x : nums) {\n                if (x <= t) {\n                    dp[t] += dp[t - x];\n                }\n            }\n        }\n        return dp[target];\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Amount outside, numbers inside → orderings."
+     },
+     {
+      "line": 8,
+      "text": "Sequences ending with x. Entries the answer doesn't need can pass the int range and wrap; the answer itself always fits."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

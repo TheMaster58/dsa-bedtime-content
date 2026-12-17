@@ -1,0 +1,296 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Read a binary tree's leaves from left to right to get its leaf value sequence. Return true if two trees have the same sequence.",
+   "type": "p"
+  },
+  {
+   "explain": "Both read 6, 7, 4, 9, 8.",
+   "input": "root1 = [3,5,1,6,2,9,8,null,null,7,4], root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "explain": "2, 3 against 3, 2.",
+   "input": "root1 = [1,2,3], root2 = [1,3,2]",
+   "output": "false",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "A DFS that goes into the left child before the right meets the leaves exactly from left to right. Collect them for each tree and compare the two lists.",
+   "title": "Depth first, left first, finds leaves in order",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Visit each tree depth first, left before right, and write down the leaves in the order you meet them.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree 1",
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "9",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      },
+      {
+       "kind": "tree",
+       "label": "tree 2",
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "7",
+        "4",
+        "2",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "9",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Tree 1's leaves: [6, 7, 4, 9, 8].",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree 1",
+       "marks": {
+        "10": "good",
+        "3": "good",
+        "5": "good",
+        "6": "good",
+        "9": "good"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "2",
+        "9",
+        "8",
+        null,
+        null,
+        "7",
+        "4"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "leaves 1",
+       "values": [
+        "6",
+        "7",
+        "4",
+        "9",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Tree 2's leaves: [6, 7, 4, 9, 8].",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "tree 2",
+       "marks": {
+        "13": "good",
+        "14": "good",
+        "3": "good",
+        "4": "good",
+        "5": "good"
+       },
+       "values": [
+        "3",
+        "5",
+        "1",
+        "6",
+        "7",
+        "4",
+        "2",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "9",
+        "8"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "leaves 2",
+       "values": [
+        "6",
+        "7",
+        "4",
+        "9",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The sequences match, so the trees are leaf-similar.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "leaves 1",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "6",
+        "7",
+        "4",
+        "9",
+        "8"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "leaves 2",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "6",
+        "7",
+        "4",
+        "9",
+        "8"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "true",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def leafSimilar(self, root1: Optional[TreeNode], root2: Optional[TreeNode]) -> bool:\n        def leaves(node, out):\n            if not node:\n                return out\n            if not node.left and not node.right:\n                out.append(node.val)\n            leaves(node.left, out)\n            leaves(node.right, out)\n            return out\n        return leaves(root1, []) == leaves(root2, [])",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public boolean leafSimilar(TreeNode root1, TreeNode root2) {\n        List<Integer> a = new ArrayList<>();\n        List<Integer> b = new ArrayList<>();\n        leaves(root1, a);\n        leaves(root2, b);\n        return a.equals(b);\n    }\n\n    private void leaves(TreeNode node, List<Integer> out) {\n        if (node == null) {\n            return;\n        }\n        if (node.left == null && node.right == null) {\n            out.add(node.val);\n        }\n        leaves(node.left, out);\n        leaves(node.right, out);\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Same values in the same order."
+     },
+     {
+      "line": 17,
+      "text": "A leaf has no children."
+     },
+     {
+      "line": 20,
+      "text": "Left before right keeps the leaves in order."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "A leaf has no children."
+    },
+    {
+     "line": 8,
+     "text": "Left before right keeps the leaves in order."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n + m)",
+   "time": "O(n + m)",
+   "type": "complexity",
+   "why": "Every node of both trees is visited once; the leaf lists and the call stack take space."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Pass one list down the recursion and add to it at the nodes you care about. The visiting order decides the list's order.",
+   "title": "Pattern: DFS that collects",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "false: the only leaves are 1 and 2.",
+   "question": "root1 = [1], root2 = [2]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "leaf value sequence",
+  "left to right"
+ ],
+ "slug": "leaf-similar-trees",
+ "tagline": "List each tree's leaves left to right, then compare the lists.",
+ "title": "Leaf-Similar Trees"
+}

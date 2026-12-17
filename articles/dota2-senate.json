@@ -1,0 +1,238 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Senators from two parties, Radiant (`R`) and Dire (`D`), act in order, round after round. On a turn a senator can ban one senator from the other party, who then loses all future turns. When only one party has senators left, it wins. Everyone plays their best. Return \"Radiant\" or \"Dire\".",
+   "type": "p"
+  },
+  {
+   "explain": "R goes first and bans D.",
+   "input": "senate = \"RD\"",
+   "output": "\"Radiant\"",
+   "type": "example"
+  },
+  {
+   "explain": "R bans the first D; the second D bans R.",
+   "input": "senate = \"RDD\"",
+   "output": "\"Dire\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The best move is to ban the opponent whose turn comes soonest, before they can ban one of yours. Keep each party's turn numbers in a queue. Compare the two fronts: the earlier one bans the other and rejoins the back with its turn plus `n`, which places it in the next round.",
+   "title": "Ban the next opponent in line",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Two queues of turn numbers. The senator with the earlier turn bans the other one, then goes to the back of their queue for the next round (turn + 3).",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "senate",
+       "values": [
+        "R",
+        "D",
+        "D"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "Radiant queue",
+       "values": [
+        "0"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "Dire queue",
+       "values": [
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Radiant at turn 0 goes before Dire at turn 1: Dire 1 is banned, Radiant returns as 3.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "senate",
+       "values": [
+        "R",
+        "D",
+        "D"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "Radiant queue",
+       "values": [
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "Dire queue",
+       "values": [
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Dire at turn 2 goes before Radiant at turn 3: Radiant 3 is banned, Dire returns as 5.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "senate",
+       "values": [
+        "R",
+        "D",
+        "D"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "Radiant queue",
+       "values": []
+      },
+      {
+       "kind": "array",
+       "label": "Dire queue",
+       "values": [
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Only Dire is left, so it wins.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "senate",
+       "values": [
+        "R",
+        "D",
+        "D"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "Radiant queue",
+       "values": []
+      },
+      {
+       "kind": "array",
+       "label": "Dire queue",
+       "values": [
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "Dire",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def predictPartyVictory(self, senate: str) -> str:\n        n = len(senate)\n        r = deque(i for i, c in enumerate(senate) if c == \"R\")\n        d = deque(i for i, c in enumerate(senate) if c == \"D\")\n        while r and d:\n            a, b = r.popleft(), d.popleft()\n            if a < b:\n                r.append(a + n)\n            else:\n                d.append(b + n)\n        return \"Radiant\" if r else \"Dire\"",
+   "java": {
+    "code": "class Solution {\n    public String predictPartyVictory(String senate) {\n        int n = senate.length();\n        Deque<Integer> r = new ArrayDeque<>();\n        Deque<Integer> d = new ArrayDeque<>();\n        for (int i = 0; i < n; i++) {\n            if (senate.charAt(i) == 'R') {\n                r.add(i);\n            } else {\n                d.add(i);\n            }\n        }\n        while (!r.isEmpty() && !d.isEmpty()) {\n            int a = r.poll();\n            int b = d.poll();\n            if (a < b) {\n                r.add(a + n);\n            } else {\n                d.add(b + n);\n            }\n        }\n        return r.isEmpty() ? \"Dire\" : \"Radiant\";\n    }\n}",
+    "notes": [
+     {
+      "line": 16,
+      "text": "The earlier turn acts first and bans the other front."
+     },
+     {
+      "line": 17,
+      "text": "Same senator, next round."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 8,
+     "text": "The earlier turn acts first and bans the other front."
+    },
+    {
+     "line": 9,
+     "text": "Same senator, next round: after everyone still waiting this round."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each comparison removes one senator for good."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "To simulate players taking turns in rounds, keep turn numbers in queues and send a player who acts to the back with turn + n.",
+   "title": "Pattern: queues for rounds of turns",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"Dire\": the two Ds ban two Rs, the last R bans one D, and the other D bans it.",
+   "question": "senate = \"DDRRR\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Queue",
+ "minutes": 5,
+ "patterns": [
+  "Queue",
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "ban an opponent",
+  "which party wins"
+ ],
+ "slug": "dota2-senate",
+ "tagline": "Two queues of turns: the earlier senator bans the other and goes round again.",
+ "title": "Dota2 Senate"
+}

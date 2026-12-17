@@ -316,11 +316,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def sortedArrayToBST(self, nums: List[int]) -> Optional[TreeNode]:\n        def build(lo, hi):\n            if lo > hi:\n                return None\n            mid = (lo + hi) // 2\n            return TreeNode(nums[mid], build(lo, mid - 1), build(mid + 1, hi))\n\n        return build(0, len(nums) - 1)",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public TreeNode sortedArrayToBST(int[] nums) {\n        return build(nums, 0, nums.length - 1);\n    }\n\n    private TreeNode build(int[] nums, int lo, int hi) {\n        if (lo > hi) {\n            return null;\n        }\n        int mid = (lo + hi) / 2;\n        return new TreeNode(nums[mid], build(nums, lo, mid - 1),\n                build(nums, mid + 1, hi));\n    }\n}",
+    "notes": [
+     {
+      "line": 9,
+      "text": "Indexes, not copies of the array."
+     },
+     {
+      "line": 13,
+      "text": "The middle splits the range evenly."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

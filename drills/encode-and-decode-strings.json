@@ -34,6 +34,50 @@
   "space": "O(n)",
   "why": "n = total characters. Each is written and read once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int i = 1;",
+    "detail": "\"\")",
+    "kind": "start-value",
+    "line": 12,
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "res.add(s.substring(j - 1, j + 1 + length));",
+    "detail": "decode(encode([''])) gave ['0#']",
+    "kind": "arithmetic",
+    "line": 16,
+    "why": "A `+` became `-`, so the computed value is wrong."
+   },
+   {
+    "buggy": "i = j + length;",
+    "detail": "\"\")",
+    "kind": "off-by-one",
+    "line": 17,
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Codec {\n    public String encode(List<String> strs) {\n        StringBuilder sb = new StringBuilder();\n        for (String s : strs) {\n            sb.append(s.length()).append('#').append(s);\n        }\n        return sb.toString();\n    }\n\n    public List<String> decode(String s) {\n        List<String> res = new ArrayList<>();\n        int i = 0;\n        while (i < s.length()) {\n            int j = s.indexOf('#', i);\n            int length = Integer.parseInt(s.substring(i, j));\n            res.add(s.substring(j + 1, j + 1 + length));\n            i = j + 1 + length;\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Codec {\n    public String encode(List<String> strs) {",
+    "        StringBuilder sb = new StringBuilder();",
+    "        for (String s : strs) {\n            sb.append(s.length()).append('#').append(s);\n        }",
+    "        return sb.toString();\n    }",
+    "    public List<String> decode(String s) {",
+    "        List<String> res = new ArrayList<>();",
+    "        int i = 0;\n        while (i < s.length()) {",
+    "            int j = s.indexOf('#', i);",
+    "            int length = Integer.parseInt(s.substring(i, j));",
+    "            res.add(s.substring(j + 1, j + 1 + length));",
+    "            i = j + 1 + length;\n        }",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Codec:\n    def encode(self, strs: List[str]) -> str:",

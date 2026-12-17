@@ -445,11 +445,19 @@
   },
   {
    "code": "def bits_set(n):\n    count = 0\n    while n:\n        n &= n - 1          # drop the lowest 1 bit\n        count += 1\n    return count\n\ndef is_power_of_two(n):\n    return n > 0 and n & (n - 1) == 0",
+   "java": {
+    "code": "int bitsSet(int n) {\n    int count = 0;\n    while (n != 0) {\n        n &= n - 1;        // drop the lowest 1 bit\n        count++;\n    }\n    return count;\n}\n\nboolean isPowerOfTwo(int n) {\n    return n > 0 && (n & (n - 1)) == 0;   // & needs brackets\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "The top bit is the sign, so shifting a negative number with `>>` keeps it negative and a \"until n is 0\" loop never ends. Use `>>>`, which fills with zeros.",
+    "title": "Java's int is 32 bits"
+   },
    "style": "warning",
    "text": "Negative numbers have infinitely many leading 1s in Python. For 32-bit tricks, mask with `& 0xFFFFFFFF` and convert back at the end.",
    "title": "Python's integers never overflow",

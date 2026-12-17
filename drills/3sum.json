@@ -40,6 +40,62 @@
   "space": "O(1) extra",
   "why": "For each of n fixed numbers, the two pointers sweep the rest once. Sorting adds O(n log n), which is smaller. (Python's sort uses some memory internally, but we add nothing big ourselves.)"
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= nums.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [0, 0, 0, 0]",
+    "kind": "comparison",
+    "line": 5,
+    "want": "[[0, 0, 0]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (i > 0 || nums[i] == nums[i - 1]) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [0, 0, 0, 0]",
+    "kind": "logic",
+    "line": 9,
+    "want": "[[0, 0, 0]]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "int l = i + 1, r = nums.length;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [0, 0, 0, 0]",
+    "kind": "off-by-one",
+    "line": 12,
+    "want": "[[0, 0, 0]]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public List<List<Integer>> threeSum(int[] nums) {\n        Arrays.sort(nums);\n        List<List<Integer>> res = new ArrayList<>();\n        for (int i = 0; i < nums.length; i++) {\n            if (nums[i] > 0) {\n                break;\n            }\n            if (i > 0 && nums[i] == nums[i - 1]) {\n                continue;\n            }\n            int l = i + 1, r = nums.length - 1;\n            while (l < r) {\n                int s = nums[i] + nums[l] + nums[r];\n                if (s < 0) {\n                    l++;\n                } else if (s > 0) {\n                    r--;\n                } else {\n                    res.add(List.of(nums[i], nums[l], nums[r]));\n                    l++;\n                    r--;\n                    while (l < r && nums[l] == nums[l - 1]) {\n                        l++;\n                    }\n                }\n            }\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<List<Integer>> threeSum(int[] nums) {",
+    "        Arrays.sort(nums);\n        List<List<Integer>> res = new ArrayList<>();",
+    "        for (int i = 0; i < nums.length; i++) {",
+    "            if (nums[i] > 0) {\n                break;\n            }",
+    "            if (i > 0 && nums[i] == nums[i - 1]) {\n                continue;\n            }",
+    "            int l = i + 1, r = nums.length - 1;\n            while (l < r) {",
+    "                int s = nums[i] + nums[l] + nums[r];\n                if (s < 0) {",
+    "                    l++;\n                } else if (s > 0) {\n                    r--;\n                } else {",
+    "                    res.add(List.of(nums[i], nums[l], nums[r]));",
+    "                    l++;\n                    r--;\n                    while (l < r && nums[l] == nums[l - 1]) {",
+    "                        l++;\n                    }\n                }\n            }\n        }",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [
+    [
+     3,
+     4
+    ]
+   ],
+   "locked": 1
+  },
+  "why": "For each of n fixed numbers, the two pointers sweep the rest once. Sorting adds O(n log n), which is smaller. (Java's sort for an int[] uses a little stack space, but we add nothing big ourselves.)"
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:",

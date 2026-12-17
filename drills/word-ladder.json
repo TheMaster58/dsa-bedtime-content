@@ -40,6 +40,56 @@
   "space": "O(n · L²)",
   "why": "n words of length L; each makes L patterns of length L."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (wordList.contains(endWord)) {",
+    "got": "0",
+    "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\"]",
+    "kind": "logic",
+    "line": 4,
+    "want": "5",
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "for (int i = 0; i <= w.length(); i++) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\"]",
+    "kind": "comparison",
+    "line": 9,
+    "want": "5",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "length += 2;",
+    "got": "9",
+    "input": "beginWord = \"hit\", endWord = \"cog\", wordList = [\"hot\", \"dot\", \"dog\", \"lot\", \"log\", \"cog\"]",
+    "kind": "step",
+    "line": 36,
+    "want": "5",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   }
+  ],
+  "code": "class Solution {\n    public int ladderLength(String beginWord,\n            String endWord, List<String> wordList) {\n        if (!wordList.contains(endWord)) {\n            return 0;\n        }\n        Map<String, List<String>> groups = new HashMap<>();\n        for (String w : wordList) {\n            for (int i = 0; i < w.length(); i++) {\n                String p = pattern(w, i);\n                groups.computeIfAbsent(p,\n                        k -> new ArrayList<>()).add(w);\n            }\n        }\n        Deque<String> q = new ArrayDeque<>();\n        q.add(beginWord);\n        Set<String> seen = new HashSet<>(Set.of(beginWord));\n        int length = 1;\n        while (!q.isEmpty()) {\n            int size = q.size();\n            for (int k = 0; k < size; k++) {\n                String w = q.poll();\n                if (w.equals(endWord)) {\n                    return length;\n                }\n                for (int i = 0; i < w.length(); i++) {\n                    List<String> group = groups.getOrDefault(\n                            pattern(w, i), List.of());\n                    for (String next : group) {\n                        if (seen.add(next)) {\n                            q.add(next);\n                        }\n                    }\n                }\n            }\n            length++;\n        }\n        return 0;\n    }\n\n    private String pattern(String w, int i) {\n        return w.substring(0, i) + \"*\" + w.substring(i + 1);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int ladderLength(String beginWord,\n            String endWord, List<String> wordList) {",
+    "        if (!wordList.contains(endWord)) {\n            return 0;\n        }\n        Map<String, List<String>> groups = new HashMap<>();",
+    "        for (String w : wordList) {\n            for (int i = 0; i < w.length(); i++) {\n                String p = pattern(w, i);",
+    "                groups.computeIfAbsent(p,\n                        k -> new ArrayList<>()).add(w);\n            }\n        }",
+    "        Deque<String> q = new ArrayDeque<>();\n        q.add(beginWord);\n        Set<String> seen = new HashSet<>(Set.of(beginWord));\n        int length = 1;\n        while (!q.isEmpty()) {",
+    "            int size = q.size();\n            for (int k = 0; k < size; k++) {\n                String w = q.poll();",
+    "                if (w.equals(endWord)) {\n                    return length;\n                }\n                for (int i = 0; i < w.length(); i++) {",
+    "                    List<String> group = groups.getOrDefault(\n                            pattern(w, i), List.of());\n                    for (String next : group) {\n                        if (seen.add(next)) {",
+    "                            q.add(next);\n                        }\n                    }\n                }\n            }",
+    "            length++;\n        }",
+    "        return 0;\n    }",
+    "    private String pattern(String w, int i) {\n        return w.substring(0, i) + \"*\" + w.substring(i + 1);\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import defaultdict, deque",

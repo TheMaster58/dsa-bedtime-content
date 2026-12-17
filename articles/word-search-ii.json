@@ -516,11 +516,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:\n        root = {}\n        for w in words:                      # build the trie\n            node = root\n            for ch in w:\n                node = node.setdefault(ch, {})\n            node['$'] = w                    # store the word at its end\n        rows, cols = len(board), len(board[0])\n        found = []\n\n        def dfs(r, c, parent):\n            ch = board[r][c]\n            node = parent[ch]\n            if '$' in node:\n                found.append(node.pop('$'))  # report each word once\n            board[r][c] = '#'\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= nr < rows and 0 <= nc < cols and board[nr][nc] in node:\n                    dfs(nr, nc, node)\n            board[r][c] = ch\n            if not node:                     # nothing left below: prune\n                parent.pop(ch)\n\n        for r in range(rows):\n            for c in range(cols):\n                if board[r][c] in root:\n                    dfs(r, c, root)\n        return found",
+   "java": {
+    "code": "class Solution {\n    private static class Node {\n        Map<Character, Node> children = new HashMap<>();\n        String word;\n    }\n\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n    private char[][] board;\n    private List<String> found;\n\n    public List<String> findWords(\n            char[][] board, String[] words) {\n        Node root = new Node();\n        for (String w : words) {\n            Node node = root;\n            for (char ch : w.toCharArray()) {\n                node = node.children\n                        .computeIfAbsent(ch, c -> new Node());\n            }\n            node.word = w;\n        }\n        this.board = board;\n        found = new ArrayList<>();\n        for (int r = 0; r < board.length; r++) {\n            for (int c = 0; c < board[0].length; c++) {\n                if (root.children.containsKey(board[r][c])) {\n                    dfs(r, c, root);\n                }\n            }\n        }\n        return found;\n    }\n\n    private void dfs(int r, int c, Node parent) {\n        char ch = board[r][c];\n        Node node = parent.children.get(ch);\n        if (node.word != null) {\n            found.add(node.word);\n            node.word = null;\n        }\n        board[r][c] = '#';\n        for (int[] d : DIRS) {\n            int nr = r + d[0], nc = c + d[1];\n            boolean inside = nr >= 0 && nr < board.length\n                    && nc >= 0 && nc < board[0].length;\n            if (inside && node.children\n                    .containsKey(board[nr][nc])) {\n                dfs(nr, nc, node);\n            }\n        }\n        board[r][c] = ch;\n        if (node.children.isEmpty() && node.word == null) {\n            parent.children.remove(ch);\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "The whole word, stored at its last letter, so there's no need to rebuild it from the path."
+     },
+     {
+      "line": 15,
+      "text": "Build the trie."
+     },
+     {
+      "line": 40,
+      "text": "Clearing the word stops it being found twice."
+     },
+     {
+      "line": 48,
+      "text": "Only step to a neighbour whose letter continues some word."
+     },
+     {
+      "line": 54,
+      "text": "Once a branch has no words left, delete it so later searches skip it."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

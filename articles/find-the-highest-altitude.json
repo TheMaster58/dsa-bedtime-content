@@ -1,0 +1,328 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A biker starts at altitude 0. `gain[i]` is the change in altitude between point `i` and point `i + 1`. Return the highest altitude of any point.",
+   "type": "p"
+  },
+  {
+   "explain": "The altitudes are 0, −5, −4, 1, 1, −6.",
+   "input": "gain = [-5,1,5,0,-7]",
+   "output": "1",
+   "type": "example"
+  },
+  {
+   "explain": "Every later point is lower than the start.",
+   "input": "gain = [-4,-3,-2,-1,4,3,2]",
+   "output": "0",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The altitude at each point is the sum of the gains before it. Keep a running total and its maximum. Start the maximum at 0, because the starting point counts.",
+   "title": "Altitudes are prefix sums",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Start at altitude 0. Each gain moves you up or down. Keep the highest altitude seen, counting the start.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "values": [
+        "-5",
+        "1",
+        "5",
+        "0",
+        "-7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "altitude",
+         "0"
+        ],
+        [
+         "highest",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "-7",
+       "-6",
+       "-5",
+       "0"
+      ],
+      "question": "What is altitude after this step?"
+     },
+     "caption": "−5: altitude -5.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "-5",
+        "1",
+        "5",
+        "0",
+        "-7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "altitude",
+         "-5"
+        ],
+        [
+         "highest",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "+1: altitude -4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "-5",
+        "1",
+        "5",
+        "0",
+        "-7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "altitude",
+         "-4"
+        ],
+        [
+         "highest",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "-4",
+       "1",
+       "2",
+       "3"
+      ],
+      "question": "What is altitude after this step?"
+     },
+     "caption": "+5: altitude 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "-5",
+        "1",
+        "5",
+        "0",
+        "-7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "altitude",
+         "1"
+        ],
+        [
+         "highest",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "+0: altitude 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "-5",
+        "1",
+        "5",
+        "0",
+        "-7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "altitude",
+         "1"
+        ],
+        [
+         "highest",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "−7: altitude -6.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "gain",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "-5",
+        "1",
+        "5",
+        "0",
+        "-7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "altitude",
+         "-6"
+        ],
+        [
+         "highest",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def largestAltitude(self, gain: List[int]) -> int:\n        altitude = highest = 0\n        for g in gain:\n            altitude += g\n            highest = max(highest, altitude)\n        return highest",
+   "java": {
+    "code": "class Solution {\n    public int largestAltitude(int[] gain) {\n        int altitude = 0;\n        int highest = 0;\n        for (int g : gain) {\n            altitude += g;\n            highest = Math.max(highest, altitude);\n        }\n        return highest;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "The start is a point too, at altitude 0."
+     },
+     {
+      "line": 6,
+      "text": "The running total is the altitude at the next point."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "The start is a point too, at altitude 0."
+    },
+    {
+     "line": 5,
+     "text": "The running total is the altitude at the next point."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "A list of changes becomes a list of positions by adding as you go.",
+   "title": "Pattern: prefix sums",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "3: the two points are 0 and 3.",
+   "question": "gain = [3]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Prefix sums"
+ ],
+ "schema": 2,
+ "signals": [
+  "running total",
+  "highest point"
+ ],
+ "slug": "find-the-highest-altitude",
+ "tagline": "Running total of the gains; keep its maximum, starting from 0.",
+ "title": "Find the Highest Altitude"
+}

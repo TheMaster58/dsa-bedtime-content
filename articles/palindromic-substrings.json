@@ -229,11 +229,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def countSubstrings(self, s: str) -> int:\n        count = 0\n        for i in range(len(s)):\n            for l, r in ((i, i), (i, i + 1)):   # odd, even centres\n                while l >= 0 and r < len(s) and s[l] == s[r]:\n                    count += 1\n                    l, r = l - 1, r + 1\n        return count",
+   "java": {
+    "code": "class Solution {\n    public int countSubstrings(String s) {\n        int count = 0;\n        for (int i = 0; i < s.length(); i++) {\n            count += expand(s, i, i) + expand(s, i, i + 1);\n        }\n        return count;\n    }\n\n    private int expand(String s, int l, int r) {\n        int found = 0;\n        while (l >= 0 && r < s.length()\n                && s.charAt(l) == s.charAt(r)) {\n            found++;\n            l--;\n            r++;\n        }\n        return found;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Odd and even centres."
+     },
+     {
+      "line": 14,
+      "text": "Each successful step outward is exactly one palindromic substring."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

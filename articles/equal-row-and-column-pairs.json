@@ -1,0 +1,451 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given an n × n grid, return the number of pairs (row `r`, column `c`) where row `r` and column `c` hold the same numbers in the same order.",
+   "type": "p"
+  },
+  {
+   "explain": "Row 2 and column 1 are both [2,7,7].",
+   "input": "grid = [[3,2,1],[1,7,6],[2,7,7]]",
+   "output": "1",
+   "type": "example"
+  },
+  {
+   "input": "grid = [[3,1,2,2],[1,4,4,5],[2,4,2,2],[2,4,2,2]]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Compare every row with every column, element by element: O(n³).",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Store each row, as a whole, in a hash map with how many times it appears. Then build each column and look it up: its count is the number of rows it pairs with. Repeated rows are counted correctly.",
+   "title": "A whole row as a hash key",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Count each row as a whole key. Then read each column top to bottom and add how many rows equal it.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "rows": [
+        [
+         "3",
+         "1",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "4",
+         "4",
+         "5"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "2"
+        ]
+       ]
+      },
+      {
+       "entries": [
+        [
+         "[3,1,2,2]",
+         "1"
+        ],
+        [
+         "[1,4,4,5]",
+         "1"
+        ],
+        [
+         "[2,4,2,2]",
+         "2"
+        ]
+       ],
+       "kind": "map",
+       "label": "rows"
+      }
+     ]
+    },
+    {
+     "caption": "Column 0 is [3, 1, 2, 2]: it matches 1 row.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,0": "active",
+        "1,0": "active",
+        "2,0": "active",
+        "3,0": "active"
+       },
+       "rows": [
+        [
+         "3",
+         "1",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "4",
+         "4",
+         "5"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "2"
+        ]
+       ]
+      },
+      {
+       "entries": [
+        [
+         "[3,1,2,2]",
+         "1"
+        ],
+        [
+         "[1,4,4,5]",
+         "1"
+        ],
+        [
+         "[2,4,2,2]",
+         "2"
+        ]
+       ],
+       "hot": "[3,1,2,2]",
+       "kind": "map",
+       "label": "rows"
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Column 1 is [1, 4, 4, 4]: it matches 0 rows.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,1": "active",
+        "1,1": "active",
+        "2,1": "active",
+        "3,1": "active"
+       },
+       "rows": [
+        [
+         "3",
+         "1",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "4",
+         "4",
+         "5"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "2"
+        ]
+       ]
+      },
+      {
+       "entries": [
+        [
+         "[3,1,2,2]",
+         "1"
+        ],
+        [
+         "[1,4,4,5]",
+         "1"
+        ],
+        [
+         "[2,4,2,2]",
+         "2"
+        ]
+       ],
+       "hot": "[1,4,4,4]",
+       "kind": "map",
+       "label": "rows"
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Column 2 is [2, 4, 2, 2]: it matches 2 rows.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,2": "active",
+        "1,2": "active",
+        "2,2": "active",
+        "3,2": "active"
+       },
+       "rows": [
+        [
+         "3",
+         "1",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "4",
+         "4",
+         "5"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "2"
+        ]
+       ]
+      },
+      {
+       "entries": [
+        [
+         "[3,1,2,2]",
+         "1"
+        ],
+        [
+         "[1,4,4,5]",
+         "1"
+        ],
+        [
+         "[2,4,2,2]",
+         "2"
+        ]
+       ],
+       "hot": "[2,4,2,2]",
+       "kind": "map",
+       "label": "rows"
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Column 3 is [2, 5, 2, 2]: it matches 0 rows.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,3": "active",
+        "1,3": "active",
+        "2,3": "active",
+        "3,3": "active"
+       },
+       "rows": [
+        [
+         "3",
+         "1",
+         "2",
+         "2"
+        ],
+        [
+         "1",
+         "4",
+         "4",
+         "5"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "2"
+        ],
+        [
+         "2",
+         "4",
+         "2",
+         "2"
+        ]
+       ]
+      },
+      {
+       "entries": [
+        [
+         "[3,1,2,2]",
+         "1"
+        ],
+        [
+         "[1,4,4,5]",
+         "1"
+        ],
+        [
+         "[2,4,2,2]",
+         "2"
+        ]
+       ],
+       "hot": "[2,5,2,2]",
+       "kind": "map",
+       "label": "rows"
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def equalPairs(self, grid: List[List[int]]) -> int:\n        rows = Counter(tuple(r) for r in grid)\n        n = len(grid)\n        pairs = 0\n        for c in range(n):\n            col = tuple(grid[r][c] for r in range(n))\n            pairs += rows[col]\n        return pairs",
+   "java": {
+    "code": "class Solution {\n    public int equalPairs(int[][] grid) {\n        int n = grid.length;\n        Map<String, Integer> rows = new HashMap<>();\n        for (int[] row : grid) {\n            rows.merge(Arrays.toString(row), 1, Integer::sum);\n        }\n        int pairs = 0;\n        for (int c = 0; c < n; c++) {\n            int[] col = new int[n];\n            for (int r = 0; r < n; r++) {\n                col[r] = grid[r][c];\n            }\n            pairs += rows.getOrDefault(Arrays.toString(col), 0);\n        }\n        return pairs;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "An int[] can't be a map key, so use its text."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "A tuple can be a key; a list can't."
+    },
+    {
+     "line": 8,
+     "text": "A missing key counts as 0."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n²)",
+   "time": "O(n²)",
+   "type": "complexity",
+   "why": "Each of the n rows and n columns is built and hashed in O(n)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "To match sequences, turn each into a key (Group Anagrams does the same with sorted letters).",
+   "title": "Pattern: hash whole sequences",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "4: every row equals every column.",
+   "question": "grid = [[1,1],[1,1]]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Matrix",
+ "minutes": 5,
+ "patterns": [
+  "Hash map",
+  "Matrix"
+ ],
+ "schema": 2,
+ "signals": [
+  "row equals column",
+  "count pairs"
+ ],
+ "slug": "equal-row-and-column-pairs",
+ "tagline": "Count rows as keys; look up each column.",
+ "title": "Equal Row and Column Pairs"
+}

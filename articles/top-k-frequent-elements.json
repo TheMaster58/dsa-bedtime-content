@@ -18,6 +18,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "**Sort by count**: count with a HashMap, sort the distinct numbers by count: O(n log n). **Heap of size k**: keep the k most frequent in a min-heap: O(n log k), with a `PriorityQueue` ordered by count. **Bucket sort**: O(n), shown below."
+   },
    "text": "**Sort by count**: count with a dict, sort the distinct numbers by count: O(n log n). **Heap of size k**: keep the k most frequent in a min-heap: O(n log k); `heapq.nlargest(k, count, key=count.get)` does this in one line. **Bucket sort**: O(n), shown below.",
    "type": "p"
   },
@@ -26,6 +29,9 @@
     {
      "blocks": [
       {
+       "javaText": {
+        "text": "Count with a HashMap, sort the distinct numbers by count, take the first k. Simple and often good enough, but the follow-up asks for better than O(n log n)."
+       },
        "text": "Count with a Counter, sort the distinct numbers by count, take the first k. Simple and often good enough, but the follow-up asks for better than O(n log n).",
        "type": "p"
       },
@@ -113,6 +119,15 @@
       },
       {
        "code": "from collections import Counter\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = Counter(nums)\n        return sorted(count, key=lambda x: -count[x])[:k]",
+       "java": {
+        "code": "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        Map<Integer, Integer> count = new HashMap<>();\n        for (int x : nums) {\n            count.merge(x, 1, Integer::sum);\n        }\n        List<Integer> keys = new ArrayList<>(count.keySet());\n        keys.sort((a, b) ->\n                Integer.compare(count.get(b), count.get(a)));\n        int[] res = new int[k];\n        for (int i = 0; i < k; i++) {\n            res[i] = keys.get(i);\n        }\n        return res;\n    }\n}",
+        "notes": [
+         {
+          "line": 8,
+          "text": "b before a: the biggest count first."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -300,6 +315,19 @@
       },
       {
        "code": "import heapq\nfrom collections import Counter\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = Counter(nums)\n        heap = []\n        for num, c in count.items():\n            heapq.heappush(heap, (c, num))\n            if len(heap) > k:\n                heapq.heappop(heap)\n        return [num for c, num in heap]",
+       "java": {
+        "code": "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        Map<Integer, Integer> count = new HashMap<>();\n        for (int x : nums) {\n            count.merge(x, 1, Integer::sum);\n        }\n        PriorityQueue<Integer> heap = new PriorityQueue<>(\n                Comparator.comparingInt(count::get));\n        for (int num : count.keySet()) {\n            heap.add(num);\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n        int[] res = new int[k];\n        for (int i = 0; i < k; i++) {\n            res[i] = heap.poll();\n        }\n        return res;\n    }\n}",
+        "notes": [
+         {
+          "line": 7,
+          "text": "Numbers ordered by count: the least frequent on top."
+         },
+         {
+          "line": 12,
+          "text": "Drop the least frequent of the k + 1."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -675,11 +703,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import Counter\n\nclass Solution:\n    def topKFrequent(self, nums: List[int], k: int) -> List[int]:\n        count = Counter(nums)\n        buckets = [[] for _ in range(len(nums) + 1)]\n        for num, c in count.items():\n            buckets[c].append(num)\n        res = []\n        for c in range(len(buckets) - 1, 0, -1):   # most frequent first\n            for num in buckets[c]:\n                res.append(num)\n                if len(res) == k:\n                    return res\n        return res",
+   "java": {
+    "code": "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        Map<Integer, Integer> count = new HashMap<>();\n        for (int x : nums) {\n            count.merge(x, 1, Integer::sum);\n        }\n        List<List<Integer>> buckets = new ArrayList<>();\n        for (int i = 0; i <= nums.length; i++) {\n            buckets.add(new ArrayList<>());\n        }\n        for (Map.Entry<Integer, Integer> e : count.entrySet()) {\n            buckets.get(e.getValue()).add(e.getKey());\n        }\n        int[] res = new int[k];\n        int filled = 0;\n        for (int c = nums.length; c > 0; c--) {\n            for (int num : buckets.get(c)) {\n                res[filled++] = num;\n                if (filled == k) {\n                    return res;\n                }\n            }\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "One list per possible frequency, 0..n."
+     },
+     {
+      "line": 12,
+      "text": "Several numbers can share a frequency."
+     },
+     {
+      "line": 16,
+      "text": "From the highest possible frequency down to 1."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

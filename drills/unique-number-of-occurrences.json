@@ -1,0 +1,87 @@
+{
+ "bugs": [
+  {
+   "buggy": "return len(set(counts)) != len(counts)",
+   "got": "False",
+   "input": "arr = [5]",
+   "kind": "comparison",
+   "line": 4,
+   "want": "True",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def uniqueOccurrences(self, arr: List[int]) -> bool:\n        counts = Counter(arr).values()\n        return len(set(counts)) == len(counts)",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(2ⁿ)",
+   "O(n log n)",
+   "O(n + m)"
+  ],
+  "space": "O(n)",
+  "why": "One pass to count, one over the distinct values."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "return seen.size() != count.size();",
+    "got": "false",
+    "input": "arr = [5]",
+    "kind": "comparison",
+    "line": 8,
+    "want": "true",
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class Solution {\n    public boolean uniqueOccurrences(int[] arr) {\n        Map<Integer, Integer> count = new HashMap<>();\n        for (int x : arr) {\n            count.merge(x, 1, Integer::sum);\n        }\n        Set<Integer> seen = new HashSet<>(count.values());\n        return seen.size() == count.size();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean uniqueOccurrences(int[] arr) {",
+    "        Map<Integer, Integer> count = new HashMap<>();",
+    "        for (int x : arr) {\n            count.merge(x, 1, Integer::sum);\n        }",
+    "        Set<Integer> seen = new HashSet<>(count.values());",
+    "        return seen.size() == count.size();\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "slug": "unique-number-of-occurrences",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Heaps and top-k",
+   "Tries",
+   "Tree DFS (and BSTs)",
+   "Hash maps and sets"
+  ],
+  "lesson": "hash-map",
+  "patterns": [
+   "Hash map",
+   "Counting"
+  ],
+  "problem": [
+   {
+    "text": "Return true if the number of times each value appears in the array is different for every value.",
+    "type": "p"
+   },
+   {
+    "explain": "1 appears 3 times, 2 twice, 3 once.",
+    "input": "arr = [1,2,2,1,1,3]",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "explain": "Both appear once.",
+    "input": "arr = [1,2]",
+    "output": "false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "count each value",
+   "all counts different"
+  ]
+ }
+}

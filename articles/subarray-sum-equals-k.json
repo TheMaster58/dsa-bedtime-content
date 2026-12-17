@@ -32,6 +32,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "The sum of `nums[i..j]` is `prefix[j] − prefix[i−1]`. For it to be k, we need an earlier prefix equal to `prefix[j] − k`. Keep a HashMap counting prefix sums seen so far (starting with 0 once) and add how many match at each step."
+   },
    "style": "insight",
    "text": "The sum of `nums[i..j]` is `prefix[j] − prefix[i−1]`. For it to be k, we need an earlier prefix equal to `prefix[j] − k`. Keep a Counter of prefix sums seen so far (starting with 0 once) and add how many match at each step.",
    "title": "Differences of prefix sums",
@@ -388,11 +391,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import Counter\n\nclass Solution:\n    def subarraySum(self, nums: List[int], k: int) -> int:\n        seen = Counter({0: 1})\n        total = count = 0\n        for x in nums:\n            total += x\n            count += seen[total - k]\n            seen[total] += 1\n        return count",
+   "java": {
+    "code": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        seen.put(0, 1);\n        int total = 0, count = 0;\n        for (int x : nums) {\n            total += x;\n            count += seen.getOrDefault(total - k, 0);\n            seen.merge(total, 1, Integer::sum);\n        }\n        return count;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "The empty prefix: subarrays starting at index 0."
+     },
+     {
+      "line": 8,
+      "text": "Every earlier matching prefix starts one valid subarray."
+     },
+     {
+      "line": 9,
+      "text": "Record after counting, so a subarray is never empty."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

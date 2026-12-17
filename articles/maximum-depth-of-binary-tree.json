@@ -284,11 +284,25 @@
    "type": "callout"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def maxDepth(self, root: Optional[TreeNode]) -> int:\n        if not root:\n            return 0\n        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public int maxDepth(TreeNode root) {\n        if (root == null) {\n            return 0;\n        }\n        int left = maxDepth(root.left);\n        int right = maxDepth(root.right);\n        return 1 + Math.max(left, right);\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Base case: an empty tree has no levels."
+     },
+     {
+      "line": 11,
+      "text": "This node, plus the deeper of its two subtrees."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -303,6 +317,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "Breadth-first search level by level (see Level Order Traversal) and count the levels. Useful for very deep trees, where deep recursion could overflow Java's call stack."
+   },
    "style": "tip",
    "text": "Breadth-first search level by level (see Level Order Traversal) and count the levels. Useful for very deep trees, where recursion could hit Python's limit.",
    "title": "Without recursion",

@@ -31,6 +31,50 @@
   "space": "O(n)",
   "why": "Each element is checked and inserted once. In the worst case (no duplicates) the set ends up holding all n values."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (seen.add(x)) {",
+    "got": "true",
+    "input": "nums = [1, 2, 3]",
+    "kind": "logic",
+    "line": 5,
+    "want": "false",
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "return false;",
+    "got": "false",
+    "input": "nums = [4, 1, 7, 3, 1, 9]",
+    "kind": "return",
+    "line": 6,
+    "want": "true",
+    "why": "The method returns the opposite answer here."
+   },
+   {
+    "buggy": "return true;",
+    "got": "true",
+    "input": "nums = []",
+    "kind": "return",
+    "line": 9,
+    "want": "false",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    public boolean containsDuplicate(int[] nums) {\n        Set<Integer> seen = new HashSet<>();\n        for (int x : nums) {\n            if (!seen.add(x)) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean containsDuplicate(int[] nums) {",
+    "        Set<Integer> seen = new HashSet<>();",
+    "        for (int x : nums) {",
+    "            if (!seen.add(x)) {",
+    "                return true;\n            }\n        }",
+    "        return false;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:",
@@ -58,12 +102,18 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Given a list `nums`, return `true` if any value appears **at least twice**, and `false` if every value is distinct."
+    },
     "text": "Given a list `nums`, return `True` if any value appears **at least twice**, and `False` if every value is distinct.",
     "type": "p"
    },
    {
     "explain": "1 appears at index 1 and index 4.",
     "input": "nums = [4, 1, 7, 3, 1, 9]",
+    "javaText": {
+     "output": "true"
+    },
     "output": "True",
     "type": "example"
    }

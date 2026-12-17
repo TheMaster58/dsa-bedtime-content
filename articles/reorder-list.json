@@ -395,11 +395,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:\n        # 1. Find the middle.\n        slow, fast = head, head.next\n        while fast and fast.next:\n            slow, fast = slow.next, fast.next.next\n        # 2. Reverse the second half.\n        second, slow.next = slow.next, None\n        prev = None\n        while second:\n            nxt = second.next\n            second.next = prev\n            prev, second = second, nxt\n        # 3. Weave the halves together.\n        first, second = head, prev\n        while second:\n            tmp1, tmp2 = first.next, second.next\n            first.next = second\n            second.next = tmp1\n            first, second = tmp1, tmp2",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public void reorderList(ListNode head) {\n        // 1. Find the middle.\n        ListNode slow = head, fast = head.next;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        // 2. Reverse the second half.\n        ListNode second = slow.next;\n        slow.next = null;\n        ListNode prev = null;\n        while (second != null) {\n            ListNode next = second.next;\n            second.next = prev;\n            prev = second;\n            second = next;\n        }\n        // 3. Weave the halves together.\n        ListNode first = head;\n        second = prev;\n        while (second != null) {\n            ListNode tmp1 = first.next, tmp2 = second.next;\n            first.next = second;\n            second.next = tmp1;\n            first = tmp1;\n            second = tmp2;\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "fast starts one ahead so that, for even lengths, the first half is the longer one."
+     },
+     {
+      "line": 14,
+      "text": "Cut the list after the middle so the first half ends in null."
+     },
+     {
+      "line": 18,
+      "text": "Reverse List, exactly as in the earlier article."
+     },
+     {
+      "line": 26,
+      "text": "Save both nexts before rewiring anything."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

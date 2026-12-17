@@ -40,6 +40,34 @@
   "space": "O(1)",
   "why": "One path from the root downwards, no recursion."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (p.val < node.val || q.val < node.val) {",
+    "got": "2",
+    "input": "root = [6, 2, 8, 0, 4, 7, 9, null, null, 3, 5], p = 2, q = 8",
+    "kind": "logic",
+    "line": 6,
+    "want": "6",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    public TreeNode lowestCommonAncestor(\n            TreeNode root, TreeNode p, TreeNode q) {\n        TreeNode node = root;\n        while (node != null) {\n            if (p.val < node.val && q.val < node.val) {\n                node = node.left;\n            } else if (p.val > node.val && q.val > node.val) {\n                node = node.right;\n            } else {\n                return node;\n            }\n        }\n        return null;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public TreeNode lowestCommonAncestor(\n            TreeNode root, TreeNode p, TreeNode q) {",
+    "        TreeNode node = root;",
+    "        while (node != null) {",
+    "            if (p.val < node.val && q.val < node.val) {",
+    "                node = node.left;\n            } else if (p.val > node.val && q.val > node.val) {",
+    "                node = node.right;\n            } else {",
+    "                return node;\n            }\n        }",
+    "        return null;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode',",

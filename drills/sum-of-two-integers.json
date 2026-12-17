@@ -22,6 +22,21 @@
   "space": "O(1)",
   "why": "The carry moves at least one place left per round, so there are at most 32 rounds."
  },
+ "java": {
+  "code": "class Solution {\n    public int getSum(int a, int b) {\n        while (b != 0) {\n            int carry = (a & b) << 1;\n            a = a ^ b;\n            b = carry;\n        }\n        return a;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int getSum(int a, int b) {",
+    "        while (b != 0) {",
+    "            int carry = (a & b) << 1;",
+    "            a = a ^ b;",
+    "            b = carry;\n        }",
+    "        return a;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def getSum(self, a: int, b: int) -> int:",

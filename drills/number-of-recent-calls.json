@@ -1,0 +1,102 @@
+{
+ "bugs": [
+  {
+   "buggy": "while self.times[0] < t + 3000:",
+   "detail": "raises IndexError",
+   "kind": "arithmetic",
+   "line": 6,
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "self.times.pop()",
+   "detail": "raises IndexError",
+   "kind": "order",
+   "line": 7,
+   "why": "`popleft()` became `pop()`, so the queue behaves like a stack."
+  }
+ ],
+ "code": "class RecentCounter:\n    def __init__(self):\n        self.times = deque()\n    def ping(self, t: int) -> int:\n        self.times.append(t)\n        while self.times[0] < t - 3000:\n            self.times.popleft()\n        return len(self.times)",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(1) on average",
+   "O(n²)",
+   "O(n)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(w)",
+  "why": "Each time is added once and removed once; w is the pings in one 3000 ms range."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (times.peekFirst() <= t - 3000) {",
+    "detail": "ping(5000) after [1500, 2000] should be 2",
+    "kind": "comparison",
+    "line": 6,
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "times.pollLast();",
+    "detail": "raises NullPointerException (Cannot invoke \"java.lang.Integer.intValue()\" because the return value of \"java.util.Deque.peekFirst()\" is null)",
+    "kind": "order",
+    "line": 7,
+    "why": "`pollFirst()` became `pollLast()`, so the queue behaves like a stack."
+   }
+  ],
+  "code": "class RecentCounter {\n    private final Deque<Integer> times = new ArrayDeque<>();\n\n    public int ping(int t) {\n        times.addLast(t);\n        while (times.peekFirst() < t - 3000) {\n            times.pollFirst();\n        }\n        return times.size();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class RecentCounter {\n    private final Deque<Integer> times = new ArrayDeque<>();\n    public int ping(int t) {",
+    "        times.addLast(t);",
+    "        while (times.peekFirst() < t - 3000) {\n            times.pollFirst();\n        }",
+    "        return times.size();\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class RecentCounter:\n    def __init__(self):",
+   "        self.times = deque()",
+   "    def ping(self, t: int) -> int:",
+   "        self.times.append(t)",
+   "        while self.times[0] < t - 3000:\n            self.times.popleft()",
+   "        return len(self.times)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "number-of-recent-calls",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Two pointers",
+   "Graph BFS and DFS",
+   "Simulation and in-place tricks",
+   "Intervals"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Queue",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Build `RecentCounter`. Each call `ping(t)` adds a request at time `t` milliseconds and returns how many requests happened in `[t - 3000, t]`, counting this one. Each `t` is larger than the one before.",
+    "type": "p"
+   },
+   {
+    "explain": "At 3002 the range is [2, 3002], so the ping at 1 no longer counts.",
+    "input": "ping(1), ping(100), ping(3001), ping(3002)",
+    "output": "1, 2, 3, 3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "requests in the last 3000 ms",
+   "ping"
+  ]
+ }
+}

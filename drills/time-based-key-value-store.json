@@ -20,6 +20,50 @@
   "space": "O(n)",
   "why": "n = number of `set` calls for that key."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int mid = (lo - hi) / 2;",
+    "detail": "raises IndexOutOfBoundsException (Index -1 out of bounds for length 2)",
+    "kind": "arithmetic",
+    "line": 16,
+    "why": "A `+` became `-`, so the computed value is wrong."
+   },
+   {
+    "buggy": "if (ts.get(mid) < timestamp) {",
+    "detail": "get('a', 6) wrong after [('a', 3, 'x3'), ('a', 6, 'z6'), ('a', 7, 'x7')]",
+    "kind": "comparison",
+    "line": 17,
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "return lo > 0 ? values.get(key).get(lo) : \"\";",
+    "detail": "raises IndexOutOfBoundsException (Index 3 out of bounds for length 3)",
+    "kind": "off-by-one",
+    "line": 23,
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class TimeMap {\n    private Map<String, List<Integer>> times = new HashMap<>();\n    private Map<String, List<String>> values = new HashMap<>();\n\n    public void set(String key, String value, int timestamp) {\n        times.computeIfAbsent(key, k -> new ArrayList<>())\n                .add(timestamp);\n        values.computeIfAbsent(key, k -> new ArrayList<>())\n                .add(value);\n    }\n\n    public String get(String key, int timestamp) {\n        List<Integer> ts = times.getOrDefault(key, List.of());\n        int lo = 0, hi = ts.size();\n        while (lo < hi) {\n            int mid = (lo + hi) / 2;\n            if (ts.get(mid) <= timestamp) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        return lo > 0 ? values.get(key).get(lo - 1) : \"\";\n    }\n}",
+  "order": {
+   "chunks": [
+    "class TimeMap {\n    private Map<String, List<Integer>> times = new HashMap<>();\n    private Map<String, List<String>> values = new HashMap<>();\n    public void set(String key, String value, int timestamp) {",
+    "        times.computeIfAbsent(key, k -> new ArrayList<>())\n                .add(timestamp);",
+    "        values.computeIfAbsent(key, k -> new ArrayList<>())\n                .add(value);\n    }",
+    "    public String get(String key, int timestamp) {",
+    "        List<Integer> ts = times.getOrDefault(key, List.of());",
+    "        int lo = 0, hi = ts.size();",
+    "        while (lo < hi) {",
+    "            int mid = (lo + hi) / 2;",
+    "            if (ts.get(mid) <= timestamp) {",
+    "                lo = mid + 1;\n            } else {",
+    "                hi = mid;\n            }\n        }",
+    "        return lo > 0 ? values.get(key).get(lo - 1) : \"\";\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from bisect import bisect_right",

@@ -260,6 +260,10 @@
   },
   {
    "code": "def first_true(lo, hi, ok):        # smallest x in [lo, hi] with ok(x)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid):\n            hi = mid               # mid might be the answer: keep it\n        else:\n            lo = mid + 1           # mid is too small: drop it\n    return lo",
+   "java": {
+    "code": "// The smallest x in [lo, hi] with ok(x).\n// (IntPredicate is in java.util.function.)\nint firstTrue(int lo, int hi, IntPredicate ok) {\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;   // can't overflow\n        if (ok.test(mid)) {\n            hi = mid;       // mid might be the answer: keep it\n        } else {\n            lo = mid + 1;   // mid is too small: drop it\n        }\n    }\n    return lo;\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -281,6 +285,9 @@
   },
   {
    "answer": "first_true(0, len(nums), lambda i: i == len(nums) or nums[i] >= t). That's what bisect_left does.",
+   "javaText": {
+    "answer": "`firstTrue(0, nums.length, i -> i == nums.length || nums[i] >= t)`. It's what `Arrays.binarySearch` can't do for you when values repeat."
+   },
    "question": "Using the template, how do you find the first index with nums[i] ≥ t in a sorted list?",
    "type": "quiz"
   }

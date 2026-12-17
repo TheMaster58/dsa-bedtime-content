@@ -192,11 +192,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def swapPairs(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        prev = dummy\n        while prev.next and prev.next.next:\n            a, b = prev.next, prev.next.next\n            prev.next, a.next, b.next = b, b.next, a\n            prev = a\n        return dummy.next",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public ListNode swapPairs(ListNode head) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode prev = dummy;\n        while (prev.next != null && prev.next.next != null) {\n            ListNode a = prev.next, b = prev.next.next;\n            a.next = b.next;\n            b.next = a;\n            prev.next = b;\n            prev = a;\n        }\n        return dummy.next;\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "A full pair must remain."
+     },
+     {
+      "line": 10,
+      "text": "Three links change; this order never loses a node."
+     },
+     {
+      "line": 13,
+      "text": "a is now the second node of the pair."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -229,6 +247,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Draw the before and after links; set them in an order that never loses a node: a.next first, then b.next, then prev.next."
+   },
    "style": "remember",
    "text": "Draw the before and after links; tuple assignment changes them all from the old values, which avoids temporary variables.",
    "title": "Pattern: dummy head + relinking",

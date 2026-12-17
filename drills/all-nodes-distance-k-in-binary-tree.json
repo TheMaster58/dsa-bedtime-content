@@ -40,6 +40,56 @@
   "space": "O(n)",
   "why": "One pass for parents, one BFS."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "TreeNode[] kids = {node.right, node.right};",
+    "got": "[7, 4]",
+    "input": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target = 5, k = 2",
+    "kind": "left-right",
+    "line": 9,
+    "want": "[1, 4, 7]",
+    "why": "`.left` became `.right`: it follows the wrong child."
+   },
+   {
+    "buggy": "for (int i = 0; i <= k; i++) {",
+    "got": "[0, 8]",
+    "input": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], target = 5, k = 2",
+    "kind": "comparison",
+    "line": 20,
+    "want": "[1, 4, 7]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (nb != null || seen.add(nb)) {",
+    "got": "raises NullPointerException",
+    "input": "root = [1], target = 1, k = 3",
+    "kind": "logic",
+    "line": 26,
+    "want": "[]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    public List<Integer> distanceK(\n            TreeNode root, TreeNode target, int k) {\n        Map<TreeNode, TreeNode> parent = new HashMap<>();\n        Deque<TreeNode> stack = new ArrayDeque<>();\n        stack.push(root);\n        while (!stack.isEmpty()) {\n            TreeNode node = stack.pop();\n            TreeNode[] kids = {node.left, node.right};\n            for (TreeNode child : kids) {\n                if (child != null) {\n                    parent.put(child, node);\n                    stack.push(child);\n                }\n            }\n        }\n        List<TreeNode> ring = List.of(target);\n        Set<TreeNode> seen = new HashSet<>();\n        seen.add(target);\n        for (int i = 0; i < k; i++) {\n            List<TreeNode> next = new ArrayList<>();\n            for (TreeNode node : ring) {\n                TreeNode up = parent.get(node);\n                TreeNode[] nbs = {node.left, node.right, up};\n                for (TreeNode nb : nbs) {\n                    if (nb != null && seen.add(nb)) {\n                        next.add(nb);\n                    }\n                }\n            }\n            ring = next;\n        }\n        List<Integer> res = new ArrayList<>();\n        for (TreeNode node : ring) {\n            res.add(node.val);\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<Integer> distanceK(\n            TreeNode root, TreeNode target, int k) {",
+    "        Map<TreeNode, TreeNode> parent = new HashMap<>();\n        Deque<TreeNode> stack = new ArrayDeque<>();",
+    "        stack.push(root);\n        while (!stack.isEmpty()) {\n            TreeNode node = stack.pop();\n            TreeNode[] kids = {node.left, node.right};",
+    "            for (TreeNode child : kids) {\n                if (child != null) {\n                    parent.put(child, node);",
+    "                    stack.push(child);\n                }\n            }\n        }",
+    "        List<TreeNode> ring = List.of(target);\n        Set<TreeNode> seen = new HashSet<>();",
+    "        seen.add(target);\n        for (int i = 0; i < k; i++) {\n            List<TreeNode> next = new ArrayList<>();",
+    "            for (TreeNode node : ring) {\n                TreeNode up = parent.get(node);\n                TreeNode[] nbs = {node.left, node.right, up};",
+    "                for (TreeNode nb : nbs) {\n                    if (nb != null && seen.add(nb)) {",
+    "                        next.add(nb);\n                    }\n                }\n            }",
+    "            ring = next;\n        }",
+    "        List<Integer> res = new ArrayList<>();\n        for (TreeNode node : ring) {\n            res.add(node.val);\n        }\n        return res;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def distanceK(self, root: TreeNode, target: TreeNode, k: int) -> List[int]:",

@@ -31,6 +31,54 @@
   "space": "O(max(m, n))",
   "why": "One step per column."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int i = a.length(), j = b.length() - 1, carry = 0;",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "a = \"0\", b = \"0\"",
+    "kind": "off-by-one",
+    "line": 3,
+    "want": "\"0\"",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "while (i >= 0 || j >= 0 && carry > 0) {",
+    "got": "\"00\"",
+    "input": "a = \"11\", b = \"1\"",
+    "kind": "logic",
+    "line": 5,
+    "want": "\"100\"",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   }
+  ],
+  "code": "class Solution {\n    public String addBinary(String a, String b) {\n        int i = a.length() - 1, j = b.length() - 1, carry = 0;\n        StringBuilder out = new StringBuilder();\n        while (i >= 0 || j >= 0 || carry > 0) {\n            int total = carry;\n            if (i >= 0) {\n                total += a.charAt(i--) - '0';\n            }\n            if (j >= 0) {\n                total += b.charAt(j--) - '0';\n            }\n            out.append(total % 2);\n            carry = total / 2;\n        }\n        return out.reverse().toString();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public String addBinary(String a, String b) {",
+    "        int i = a.length() - 1, j = b.length() - 1, carry = 0;",
+    "        StringBuilder out = new StringBuilder();",
+    "        while (i >= 0 || j >= 0 || carry > 0) {",
+    "            int total = carry;",
+    "            if (i >= 0) {\n                total += a.charAt(i--) - '0';\n            }",
+    "            if (j >= 0) {\n                total += b.charAt(j--) - '0';\n            }",
+    "            out.append(total % 2);",
+    "            carry = total / 2;\n        }",
+    "        return out.reverse().toString();\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def addBinary(self, a: str, b: str) -> str:",

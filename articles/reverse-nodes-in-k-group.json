@@ -308,11 +308,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseKGroup(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        group_prev = dummy\n        while True:\n            kth = group_prev\n            for _ in range(k):\n                kth = kth.next\n                if not kth:\n                    return dummy.next\n            group_next = kth.next\n            prev, curr = group_next, group_prev.next\n            while curr is not group_next:\n                nxt = curr.next\n                curr.next = prev\n                prev, curr = curr, nxt\n            first = group_prev.next\n            group_prev.next = kth\n            group_prev = first",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public ListNode reverseKGroup(ListNode head, int k) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode groupPrev = dummy;\n        while (true) {\n            ListNode kth = groupPrev;\n            for (int i = 0; i < k; i++) {\n                kth = kth.next;\n                if (kth == null) {\n                    return dummy.next;\n                }\n            }\n            ListNode groupNext = kth.next;\n            ListNode prev = groupNext, curr = groupPrev.next;\n            while (curr != groupNext) {\n                ListNode next = curr.next;\n                curr.next = prev;\n                prev = curr;\n                curr = next;\n            }\n            ListNode first = groupPrev.next;\n            groupPrev.next = kth;\n            groupPrev = first;\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 13,
+      "text": "Make sure a full block of k exists before touching it."
+     },
+     {
+      "line": 17,
+      "text": "Starting prev at groupNext makes the block's old first node point onwards after reversing."
+     },
+     {
+      "line": 25,
+      "text": "kth is the block's new first node."
+     },
+     {
+      "line": 26,
+      "text": "The old first node is now the block's last: the next block hangs off it."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

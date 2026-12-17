@@ -5,11 +5,17 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Return `true` if `subRoot` appears in `root` as a **subtree**: some node of root together with *all* of its descendants is identical to subRoot."
+   },
    "text": "Return `True` if `subRoot` appears in `root` as a **subtree**: some node of root together with *all* of its descendants is identical to subRoot.",
    "type": "p"
   },
   {
    "input": "root = [3,4,5,1,2], subRoot = [4,1,2]",
+   "javaText": {
+    "output": "true"
+   },
    "output": "True",
    "type": "example"
   },
@@ -84,6 +90,9 @@
     },
     {
      "caption": "From node 4: same shape and values → **True**.",
+     "javaText": {
+      "caption": "From node 4: same shape and values → **true**."
+     },
      "parts": [
       {
        "kind": "tree",
@@ -121,11 +130,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isSubtree(self, root: Optional[TreeNode], subRoot: Optional[TreeNode]) -> bool:\n        def same(a, b):\n            if not a or not b:\n                return a is b\n            return a.val == b.val and same(a.left, b.left) and same(a.right, b.right)\n\n        def dfs(node):\n            if not node:\n                return False\n            return same(node, subRoot) or dfs(node.left) or dfs(node.right)\n\n        return dfs(root)",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public boolean isSubtree(TreeNode root, TreeNode subRoot) {\n        if (root == null) {\n            return false;\n        }\n        return same(root, subRoot)\n                || isSubtree(root.left, subRoot)\n                || isSubtree(root.right, subRoot);\n    }\n\n    private boolean same(TreeNode a, TreeNode b) {\n        if (a == null || b == null) {\n            return a == b;\n        }\n        return a.val == b.val && same(a.left, b.left)\n                && same(a.right, b.right);\n    }\n}",
+    "notes": [
+     {
+      "line": 9,
+      "text": "Try this node as the top, otherwise look further down."
+     },
+     {
+      "line": 16,
+      "text": "If either is empty, they match only if both are."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -165,6 +188,9 @@
   },
   {
    "answer": "False. The node 4 in root has an extra 0 below the 2, so the trees aren't identical.",
+   "javaText": {
+    "answer": "false. The node 4 in root has an extra 0 below the 2, so the trees aren't identical."
+   },
    "question": "root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]?",
    "type": "quiz"
   },

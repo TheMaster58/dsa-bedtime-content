@@ -1,0 +1,142 @@
+{
+ "bugs": [
+  {
+   "buggy": "for i in range(min(len(word1), len(word2))):",
+   "got": "'apbq'",
+   "input": "word1 = 'ab', word2 = 'pqrs'",
+   "kind": "min-max",
+   "line": 4,
+   "want": "'apbqrs'",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  },
+  {
+   "buggy": "if i <= len(word1):",
+   "got": "raises IndexError",
+   "input": "word1 = 'ab', word2 = 'pqrs'",
+   "kind": "comparison",
+   "line": 5,
+   "want": "'apbqrs'",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "if i <= len(word2):",
+   "got": "raises IndexError",
+   "input": "word1 = 'abcd', word2 = 'pq'",
+   "kind": "comparison",
+   "line": 7,
+   "want": "'apbqcd'",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  }
+ ],
+ "code": "class Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:\n        out = []\n        for i in range(max(len(word1), len(word2))):\n            if i < len(word1):\n                out.append(word1[i])\n            if i < len(word2):\n                out.append(word2[i])\n        return \"\".join(out)",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(m + n)",
+   "O(2ⁿ)",
+   "O(log n)",
+   "O(k log n)"
+  ],
+  "space": "O(m + n)",
+  "why": "Every letter is visited once and copied into the answer."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int n = Math.min(word1.length(), word2.length());",
+    "got": "\"apbq\"",
+    "input": "word1 = \"ab\", word2 = \"pqrs\"",
+    "kind": "min-max",
+    "line": 4,
+    "want": "\"apbqrs\"",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   },
+   {
+    "buggy": "if (i <= word1.length()) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "word1 = \"ab\", word2 = \"pqrs\"",
+    "kind": "comparison",
+    "line": 6,
+    "want": "\"apbqrs\"",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (i <= word2.length()) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "word1 = \"abcd\", word2 = \"pq\"",
+    "kind": "comparison",
+    "line": 9,
+    "want": "\"apbqcd\"",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public String mergeAlternately(String word1, String word2) {\n        StringBuilder sb = new StringBuilder();\n        int n = Math.max(word1.length(), word2.length());\n        for (int i = 0; i < n; i++) {\n            if (i < word1.length()) {\n                sb.append(word1.charAt(i));\n            }\n            if (i < word2.length()) {\n                sb.append(word2.charAt(i));\n            }\n        }\n        return sb.toString();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public String mergeAlternately(String word1, String word2) {",
+    "        StringBuilder sb = new StringBuilder();",
+    "        int n = Math.max(word1.length(), word2.length());",
+    "        for (int i = 0; i < n; i++) {",
+    "            if (i < word1.length()) {\n                sb.append(word1.charAt(i));\n            }",
+    "            if (i < word2.length()) {",
+    "                sb.append(word2.charAt(i));\n            }\n        }",
+    "        return sb.toString();\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def mergeAlternately(self, word1: str, word2: str) -> str:",
+   "        out = []",
+   "        for i in range(max(len(word1), len(word2))):",
+   "            if i < len(word1):\n                out.append(word1[i])",
+   "            if i < len(word2):\n                out.append(word2[i])",
+   "        return \"\".join(out)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "merge-strings-alternately",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Tries",
+   "Two pointers",
+   "Stack",
+   "Sliding window"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Two pointers",
+   "String"
+  ],
+  "problem": [
+   {
+    "text": "Merge two strings by adding letters in alternating order, starting with `word1`. If one string is longer, add its extra letters to the end of the merged string.",
+    "type": "p"
+   },
+   {
+    "input": "word1 = \"abc\", word2 = \"pqr\"",
+    "output": "\"apbqcr\"",
+    "type": "example"
+   },
+   {
+    "explain": "After \"ab\" runs out, \"rs\" goes on the end.",
+    "input": "word1 = \"ab\", word2 = \"pqrs\"",
+    "output": "\"apbqrs\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "alternate letters",
+   "leftovers at the end"
+  ]
+ }
+}

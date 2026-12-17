@@ -1,0 +1,107 @@
+{
+ "bugs": [
+  {
+   "buggy": "if c != \"*\":",
+   "got": "raises IndexError",
+   "input": "s = 'ab*c*'",
+   "kind": "comparison",
+   "line": 5,
+   "want": "'a'",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def removeStars(self, s: str) -> str:\n        kept = []\n        for c in s:\n            if c == \"*\":\n                kept.pop()\n            else:\n                kept.append(c)\n        return \"\".join(kept)",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(1)",
+   "O(n)",
+   "O(n³)",
+   "O(log n)"
+  ],
+  "space": "O(n)",
+  "why": "Each letter is pushed and popped at most once."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (c != '*') {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"ab*c*\"",
+    "kind": "comparison",
+    "line": 5,
+    "want": "\"a\"",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "kept.deleteCharAt(kept.length());",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"ab*c*\"",
+    "kind": "off-by-one",
+    "line": 6,
+    "want": "\"a\"",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public String removeStars(String s) {\n        StringBuilder kept = new StringBuilder();\n        for (char c : s.toCharArray()) {\n            if (c == '*') {\n                kept.deleteCharAt(kept.length() - 1);\n            } else {\n                kept.append(c);\n            }\n        }\n        return kept.toString();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public String removeStars(String s) {",
+    "        StringBuilder kept = new StringBuilder();",
+    "        for (char c : s.toCharArray()) {",
+    "            if (c == '*') {",
+    "                kept.deleteCharAt(kept.length() - 1);\n            } else {",
+    "                kept.append(c);\n            }\n        }",
+    "        return kept.toString();\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def removeStars(self, s: str) -> str:",
+   "        kept = []",
+   "        for c in s:",
+   "            if c == \"*\":\n                kept.pop()",
+   "            else:\n                kept.append(c)",
+   "        return \"\".join(kept)"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "removing-stars-from-a-string",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Bit manipulation",
+   "Tries",
+   "Tree DFS (and BSTs)",
+   "Stack"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Stack"
+  ],
+  "problem": [
+   {
+    "text": "Each `*` in `s` removes itself and the closest letter to its left that hasn't been removed yet. Return the string after all the stars are gone. The input always allows this.",
+    "type": "p"
+   },
+   {
+    "input": "s = \"leet**cod*e\"",
+    "output": "\"lecoe\"",
+    "type": "example"
+   },
+   {
+    "input": "s = \"erase*****\"",
+    "output": "\"\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "star removes the closest letter",
+   "final string"
+  ]
+ }
+}

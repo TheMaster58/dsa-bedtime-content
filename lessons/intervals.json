@@ -332,6 +332,10 @@
   },
   {
    "code": "def merge(intervals):\n    intervals.sort(key=lambda iv: iv[0])\n    merged = []\n    for start, end in intervals:\n        if merged and start <= merged[-1][1]:       # overlaps the last one\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged",
+   "java": {
+    "code": "int[][] merge(int[][] intervals) {\n    Arrays.sort(intervals,\n            (x, y) -> Integer.compare(x[0], y[0]));\n    List<int[]> merged = new ArrayList<>();\n    for (int[] iv : intervals) {\n        int[] last = merged.isEmpty()\n                ? null : merged.get(merged.size() - 1);\n        if (last != null && iv[0] <= last[1]) { // overlaps\n            last[1] = Math.max(last[1], iv[1]);\n        } else {\n            merged.add(new int[] {iv[0], iv[1]});\n        }\n    }\n    return merged.toArray(new int[0][]);\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"

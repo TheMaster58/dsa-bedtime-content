@@ -19,6 +19,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Sort by end time. For the i-th job, the best plan either skips it (`dp[i−1]`) or takes it, which leaves room only for jobs ending by its start: `dp[k] + profit`, where k counts the jobs with end ≤ start. Ends are sorted, so a binary search for the first end after the start finds k in O(log n)."
+   },
    "style": "insight",
    "text": "Sort by end time. For the i-th job, the best plan either skips it (`dp[i−1]`) or takes it, which leaves room only for jobs ending by its start: `dp[k] + profit`, where k counts the jobs with end ≤ start. Ends are sorted, so `bisect_right` finds k in O(log n).",
    "title": "Weighted interval scheduling",
@@ -205,11 +208,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import bisect\n\nclass Solution:\n    def jobScheduling(self, startTime: List[int], endTime: List[int], profit: List[int]) -> int:\n        jobs = sorted(zip(endTime, startTime, profit))\n        ends = [e for e, _, _ in jobs]\n        dp = [0]\n        for i, (e, s, p) in enumerate(jobs):\n            k = bisect.bisect_right(ends, s, 0, i)\n            dp.append(max(dp[-1], dp[k] + p))\n        return dp[-1]",
+   "java": {
+    "code": "class Solution {\n    public int jobScheduling(int[] startTime, int[] endTime,\n            int[] profit) {\n        int n = startTime.length;\n        int[][] jobs = new int[n][];\n        for (int i = 0; i < n; i++) {\n            jobs[i] = new int[] {\n                endTime[i], startTime[i], profit[i]};\n        }\n        Arrays.sort(jobs, Comparator.comparingInt(j -> j[0]));\n        int[] dp = new int[n + 1];\n        for (int i = 0; i < n; i++) {\n            int s = jobs[i][1], p = jobs[i][2];\n            int lo = 0, hi = i;\n            while (lo < hi) {\n                int mid = (lo + hi) / 2;\n                if (jobs[mid][0] <= s) {\n                    lo = mid + 1;\n                } else {\n                    hi = mid;\n                }\n            }\n            dp[i + 1] = Math.max(dp[i], dp[lo] + p);\n        }\n        return dp[n];\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Sort by end time."
+     },
+     {
+      "line": 11,
+      "text": "dp[i] = the best profit from the first i jobs."
+     },
+     {
+      "line": 14,
+      "text": "How many earlier jobs end at or before this start (a binary search for the first end after s)."
+     },
+     {
+      "line": 23,
+      "text": "Skip it, or take it after the best compatible plan."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -253,6 +278,9 @@
   },
   {
    "answer": "A job ending exactly at the start is allowed, so ends equal to s must count.",
+   "javaText": {
+    "question": "Why search for the first end *after* the start, not the first end at or after it?"
+   },
    "question": "Why bisect_right and not bisect_left?",
    "type": "quiz"
   }

@@ -19,6 +19,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Three nested loops check every triple: O(n³). On top of that you need a set of sorted triples to remove duplicates. It works, but it's slow and messy."
+   },
    "text": "Three nested loops check every triple: O(n³). On top of that you need a set of sorted tuples to remove duplicates. It works, but it's slow and messy.",
    "type": "p"
   },
@@ -438,6 +441,15 @@
       },
       {
        "code": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        found = set()\n        n = len(nums)\n        for i in range(n):\n            for j in range(i + 1, n):\n                for k in range(j + 1, n):\n                    if nums[i] + nums[j] + nums[k] == 0:\n                        found.add(tuple(sorted((nums[i], nums[j], nums[k]))))\n        return [list(t) for t in found]",
+       "java": {
+        "code": "class Solution {\n    public List<List<Integer>> threeSum(int[] nums) {\n        Set<List<Integer>> found = new HashSet<>();\n        int n = nums.length;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                for (int k = j + 1; k < n; k++) {\n                    int a = nums[i], b = nums[j], c = nums[k];\n                    if (a + b + c == 0) {\n                        found.add(sorted(a, b, c));\n                    }\n                }\n            }\n        }\n        return new ArrayList<>(found);\n    }\n\n    private List<Integer> sorted(int a, int b, int c) {\n        int[] t = {a, b, c};\n        Arrays.sort(t);\n        return List.of(t[0], t[1], t[2]);\n    }\n}",
+        "notes": [
+         {
+          "line": 3,
+          "text": "A set of sorted lists is an easy way to drop repeated triples: lists compare by contents."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -466,6 +478,15 @@
       },
       {
        "code": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        found = set()\n        for i in range(len(nums)):\n            seen = set()\n            for j in range(i + 1, len(nums)):\n                need = -nums[i] - nums[j]\n                if need in seen:\n                    found.add(tuple(sorted((nums[i], nums[j], need))))\n                seen.add(nums[j])\n        return [list(t) for t in found]",
+       "java": {
+        "code": "class Solution {\n    public List<List<Integer>> threeSum(int[] nums) {\n        Set<List<Integer>> found = new HashSet<>();\n        for (int i = 0; i < nums.length; i++) {\n            Set<Integer> seen = new HashSet<>();\n            for (int j = i + 1; j < nums.length; j++) {\n                int need = -nums[i] - nums[j];\n                if (seen.contains(need)) {\n                    found.add(sorted(nums[i], nums[j], need));\n                }\n                seen.add(nums[j]);\n            }\n        }\n        return new ArrayList<>(found);\n    }\n\n    private List<Integer> sorted(int a, int b, int c) {\n        int[] t = {a, b, c};\n        Arrays.sort(t);\n        return List.of(t[0], t[1], t[2]);\n    }\n}",
+        "notes": [
+         {
+          "line": 7,
+          "text": "This is Two Sum's \"partner I need\", one level up."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -1062,14 +1083,53 @@
     "Set `l = i + 1`, `r = len(nums) - 1` and run two pointers on the sum.",
     "On a hit, save the triple, move both pointers, and skip repeated values of `nums[l]`."
    ],
+   "javaText": {
+    "items": [
+     "Sort `nums`.",
+     "For each index `i`: if `nums[i] > 0`, stop. Three positives can't make 0.",
+     "If `nums[i]` equals `nums[i - 1]`, skip it, because it would repeat triples.",
+     "Set `l = i + 1`, `r = nums.length - 1` and run two pointers on the sum.",
+     "On a hit, save the triple, move both pointers, and skip repeated values of `nums[l]`."
+    ]
+   },
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def threeSum(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        res = []\n        for i in range(len(nums)):\n            if nums[i] > 0:\n                break\n            if i > 0 and nums[i] == nums[i - 1]:\n                continue\n            l, r = i + 1, len(nums) - 1\n            while l < r:\n                s = nums[i] + nums[l] + nums[r]\n                if s < 0:\n                    l += 1\n                elif s > 0:\n                    r -= 1\n                else:\n                    res.append([nums[i], nums[l], nums[r]])\n                    l += 1\n                    r -= 1\n                    while l < r and nums[l] == nums[l - 1]:\n                        l += 1\n        return res",
+   "java": {
+    "code": "class Solution {\n    public List<List<Integer>> threeSum(int[] nums) {\n        Arrays.sort(nums);\n        List<List<Integer>> res = new ArrayList<>();\n        for (int i = 0; i < nums.length; i++) {\n            if (nums[i] > 0) {\n                break;\n            }\n            if (i > 0 && nums[i] == nums[i - 1]) {\n                continue;\n            }\n            int l = i + 1, r = nums.length - 1;\n            while (l < r) {\n                int s = nums[i] + nums[l] + nums[r];\n                if (s < 0) {\n                    l++;\n                } else if (s > 0) {\n                    r--;\n                } else {\n                    res.add(List.of(nums[i], nums[l], nums[r]));\n                    l++;\n                    r--;\n                    while (l < r && nums[l] == nums[l - 1]) {\n                        l++;\n                    }\n                }\n            }\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "O(n log n), cheap next to the O(n²) that follows."
+     },
+     {
+      "line": 7,
+      "text": "An early exit: the smallest remaining number is positive."
+     },
+     {
+      "line": 10,
+      "text": "Skip duplicate *fixed* numbers. Compare with the previous one, not the next."
+     },
+     {
+      "line": 16,
+      "text": "Sorted order is what makes this move safe: bigger values are to the right."
+     },
+     {
+      "line": 20,
+      "text": "`List.of` makes a small fixed list of the three numbers."
+     },
+     {
+      "line": 24,
+      "text": "Skip duplicate *second* numbers so the same triple isn't added again."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -1100,6 +1160,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "why": "For each of n fixed numbers, the two pointers sweep the rest once. Sorting adds O(n log n), which is smaller. (Java's sort for an int[] uses a little stack space, but we add nothing big ourselves.)"
+   },
    "space": "O(1) extra",
    "time": "O(n²)",
    "type": "complexity",

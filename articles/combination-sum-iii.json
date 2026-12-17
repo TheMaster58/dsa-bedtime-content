@@ -1,0 +1,685 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Find every set of `k` different numbers from 1 to 9 that add up to `n`. Each set appears once; the order of the sets doesn't matter.",
+   "type": "p"
+  },
+  {
+   "input": "k = 3, n = 7",
+   "output": "[[1,2,4]]",
+   "type": "example"
+  },
+  {
+   "input": "k = 3, n = 9",
+   "output": "[[1,2,6],[1,3,5],[2,3,4]]",
+   "type": "example"
+  },
+  {
+   "input": "k = 4, n = 1",
+   "output": "[]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Build each set by choosing numbers in increasing order: after choosing `x`, only try numbers above `x`. That way {1, 2, 6} is built once and never as {2, 1, 6}. Because the numbers grow, once one is bigger than what's left to reach, the rest are too, so the loop can stop.",
+   "title": "Increasing order means no repeats",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Choose 3 different numbers from 1 to 9 that add up to 9. Go in increasing order, so each set is built once, and stop a loop as soon as a number is too big.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "9"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "[1, 2, 6] adds up to 9: keep it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [1, 2], 7 is more than the 6 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "1",
+        "2",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "6"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "[1, 3, 5] adds up to 9: keep it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "1",
+        "3",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [1, 3], 6 is more than the 5 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "1",
+        "3",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "5"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [1, 4], 5 is more than the 4 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "1",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "4"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [1, 5], 6 is more than the 3 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "1",
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [1, 6], 7 is more than the 2 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "1",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [1, 7], 8 is more than the 1 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "1",
+        "7",
+        "8"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [1, 8], 9 is more than the 0 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "1",
+        "8",
+        "9"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "[2, 3, 4] adds up to 9: keep it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "2",
+        "3",
+        "4"
+       ]
+      },
+      {
+       "items": [
+        [
+         "found",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [2, 3], 5 is more than the 4 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "2",
+        "3",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "4"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [2, 4], 5 is more than the 3 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "2",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "3"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [2, 5], 6 is more than the 2 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "2",
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [2, 6], 7 is more than the 1 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "2",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [2, 7], 8 is more than the 0 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "2",
+        "7",
+        "8"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "question": "What is left to reach after this step?"
+     },
+     "caption": "After [3, 4], 5 is more than the 2 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [3, 5], 6 is more than the 1 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "3",
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [3, 6], 7 is more than the 0 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "3",
+        "6",
+        "7"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "After [4, 5], 6 is more than the 0 left, and so is everything after it: stop this loop.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "4",
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left to reach",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Done: [[1, 2, 6], [1, 3, 5], [2, 3, 4]].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "path",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def combinationSum3(self, k: int, n: int) -> List[List[int]]:\n        out = []\n        def go(start, path, remain):\n            if len(path) == k:\n                if remain == 0:\n                    out.append(path[:])\n                return\n            for x in range(start, 10):\n                if x > remain:\n                    break\n                path.append(x)\n                go(x + 1, path, remain - x)\n                path.pop()\n        go(1, [], n)\n        return out",
+   "java": {
+    "code": "class Solution {\n    private final List<List<Integer>> out = new ArrayList<>();\n\n    public List<List<Integer>> combinationSum3(int k, int n) {\n        go(k, 1, new ArrayList<>(), n);\n        return out;\n    }\n\n    private void go(int k, int start, List<Integer> path,\n                    int remain) {\n        if (path.size() == k) {\n            if (remain == 0) {\n                out.add(new ArrayList<>(path));\n            }\n            return;\n        }\n        for (int x = start; x <= 9; x++) {\n            if (x > remain) {\n                break;\n            }\n            path.add(x);\n            go(k, x + 1, path, remain - x);\n            path.remove(path.size() - 1);\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 13,
+      "text": "Save a copy: path keeps changing."
+     },
+     {
+      "line": 18,
+      "text": "Every later x is bigger still, so stop."
+     },
+     {
+      "line": 22,
+      "text": "Only numbers above x next."
+     },
+     {
+      "line": 23,
+      "text": "Undo the choice before trying the next one."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Save a copy: path keeps changing."
+    },
+    {
+     "line": 10,
+     "text": "Every later x is bigger still, so stop."
+    },
+    {
+     "line": 13,
+     "text": "Only numbers above x next: no repeats, no reorderings."
+    },
+    {
+     "line": 14,
+     "text": "Undo the choice before trying the next one."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(k)",
+   "time": "O(C(9, k) · k)",
+   "type": "complexity",
+   "why": "At most C(9, k) sets, each up to k long; the path is k deep."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "To pick sets without repeats, pass a start index so each call only looks forward. Sorted choices also let you stop early.",
+   "title": "Pattern: backtracking with a start index",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[]: the largest pair is 8 + 9 = 17.",
+   "question": "k = 2, n = 18?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Backtracking",
+ "minutes": 5,
+ "patterns": [
+  "Backtracking"
+ ],
+ "schema": 2,
+ "signals": [
+  "k numbers from 1 to 9",
+  "sum to n"
+ ],
+ "slug": "combination-sum-iii",
+ "tagline": "Backtrack through 1..9 in increasing order; stop when a number is too big.",
+ "title": "Combination Sum III"
+}

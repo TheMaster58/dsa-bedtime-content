@@ -137,11 +137,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def invertTree(self, root: Optional[TreeNode]) -> Optional[TreeNode]:\n        if root:\n            root.left, root.right = (self.invertTree(root.right),\n                                     self.invertTree(root.left))\n        return root",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public TreeNode invertTree(TreeNode root) {\n        if (root != null) {\n            TreeNode left = invertTree(root.left);\n            root.left = invertTree(root.right);\n            root.right = left;\n        }\n        return root;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Keep the mirrored left side before overwriting `root.left`."
+     },
+     {
+      "line": 11,
+      "text": "Returning the node lets the parent attach the mirrored subtree."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

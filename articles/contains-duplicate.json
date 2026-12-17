@@ -5,12 +5,18 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Given a list `nums`, return `true` if any value appears **at least twice**, and `false` if every value is distinct."
+   },
    "text": "Given a list `nums`, return `True` if any value appears **at least twice**, and `False` if every value is distinct.",
    "type": "p"
   },
   {
    "explain": "1 appears at index 1 and index 4.",
    "input": "nums = [4, 1, 7, 3, 1, 9]",
+   "javaText": {
+    "output": "true"
+   },
    "output": "True",
    "type": "example"
   },
@@ -31,6 +37,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "The only question we ever ask is *have I seen this before?* A Java `HashSet` is built for exactly that: `seen.contains(x)` is O(1) on average, while `list.contains(x)` is O(n)."
+   },
    "style": "insight",
    "text": "The only question we ever ask is *have I seen this before?* A Python `set` is built for exactly that: `x in seen` is O(1) on average, while `x in some_list` is O(n).",
    "title": "Membership questions want a set",
@@ -218,6 +227,62 @@
     },
     {
      "caption": "Index 4: **1** is already in the set (we saw it at index 1). Return **True** immediately.",
+     "javaText": {
+      "caption": "Index 4: **1** is already in the set (we saw it at index 1). Return **true** immediately.",
+      "parts": [
+       {
+        "kind": "array",
+        "label": "nums",
+        "marks": {
+         "0": "dim",
+         "1": "good",
+         "2": "dim",
+         "3": "dim",
+         "4": "bad"
+        },
+        "pointers": {
+         "i": 4
+        },
+        "values": [
+         "4",
+         "1",
+         "7",
+         "3",
+         "1",
+         "9"
+        ]
+       },
+       {
+        "entries": [
+         [
+          "4"
+         ],
+         [
+          "1"
+         ],
+         [
+          "7"
+         ],
+         [
+          "3"
+         ]
+        ],
+        "hot": "1",
+        "kind": "map",
+        "label": "seen  (set)"
+       },
+       {
+        "items": [
+         [
+          "answer",
+          "true",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "kind": "array",
@@ -276,11 +341,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def containsDuplicate(self, nums: List[int]) -> bool:\n        seen = set()\n        for x in nums:\n            if x in seen:\n                return True\n            seen.add(x)\n        return False",
+   "java": {
+    "code": "class Solution {\n    public boolean containsDuplicate(int[] nums) {\n        Set<Integer> seen = new HashSet<>();\n        for (int x : nums) {\n            if (!seen.add(x)) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "A HashSet of `Integer`: Java's collections hold objects, so each `int` is boxed on the way in."
+     },
+     {
+      "line": 5,
+      "text": "`add` returns false if the value was already there, so one call both checks and inserts, in O(1) on average."
+     },
+     {
+      "line": 6,
+      "text": "Stop as soon as we find one. No need to look at the rest."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -299,6 +382,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "Putting every number in a set and comparing `set.size()` with `nums.length` also works: a set throws away duplicates, so if it's shorter than the list, something repeated. It's neat, but it always builds the whole set, while the loop can stop early."
+   },
    "style": "tip",
    "text": "`return len(set(nums)) != len(nums)` also works: a set throws away duplicates, so if it's shorter than the list, something repeated. It's neat, but it always builds the whole set, while the loop can stop early.",
    "title": "The one-liner",
@@ -319,6 +405,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Any time you catch yourself thinking *have I seen this before?*, reach for a set. If you also need *where* or *how many times*, upgrade to a HashMap."
+   },
    "style": "remember",
    "text": "Any time you catch yourself thinking *have I seen this before?*, reach for a set. If you also need *where* or *how many times*, upgrade to a dict.",
    "title": "Pattern: seen-set",
@@ -335,6 +424,9 @@
   },
   {
    "answer": "Return `x` instead of `True` on the line where `x in seen`.",
+   "javaText": {
+    "answer": "Return `x` instead of `true` on the line where `add` returns false."
+   },
    "question": "How would you return *which* number is duplicated?",
    "type": "quiz"
   }

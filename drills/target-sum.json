@@ -31,6 +31,46 @@
   "space": "O(S)",
   "why": "S = sum of |nums|: the number of different totals."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "next.merge(total - x, count, Integer::sum);",
+    "got": "0",
+    "input": "nums = [1], target = 1",
+    "kind": "arithmetic",
+    "line": 9,
+    "want": "1",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   },
+   {
+    "buggy": "next.merge(total + x, count, Integer::sum);",
+    "got": "2",
+    "input": "nums = [1], target = 1",
+    "kind": "arithmetic",
+    "line": 10,
+    "want": "1",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int findTargetSumWays(int[] nums, int target) {\n        Map<Integer, Integer> ways = new HashMap<>();\n        ways.put(0, 1);\n        for (int x : nums) {\n            Map<Integer, Integer> next = new HashMap<>();\n            for (int total : ways.keySet()) {\n                int count = ways.get(total);\n                next.merge(total + x, count, Integer::sum);\n                next.merge(total - x, count, Integer::sum);\n            }\n            ways = next;\n        }\n        return ways.getOrDefault(target, 0);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int findTargetSumWays(int[] nums, int target) {",
+    "        Map<Integer, Integer> ways = new HashMap<>();",
+    "        ways.put(0, 1);",
+    "        for (int x : nums) {",
+    "            Map<Integer, Integer> next = new HashMap<>();",
+    "            for (int total : ways.keySet()) {",
+    "                int count = ways.get(total);",
+    "                next.merge(total + x, count, Integer::sum);",
+    "                next.merge(total - x, count, Integer::sum);\n            }",
+    "            ways = next;\n        }",
+    "        return ways.getOrDefault(target, 0);\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import defaultdict",

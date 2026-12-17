@@ -363,11 +363,33 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        min_price = float('inf')\n        best = 0\n        for p in prices:\n            min_price = min(min_price, p)\n            best = max(best, p - min_price)\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int minPrice = Integer.MAX_VALUE;\n        int best = 0;\n        for (int p : prices) {\n            minPrice = Math.min(minPrice, p);\n            best = Math.max(best, p - minPrice);\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "The largest int, so the first price always becomes the minimum."
+     },
+     {
+      "line": 4,
+      "text": "Starting at 0 handles the 'prices only fall' case for free."
+     },
+     {
+      "line": 6,
+      "text": "Update the minimum first. If today is the new minimum, today's profit is 0, which is harmless."
+     },
+     {
+      "line": 7,
+      "text": "Profit if we sell today, having bought on the cheapest earlier day."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

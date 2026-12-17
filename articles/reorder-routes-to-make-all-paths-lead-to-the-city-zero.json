@@ -1,0 +1,620 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "`n` cities and `n - 1` one-way roads form a tree. `connections[i] = [a, b]` is a road from `a` to `b`. Return the fewest roads to reverse so every city can reach city 0.",
+   "type": "p"
+  },
+  {
+   "explain": "Reverse 0→1, 1→3 and 4→5.",
+   "input": "n = 6, connections = [[0,1],[1,3],[2,3],[4,0],[4,5]]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "input": "n = 3, connections = [[1,0],[2,0]]",
+   "output": "0",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "In a tree there's one path between 0 and each city, so each road either already points toward 0 or must be reversed. Store every road both ways with a cost: 1 for its own direction, 0 for the reverse. Traverse from 0; every road you cross in its own direction points away from 0, so add its cost.",
+   "title": "Every road away from 0 must flip",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Walk outward from city 0, ignoring direction. Every road you walk along in its own direction points away from 0, so it must be flipped.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "0"
+        ],
+        [
+         "4",
+         "5"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "roads",
+       "marks": {
+        "0": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.35,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.55
+        },
+        {
+         "id": "3",
+         "x": 0.35,
+         "y": 0.9
+        },
+        {
+         "id": "2",
+         "x": 0.6,
+         "y": 0.9
+        },
+        {
+         "id": "4",
+         "x": 0.6,
+         "y": 0.45
+        },
+        {
+         "id": "5",
+         "x": 0.88,
+         "y": 0.45
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "0 → 1: the road goes 0 → 1, away from 0. Flip it.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "0-1": "bad"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "0"
+        ],
+        [
+         "4",
+         "5"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "roads",
+       "marks": {
+        "0": "good",
+        "1": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.35,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.55
+        },
+        {
+         "id": "3",
+         "x": 0.35,
+         "y": 0.9
+        },
+        {
+         "id": "2",
+         "x": 0.6,
+         "y": 0.9
+        },
+        {
+         "id": "4",
+         "x": 0.6,
+         "y": 0.45
+        },
+        {
+         "id": "5",
+         "x": 0.88,
+         "y": 0.45
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "flips",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "0 → 4: the road goes 4 → 0, already toward 0.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "0-1": "bad",
+        "4-0": "good"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "0"
+        ],
+        [
+         "4",
+         "5"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "roads",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "4": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.35,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.55
+        },
+        {
+         "id": "3",
+         "x": 0.35,
+         "y": 0.9
+        },
+        {
+         "id": "2",
+         "x": 0.6,
+         "y": 0.9
+        },
+        {
+         "id": "4",
+         "x": 0.6,
+         "y": 0.45
+        },
+        {
+         "id": "5",
+         "x": 0.88,
+         "y": 0.45
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "flips",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "4 → 5: the road goes 4 → 5, away from 0. Flip it.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "0-1": "bad",
+        "4-0": "good",
+        "4-5": "bad"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "0"
+        ],
+        [
+         "4",
+         "5"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "roads",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "4": "good",
+        "5": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.35,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.55
+        },
+        {
+         "id": "3",
+         "x": 0.35,
+         "y": 0.9
+        },
+        {
+         "id": "2",
+         "x": 0.6,
+         "y": 0.9
+        },
+        {
+         "id": "4",
+         "x": 0.6,
+         "y": 0.45
+        },
+        {
+         "id": "5",
+         "x": 0.88,
+         "y": 0.45
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "flips",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1 → 3: the road goes 1 → 3, away from 0. Flip it.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "0-1": "bad",
+        "1-3": "bad",
+        "4-0": "good",
+        "4-5": "bad"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "0"
+        ],
+        [
+         "4",
+         "5"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "roads",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "3": "active",
+        "4": "good",
+        "5": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.35,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.55
+        },
+        {
+         "id": "3",
+         "x": 0.35,
+         "y": 0.9
+        },
+        {
+         "id": "2",
+         "x": 0.6,
+         "y": 0.9
+        },
+        {
+         "id": "4",
+         "x": 0.6,
+         "y": 0.45
+        },
+        {
+         "id": "5",
+         "x": 0.88,
+         "y": 0.45
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "flips",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "3 → 2: the road goes 2 → 3, already toward 0.",
+     "parts": [
+      {
+       "directed": true,
+       "edgeMarks": {
+        "0-1": "bad",
+        "1-3": "bad",
+        "2-3": "good",
+        "4-0": "good",
+        "4-5": "bad"
+       },
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "3"
+        ],
+        [
+         "2",
+         "3"
+        ],
+        [
+         "4",
+         "0"
+        ],
+        [
+         "4",
+         "5"
+        ]
+       ],
+       "height": 150,
+       "kind": "graph",
+       "label": "roads",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "active",
+        "3": "good",
+        "4": "good",
+        "5": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.35,
+         "y": 0.2
+        },
+        {
+         "id": "1",
+         "x": 0.15,
+         "y": 0.55
+        },
+        {
+         "id": "3",
+         "x": 0.35,
+         "y": 0.9
+        },
+        {
+         "id": "2",
+         "x": 0.6,
+         "y": 0.9
+        },
+        {
+         "id": "4",
+         "x": 0.6,
+         "y": 0.45
+        },
+        {
+         "id": "5",
+         "x": 0.88,
+         "y": 0.45
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "flips",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def minReorder(self, n: int, connections: List[List[int]]) -> int:\n        adj = [[] for _ in range(n)]\n        for a, b in connections:\n            adj[a].append((b, 1))\n            adj[b].append((a, 0))\n        seen = [False] * n\n        seen[0] = True\n        stack, flips = [0], 0\n        while stack:\n            city = stack.pop()\n            for nxt, cost in adj[city]:\n                if not seen[nxt]:\n                    seen[nxt] = True\n                    flips += cost\n                    stack.append(nxt)\n        return flips",
+   "java": {
+    "code": "class Solution {\n    public int minReorder(int n, int[][] connections) {\n        List<List<int[]>> adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            adj.add(new ArrayList<>());\n        }\n        for (int[] c : connections) {\n            adj.get(c[0]).add(new int[] {c[1], 1});\n            adj.get(c[1]).add(new int[] {c[0], 0});\n        }\n        boolean[] seen = new boolean[n];\n        seen[0] = true;\n        Deque<Integer> stack = new ArrayDeque<>();\n        stack.push(0);\n        int flips = 0;\n        while (!stack.isEmpty()) {\n            int city = stack.pop();\n            for (int[] e : adj.get(city)) {\n                if (!seen[e[0]]) {\n                    seen[e[0]] = true;\n                    flips += e[1];\n                    stack.push(e[0]);\n                }\n            }\n        }\n        return flips;\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Walking a → b follows the road: it points away from 0 here."
+     },
+     {
+      "line": 9,
+      "text": "Walking b → a goes against it."
+     },
+     {
+      "line": 21,
+      "text": "Each road is crossed once, from the side nearer 0."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Walking a → b follows the road: it points away from 0 here."
+    },
+    {
+     "line": 6,
+     "text": "Walking b → a goes against it: the road already leads toward 0."
+    },
+    {
+     "line": 15,
+     "text": "Each road is crossed once, from the side nearer 0."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "n − 1 roads, each stored twice and crossed once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "To reason about edge directions, store each edge both ways with a flag saying which way is the real one.",
+   "title": "Pattern: undirected walk, directed cost",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1: the road goes away from 0.",
+   "question": "n = 2, connections = [[0,1]]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "one-way roads",
+  "tree",
+  "reach city 0"
+ ],
+ "slug": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+ "tagline": "Walk the tree from 0 both ways; count roads you walk forward.",
+ "title": "Reorder Routes to Make All Paths Lead to the City Zero"
+}

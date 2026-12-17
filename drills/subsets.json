@@ -11,6 +11,36 @@
   "space": "O(n · 2ⁿ)",
   "why": "2ⁿ subsets, each up to n long, all in the output."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= size; i++) {",
+    "got": "[[], [0], [0, 0]]",
+    "input": "nums = [0]",
+    "kind": "comparison",
+    "line": 7,
+    "want": "[[], [0]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public List<List<Integer>> subsets(int[] nums) {\n        List<List<Integer>> res = new ArrayList<>();\n        res.add(new ArrayList<>());\n        for (int x : nums) {\n            int size = res.size();\n            for (int i = 0; i < size; i++) {\n                List<Integer> s = new ArrayList<>(res.get(i));\n                s.add(x);\n                res.add(s);\n            }\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<List<Integer>> subsets(int[] nums) {",
+    "        List<List<Integer>> res = new ArrayList<>();",
+    "        res.add(new ArrayList<>());",
+    "        for (int x : nums) {",
+    "            int size = res.size();",
+    "            for (int i = 0; i < size; i++) {",
+    "                List<Integer> s = new ArrayList<>(res.get(i));",
+    "                s.add(x);",
+    "                res.add(s);\n            }\n        }",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def subsets(self, nums: List[int]) -> List[List[int]]:",

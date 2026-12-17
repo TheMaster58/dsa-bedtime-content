@@ -323,11 +323,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:\n        n = len(matrix)\n        for i in range(n):                 # transpose\n            for j in range(i + 1, n):\n                matrix[i][j], matrix[j][i] = matrix[j][i], matrix[i][j]\n        for row in matrix:                 # mirror left-right\n            row.reverse()",
+   "java": {
+    "code": "class Solution {\n    public void rotate(int[][] matrix) {\n        int n = matrix.length;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                int tmp = matrix[i][j];\n                matrix[i][j] = matrix[j][i];\n                matrix[j][i] = tmp;\n            }\n        }\n        for (int[] row : matrix) {\n            for (int l = 0, r = n - 1; l < r; l++, r--) {\n                int tmp = row[l];\n                row[l] = row[r];\n                row[r] = tmp;\n            }\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Transpose: swap across the diagonal."
+     },
+     {
+      "line": 5,
+      "text": "Only above the diagonal; swapping every pair would undo itself."
+     },
+     {
+      "line": 11,
+      "text": "Then mirror each row left to right."
+     },
+     {
+      "line": 12,
+      "text": "Java has no built-in reverse for an int[], so two pointers swap from the ends inwards."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

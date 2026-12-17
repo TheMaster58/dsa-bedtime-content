@@ -1,0 +1,224 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Build `RecentCounter`. Each call `ping(t)` adds a request at time `t` milliseconds and returns how many requests happened in `[t - 3000, t]`, counting this one. Each `t` is larger than the one before.",
+   "type": "p"
+  },
+  {
+   "explain": "At 3002 the range is [2, 3002], so the ping at 1 no longer counts.",
+   "input": "ping(1), ping(100), ping(3001), ping(3002)",
+   "output": "1, 2, 3, 3",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Because `t` only grows, the pings that fall out of the range are always the oldest ones. A queue keeps them in arrival order: add at the back, and remove from the front while the front is older than `t - 3000`.",
+   "title": "Times arrive in order, so old ones leave from the front",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Keep the times of recent pings in a queue, oldest at the front. On each ping, drop the front while it's older than t − 3000. The queue's size is the answer.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "ping(1): keep times from -2999 to 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "ping(100): keep times from -2900 to 100.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "100"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "ping(3001): keep times from 1 to 3001.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "100",
+        "3001"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "ping(3002): keep times from 2 to 3002. Drop 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "100",
+        "3001",
+        "3002"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class RecentCounter:\n    def __init__(self):\n        self.times = deque()\n\n    def ping(self, t: int) -> int:\n        self.times.append(t)\n        while self.times[0] < t - 3000:\n            self.times.popleft()\n        return len(self.times)",
+   "java": {
+    "code": "class RecentCounter {\n    private final Deque<Integer> times = new ArrayDeque<>();\n\n    public int ping(int t) {\n        times.addLast(t);\n        while (times.peekFirst() < t - 3000) {\n            times.pollFirst();\n        }\n        return times.size();\n    }\n}",
+    "notes": [
+     {
+      "line": 2,
+      "text": "Removing from the front is O(1)."
+     },
+     {
+      "line": 6,
+      "text": "The newest ping is always in range, so the queue never empties."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Removing from the front is O(1)."
+    },
+    {
+     "line": 7,
+     "text": "The newest ping is always in range, so the queue never empties."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(w)",
+   "time": "O(1) on average",
+   "type": "complexity",
+   "why": "Each time is added once and removed once; w is the pings in one 3000 ms range."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When items arrive in time order and expire by age, a queue holds exactly the live ones.",
+   "title": "Pattern: a queue as a moving time window",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1, then 1: 1 is below 3002 − 3000 = 2, so it drops.",
+   "question": "ping(1), then ping(3002)?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Queue",
+ "minutes": 5,
+ "patterns": [
+  "Queue",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "requests in the last 3000 ms",
+  "ping"
+ ],
+ "slug": "number-of-recent-calls",
+ "tagline": "A queue of times; drop the front while it's too old.",
+ "title": "Number of Recent Calls"
+}

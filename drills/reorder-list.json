@@ -31,6 +31,56 @@
   "space": "O(1)",
   "why": "Three linear passes and a handful of pointers."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (fast != null || fast.next != null) {",
+    "got": "raises NullPointerException",
+    "input": "head = [1]",
+    "kind": "logic",
+    "line": 4,
+    "want": "[1]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "slow = slow;",
+    "got": "raises NullPointerException",
+    "input": "head = [1, 2, 3, 4]",
+    "kind": "pointer",
+    "line": 5,
+    "want": "[1, 4, 2, 3]",
+    "why": "The pointer no longer moves forward."
+   },
+   {
+    "buggy": "ListNode tmp1 = first.next, tmp2 = second;",
+    "got": "raises NullPointerException",
+    "input": "head = [1, 2, 3, 4]",
+    "kind": "pointer",
+    "line": 20,
+    "want": "[1, 4, 2, 3]",
+    "why": "The pointer no longer moves forward."
+   }
+  ],
+  "code": "class Solution {\n    public void reorderList(ListNode head) {\n        ListNode slow = head, fast = head.next;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        ListNode second = slow.next;\n        slow.next = null;\n        ListNode prev = null;\n        while (second != null) {\n            ListNode next = second.next;\n            second.next = prev;\n            prev = second;\n            second = next;\n        }\n        ListNode first = head;\n        second = prev;\n        while (second != null) {\n            ListNode tmp1 = first.next, tmp2 = second.next;\n            first.next = second;\n            second.next = tmp1;\n            first = tmp1;\n            second = tmp2;\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public void reorderList(ListNode head) {",
+    "        ListNode slow = head, fast = head.next;",
+    "        while (fast != null && fast.next != null) {",
+    "            slow = slow.next;\n            fast = fast.next.next;\n        }",
+    "        ListNode second = slow.next;\n        slow.next = null;\n        ListNode prev = null;",
+    "        while (second != null) {\n            ListNode next = second.next;",
+    "            second.next = prev;\n            prev = second;",
+    "            second = next;\n        }",
+    "        ListNode first = head;\n        second = prev;\n        while (second != null) {",
+    "            ListNode tmp1 = first.next, tmp2 = second.next;",
+    "            first.next = second;\n            second.next = tmp1;\n            first = tmp1;",
+    "            second = tmp2;\n        }\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def reorderList(self, head: Optional[ListNode]) -> None:",

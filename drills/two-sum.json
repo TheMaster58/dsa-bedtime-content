@@ -22,6 +22,34 @@
   "space": "O(n)",
   "why": "One pass through the list, and each dict lookup and insert is O(1) on average. The dict can hold up to n entries. We traded memory for speed, which is the classic hash-map trade."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int need = target + nums[i];",
+    "got": "[]",
+    "input": "nums = [3, 3], target = 6",
+    "kind": "arithmetic",
+    "line": 5,
+    "want": "[0, 1]",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int[] twoSum(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            int need = target - nums[i];\n            if (seen.containsKey(need)) {\n                return new int[] {seen.get(need), i};\n            }\n            seen.put(nums[i], i);\n        }\n        return new int[0];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] twoSum(int[] nums, int target) {",
+    "        Map<Integer, Integer> seen = new HashMap<>();",
+    "        for (int i = 0; i < nums.length; i++) {",
+    "            int need = target - nums[i];",
+    "            if (seen.containsKey(need)) {\n                return new int[] {seen.get(need), i};\n            }",
+    "            seen.put(nums[i], i);\n        }",
+    "        return new int[0];\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  },
+  "why": "One pass through the list, and each HashMap lookup and insert is O(1) on average. The HashMap can hold up to n entries. We traded memory for speed, which is the classic hash-map trade."
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:",

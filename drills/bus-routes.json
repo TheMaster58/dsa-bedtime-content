@@ -40,6 +40,56 @@
   "space": "O(total stops)",
   "why": "Each route is scanned once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (source != target) {",
+    "got": "1",
+    "input": "routes = [[1, 2]], source = 1, target = 1",
+    "kind": "comparison",
+    "line": 4,
+    "want": "0",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "int rides = 1;",
+    "got": "3",
+    "input": "routes = [[1, 2, 7], [3, 6, 7]], source = 1, target = 6",
+    "kind": "start-value",
+    "line": 18,
+    "want": "2",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "while (stops.isEmpty()) {",
+    "got": "-1",
+    "input": "routes = [[1, 2, 7], [3, 6, 7]], source = 1, target = 6",
+    "kind": "logic",
+    "line": 19,
+    "want": "2",
+    "why": "A `!` went missing, so the test is inverted."
+   }
+  ],
+  "code": "class Solution {\n    public int numBusesToDestination(int[][] routes, int source,\n            int target) {\n        if (source == target) {\n            return 0;\n        }\n        Map<Integer, List<Integer>> byStop = new HashMap<>();\n        for (int bus = 0; bus < routes.length; bus++) {\n            for (int stop : routes[bus]) {\n                byStop.computeIfAbsent(stop,\n                        k -> new ArrayList<>()).add(bus);\n            }\n        }\n        boolean[] used = new boolean[routes.length];\n        Set<Integer> seen = new HashSet<>();\n        seen.add(source);\n        List<Integer> stops = List.of(source);\n        int rides = 0;\n        while (!stops.isEmpty()) {\n            rides++;\n            List<Integer> next = new ArrayList<>();\n            for (int stop : stops) {\n                List<Integer> buses =\n                        byStop.getOrDefault(stop, List.of());\n                for (int bus : buses) {\n                    if (used[bus]) {\n                        continue;\n                    }\n                    used[bus] = true;\n                    for (int s : routes[bus]) {\n                        if (s == target) {\n                            return rides;\n                        }\n                        if (seen.add(s)) {\n                            next.add(s);\n                        }\n                    }\n                }\n            }\n            stops = next;\n        }\n        return -1;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int numBusesToDestination(int[][] routes, int source,\n            int target) {",
+    "        if (source == target) {\n            return 0;\n        }\n        Map<Integer, List<Integer>> byStop = new HashMap<>();",
+    "        for (int bus = 0; bus < routes.length; bus++) {\n            for (int stop : routes[bus]) {",
+    "                byStop.computeIfAbsent(stop,\n                        k -> new ArrayList<>()).add(bus);\n            }\n        }",
+    "        boolean[] used = new boolean[routes.length];\n        Set<Integer> seen = new HashSet<>();\n        seen.add(source);",
+    "        List<Integer> stops = List.of(source);\n        int rides = 0;\n        while (!stops.isEmpty()) {\n            rides++;",
+    "            List<Integer> next = new ArrayList<>();\n            for (int stop : stops) {\n                List<Integer> buses =\n                        byStop.getOrDefault(stop, List.of());",
+    "                for (int bus : buses) {\n                    if (used[bus]) {\n                        continue;\n                    }\n                    used[bus] = true;\n                    for (int s : routes[bus]) {",
+    "                        if (s == target) {\n                            return rides;\n                        }\n                        if (seen.add(s)) {",
+    "                            next.add(s);\n                        }\n                    }\n                }\n            }",
+    "            stops = next;\n        }",
+    "        return -1;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import defaultdict",

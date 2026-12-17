@@ -1,0 +1,298 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return the leftmost index where the sum of the numbers strictly to its left equals the sum strictly to its right, or −1 if there is none. Past either end the sum is 0.",
+   "type": "p"
+  },
+  {
+   "explain": "1 + 7 + 3 = 11 = 5 + 6.",
+   "input": "nums = [1,7,3,6,5,6]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "explain": "Nothing on the left (0) and 1 + (−1) = 0 on the right.",
+   "input": "nums = [2,1,-1]",
+   "output": "0",
+   "type": "example"
+  },
+  {
+   "input": "nums = [1,2,3]",
+   "output": "-1",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Add everything once to get the total. Walk left to right keeping `left`, the sum before `i`. The right side is then `total - left - nums[i]`, with no second loop.",
+   "title": "One total, one running sum",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Total = 28. At each index, the right sum is total − left − nums[i]. No need to add up the right side again.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "7",
+        "3",
+        "6",
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "28"
+        ],
+        [
+         "left",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Index 0: left 0, right 27. Not equal.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "7",
+        "3",
+        "6",
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left",
+         "0"
+        ],
+        [
+         "right",
+         "27"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "17",
+       "20",
+       "21",
+       "27"
+      ],
+      "question": "What is right after this step?"
+     },
+     "caption": "Index 1: left 1, right 20. Not equal.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "7",
+        "3",
+        "6",
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left",
+         "1"
+        ],
+        [
+         "right",
+         "20"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Index 2: left 8, right 17. Not equal.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "7",
+        "3",
+        "6",
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left",
+         "8"
+        ],
+        [
+         "right",
+         "17"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Index 3: left 11, right 11. Equal: the pivot is 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "good"
+       },
+       "values": [
+        "1",
+        "7",
+        "3",
+        "6",
+        "5",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "left",
+         "11"
+        ],
+        [
+         "right",
+         "11",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def pivotIndex(self, nums: List[int]) -> int:\n        total = sum(nums)\n        left = 0\n        for i, x in enumerate(nums):\n            if left == total - left - x:\n                return i\n            left += x\n        return -1",
+   "java": {
+    "code": "class Solution {\n    public int pivotIndex(int[] nums) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n        int left = 0;\n        for (int i = 0; i < nums.length; i++) {\n            if (left == total - left - nums[i]) {\n                return i;\n            }\n            left += nums[i];\n        }\n        return -1;\n    }\n}",
+    "notes": [
+     {
+      "line": 9,
+      "text": "The right sum, without adding it up."
+     },
+     {
+      "line": 12,
+      "text": "Only now does nums[i] join the left side."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "The right sum, without adding it up."
+    },
+    {
+     "line": 8,
+     "text": "Only now does nums[i] join the left side."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Two passes: one for the total, one to find the pivot."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Left and right sums at every index come from one running sum and the total. Product of Array Except Self uses the same split.",
+   "title": "Pattern: prefix sum against the total",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: both sides are empty, so both sums are 0.",
+   "question": "nums = [0]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Prefix sums"
+ ],
+ "schema": 2,
+ "signals": [
+  "left sum equals right sum",
+  "leftmost index"
+ ],
+ "slug": "find-pivot-index",
+ "tagline": "Left sum and total: right = total − left − nums[i].",
+ "title": "Find Pivot Index"
+}

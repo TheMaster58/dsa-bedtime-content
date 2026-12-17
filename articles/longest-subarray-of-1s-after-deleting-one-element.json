@@ -1,0 +1,508 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a binary array, you must delete exactly one element. Return the length of the longest run of only 1s in what's left, or 0 if there is none.",
+   "type": "p"
+  },
+  {
+   "explain": "Delete the 0.",
+   "input": "nums = [1,1,0,1]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "input": "nums = [0,1,1,1,0,1,1,0,1]",
+   "output": "5",
+   "type": "example"
+  },
+  {
+   "explain": "One element must go, even a 1.",
+   "input": "nums = [1,1,1]",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The run after deleting is a window with at most one zero, minus the deleted element. So find the longest window with at most one zero and subtract 1. All 1s still loses one, which `hi - lo` (rather than `hi - lo + 1`) handles.",
+   "title": "Max Consecutive Ones III with k = 1",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Find the longest window with at most one zero. Deleting that zero (or any one element, if there is no zero) leaves window length − 1 ones.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "0"
+        ],
+        [
+         "best",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 0..0 with 1 zero: 0 ones after the deletion.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "1"
+        ],
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 0..1 with 1 zero: 1 ones after the deletion.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "1"
+        ],
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 0..2 with 1 zero: 2 ones after the deletion.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "1"
+        ],
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 0..3 with 1 zero: 3 ones after the deletion.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "1"
+        ],
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 1..4 with 1 zero: 3 ones after the deletion.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "1"
+        ],
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 1..5 with 1 zero: 4 ones after the deletion.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "1"
+        ],
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 1..6 with 1 zero: 5 ones after the deletion.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "window",
+        "6": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "1"
+        ],
+        [
+         "best",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 5..7 with 1 zero: 2 ones after the deletion.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "5": "window",
+        "6": "window",
+        "7": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "1"
+        ],
+        [
+         "best",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Window 5..8 with 1 zero: 3 ones after the deletion.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "0",
+        "1",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "1"
+        ],
+        [
+         "best",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def longestSubarray(self, nums: List[int]) -> int:\n        lo = zeros = best = 0\n        for hi, x in enumerate(nums):\n            if x == 0:\n                zeros += 1\n            while zeros > 1:\n                if nums[lo] == 0:\n                    zeros -= 1\n                lo += 1\n            best = max(best, hi - lo)\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int longestSubarray(int[] nums) {\n        int lo = 0;\n        int zeros = 0;\n        int best = 0;\n        for (int hi = 0; hi < nums.length; hi++) {\n            if (nums[hi] == 0) {\n                zeros++;\n            }\n            while (zeros > 1) {\n                if (nums[lo] == 0) {\n                    zeros--;\n                }\n                lo++;\n            }\n            best = Math.max(best, hi - lo);\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "At most one zero: that's the one we delete."
+     },
+     {
+      "line": 16,
+      "text": "Window length minus the deleted element."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "At most one zero: that's the one we delete."
+    },
+    {
+     "line": 11,
+     "text": "Window length minus the deleted element."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each end of the window only moves forward."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Many problems are the same window with a different limit. Spot the limit, and the code is the same shape.",
+   "title": "Pattern: longest window with a limit",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: after deleting one zero, the other zero remains.",
+   "question": "nums = [0,0]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Sliding Window",
+ "minutes": 5,
+ "patterns": [
+  "Sliding window"
+ ],
+ "schema": 2,
+ "signals": [
+  "delete exactly one",
+  "longest run of 1s"
+ ],
+ "slug": "longest-subarray-of-1s-after-deleting-one-element",
+ "tagline": "Window with at most one zero; the answer is its length minus one.",
+ "title": "Longest Subarray of 1's After Deleting One Element"
+}

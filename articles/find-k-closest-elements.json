@@ -164,11 +164,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def findClosestElements(self, arr: List[int], k: int, x: int) -> List[int]:\n        lo, hi = 0, len(arr) - k\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if x - arr[mid] > arr[mid + k] - x:\n                lo = mid + 1\n            else:\n                hi = mid\n        return arr[lo:lo + k]",
+   "java": {
+    "code": "class Solution {\n    public List<Integer> findClosestElements(\n            int[] arr, int k, int x) {\n        int lo = 0, hi = arr.length - k;\n        while (lo < hi) {\n            int mid = (lo + hi) / 2;\n            if (x - arr[mid] > arr[mid + k] - x) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        List<Integer> res = new ArrayList<>();\n        for (int i = lo; i < lo + k; i++) {\n            res.add(arr[i]);\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "The window must fit inside the array."
+     },
+     {
+      "line": 7,
+      "text": "Strictly closer on the right: ties keep the smaller (left) element."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -187,6 +201,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "why": "Binary search, then copying out k elements."
+   },
    "space": "O(1) extra",
    "time": "O(log(n − k) + k)",
    "type": "complexity",

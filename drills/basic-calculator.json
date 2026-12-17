@@ -40,6 +40,61 @@
   "space": "O(n)",
   "why": "One pass; the stack is as deep as the nesting."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int result = 0, sign = 1, num = 1;",
+    "got": "12",
+    "input": "s = \"1 + 1\"",
+    "kind": "start-value",
+    "line": 4,
+    "want": "2",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "sign = c != '+' ? 1 : -1;",
+    "got": "0",
+    "input": "s = \"1 + 1\"",
+    "kind": "comparison",
+    "line": 11,
+    "want": "2",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "return result - sign * num;",
+    "got": "0",
+    "input": "s = \"1 + 1\"",
+    "kind": "arithmetic",
+    "line": 23,
+    "want": "2",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int calculate(String s) {\n        Deque<int[]> stack = new ArrayDeque<>();\n        int result = 0, sign = 1, num = 0;\n        for (char c : s.toCharArray()) {\n            if (Character.isDigit(c)) {\n                num = num * 10 + (c - '0');\n            } else if (c == '+' || c == '-') {\n                result += sign * num;\n                num = 0;\n                sign = c == '+' ? 1 : -1;\n            } else if (c == '(') {\n                stack.push(new int[] {result, sign});\n                result = 0;\n                sign = 1;\n            } else if (c == ')') {\n                result += sign * num;\n                num = 0;\n                int[] saved = stack.pop();\n                result = saved[0] + saved[1] * result;\n            }\n        }\n        return result + sign * num;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int calculate(String s) {",
+    "        Deque<int[]> stack = new ArrayDeque<>();\n        int result = 0, sign = 1, num = 0;",
+    "        for (char c : s.toCharArray()) {\n            if (Character.isDigit(c)) {",
+    "                num = num * 10 + (c - '0');\n            } else if (c == '+' || c == '-') {",
+    "                result += sign * num;\n                num = 0;",
+    "                sign = c == '+' ? 1 : -1;\n            } else if (c == '(') {",
+    "                stack.push(new int[] {result, sign});\n                result = 0;",
+    "                sign = 1;\n            } else if (c == ')') {",
+    "                result += sign * num;\n                num = 0;",
+    "                int[] saved = stack.pop();",
+    "                result = saved[0] + saved[1] * result;\n            }\n        }",
+    "        return result + sign * num;\n    }\n}"
+   ],
+   "groups": [
+    [
+     8,
+     9
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def calculate(self, s: str) -> int:",

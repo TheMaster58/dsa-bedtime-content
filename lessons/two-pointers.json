@@ -485,6 +485,10 @@
   },
   {
    "code": "def solve(nums, target):          # nums is sorted\n    l, r = 0, len(nums) - 1\n    while l < r:\n        s = nums[l] + nums[r]\n        if s == target:\n            return [l, r]\n        if s < target:\n            l += 1                # need bigger: move the left up\n        else:\n            r -= 1                # need smaller: move the right down\n    return []",
+   "java": {
+    "code": "int[] solve(int[] nums, int target) {   // nums is sorted\n    int l = 0, r = nums.length - 1;\n    while (l < r) {\n        int s = nums[l] + nums[r];\n        if (s == target) {\n            return new int[] {l, r};\n        }\n        if (s < target) {\n            l++;              // need bigger: move the left up\n        } else {\n            r--;  // need smaller: move the right down\n        }\n    }\n    return new int[0];\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"

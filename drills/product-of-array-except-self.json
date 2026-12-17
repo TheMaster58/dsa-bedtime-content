@@ -22,6 +22,52 @@
   "space": "O(1) extra",
   "why": "Two passes over the list. Apart from the output list (which doesn't count, by the problem's rules) we only keep two numbers."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= n; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [2, 0, 3]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "[0, 6, 0]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "for (int i = n; i >= 0; i--) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [2, 0, 3]",
+    "kind": "off-by-one",
+    "line": 11,
+    "want": "[0, 6, 0]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n        int[] answer = new int[n];\n        int prefix = 1;\n        for (int i = 0; i < n; i++) {\n            answer[i] = prefix;\n            prefix *= nums[i];\n        }\n        int suffix = 1;\n        for (int i = n - 1; i >= 0; i--) {\n            answer[i] *= suffix;\n            suffix *= nums[i];\n        }\n        return answer;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] productExceptSelf(int[] nums) {",
+    "        int n = nums.length;",
+    "        int[] answer = new int[n];",
+    "        int prefix = 1;",
+    "        for (int i = 0; i < n; i++) {",
+    "            answer[i] = prefix;",
+    "            prefix *= nums[i];\n        }",
+    "        int suffix = 1;",
+    "        for (int i = n - 1; i >= 0; i--) {",
+    "            answer[i] *= suffix;",
+    "            suffix *= nums[i];\n        }",
+    "        return answer;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:",

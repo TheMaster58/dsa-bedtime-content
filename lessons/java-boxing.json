@@ -1,0 +1,82 @@
+{
+ "blocks": [
+  {
+   "text": "Collections can't hold `int`, so Java wraps it in an `Integer` (boxing) and unwraps it when you do maths (unboxing). It's automatic, which is why its three traps are easy to miss.",
+   "type": "p"
+  },
+  {
+   "text": "1. == on Integer",
+   "type": "heading"
+  },
+  {
+   "text": "`==` on two `Integer`s compares objects. Java keeps one shared object for each value from -128 to 127, so small numbers seem to work and the bug only shows on bigger ones.",
+   "type": "p"
+  },
+  {
+   "code": "Integer a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println(a == b);  // true\nSystem.out.println(c == d);  // false\nSystem.out.println(c.equals(d));  // true\nDeque<Integer> s1 = new ArrayDeque<>(List.of(500));\nDeque<Integer> s2 = new ArrayDeque<>(List.of(500));\nSystem.out.println(s1.peek() == s2.peek());  // false\nSystem.out.println(s1.peek().equals(s2.peek()));  // true",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "Comparing `stack.peek() == minStack.peek()` passes small tests and fails on values over 127. Use `.equals`, or unbox one side into an `int` first.",
+   "title": "The Min Stack bug",
+   "type": "callout"
+  },
+  {
+   "text": "2. null becomes a NullPointerException",
+   "type": "heading"
+  },
+  {
+   "code": "Map<String, Integer> count = new HashMap<>();\nSystem.out.println(count.getOrDefault(\"x\", 0) + 1);  // 1\nint n = count.get(\"x\");  // throws NullPointerException",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "3. remove(int) or remove(Object)?",
+   "type": "heading"
+  },
+  {
+   "text": "On a `List<Integer>`, `remove(1)` removes the element at index 1. To remove the value 1, box it: `remove(Integer.valueOf(1))`.",
+   "type": "p"
+  },
+  {
+   "code": "List<Integer> list = new ArrayList<>(List.of(5, 1, 7));\nlist.remove(1);\nSystem.out.println(list);  // [5, 7]\nlist.remove(Integer.valueOf(5));\nSystem.out.println(list);  // [7]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "When the size is known, an `int[]` or `boolean[]` avoids boxing altogether and is several times faster than a list.",
+   "title": "Prefer arrays of primitives",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "`false` and `true`. 1000 is outside the shared -128 to 127 range, so they're two different objects with the same value.",
+   "question": "`Integer x = 1000, y = 1000;` What do `x == y` and `x.equals(y)` print?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "Boxing traps"
+ ],
+ "schema": 2,
+ "signals": [
+  "Boxing traps"
+ ],
+ "slug": "java-boxing",
+ "tagline": "int and Integer look alike but compare, default and remove differently.",
+ "title": "Boxing traps"
+}

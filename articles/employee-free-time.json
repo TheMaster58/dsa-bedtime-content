@@ -141,11 +141,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class Interval:\n#     def __init__(self, start=None, end=None):\n#         self.start = start\n#         self.end = end\n\nclass Solution:\n    def employeeFreeTime(self, schedule: '[[Interval]]') -> '[Interval]':\n        busy = sorted((iv.start, iv.end) for emp in schedule for iv in emp)\n        free = []\n        end = busy[0][1]\n        for s, e in busy[1:]:\n            if s > end:\n                free.append(Interval(end, s))\n            end = max(end, e)\n        return free",
+   "java": {
+    "code": "// LeetCode defines Interval for you: an int\n// `start` and an int `end`.\n\nclass Solution {\n    public List<Interval> employeeFreeTime(\n            List<List<Interval>> schedule) {\n        List<int[]> busy = new ArrayList<>();\n        for (List<Interval> emp : schedule) {\n            for (Interval iv : emp) {\n                busy.add(new int[] {iv.start, iv.end});\n            }\n        }\n        busy.sort(Comparator.comparingInt(b -> b[0]));\n        List<Interval> free = new ArrayList<>();\n        int end = busy.get(0)[1];\n        for (int[] b : busy.subList(1, busy.size())) {\n            if (b[0] > end) {\n                free.add(new Interval(end, b[0]));\n            }\n            end = Math.max(end, b[1]);\n        }\n        return free;\n    }\n}",
+    "notes": [
+     {
+      "line": 13,
+      "text": "Sort everything by start time."
+     },
+     {
+      "line": 18,
+      "text": "Strictly after: a gap of positive length."
+     },
+     {
+      "line": 20,
+      "text": "Extend the current busy block."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

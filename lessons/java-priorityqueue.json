@@ -1,0 +1,175 @@
+{
+ "blocks": [
+  {
+   "text": "`PriorityQueue` is a binary heap. `offer` and `poll` are O(log n), `peek` is O(1), and the smallest element (by natural order, or by your comparator) is always at the front.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A PriorityQueue keeps the smallest at the front.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "offer(5) → peek() is 5",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "offer(1) → peek() is 1",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "offer(8) → peek() is 1",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "5",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "offer(3) → peek() is 1",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "3",
+        "8",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "poll() removes 1; the next smallest, 3, moves up",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "heap",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "3",
+        "5",
+        "8"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "Inside a PriorityQueue",
+   "type": "viz"
+  },
+  {
+   "text": "Min-heap and max-heap",
+   "type": "heading"
+  },
+  {
+   "code": "PriorityQueue<Integer> min = new PriorityQueue<>();\nfor (int x : new int[] {5, 1, 8, 3}) {\n    min.offer(x);\n}\nSystem.out.println(min.peek());  // 1\nPriorityQueue<Integer> max =\n        new PriorityQueue<>(Collections.reverseOrder());\nmax.addAll(min);\nSystem.out.println(max.poll() + \" \" + max.poll());  // 8 5\nSystem.out.println(min.size() + \" \" + max.size());  // 4 2",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "`System.out.println(heap)` shows the heap's internal array, which is only partly ordered. Only `peek` and `poll` promise the smallest.",
+   "title": "Printing a heap isn't sorted",
+   "type": "callout"
+  },
+  {
+   "text": "Ordering anything",
+   "type": "heading"
+  },
+  {
+   "text": "Give the constructor a comparator. For arrays and records, `Comparator.comparingInt` reads best. To compare two ints yourself, use `Integer.compare(a, b)`, never `a - b`, which can overflow when the values are far apart.",
+   "type": "p"
+  },
+  {
+   "code": "record Item(String name, int score) {}\nPriorityQueue<Item> pq = new PriorityQueue<>(\n        Comparator.comparingInt(Item::score));\npq.offer(new Item(\"b\", 7));\npq.offer(new Item(\"a\", 2));\npq.offer(new Item(\"c\", 5));\nSystem.out.println(pq.poll().name());  // a\nPriorityQueue<int[]> far = new PriorityQueue<>(\n        (p, q) -> Integer.compare(q[1], p[1]));\nfar.offer(new int[] {0, 4});\nfar.offer(new int[] {1, 9});\nSystem.out.println(Arrays.toString(far.peek()));  // [1, 9]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Top k: a heap of size k",
+   "type": "heading"
+  },
+  {
+   "text": "To keep the k largest, use a **min**-heap and drop its smallest whenever it grows past k. What's left is the k largest, and `peek()` is the k-th largest. O(n log k).",
+   "type": "p"
+  },
+  {
+   "code": "int[] nums = {3, 2, 1, 5, 6, 4};\nint k = 2;\nPriorityQueue<Integer> heap = new PriorityQueue<>();\nfor (int x : nums) {\n    heap.offer(x);\n    if (heap.size() > k) {\n        heap.poll();\n    }\n}\nSystem.out.println(heap.peek());  // 5",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "For values far apart, like `Integer.MIN_VALUE` and 1, the subtraction overflows and flips the sign, so the order comes out wrong. `Integer.compare(a, b)` never overflows.",
+   "question": "Why is `(a, b) -> a - b` a risky comparator?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "PriorityQueue and comparators"
+ ],
+ "schema": 2,
+ "signals": [
+  "PriorityQueue and comparators"
+ ],
+ "slug": "java-priorityqueue",
+ "tagline": "A min-heap by default; a comparator turns it into a max-heap or orders anything.",
+ "title": "PriorityQueue and comparators"
+}

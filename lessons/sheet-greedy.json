@@ -23,6 +23,10 @@
   },
   {
    "code": "def can_reach_end(nums):\n    far = 0\n    for i, step in enumerate(nums):\n        if i > far:            # this index can't be reached\n            return False\n        far = max(far, i + step)\n    return True",
+   "java": {
+    "code": "boolean canReachEnd(int[] nums) {\n    int far = 0;\n    for (int i = 0; i < nums.length; i++) {\n        if (i > far) {\n            return false;    // this index can't be reached\n        }\n        far = Math.max(far, i + nums[i]);\n    }\n    return true;\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -44,7 +48,9 @@
     "**Merge Triplets to Form Target Triplet** · O(n) time · O(1) space",
     "**Partition Labels** · O(n) time · O(1) space",
     "**Valid Parenthesis String** · O(n) time · O(1) space",
-    "**Largest Number** · O(n log n · d) time · O(n · d) space"
+    "**Largest Number** · O(n log n · d) time · O(n · d) space",
+    "**Can Place Flowers** · O(m) time · O(1) space",
+    "**Increasing Triplet Subsequence** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

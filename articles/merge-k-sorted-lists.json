@@ -728,11 +728,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nimport heapq\n\nclass Solution:\n    def mergeKLists(self, lists: List[Optional[ListNode]]) -> Optional[ListNode]:\n        heap = [(node.val, i, node) for i, node in enumerate(lists) if node]\n        heapq.heapify(heap)\n        dummy = tail = ListNode()\n        while heap:\n            _, i, node = heapq.heappop(heap)\n            tail.next = tail = node\n            if node.next:\n                heapq.heappush(heap, (node.next.val, i, node.next))\n        return dummy.next",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public ListNode mergeKLists(ListNode[] lists) {\n        PriorityQueue<ListNode> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(a.val, b.val));\n        for (ListNode node : lists) {\n            if (node != null) {\n                heap.add(node);\n            }\n        }\n        ListNode dummy = new ListNode(), tail = dummy;\n        while (!heap.isEmpty()) {\n            ListNode node = heap.poll();\n            tail.next = node;\n            tail = node;\n            if (node.next != null) {\n                heap.add(node.next);\n            }\n        }\n        return dummy.next;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "The comparator tells the heap to order nodes by value; Java can't compare two ListNodes on its own."
+     },
+     {
+      "line": 16,
+      "text": "Attach the smallest head, then move tail to it."
+     },
+     {
+      "line": 19,
+      "text": "Replace the popped head with that list's next node."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -782,11 +800,19 @@
   },
   {
    "answer": "If two values tie, Python compares the next tuple item. Without i it would compare ListNodes and raise a TypeError.",
+   "javaText": {
+    "answer": "A PriorityQueue has to compare its items, and ListNode has no natural order. Without the comparator, adding a second node throws a ClassCastException.",
+    "question": "Why does the heap need a comparator?"
+   },
    "question": "Why store `i` in the heap tuple?",
    "type": "quiz"
   },
   {
    "answer": "The heap starts empty, so the loop never runs and dummy.next is None.",
+   "javaText": {
+    "answer": "The heap starts empty, so the loop never runs and dummy.next is null.",
+    "question": "What happens with lists = [] or [null]?"
+   },
    "question": "What happens with lists = [] or [None]?",
    "type": "quiz"
   }

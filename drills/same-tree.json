@@ -40,6 +40,48 @@
   "space": "O(h)",
   "why": "Each pair of nodes is compared once; recursion depth is the height."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (p != null && q == null) {",
+    "got": "false",
+    "input": "p = [], q = []",
+    "kind": "comparison",
+    "line": 3,
+    "want": "true",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "return false;",
+    "got": "false",
+    "input": "p = [], q = []",
+    "kind": "return",
+    "line": 4,
+    "want": "true",
+    "why": "The method returns the opposite answer here."
+   },
+   {
+    "buggy": "if (p == null && q == null || p.val != q.val) {",
+    "got": "raises NullPointerException",
+    "input": "p = [1, 2], q = [1, null, 2]",
+    "kind": "logic",
+    "line": 6,
+    "want": "false",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {\n        if (p == null && q == null) {\n            return true;\n        }\n        if (p == null || q == null || p.val != q.val) {\n            return false;\n        }\n        return isSameTree(p.left, q.left)\n                && isSameTree(p.right, q.right);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isSameTree(TreeNode p, TreeNode q) {",
+    "        if (p == null && q == null) {\n            return true;\n        }",
+    "        if (p == null || q == null || p.val != q.val) {\n            return false;\n        }",
+    "        return isSameTree(p.left, q.left)\n                && isSameTree(p.right, q.right);\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def isSameTree(self, p: Optional[TreeNode], q: Optional[TreeNode]) -> bool:",
@@ -65,11 +107,17 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Return `true` if two binary trees `p` and `q` have the same shape and the same values in the same places."
+    },
     "text": "Return `True` if two binary trees `p` and `q` have the same shape and the same values in the same places.",
     "type": "p"
    },
    {
     "input": "p = [1,2,3], q = [1,2,3]",
+    "javaText": {
+     "output": "true"
+    },
     "output": "True",
     "type": "example"
    }

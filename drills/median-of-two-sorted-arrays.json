@@ -40,6 +40,61 @@
   "space": "O(1)",
   "why": "Binary search over the cut positions of the shorter list."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int half = (m + n) / 2;",
+    "got": "-9.223372036854776e+18",
+    "input": "nums1 = [], nums2 = [1]",
+    "kind": "off-by-one",
+    "line": 10,
+    "want": "1.0",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "while (lo < hi) {",
+    "got": "0.0",
+    "input": "nums1 = [], nums2 = [1]",
+    "kind": "comparison",
+    "line": 12,
+    "want": "1.0",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "long bLeft = j > 0 ? b[j + 1] : Long.MIN_VALUE;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums1 = [], nums2 = [1]",
+    "kind": "arithmetic",
+    "line": 17,
+    "want": "1.0",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public double findMedianSortedArrays(\n            int[] nums1, int[] nums2) {\n        int[] a = nums1, b = nums2;\n        if (a.length > b.length) {\n            a = nums2;\n            b = nums1;\n        }\n        int m = a.length, n = b.length;\n        int half = (m + n + 1) / 2;\n        int lo = 0, hi = m;\n        while (lo <= hi) {\n            int i = (lo + hi) / 2;\n            int j = half - i;\n            long aLeft = i > 0 ? a[i - 1] : Long.MIN_VALUE;\n            long aRight = i < m ? a[i] : Long.MAX_VALUE;\n            long bLeft = j > 0 ? b[j - 1] : Long.MIN_VALUE;\n            long bRight = j < n ? b[j] : Long.MAX_VALUE;\n            if (aLeft > bRight) {\n                hi = i - 1;\n            } else if (bLeft > aRight) {\n                lo = i + 1;\n            } else if ((m + n) % 2 == 1) {\n                return Math.max(aLeft, bLeft);\n            } else {\n                long left = Math.max(aLeft, bLeft);\n                long right = Math.min(aRight, bRight);\n                return (left + right) / 2.0;\n            }\n        }\n        return 0.0;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public double findMedianSortedArrays(\n            int[] nums1, int[] nums2) {",
+    "        int[] a = nums1, b = nums2;\n        if (a.length > b.length) {\n            a = nums2;\n            b = nums1;\n        }",
+    "        int m = a.length, n = b.length;\n        int half = (m + n + 1) / 2;",
+    "        int lo = 0, hi = m;\n        while (lo <= hi) {\n            int i = (lo + hi) / 2;\n            int j = half - i;",
+    "            long aLeft = i > 0 ? a[i - 1] : Long.MIN_VALUE;\n            long aRight = i < m ? a[i] : Long.MAX_VALUE;",
+    "            long bLeft = j > 0 ? b[j - 1] : Long.MIN_VALUE;",
+    "            long bRight = j < n ? b[j] : Long.MAX_VALUE;\n            if (aLeft > bRight) {",
+    "                hi = i - 1;\n            } else if (bLeft > aRight) {",
+    "                lo = i + 1;\n            } else if ((m + n) % 2 == 1) {\n                return Math.max(aLeft, bLeft);\n            } else {",
+    "                long left = Math.max(aLeft, bLeft);\n                long right = Math.min(aRight, bRight);",
+    "                return (left + right) / 2.0;\n            }\n        }",
+    "        return 0.0;\n    }\n}"
+   ],
+   "groups": [
+    [
+     4,
+     5
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def findMedianSortedArrays(self, nums1: List[int], nums2: List[int]) -> float:",

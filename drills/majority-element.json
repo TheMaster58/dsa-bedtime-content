@@ -22,6 +22,41 @@
   "space": "O(1)",
   "why": "One pass, two variables."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int candidate = 0, count = 1;",
+    "got": "2",
+    "input": "nums = [3, 2, 3]",
+    "kind": "start-value",
+    "line": 3,
+    "want": "3",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "if (count != 0) {",
+    "got": "2",
+    "input": "nums = [3, 2, 3]",
+    "kind": "comparison",
+    "line": 5,
+    "want": "3",
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class Solution {\n    public int majorityElement(int[] nums) {\n        int candidate = 0, count = 0;\n        for (int x : nums) {\n            if (count == 0) {\n                candidate = x;\n            }\n            count += x == candidate ? 1 : -1;\n        }\n        return candidate;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int majorityElement(int[] nums) {",
+    "        int candidate = 0, count = 0;",
+    "        for (int x : nums) {",
+    "            if (count == 0) {\n                candidate = x;\n            }",
+    "            count += x == candidate ? 1 : -1;\n        }",
+    "        return candidate;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def majorityElement(self, nums: List[int]) -> int:",

@@ -22,6 +22,46 @@
   "space": "O(1)",
   "why": "One pass to sum. Python ints can't overflow, so the sum is safe."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int sum = 1;",
+    "got": "1",
+    "input": "nums = [0, 1]",
+    "kind": "start-value",
+    "line": 4,
+    "want": "2",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "return n * (n) / 2 - sum;",
+    "got": "1",
+    "input": "nums = [0, 1]",
+    "kind": "off-by-one",
+    "line": 8,
+    "want": "2",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public int missingNumber(int[] nums) {\n        int n = nums.length;\n        int sum = 0;\n        for (int x : nums) {\n            sum += x;\n        }\n        return n * (n + 1) / 2 - sum;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int missingNumber(int[] nums) {",
+    "        int n = nums.length;",
+    "        int sum = 0;",
+    "        for (int x : nums) {\n            sum += x;\n        }",
+    "        return n * (n + 1) / 2 - sum;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  },
+  "why": "One pass to sum. With n at most 10⁴ the sum fits an int easily."
+ },
  "slug": "missing-number",
  "spot": {
   "answer": 2,

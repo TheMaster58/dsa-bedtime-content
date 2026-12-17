@@ -420,6 +420,7 @@
   },
   {
    "code": "import heapq\nheap = []\nfor x in [5, 1, 8, 3]:\n    heapq.heappush(heap, x)\nprint(heap[0], heap)  # 1 [1, 3, 8, 5]\nprint(heapq.heappop(heap), heap)  # 1 [3, 5, 8]\nnums = [9, 4, 7, 1]\nheapq.heapify(nums)\nprint(nums[0])  # 1\nprint(heapq.nlargest(2, [5, 1, 8, 3]))  # [8, 5]",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -436,6 +437,7 @@
   },
   {
    "code": "import heapq\nheap = []\nfor x in [5, 1, 8, 3]:\n    heapq.heappush(heap, -x)\nprint(-heap[0])  # 8\nprint(-heapq.heappop(heap), -heapq.heappop(heap))  # 8 5",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -450,6 +452,7 @@
   },
   {
    "code": "import heapq\nfrom itertools import count\ntie = count()\nheap = []\nfor prio, task in [(2, \"write\"), (1, \"plan\"), (2, \"test\")]:\n    heapq.heappush(heap, (prio, next(tie), task))\nwhile heap:\n    print(heapq.heappop(heap)[2])  # plan; write; test",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"

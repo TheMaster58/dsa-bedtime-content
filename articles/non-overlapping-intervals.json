@@ -396,11 +396,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def eraseOverlapIntervals(self, intervals: List[List[int]]) -> int:\n        intervals.sort(key=lambda iv: iv[1])\n        removed = 0\n        prev_end = float('-inf')\n        for start, end in intervals:\n            if start >= prev_end:\n                prev_end = end      # keep it\n            else:\n                removed += 1        # it clashes: drop it\n        return removed",
+   "java": {
+    "code": "class Solution {\n    public int eraseOverlapIntervals(int[][] intervals) {\n        Arrays.sort(intervals,\n                Comparator.comparingInt(a -> a[1]));\n        int removed = 0;\n        long prevEnd = Long.MIN_VALUE;\n        for (int[] iv : intervals) {\n            if (iv[0] >= prevEnd) {\n                prevEnd = iv[1];\n            } else {\n                removed++;\n            }\n        }\n        return removed;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Sort by END, not start. This is the whole trick. `comparingInt` also avoids writing `a[1] - b[1]`, which can overflow."
+     },
+     {
+      "line": 6,
+      "text": "Smaller than any end, so the first interval is always kept."
+     },
+     {
+      "line": 8,
+      "text": "`>=` because touching intervals don't overlap in this problem."
+     },
+     {
+      "line": 9,
+      "text": "Keep it."
+     },
+     {
+      "line": 11,
+      "text": "It clashes: drop it."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

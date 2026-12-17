@@ -31,6 +31,56 @@
   "space": "O(V + E)",
   "why": "Each course and each prerequisite is handled once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int c = 0; c <= numCourses; c++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "numCourses = 1, prerequisites = []",
+    "kind": "comparison",
+    "line": 14,
+    "want": "[1, []]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "int taken = 1;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "numCourses = 1, prerequisites = []",
+    "kind": "start-value",
+    "line": 20,
+    "want": "[1, []]",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "while (q.isEmpty()) {",
+    "got": "[]",
+    "input": "numCourses = 1, prerequisites = []",
+    "kind": "logic",
+    "line": 21,
+    "want": "[1, []]",
+    "why": "A `!` went missing, so the test is inverted."
+   }
+  ],
+  "code": "class Solution {\n    public int[] findOrder(\n            int numCourses, int[][] prerequisites) {\n        List<List<Integer>> after = new ArrayList<>();\n        for (int i = 0; i < numCourses; i++) {\n            after.add(new ArrayList<>());\n        }\n        int[] indeg = new int[numCourses];\n        for (int[] p : prerequisites) {\n            after.get(p[1]).add(p[0]);\n            indeg[p[0]]++;\n        }\n        Deque<Integer> q = new ArrayDeque<>();\n        for (int c = 0; c < numCourses; c++) {\n            if (indeg[c] == 0) {\n                q.add(c);\n            }\n        }\n        int[] order = new int[numCourses];\n        int taken = 0;\n        while (!q.isEmpty()) {\n            int c = q.poll();\n            order[taken++] = c;\n            for (int next : after.get(c)) {\n                indeg[next]--;\n                if (indeg[next] == 0) {\n                    q.add(next);\n                }\n            }\n        }\n        return taken == numCourses ? order : new int[0];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] findOrder(\n            int numCourses, int[][] prerequisites) {",
+    "        List<List<Integer>> after = new ArrayList<>();",
+    "        for (int i = 0; i < numCourses; i++) {\n            after.add(new ArrayList<>());\n        }",
+    "        int[] indeg = new int[numCourses];\n        for (int[] p : prerequisites) {",
+    "            after.get(p[1]).add(p[0]);\n            indeg[p[0]]++;\n        }",
+    "        Deque<Integer> q = new ArrayDeque<>();\n        for (int c = 0; c < numCourses; c++) {\n            if (indeg[c] == 0) {",
+    "                q.add(c);\n            }\n        }",
+    "        int[] order = new int[numCourses];\n        int taken = 0;\n        while (!q.isEmpty()) {",
+    "            int c = q.poll();\n            order[taken++] = c;\n            for (int next : after.get(c)) {",
+    "                indeg[next]--;\n                if (indeg[next] == 0) {",
+    "                    q.add(next);\n                }\n            }\n        }",
+    "        return taken == numCourses ? order : new int[0];\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import deque",

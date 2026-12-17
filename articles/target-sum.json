@@ -286,11 +286,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import defaultdict\n\nclass Solution:\n    def findTargetSumWays(self, nums: List[int], target: int) -> int:\n        ways = {0: 1}\n        for x in nums:\n            new = defaultdict(int)\n            for total, count in ways.items():\n                new[total + x] += count\n                new[total - x] += count\n            ways = new\n        return ways.get(target, 0)",
+   "java": {
+    "code": "class Solution {\n    public int findTargetSumWays(int[] nums, int target) {\n        Map<Integer, Integer> ways = new HashMap<>();\n        ways.put(0, 1);\n        for (int x : nums) {\n            Map<Integer, Integer> next = new HashMap<>();\n            for (int total : ways.keySet()) {\n                int count = ways.get(total);\n                next.merge(total + x, count, Integer::sum);\n                next.merge(total - x, count, Integer::sum);\n            }\n            ways = next;\n        }\n        return ways.getOrDefault(target, 0);\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Before any number: one way to have total 0."
+     },
+     {
+      "line": 9,
+      "text": "Both signs inherit all the ways that led to total."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

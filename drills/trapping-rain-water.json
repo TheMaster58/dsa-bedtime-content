@@ -40,6 +40,61 @@
   "space": "O(1)",
   "why": "Each bar is settled once, and we keep four numbers. (A prefix-max array version is also O(n) but uses O(n) space.)"
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int l = 0, r = height.length;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "height = [1]",
+    "kind": "off-by-one",
+    "line": 3,
+    "want": "0",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "int leftMax = 0, rightMax = 0, total = 1;",
+    "got": "1",
+    "input": "height = [1]",
+    "kind": "start-value",
+    "line": 4,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "leftMax = Math.min(leftMax, height[l]);",
+    "got": "-11",
+    "input": "height = [4, 2, 0, 3, 2, 5]",
+    "kind": "min-max",
+    "line": 7,
+    "want": "9",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int trap(int[] height) {\n        int l = 0, r = height.length - 1;\n        int leftMax = 0, rightMax = 0, total = 0;\n        while (l < r) {\n            if (height[l] < height[r]) {\n                leftMax = Math.max(leftMax, height[l]);\n                total += leftMax - height[l];\n                l++;\n            } else {\n                rightMax = Math.max(rightMax, height[r]);\n                total += rightMax - height[r];\n                r--;\n            }\n        }\n        return total;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int trap(int[] height) {",
+    "        int l = 0, r = height.length - 1;",
+    "        int leftMax = 0, rightMax = 0, total = 0;",
+    "        while (l < r) {",
+    "            if (height[l] < height[r]) {",
+    "                leftMax = Math.max(leftMax, height[l]);",
+    "                total += leftMax - height[l];",
+    "                l++;\n            } else {",
+    "                rightMax = Math.max(rightMax, height[r]);",
+    "                total += rightMax - height[r];",
+    "                r--;\n            }\n        }",
+    "        return total;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def trap(self, height: List[int]) -> int:",

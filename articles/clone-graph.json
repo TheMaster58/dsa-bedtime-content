@@ -26,6 +26,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Keep a HashMap `copies` from original node to its copy. Before copying a node, look it up: if a copy exists, reuse it. Put the copy in the HashMap **before** copying its neighbours, so a cycle that leads back finds it there."
+   },
    "style": "insight",
    "text": "Keep a dict `copies` from original node to its copy. Before copying a node, look it up: if a copy exists, reuse it. Put the copy in the dict **before** copying its neighbours, so a cycle that leads back finds it there.",
    "title": "Remember what you've copied",
@@ -35,6 +38,9 @@
    "frames": [
     {
      "caption": "Copy every node and every edge. A dictionary maps each original node to its copy, so a node reached twice is copied once.",
+     "javaText": {
+      "caption": "Copy every node and every edge. A HashMap maps each original node to its copy, so a node reached twice is copied once."
+     },
      "parts": [
       {
        "directed": false,
@@ -1083,11 +1089,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class Node:\n#     def __init__(self, val=0, neighbors=None):\n#         self.val = val\n#         self.neighbors = neighbors if neighbors is not None else []\n\nclass Solution:\n    def cloneGraph(self, node: Optional['Node']) -> Optional['Node']:\n        if not node:\n            return None\n        copies = {}\n\n        def clone(n):\n            if n in copies:\n                return copies[n]\n            copy = Node(n.val)\n            copies[n] = copy          # record BEFORE recursing\n            for nb in n.neighbors:\n                copy.neighbors.append(clone(nb))\n            return copy\n\n        return clone(node)",
+   "java": {
+    "code": "// LeetCode defines Node for you: an int `val`\n// and a `List<Node> neighbors`.\n\nclass Solution {\n    public Node cloneGraph(Node node) {\n        if (node == null) {\n            return null;\n        }\n        return clone(node, new HashMap<>());\n    }\n\n    private Node clone(Node n, Map<Node, Node> copies) {\n        if (copies.containsKey(n)) {\n            return copies.get(n);\n        }\n        Node copy = new Node(n.val);\n        copies.put(n, copy);\n        for (Node nb : n.neighbors) {\n            copy.neighbors.add(clone(nb, copies));\n        }\n        return copy;\n    }\n}",
+    "notes": [
+     {
+      "line": 9,
+      "text": "A fresh map for every call: original node → its copy."
+     },
+     {
+      "line": 14,
+      "text": "Already copied (maybe we're coming back around a cycle): reuse it. Nodes match by identity, since Node doesn't override `equals`."
+     },
+     {
+      "line": 17,
+      "text": "Recorded before visiting neighbours, so cycles stop here."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -1116,6 +1140,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Any graph walk needs a visited set; when you're building something per node, make it a HashMap to the thing you built. Copy List with Random Pointer is the same trick."
+   },
    "style": "remember",
    "text": "Any graph walk needs a visited set; when you're building something per node, make it a dict to the thing you built. Copy List with Random Pointer is the same trick.",
    "title": "Visited map = cycle protection",

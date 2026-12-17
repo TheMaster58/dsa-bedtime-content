@@ -1,0 +1,465 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "There are `n` rooms, and only room 0 is unlocked. `rooms[i]` lists the keys you find in room `i`; key `k` opens room `k`. Can you visit every room?",
+   "type": "p"
+  },
+  {
+   "input": "rooms = [[1],[2],[3],[]]",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "explain": "Room 2's only key is inside room 2.",
+   "input": "rooms = [[1,3],[3,0,1],[2],[0]]",
+   "output": "false",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Each key is a directed edge from the room it's in to the room it opens. Every room is visitable exactly when every node is reachable from room 0. A DFS (or BFS) from 0 with a visited set answers it.",
+   "title": "It's reachability in a graph",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Room 0 is open. Each room's keys are edges to other rooms. Visit everything reachable from 0.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ]
+       ],
+       "height": 120,
+       "kind": "graph",
+       "label": "rooms",
+       "marks": {
+        "0": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.1,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.37,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.63,
+         "y": 0.5
+        },
+        {
+         "id": "3",
+         "x": 0.9,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Enter room 0. Its key opens room 1.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ]
+       ],
+       "height": 120,
+       "kind": "graph",
+       "label": "rooms",
+       "marks": {
+        "0": "active",
+        "1": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.1,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.37,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.63,
+         "y": 0.5
+        },
+        {
+         "id": "3",
+         "x": 0.9,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "visited",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Enter room 1. Its key opens room 2.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ]
+       ],
+       "height": 120,
+       "kind": "graph",
+       "label": "rooms",
+       "marks": {
+        "0": "good",
+        "1": "active",
+        "2": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.1,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.37,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.63,
+         "y": 0.5
+        },
+        {
+         "id": "3",
+         "x": 0.9,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "visited",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Enter room 2. Its key opens room 3.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ]
+       ],
+       "height": 120,
+       "kind": "graph",
+       "label": "rooms",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "active",
+        "3": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.1,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.37,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.63,
+         "y": 0.5
+        },
+        {
+         "id": "3",
+         "x": 0.9,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "visited",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Enter room 3. No new keys.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ]
+       ],
+       "height": 120,
+       "kind": "graph",
+       "label": "rooms",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "active"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.1,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.37,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.63,
+         "y": 0.5
+        },
+        {
+         "id": "3",
+         "x": 0.9,
+         "y": 0.5
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "visited",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Visited 4 of 4 rooms, so the answer is true.",
+     "parts": [
+      {
+       "directed": true,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "1",
+         "2"
+        ],
+        [
+         "2",
+         "3"
+        ]
+       ],
+       "height": 120,
+       "kind": "graph",
+       "label": "rooms",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good",
+        "3": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.1,
+         "y": 0.5
+        },
+        {
+         "id": "1",
+         "x": 0.37,
+         "y": 0.5
+        },
+        {
+         "id": "2",
+         "x": 0.63,
+         "y": 0.5
+        },
+        {
+         "id": "3",
+         "x": 0.9,
+         "y": 0.5
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def canVisitAllRooms(self, rooms: List[List[int]]) -> bool:\n        seen = {0}\n        stack = [0]\n        while stack:\n            for key in rooms[stack.pop()]:\n                if key not in seen:\n                    seen.add(key)\n                    stack.append(key)\n        return len(seen) == len(rooms)",
+   "java": {
+    "code": "class Solution {\n    public boolean canVisitAllRooms(List<List<Integer>> rooms) {\n        boolean[] seen = new boolean[rooms.size()];\n        seen[0] = true;\n        int visited = 1;\n        Deque<Integer> stack = new ArrayDeque<>();\n        stack.push(0);\n        while (!stack.isEmpty()) {\n            for (int key : rooms.get(stack.pop())) {\n                if (!seen[key]) {\n                    seen[key] = true;\n                    visited++;\n                    stack.push(key);\n                }\n            }\n        }\n        return visited == rooms.size();\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Each room is entered once, however many keys open it."
+     },
+     {
+      "line": 17,
+      "text": "Did we reach them all?"
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Each room is entered once, however many keys open it."
+    },
+    {
+     "line": 10,
+     "text": "Did we reach them all?"
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n + k)",
+   "type": "complexity",
+   "why": "Every room and every key is looked at once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "\"Can I reach everything from here?\" is one DFS or BFS and a count of what you visited.",
+   "title": "Pattern: graph traversal with a visited set",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "false: room 0 has no keys, so room 1 stays locked.",
+   "question": "rooms = [[],[0]]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "keys open rooms",
+  "visit every room"
+ ],
+ "slug": "keys-and-rooms",
+ "tagline": "DFS from room 0 using keys as edges; check every room was reached.",
+ "title": "Keys and Rooms"
+}

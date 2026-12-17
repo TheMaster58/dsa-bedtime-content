@@ -1,0 +1,290 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "After each letter of `searchWord` is typed, suggest up to three products that start with what's been typed so far, smallest first in alphabetical order. Return the suggestions for each prefix.",
+   "type": "p"
+  },
+  {
+   "input": "products = [\"mobile\",\"mouse\",\"moneypot\",\"monitor\",\"mousepad\"], searchWord = \"mouse\"",
+   "output": "[[\"mobile\",\"moneypot\",\"monitor\"],[\"mobile\",\"moneypot\",\"monitor\"],[\"mouse\",\"mousepad\"],[\"mouse\",\"mousepad\"],[\"mouse\",\"mousepad\"]]",
+   "type": "example"
+  },
+  {
+   "input": "products = [\"havana\"], searchWord = \"tatiana\"",
+   "output": "[[],[],[],[],[],[],[]]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "After sorting, all words starting with a given prefix sit next to each other, and the prefix itself would be placed right before them. Binary search for that spot and check the next three words. A trie of the products also works and is the classic answer, but sorting needs much less code.",
+   "title": "In sorted order, a prefix is one run",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Sort the products. Then everything starting with a prefix sits together, and the first three of that run are the three smallest.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "products (sorted)",
+       "values": [
+        "mobile",
+        "moneypot",
+        "monitor",
+        "mouse",
+        "mousepad"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Prefix \"m\": binary search finds where it would go, index 0. Take up to three that start with it: ['mobile', 'moneypot', 'monitor'].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "products (sorted)",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "mobile",
+        "moneypot",
+        "monitor",
+        "mouse",
+        "mousepad"
+       ]
+      },
+      {
+       "items": [
+        [
+         "prefix",
+         "m",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Prefix \"mo\": binary search finds where it would go, index 0. Take up to three that start with it: ['mobile', 'moneypot', 'monitor'].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "products (sorted)",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "mobile",
+        "moneypot",
+        "monitor",
+        "mouse",
+        "mousepad"
+       ]
+      },
+      {
+       "items": [
+        [
+         "prefix",
+         "mo",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Prefix \"mou\": binary search finds where it would go, index 3. Take up to three that start with it: ['mouse', 'mousepad'].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "products (sorted)",
+       "marks": {
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "mobile",
+        "moneypot",
+        "monitor",
+        "mouse",
+        "mousepad"
+       ]
+      },
+      {
+       "items": [
+        [
+         "prefix",
+         "mou",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Prefix \"mous\": binary search finds where it would go, index 3. Take up to three that start with it: ['mouse', 'mousepad'].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "products (sorted)",
+       "marks": {
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "mobile",
+        "moneypot",
+        "monitor",
+        "mouse",
+        "mousepad"
+       ]
+      },
+      {
+       "items": [
+        [
+         "prefix",
+         "mous",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Prefix \"mouse\": binary search finds where it would go, index 3. Take up to three that start with it: ['mouse', 'mousepad'].",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "products (sorted)",
+       "marks": {
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "mobile",
+        "moneypot",
+        "monitor",
+        "mouse",
+        "mousepad"
+       ]
+      },
+      {
+       "items": [
+        [
+         "prefix",
+         "mouse",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def suggestedProducts(self, products: List[str], searchWord: str) -> List[List[str]]:\n        products.sort()\n        out = []\n        prefix = \"\"\n        for ch in searchWord:\n            prefix += ch\n            i = bisect.bisect_left(products, prefix)\n            out.append([w for w in products[i:i + 3] if w.startswith(prefix)])\n        return out",
+   "java": {
+    "code": "class Solution {\n    public List<List<String>> suggestedProducts(\n            String[] products, String searchWord) {\n        Arrays.sort(products);\n        List<List<String>> out = new ArrayList<>();\n        String prefix = \"\";\n        for (char ch : searchWord.toCharArray()) {\n            prefix += ch;\n            int i = lowerBound(products, prefix);\n            List<String> row = new ArrayList<>();\n            int end = Math.min(i + 3, products.length);\n            for (int j = i; j < end; j++) {\n                if (products[j].startsWith(prefix)) {\n                    row.add(products[j]);\n                }\n            }\n            out.add(row);\n        }\n        return out;\n    }\n\n    private int lowerBound(String[] a, String key) {\n        int lo = 0, hi = a.length;\n        while (lo < hi) {\n            int mid = (lo + hi) / 2;\n            if (a[mid].compareTo(key) < 0) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        return lo;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Words sharing a prefix end up next to each other."
+     },
+     {
+      "line": 13,
+      "text": "The run may be shorter than three."
+     },
+     {
+      "line": 22,
+      "text": "The first word that is not smaller than key."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Words sharing a prefix end up next to each other."
+    },
+    {
+     "line": 8,
+     "text": "The first word that is not smaller than the prefix."
+    },
+    {
+     "line": 9,
+     "text": "The run may be shorter than three."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n log n + L · log n)",
+   "type": "complexity",
+   "why": "Sorting, then one binary search per typed letter (not counting the output)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Sorted strings keep every prefix's matches together, so binary search turns prefix lookups into range lookups.",
+   "title": "Pattern: prefixes in sorted order",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[\"baggage\",\"bags\",\"banner\"].",
+   "question": "products = [\"bags\",\"baggage\",\"banner\",\"box\",\"cloths\"], searchWord = \"bags\": the suggestions for \"ba\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Sorting",
+  "Binary search",
+  "Trie"
+ ],
+ "schema": 2,
+ "signals": [
+  "prefix",
+  "three suggestions"
+ ],
+ "slug": "search-suggestions-system",
+ "tagline": "Sort, then binary search each prefix and take up to three.",
+ "title": "Search Suggestions System"
+}

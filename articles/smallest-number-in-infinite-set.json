@@ -1,0 +1,296 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "`SmallestInfiniteSet` starts with every positive integer. `popSmallest()` removes and returns the smallest one. `addBack(num)` puts `num` back if it isn't in the set already.",
+   "type": "p"
+  },
+  {
+   "explain": "2 was never removed, so the first addBack does nothing.",
+   "input": "addBack(2), popSmallest(), popSmallest(), popSmallest(), addBack(1), popSmallest(), popSmallest()",
+   "output": "-, 1, 2, 3, -, 1, 4",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The numbers never popped form an endless run from `next` upward: one counter describes them. The only other members are numbers below `next` that were added back. Keep those in a min-heap, with a set to avoid adding one twice. The smallest member is the heap's top if there is one, otherwise `next`.",
+   "title": "Two parts: a line and a few returns",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Everything from `next` up is still in the set. Numbers below `next` that were added back wait in a min-heap.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "added back",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "next",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "addBack(2): 2 is still in the set, so nothing changes.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "added back",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "next",
+         "1"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "popSmallest(): the heap is empty, so return next (1) and move next on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "added back",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "next",
+         "2"
+        ],
+        [
+         "returns",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "popSmallest(): the heap is empty, so return next (2) and move next on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "added back",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "next",
+         "3"
+        ],
+        [
+         "returns",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "popSmallest(): the heap is empty, so return next (3) and move next on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "added back",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "next",
+         "4"
+        ],
+        [
+         "returns",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "addBack(1): 1 < next, so it goes into the heap.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "added back",
+       "values": [
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "next",
+         "4"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "popSmallest(): the heap's smallest, 1, comes before next.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "added back",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "next",
+         "4"
+        ],
+        [
+         "returns",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "popSmallest(): the heap is empty, so return next (4) and move next on.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "added back",
+       "values": []
+      },
+      {
+       "items": [
+        [
+         "next",
+         "5"
+        ],
+        [
+         "returns",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class SmallestInfiniteSet:\n    def __init__(self):\n        self.next = 1\n        self.heap = []\n        self.in_heap = set()\n\n    def popSmallest(self) -> int:\n        if self.heap:\n            x = heapq.heappop(self.heap)\n            self.in_heap.remove(x)\n            return x\n        self.next += 1\n        return self.next - 1\n\n    def addBack(self, num: int) -> None:\n        if num < self.next and num not in self.in_heap:\n            heapq.heappush(self.heap, num)\n            self.in_heap.add(num)",
+   "java": {
+    "code": "class SmallestInfiniteSet {\n    private int next = 1;\n    private PriorityQueue<Integer> heap = new PriorityQueue<>();\n    private final Set<Integer> inHeap = new HashSet<>();\n\n    public int popSmallest() {\n        if (!heap.isEmpty()) {\n            int x = heap.poll();\n            inHeap.remove(x);\n            return x;\n        }\n        return next++;\n    }\n\n    public void addBack(int num) {\n        if (num < next && inHeap.add(num)) {\n            heap.add(num);\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 2,
+      "text": "Every number from next upward is still in the set."
+     },
+     {
+      "line": 7,
+      "text": "Anything in the heap is smaller than next, so it goes first."
+     },
+     {
+      "line": 16,
+      "text": "add returns false if it was already there."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Every number from next upward is still in the set."
+    },
+    {
+     "line": 8,
+     "text": "Anything in the heap is smaller than next, so it goes first."
+    },
+    {
+     "line": 16,
+     "text": "At or above next it's already in the set."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(k)",
+   "time": "O(log k) per call",
+   "type": "complexity",
+   "why": "k is how many numbers wait in the heap."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When most of a set follows a simple rule, store the rule as a counter and keep only the exceptions in a heap.",
+   "title": "Pattern: a min-heap for the exceptions",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1, -, -, 1, 2.",
+   "question": "popSmallest(), addBack(1), addBack(1), popSmallest(), popSmallest()?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Heap",
+ "minutes": 5,
+ "patterns": [
+  "Heap",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "popSmallest",
+  "addBack"
+ ],
+ "slug": "smallest-number-in-infinite-set",
+ "tagline": "A counter for the untouched numbers, plus a min-heap for ones added back.",
+ "title": "Smallest Number in Infinite Set"
+}

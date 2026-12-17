@@ -40,6 +40,56 @@
   "space": "O(m · n)",
   "why": "Each search visits every cell at most once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int c = 0; c <= cols; c++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "heights = [[1]]",
+    "kind": "comparison",
+    "line": 14,
+    "want": "[[0, 0]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "atl.add(new int[] {rows, c});",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "heights = [[1]]",
+    "kind": "off-by-one",
+    "line": 16,
+    "want": "[[0, 0]]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "atl.add(new int[] {r, cols + 1});",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "heights = [[1]]",
+    "kind": "arithmetic",
+    "line": 20,
+    "want": "[[0, 0]]",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n    private int[][] heights;\n    private int rows, cols;\n\n    public List<List<Integer>> pacificAtlantic(\n            int[][] heights) {\n        this.heights = heights;\n        rows = heights.length;\n        cols = heights[0].length;\n        Deque<int[]> pac = new ArrayDeque<>();\n        Deque<int[]> atl = new ArrayDeque<>();\n        for (int c = 0; c < cols; c++) {\n            pac.add(new int[] {0, c});\n            atl.add(new int[] {rows - 1, c});\n        }\n        for (int r = 0; r < rows; r++) {\n            pac.add(new int[] {r, 0});\n            atl.add(new int[] {r, cols - 1});\n        }\n        boolean[][] pacific = reach(pac);\n        boolean[][] atlantic = reach(atl);\n        List<List<Integer>> res = new ArrayList<>();\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                if (pacific[r][c] && atlantic[r][c]) {\n                    res.add(List.of(r, c));\n                }\n            }\n        }\n        return res;\n    }\n\n    private boolean[][] reach(Deque<int[]> queue) {\n        boolean[][] seen = new boolean[rows][cols];\n        for (int[] s : queue) {\n            seen[s[0]][s[1]] = true;\n        }\n        while (!queue.isEmpty()) {\n            int[] cell = queue.poll();\n            int r = cell[0], c = cell[1];\n            for (int[] d : DIRS) {\n                int nr = r + d[0], nc = c + d[1];\n                if (nr < 0 || nr >= rows || nc < 0 || nc >= cols\n                        || seen[nr][nc]\n                        || heights[nr][nc] < heights[r][c]) {\n                    continue;\n                }\n                seen[nr][nc] = true;\n                queue.add(new int[] {nr, nc});\n            }\n        }\n        return seen;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n    private int[][] heights;\n    private int rows, cols;\n    public List<List<Integer>> pacificAtlantic(\n            int[][] heights) {",
+    "        this.heights = heights;\n        rows = heights.length;\n        cols = heights[0].length;\n        Deque<int[]> pac = new ArrayDeque<>();",
+    "        Deque<int[]> atl = new ArrayDeque<>();\n        for (int c = 0; c < cols; c++) {\n            pac.add(new int[] {0, c});\n            atl.add(new int[] {rows - 1, c});\n        }",
+    "        for (int r = 0; r < rows; r++) {\n            pac.add(new int[] {r, 0});\n            atl.add(new int[] {r, cols - 1});\n        }",
+    "        boolean[][] pacific = reach(pac);\n        boolean[][] atlantic = reach(atl);\n        List<List<Integer>> res = new ArrayList<>();\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {",
+    "                if (pacific[r][c] && atlantic[r][c]) {\n                    res.add(List.of(r, c));\n                }\n            }\n        }",
+    "        return res;\n    }",
+    "    private boolean[][] reach(Deque<int[]> queue) {\n        boolean[][] seen = new boolean[rows][cols];\n        for (int[] s : queue) {\n            seen[s[0]][s[1]] = true;\n        }\n        while (!queue.isEmpty()) {\n            int[] cell = queue.poll();",
+    "            int r = cell[0], c = cell[1];\n            for (int[] d : DIRS) {\n                int nr = r + d[0], nc = c + d[1];",
+    "                if (nr < 0 || nr >= rows || nc < 0 || nc >= cols\n                        || seen[nr][nc]\n                        || heights[nr][nc] < heights[r][c]) {\n                    continue;\n                }",
+    "                seen[nr][nc] = true;\n                queue.add(new int[] {nr, nc});\n            }\n        }",
+    "        return seen;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import deque",

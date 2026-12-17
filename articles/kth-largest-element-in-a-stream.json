@@ -207,11 +207,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\n\nclass KthLargest:\n    def __init__(self, k: int, nums: List[int]):\n        self.k = k\n        self.heap = []\n        for x in nums:\n            self.add(x)\n\n    def add(self, val: int) -> int:\n        heapq.heappush(self.heap, val)\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)\n        return self.heap[0]",
+   "java": {
+    "code": "class KthLargest {\n    private final int k;\n    private PriorityQueue<Integer> heap = new PriorityQueue<>();\n\n    public KthLargest(int k, int[] nums) {\n        this.k = k;\n        for (int x : nums) {\n            add(x);\n        }\n    }\n\n    public int add(int val) {\n        heap.add(val);\n        if (heap.size() > k) {\n            heap.poll();\n        }\n        return heap.peek();\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "A min-heap holding the k largest values seen so far."
+     },
+     {
+      "line": 8,
+      "text": "Reuse add for the starting numbers."
+     },
+     {
+      "line": 17,
+      "text": "The smallest of the k largest = the k-th largest."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

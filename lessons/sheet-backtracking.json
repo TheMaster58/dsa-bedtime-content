@@ -23,6 +23,10 @@
   },
   {
    "code": "def combinations(cands, target):\n    res, path = [], []\n\n    def dfs(start, remain):\n        if remain == 0:\n            res.append(path[:])        # save a copy\n            return\n        for i in range(start, len(cands)):\n            if cands[i] > remain:      # prune (cands is sorted)\n                break\n            path.append(cands[i])      # choose\n            dfs(i, remain - cands[i])  # explore (i: reuse allowed)\n            path.pop()                 # un-choose\n\n    cands.sort()\n    dfs(0, target)\n    return res",
+   "java": {
+    "code": "List<List<Integer>> res;\nList<Integer> path;\n\nList<List<Integer>> combinations(int[] cands, int target) {\n    res = new ArrayList<>();\n    path = new ArrayList<>();\n    Arrays.sort(cands);\n    dfs(cands, 0, target);\n    return res;\n}\n\nvoid dfs(int[] cands, int start, int remain) {\n    if (remain == 0) {\n        res.add(new ArrayList<>(path));   // save a copy\n        return;\n    }\n    for (int i = start; i < cands.length; i++) {\n        if (cands[i] > remain) {\n            break;  // prune (cands is sorted)\n        }\n        path.add(cands[i]);               // choose\n        dfs(cands, i, remain - cands[i]); // explore (i: reuse)\n        path.remove(path.size() - 1);     // un-choose\n    }\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -45,7 +49,8 @@
     "**Letter Combinations of a Phone Number** · O(n · 4ⁿ) time · O(n · 4ⁿ) space",
     "**N-Queens** · O(n!) time · O(n) space",
     "**Path Sum II** · O(n²) time · O(n) space",
-    "**Sudoku Solver** · O(9^m) worst case time · O(m) space"
+    "**Sudoku Solver** · O(9^m) worst case time · O(m) space",
+    "**Combination Sum III** · O(C(9, k) · k) time · O(k) space"
    ],
    "type": "bullets"
   },
@@ -58,6 +63,12 @@
     "Appending `path` instead of `path[:]`.",
     "Starting the loop at 0 every time, producing the same combination in different orders."
    ],
+   "javaText": {
+    "items": [
+     "Adding `path` instead of a copy, `new ArrayList<>(path)`.",
+     "Starting the loop at 0 every time, producing the same combination in different orders."
+    ]
+   },
    "type": "bullets"
   }
  ],

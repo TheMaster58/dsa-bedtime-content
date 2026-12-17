@@ -40,6 +40,65 @@
   "space": "O(n)",
   "why": "Counting, filling buckets and reading them are each O(n)."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i < nums.length; i++) {",
+    "got": "raises IndexOutOfBoundsException",
+    "input": "nums = [1], k = 1",
+    "kind": "comparison",
+    "line": 8,
+    "want": "[1]",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "int filled = 1;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [1], k = 1",
+    "kind": "start-value",
+    "line": 15,
+    "want": "[1]",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "if (filled != k) {",
+    "got": "[1, 0]",
+    "input": "nums = [1, 1, 1, 2, 2, 3], k = 2",
+    "kind": "comparison",
+    "line": 19,
+    "want": "[1, 2]",
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {\n        Map<Integer, Integer> count = new HashMap<>();\n        for (int x : nums) {\n            count.merge(x, 1, Integer::sum);\n        }\n        List<List<Integer>> buckets = new ArrayList<>();\n        for (int i = 0; i <= nums.length; i++) {\n            buckets.add(new ArrayList<>());\n        }\n        for (Map.Entry<Integer, Integer> e : count.entrySet()) {\n            buckets.get(e.getValue()).add(e.getKey());\n        }\n        int[] res = new int[k];\n        int filled = 0;\n        for (int c = nums.length; c > 0; c--) {\n            for (int num : buckets.get(c)) {\n                res[filled++] = num;\n                if (filled == k) {\n                    return res;\n                }\n            }\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] topKFrequent(int[] nums, int k) {",
+    "        Map<Integer, Integer> count = new HashMap<>();",
+    "        for (int x : nums) {\n            count.merge(x, 1, Integer::sum);\n        }",
+    "        List<List<Integer>> buckets = new ArrayList<>();",
+    "        for (int i = 0; i <= nums.length; i++) {\n            buckets.add(new ArrayList<>());\n        }",
+    "        for (Map.Entry<Integer, Integer> e : count.entrySet()) {\n            buckets.get(e.getValue()).add(e.getKey());\n        }",
+    "        int[] res = new int[k];\n        int filled = 0;",
+    "        for (int c = nums.length; c > 0; c--) {",
+    "            for (int num : buckets.get(c)) {",
+    "                res[filled++] = num;\n                if (filled == k) {",
+    "                    return res;\n                }\n            }\n        }",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import Counter",

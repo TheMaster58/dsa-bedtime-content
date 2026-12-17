@@ -492,17 +492,38 @@
    "type": "viz"
   },
   {
+   "javaText": {
+    "text": "When the head itself might change or be removed, start with a fake node `ListNode dummy = new ListNode(0, head);` and return `dummy.next` at the end. The real head then has a node before it like every other node, so no special cases."
+   },
    "style": "tip",
    "text": "When the head itself might change or be removed, start with a fake node `dummy = ListNode(0, head)` and return `dummy.next` at the end. The real head then has a node before it like every other node, so no special cases.",
    "title": "The dummy node",
    "type": "callout"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:\n        dummy = ListNode(0, head)\n        left, right = dummy, head\n        for _ in range(n):\n            right = right.next\n        while right:\n            left, right = left.next, right.next\n        left.next = left.next.next\n        return dummy.next",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode left = dummy, right = head;\n        for (int i = 0; i < n; i++) {\n            right = right.next;\n        }\n        while (right != null) {\n            left = left.next;\n            right = right.next;\n        }\n        left.next = left.next.next;\n        return dummy.next;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "left starts one node *before* the head, which is why it ends up before the target."
+     },
+     {
+      "line": 9,
+      "text": "Open a gap of n nodes."
+     },
+     {
+      "line": 15,
+      "text": "Unlink the target. If it was the head, dummy.next changes, which is why we return dummy.next."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -546,6 +567,9 @@
   },
   {
    "answer": "right moves to None at once, the while loop doesn't run, left is the dummy, and dummy.next becomes None: an empty list.",
+   "javaText": {
+    "answer": "right moves to null at once, the while loop doesn't run, left is the dummy, and dummy.next becomes null: an empty list."
+   },
    "question": "head = [1], n = 1. What happens?",
    "type": "quiz"
   },

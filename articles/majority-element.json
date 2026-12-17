@@ -18,6 +18,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Count with a HashMap (O(n) space), or sort and take the middle element (O(n log n))."
+   },
    "text": "Count with a dictionary (O(n) space), or sort and take the middle element (O(n log n)).",
    "type": "p"
   },
@@ -328,11 +331,21 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def majorityElement(self, nums: List[int]) -> int:\n        candidate, count = None, 0\n        for x in nums:\n            if count == 0:\n                candidate = x\n            count += 1 if x == candidate else -1\n        return candidate",
+   "java": {
+    "code": "class Solution {\n    public int majorityElement(int[] nums) {\n        int candidate = 0, count = 0;\n        for (int x : nums) {\n            if (count == 0) {\n                candidate = x;\n            }\n            count += x == candidate ? 1 : -1;\n        }\n        return candidate;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "All votes so far cancelled out: start fresh with this number."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

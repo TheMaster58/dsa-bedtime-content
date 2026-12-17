@@ -256,11 +256,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def sortColors(self, nums: List[int]) -> None:\n        lo, i, hi = 0, 0, len(nums) - 1\n        while i <= hi:\n            if nums[i] == 0:\n                nums[lo], nums[i] = nums[i], nums[lo]\n                lo += 1\n                i += 1\n            elif nums[i] == 2:\n                nums[hi], nums[i] = nums[i], nums[hi]\n                hi -= 1\n            else:\n                i += 1",
+   "java": {
+    "code": "class Solution {\n    public void sortColors(int[] nums) {\n        int lo = 0, i = 0, hi = nums.length - 1;\n        while (i <= hi) {\n            if (nums[i] == 0) {\n                swap(nums, lo, i);\n                lo++;\n                i++;\n            } else if (nums[i] == 2) {\n                swap(nums, hi, i);\n                hi--;\n            } else {\n                i++;\n            }\n        }\n    }\n\n    private void swap(int[] a, int i, int j) {\n        int tmp = a[i];\n        a[i] = a[j];\n        a[j] = tmp;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Everything after hi is already a 2."
+     },
+     {
+      "line": 11,
+      "text": "i stays: the value that came from hi still needs checking."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

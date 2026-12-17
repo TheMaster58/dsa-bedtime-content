@@ -40,6 +40,60 @@
   "space": "O(1)",
   "why": "Two passes; at most 26 letters in the map."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= s.length(); i++) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"eccbbbbdec\"",
+    "kind": "comparison",
+    "line": 4,
+    "want": "[10]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "end = Math.min(end, last[s.charAt(i) - 'a']);",
+    "got": "[1]",
+    "input": "s = \"eccbbbbdec\"",
+    "kind": "min-max",
+    "line": 10,
+    "want": "[10]",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   },
+   {
+    "buggy": "sizes.add(end - start);",
+    "got": "[9]",
+    "input": "s = \"eccbbbbdec\"",
+    "kind": "off-by-one",
+    "line": 12,
+    "want": "[10]",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public List<Integer> partitionLabels(String s) {\n        int[] last = new int[26];\n        for (int i = 0; i < s.length(); i++) {\n            last[s.charAt(i) - 'a'] = i;\n        }\n        List<Integer> sizes = new ArrayList<>();\n        int start = 0, end = 0;\n        for (int i = 0; i < s.length(); i++) {\n            end = Math.max(end, last[s.charAt(i) - 'a']);\n            if (i == end) {\n                sizes.add(end - start + 1);\n                start = i + 1;\n            }\n        }\n        return sizes;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<Integer> partitionLabels(String s) {",
+    "        int[] last = new int[26];",
+    "        for (int i = 0; i < s.length(); i++) {\n            last[s.charAt(i) - 'a'] = i;\n        }",
+    "        List<Integer> sizes = new ArrayList<>();",
+    "        int start = 0, end = 0;",
+    "        for (int i = 0; i < s.length(); i++) {",
+    "            end = Math.max(end, last[s.charAt(i) - 'a']);",
+    "            if (i == end) {",
+    "                sizes.add(end - start + 1);",
+    "                start = i + 1;\n            }\n        }",
+    "        return sizes;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     4
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def partitionLabels(self, s: str) -> List[int]:",

@@ -40,6 +40,51 @@
   "space": "O(n)",
   "why": "Each cell once; one row of memory."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= m - 1; i++) {",
+    "got": "4",
+    "input": "m = 3, n = 2",
+    "kind": "comparison",
+    "line": 5,
+    "want": "3",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "row[j] += row[j];",
+    "got": "4",
+    "input": "m = 3, n = 2",
+    "kind": "off-by-one",
+    "line": 7,
+    "want": "3",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "return row[n + 1];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "m = 3, n = 2",
+    "kind": "arithmetic",
+    "line": 10,
+    "want": "3",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int uniquePaths(int m, int n) {\n        int[] row = new int[n];\n        Arrays.fill(row, 1);\n        for (int i = 0; i < m - 1; i++) {\n            for (int j = 1; j < n; j++) {\n                row[j] += row[j - 1];\n            }\n        }\n        return row[n - 1];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int uniquePaths(int m, int n) {",
+    "        int[] row = new int[n];",
+    "        Arrays.fill(row, 1);",
+    "        for (int i = 0; i < m - 1; i++) {",
+    "            for (int j = 1; j < n; j++) {",
+    "                row[j] += row[j - 1];\n            }\n        }",
+    "        return row[n - 1];\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def uniquePaths(self, m: int, n: int) -> int:",

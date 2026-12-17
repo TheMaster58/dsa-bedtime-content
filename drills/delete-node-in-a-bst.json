@@ -1,0 +1,156 @@
+{
+ "bugs": [
+  {
+   "buggy": "if root:",
+   "got": "raises AttributeError",
+   "input": "root = [], key = 0",
+   "kind": "logic",
+   "line": 3,
+   "want": "[]",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "if key <= root.val:",
+   "got": "[2, 3, 4, 5, 6, 7]",
+   "input": "root = [5, 3, 6, 2, 4, None, 7], key = 3",
+   "kind": "comparison",
+   "line": 5,
+   "want": "[2, 4, 5, 6, 7]",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "root.right = self.deleteNode(root.left, key)",
+   "got": "[2, 4, 5, 2, 4]",
+   "input": "root = [5, 3, 6, 2, 4, None, 7], key = 3",
+   "kind": "left-right",
+   "line": 6,
+   "want": "[2, 4, 5, 6, 7]",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  }
+ ],
+ "code": "class Solution:\n    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:\n        if not root:\n            return None\n        if key < root.val:\n            root.left = self.deleteNode(root.left, key)\n        elif key > root.val:\n            root.right = self.deleteNode(root.right, key)\n        elif not root.left:\n            return root.right\n        elif not root.right:\n            return root.left\n        else:\n            succ = root.right\n            while succ.left:\n                succ = succ.left\n            root.val = succ.val\n            root.right = self.deleteNode(root.right, succ.val)\n        return root",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(h)",
+   "O(log n)",
+   "O(n · m)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(h)",
+  "why": "One path down, and at most one more down the right subtree; recursion uses the stack."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (root != null) {",
+    "got": "raises NullPointerException",
+    "input": "root = [], key = 0",
+    "kind": "comparison",
+    "line": 3,
+    "want": "[]",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "if (key <= root.val) {",
+    "got": "[2, 3, 4, 5, 6, 7]",
+    "input": "root = [5, 3, 6, 2, 4, null, 7], key = 3",
+    "kind": "comparison",
+    "line": 6,
+    "want": "[2, 4, 5, 6, 7]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "root.right = deleteNode(root.left, key);",
+    "got": "[2, 4, 5, 2, 4]",
+    "input": "root = [5, 3, 6, 2, 4, null, 7], key = 3",
+    "kind": "left-right",
+    "line": 7,
+    "want": "[2, 4, 5, 6, 7]",
+    "why": "`.left` became `.right`: it follows the wrong child."
+   }
+  ],
+  "code": "class Solution {\n    public TreeNode deleteNode(TreeNode root, int key) {\n        if (root == null) {\n            return null;\n        }\n        if (key < root.val) {\n            root.left = deleteNode(root.left, key);\n        } else if (key > root.val) {\n            root.right = deleteNode(root.right, key);\n        } else if (root.left == null) {\n            return root.right;\n        } else if (root.right == null) {\n            return root.left;\n        } else {\n            TreeNode succ = root.right;\n            while (succ.left != null) {\n                succ = succ.left;\n            }\n            root.val = succ.val;\n            root.right = deleteNode(root.right, succ.val);\n        }\n        return root;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public TreeNode deleteNode(TreeNode root, int key) {",
+    "        if (root == null) {\n            return null;\n        }",
+    "        if (key < root.val) {",
+    "            root.left = deleteNode(root.left, key);\n        } else if (key > root.val) {",
+    "            root.right = deleteNode(root.right, key);\n        } else if (root.left == null) {",
+    "            return root.right;\n        } else if (root.right == null) {",
+    "            return root.left;\n        } else {",
+    "            TreeNode succ = root.right;",
+    "            while (succ.left != null) {\n                succ = succ.left;\n            }",
+    "            root.val = succ.val;",
+    "            root.right = deleteNode(root.right, succ.val);\n        }",
+    "        return root;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:",
+   "        if not root:\n            return None",
+   "        if key < root.val:\n            root.left = self.deleteNode(root.left, key)",
+   "        elif key > root.val:\n            root.right = self.deleteNode(root.right, key)",
+   "        elif not root.left:\n            return root.right",
+   "        elif not root.right:\n            return root.left",
+   "        else:",
+   "            succ = root.right",
+   "            while succ.left:\n                succ = succ.left",
+   "            root.val = succ.val",
+   "            root.right = self.deleteNode(root.right, succ.val)",
+   "        return root"
+  ],
+  "groups": [
+   [
+    4,
+    5
+   ],
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "delete-node-in-a-bst",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Binary search",
+   "Tree BFS",
+   "Tree DFS (and BSTs)",
+   "Tries"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "BST",
+   "Tree DFS"
+  ],
+  "problem": [
+   {
+    "text": "Delete the node with value `key` from a binary search tree and return the root. The result must still be a BST. If `key` isn't there, return the tree unchanged. Any valid answer is accepted.",
+    "type": "p"
+   },
+   {
+    "explain": "[5,2,6,null,4,null,7] is also correct.",
+    "input": "root = [5,3,6,2,4,null,7], key = 3",
+    "output": "[5,4,6,2,null,null,7]",
+    "type": "example"
+   },
+   {
+    "input": "root = [5,3,6,2,4,null,7], key = 0",
+    "output": "[5,3,6,2,4,null,7]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "delete a key",
+   "keep it a BST"
+  ]
+ }
+}

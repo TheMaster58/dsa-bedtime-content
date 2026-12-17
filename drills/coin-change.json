@@ -40,6 +40,59 @@
   "space": "O(amount)",
   "why": "For each amount we try each coin once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int inf = amount;",
+    "got": "-1",
+    "input": "coins = [1], amount = 0",
+    "kind": "off-by-one",
+    "line": 3,
+    "want": "0",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "int[] dp = new int[amount - 1];",
+    "got": "raises NegativeArraySizeException",
+    "input": "coins = [1], amount = 0",
+    "kind": "arithmetic",
+    "line": 4,
+    "want": "0",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   },
+   {
+    "buggy": "dp[0] = 1;",
+    "got": "-1",
+    "input": "coins = [1], amount = 0",
+    "kind": "start-value",
+    "line": 6,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   }
+  ],
+  "code": "class Solution {\n    public int coinChange(int[] coins, int amount) {\n        int inf = amount + 1;\n        int[] dp = new int[amount + 1];\n        Arrays.fill(dp, inf);\n        dp[0] = 0;\n        for (int a = 1; a <= amount; a++) {\n            for (int c : coins) {\n                if (c <= a) {\n                    dp[a] = Math.min(dp[a], dp[a - c] + 1);\n                }\n            }\n        }\n        return dp[amount] == inf ? -1 : dp[amount];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int coinChange(int[] coins, int amount) {",
+    "        int inf = amount + 1;",
+    "        int[] dp = new int[amount + 1];",
+    "        Arrays.fill(dp, inf);",
+    "        dp[0] = 0;",
+    "        for (int a = 1; a <= amount; a++) {",
+    "            for (int c : coins) {",
+    "                if (c <= a) {",
+    "                    dp[a] = Math.min(dp[a], dp[a - c] + 1);\n                }\n            }\n        }",
+    "        return dp[amount] == inf ? -1 : dp[amount];\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def coinChange(self, coins: List[int], amount: int) -> int:",

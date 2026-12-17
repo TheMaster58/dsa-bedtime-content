@@ -40,6 +40,49 @@
   "space": "O(h)",
   "why": "Each node is compared once; recursion depth is the height."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "return mirror(root.right, root.right);",
+    "got": "false",
+    "input": "root = [1, 2, 2, 3, 4, 4, 3]",
+    "kind": "left-right",
+    "line": 3,
+    "want": "true",
+    "why": "`.left` became `.right`: it follows the wrong child."
+   },
+   {
+    "buggy": "if (a == null && b == null) {",
+    "got": "raises NullPointerException",
+    "input": "root = [1, 2, 2, null, 3, null, 3]",
+    "kind": "logic",
+    "line": 7,
+    "want": "false",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   },
+   {
+    "buggy": "return a != b;",
+    "got": "false",
+    "input": "root = [1]",
+    "kind": "comparison",
+    "line": 8,
+    "want": "true",
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isSymmetric(TreeNode root) {\n        return mirror(root.left, root.right);\n    }\n\n    private boolean mirror(TreeNode a, TreeNode b) {\n        if (a == null || b == null) {\n            return a == b;\n        }\n        return a.val == b.val && mirror(a.left, b.right)\n                && mirror(a.right, b.left);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isSymmetric(TreeNode root) {",
+    "        return mirror(root.left, root.right);\n    }",
+    "    private boolean mirror(TreeNode a, TreeNode b) {",
+    "        if (a == null || b == null) {\n            return a == b;\n        }",
+    "        return a.val == b.val && mirror(a.left, b.right)\n                && mirror(a.right, b.left);\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def isSymmetric(self, root: Optional[TreeNode]) -> bool:",
@@ -66,6 +109,9 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Return true if a binary tree is a mirror image of itself around its centre."
+    },
     "text": "Return True if a binary tree is a mirror image of itself around its centre.",
     "type": "p"
    },

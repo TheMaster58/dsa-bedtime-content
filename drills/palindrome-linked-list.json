@@ -40,6 +40,56 @@
   "space": "O(1)",
   "why": "Three passes over at most n nodes; only pointers are stored."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (fast != null || fast.next != null) {",
+    "got": "raises NullPointerException",
+    "input": "head = [1]",
+    "kind": "logic",
+    "line": 4,
+    "want": "true",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "right = right;",
+    "got": "raises NullPointerException",
+    "input": "head = [1]",
+    "kind": "pointer",
+    "line": 21,
+    "want": "true",
+    "why": "The pointer no longer moves forward."
+   },
+   {
+    "buggy": "return false;",
+    "got": "false",
+    "input": "head = [1]",
+    "kind": "return",
+    "line": 23,
+    "want": "true",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isPalindrome(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        ListNode prev = null;\n        while (slow != null) {\n            ListNode next = slow.next;\n            slow.next = prev;\n            prev = slow;\n            slow = next;\n        }\n        ListNode left = head, right = prev;\n        while (right != null) {\n            if (left.val != right.val) {\n                return false;\n            }\n            left = left.next;\n            right = right.next;\n        }\n        return true;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isPalindrome(ListNode head) {",
+    "        ListNode slow = head, fast = head;",
+    "        while (fast != null && fast.next != null) {",
+    "            slow = slow.next;\n            fast = fast.next.next;\n        }",
+    "        ListNode prev = null;\n        while (slow != null) {",
+    "            ListNode next = slow.next;",
+    "            slow.next = prev;\n            prev = slow;",
+    "            slow = next;\n        }",
+    "        ListNode left = head, right = prev;\n        while (right != null) {",
+    "            if (left.val != right.val) {\n                return false;\n            }",
+    "            left = left.next;\n            right = right.next;\n        }",
+    "        return true;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def isPalindrome(self, head: Optional[ListNode]) -> bool:",
@@ -79,6 +129,9 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Return true if a singly linked list reads the same forwards and backwards. The follow-up asks for O(n) time and O(1) space."
+    },
     "text": "Return True if a singly linked list reads the same forwards and backwards. The follow-up asks for O(n) time and O(1) space.",
     "type": "p"
    },

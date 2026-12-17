@@ -40,6 +40,60 @@
   "space": "O(1)",
   "why": "2n - 1 centres, each expanding up to n/2 times."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int count = 1;",
+    "got": "4",
+    "input": "s = \"abc\"",
+    "kind": "start-value",
+    "line": 3,
+    "want": "3",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "count += expand(s, i, i) + expand(s, i, i);",
+    "got": "6",
+    "input": "s = \"abc\"",
+    "kind": "off-by-one",
+    "line": 5,
+    "want": "3",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "while (l >= 0 && r <= s.length()",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"abc\"",
+    "kind": "comparison",
+    "line": 12,
+    "want": "3",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public int countSubstrings(String s) {\n        int count = 0;\n        for (int i = 0; i < s.length(); i++) {\n            count += expand(s, i, i) + expand(s, i, i + 1);\n        }\n        return count;\n    }\n\n    private int expand(String s, int l, int r) {\n        int found = 0;\n        while (l >= 0 && r < s.length()\n                && s.charAt(l) == s.charAt(r)) {\n            found++;\n            l--;\n            r++;\n        }\n        return found;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int countSubstrings(String s) {",
+    "        int count = 0;",
+    "        for (int i = 0; i < s.length(); i++) {\n            count += expand(s, i, i) + expand(s, i, i + 1);\n        }",
+    "        return count;\n    }",
+    "    private int expand(String s, int l, int r) {",
+    "        int found = 0;",
+    "        while (l >= 0 && r < s.length()\n                && s.charAt(l) == s.charAt(r)) {",
+    "            found++;",
+    "            l--;",
+    "            r++;\n        }",
+    "        return found;\n    }\n}"
+   ],
+   "groups": [
+    [
+     7,
+     8
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def countSubstrings(self, s: str) -> int:",

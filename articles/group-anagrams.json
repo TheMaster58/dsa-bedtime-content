@@ -18,6 +18,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Anagrams differ only in letter order, so build a key that forgets order: the sorted letters (\"aet\"), or better, the 26 letter counts turned into a string. Words with equal keys are anagrams. A HashMap from key to list does the grouping in one pass."
+   },
    "style": "insight",
    "text": "Anagrams differ only in letter order, so build a key that forgets order: the sorted letters (\"aet\"), or better, the 26 letter counts as a tuple. Words with equal keys are anagrams. A dictionary from key to list does the grouping in one pass.",
    "title": "A key that ignores order",
@@ -273,6 +276,9 @@
     },
     {
      "caption": "The groups are the dictionary's values: **[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]**.",
+     "javaText": {
+      "caption": "The groups are the HashMap's values: **[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]**."
+     },
      "parts": [
       {
        "kind": "array",
@@ -310,11 +316,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import defaultdict\n\nclass Solution:\n    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:\n        groups = defaultdict(list)\n        for word in strs:\n            count = [0] * 26\n            for ch in word:\n                count[ord(ch) - ord('a')] += 1\n            groups[tuple(count)].append(word)\n        return list(groups.values())",
+   "java": {
+    "code": "class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        Map<String, List<String>> groups = new HashMap<>();\n        for (String word : strs) {\n            int[] count = new int[26];\n            for (char ch : word.toCharArray()) {\n                count[ch - 'a']++;\n            }\n            String key = Arrays.toString(count);\n            groups.computeIfAbsent(key, x -> new ArrayList<>())\n                    .add(word);\n        }\n        return new ArrayList<>(groups.values());\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Maps 'a'..'z' to 0..25."
+     },
+     {
+      "line": 9,
+      "text": "An int[] can't be a map key (it compares by identity), so turn the counts into a string like \"[1, 0, …]\"."
+     },
+     {
+      "line": 10,
+      "text": "A missing key starts as an empty list, so we can add straight away."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -333,6 +357,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "Sorting each word's letters for the key (`Arrays.sort` on its char array) is shorter and costs O(k log k) per word instead of O(k). Both are accepted; mention the trade-off."
+   },
    "style": "tip",
    "text": "`groups[''.join(sorted(word))].append(word)` is shorter and costs O(k log k) per word instead of O(k). Both are accepted; mention the trade-off.",
    "title": "Sorted-letters key",
@@ -353,6 +380,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "To group things that are \"the same up to X\", map each to a canonical form that erases X, and use it as a HashMap key. Group Shifted Strings and Find Duplicate Subtrees work the same way."
+   },
    "style": "remember",
    "text": "To group things that are \"the same up to X\", map each to a canonical form that erases X, and use it as a dict key. Group Shifted Strings and Find Duplicate Subtrees work the same way.",
    "title": "Canonical keys",

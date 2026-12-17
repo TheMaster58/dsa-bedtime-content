@@ -5,6 +5,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Given positive integers `nums`, return true if they can be split into two groups with equal sums."
+   },
    "text": "Given positive integers `nums`, return True if they can be split into two groups with equal sums.",
    "type": "p"
   },
@@ -149,11 +152,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:\n        total = sum(nums)\n        if total % 2:\n            return False\n        target = total // 2\n        sums = {0}\n        for x in nums:\n            sums |= {s + x for s in sums if s + x <= target}\n            if target in sums:\n                return True\n        return False",
+   "java": {
+    "code": "class Solution {\n    public boolean canPartition(int[] nums) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n        if (total % 2 == 1) {\n            return false;\n        }\n        int target = total / 2;\n        Set<Integer> sums = new HashSet<>(Set.of(0));\n        for (int x : nums) {\n            List<Integer> added = new ArrayList<>();\n            for (int s : sums) {\n                if (s + x <= target) {\n                    added.add(s + x);\n                }\n            }\n            sums.addAll(added);\n            if (sums.contains(target)) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "An odd total can't split into two equal integers."
+     },
+     {
+      "line": 13,
+      "text": "New sums are collected from the old set first, so x is used once."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -168,6 +185,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "`dp = [true] + [false] * target`; for each x, loop `s` from target down to x: `dp[s] |= dp[s - x]`. Going downwards keeps each number used at most once."
+   },
    "style": "tip",
    "text": "`dp = [True] + [False] * target`; for each x, loop `s` from target down to x: `dp[s] |= dp[s - x]`. Going downwards keeps each number used at most once.",
    "title": "The array version",
@@ -199,6 +219,9 @@
   },
   {
    "answer": "False: total 12, but no subset sums to 6.",
+   "javaText": {
+    "answer": "false: total 12, but no subset sums to 6."
+   },
    "question": "nums = [2, 2, 3, 5]?",
    "type": "quiz"
   }

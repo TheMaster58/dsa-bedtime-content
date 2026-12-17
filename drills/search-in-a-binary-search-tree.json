@@ -1,0 +1,111 @@
+{
+ "bugs": [
+  {
+   "buggy": "while node or node.val != val:",
+   "got": "raises AttributeError",
+   "input": "root = [4, 2, 7, 1, 3], val = 5",
+   "kind": "logic",
+   "line": 4,
+   "want": "[]",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "node = node.right if val < node.val else node.right",
+   "got": "[]",
+   "input": "root = [4, 2, 7, 1, 3], val = 2",
+   "kind": "left-right",
+   "line": 5,
+   "want": "[2, 1, 3]",
+   "why": "`.left` became `.right`: it follows the wrong child."
+  }
+ ],
+ "code": "class Solution:\n    def searchBST(self, root: Optional[TreeNode], val: int) -> Optional[TreeNode]:\n        node = root\n        while node and node.val != val:\n            node = node.left if val < node.val else node.right\n        return node",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(h)",
+   "O(n + m)",
+   "O(n³)",
+   "O(n)"
+  ],
+  "space": "O(1)",
+  "why": "One path from the root; h is the tree's height."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (node != null || node.val != val) {",
+    "got": "raises NullPointerException",
+    "input": "root = [4, 2, 7, 1, 3], val = 5",
+    "kind": "logic",
+    "line": 4,
+    "want": "[]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "node = val < node.val ? node.right : node.right;",
+    "got": "[]",
+    "input": "root = [4, 2, 7, 1, 3], val = 2",
+    "kind": "left-right",
+    "line": 5,
+    "want": "[2, 1, 3]",
+    "why": "`.left` became `.right`: it follows the wrong child."
+   }
+  ],
+  "code": "class Solution {\n    public TreeNode searchBST(TreeNode root, int val) {\n        TreeNode node = root;\n        while (node != null && node.val != val) {\n            node = val < node.val ? node.left : node.right;\n        }\n        return node;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public TreeNode searchBST(TreeNode root, int val) {",
+    "        TreeNode node = root;",
+    "        while (node != null && node.val != val) {\n            node = val < node.val ? node.left : node.right;\n        }",
+    "        return node;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def searchBST(self, root: Optional[TreeNode], val: int) -> Optional[TreeNode]:",
+   "        node = root",
+   "        while node and node.val != val:\n            node = node.left if val < node.val else node.right",
+   "        return node"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "search-in-a-binary-search-tree",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "2-D dynamic programming",
+   "Two pointers",
+   "Sliding window",
+   "Tree DFS (and BSTs)"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "BST"
+  ],
+  "problem": [
+   {
+    "text": "Find the node in a binary search tree whose value is `val` and return it, which returns its whole subtree. If there's no such node, return null.",
+    "type": "p"
+   },
+   {
+    "input": "root = [4,2,7,1,3], val = 2",
+    "output": "[2,1,3]",
+    "type": "example"
+   },
+   {
+    "input": "root = [4,2,7,1,3], val = 5",
+    "output": "[]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "find a value",
+   "return the subtree"
+  ]
+ }
+}

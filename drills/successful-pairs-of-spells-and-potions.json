@@ -1,0 +1,151 @@
+{
+ "bugs": [
+  {
+   "buggy": "if s * potions[mid] > success:",
+   "got": "[2, 0, 0]",
+   "input": "spells = [3, 1, 2], potions = [8, 5, 8], success = 16",
+   "kind": "comparison",
+   "line": 10,
+   "want": "[2, 0, 2]",
+   "why": "`>=` became `>`, so the case where the two sides are equal is handled wrongly."
+  },
+  {
+   "buggy": "out.append(m + lo)",
+   "got": "[4]",
+   "input": "spells = [1], potions = [1, 1], success = 3",
+   "kind": "arithmetic",
+   "line": 14,
+   "want": "[0]",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def successfulPairs(self, spells: List[int], potions: List[int], success: int) -> List[int]:\n        potions.sort()\n        m = len(potions)\n        out = []\n        for s in spells:\n            lo, hi = 0, m\n            while lo < hi:\n                mid = (lo + hi) // 2\n                if s * potions[mid] >= success:\n                    hi = mid\n                else:\n                    lo = mid + 1\n            out.append(m - lo)\n        return out",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(2ⁿ)",
+   "O(n)",
+   "O((n + m) log m)",
+   "O(n · m)"
+  ],
+  "space": "O(1)",
+  "why": "Sorting, then one binary search per spell (not counting the output)."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= spells.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "spells = [1], potions = [1, 1], success = 3",
+    "kind": "comparison",
+    "line": 7,
+    "want": "[0]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "int mid = (lo - hi) / 2;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "spells = [1], potions = [1, 1], success = 3",
+    "kind": "arithmetic",
+    "line": 11,
+    "want": "[0]",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   },
+   {
+    "buggy": "out[i] = m + lo;",
+    "got": "[4]",
+    "input": "spells = [1], potions = [1, 1], success = 3",
+    "kind": "arithmetic",
+    "line": 18,
+    "want": "[0]",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int[] successfulPairs(int[] spells, int[] potions,\n                                 long success) {\n        Arrays.sort(potions);\n        int m = potions.length;\n        int[] out = new int[spells.length];\n        for (int i = 0; i < spells.length; i++) {\n            long s = spells[i];\n            int lo = 0, hi = m;\n            while (lo < hi) {\n                int mid = (lo + hi) / 2;\n                if (s * potions[mid] >= success) {\n                    hi = mid;\n                } else {\n                    lo = mid + 1;\n                }\n            }\n            out[i] = m - lo;\n        }\n        return out;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] successfulPairs(int[] spells, int[] potions,\n                                 long success) {",
+    "        Arrays.sort(potions);\n        int m = potions.length;",
+    "        int[] out = new int[spells.length];",
+    "        for (int i = 0; i < spells.length; i++) {",
+    "            long s = spells[i];",
+    "            int lo = 0, hi = m;\n            while (lo < hi) {",
+    "                int mid = (lo + hi) / 2;",
+    "                if (s * potions[mid] >= success) {",
+    "                    hi = mid;\n                } else {",
+    "                    lo = mid + 1;\n                }\n            }",
+    "            out[i] = m - lo;\n        }",
+    "        return out;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def successfulPairs(self, spells: List[int], potions: List[int], success: int) -> List[int]:",
+   "        potions.sort()",
+   "        m = len(potions)",
+   "        out = []",
+   "        for s in spells:",
+   "            lo, hi = 0, m",
+   "            while lo < hi:",
+   "                mid = (lo + hi) // 2",
+   "                if s * potions[mid] >= success:\n                    hi = mid",
+   "                else:\n                    lo = mid + 1",
+   "            out.append(m - lo)",
+   "        return out"
+  ],
+  "groups": [
+   [
+    1,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "successful-pairs-of-spells-and-potions",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Binary search",
+   "Prefix and suffix",
+   "Two pointers",
+   "Topological sort"
+  ],
+  "lesson": "binary-search",
+  "patterns": [
+   "Binary search",
+   "Sorting"
+  ],
+  "problem": [
+   {
+    "text": "A spell and a potion succeed together when their strengths multiplied are at least `success`. For each spell, return how many potions it succeeds with.",
+    "type": "p"
+   },
+   {
+    "input": "spells = [5,1,3], potions = [1,2,3,4,5], success = 7",
+    "output": "[4,0,3]",
+    "type": "example"
+   },
+   {
+    "input": "spells = [3,1,2], potions = [8,5,8], success = 16",
+    "output": "[2,0,2]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "product at least success",
+   "count per spell"
+  ]
+ }
+}

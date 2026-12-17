@@ -1,0 +1,315 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A linked list has an even length `n`. Node `i` and node `n - 1 - i` are twins. Return the largest sum of a pair of twins.",
+   "type": "p"
+  },
+  {
+   "explain": "5 + 1 and 4 + 2 are both 6.",
+   "input": "head = [5,4,2,1]",
+   "output": "6",
+   "type": "example"
+  },
+  {
+   "explain": "4 + 3 = 7 beats 2 + 2.",
+   "input": "head = [4,2,2,3]",
+   "output": "7",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Find the middle with slow and fast pointers, then reverse the second half in place. Now the first node of each half are twins, the second nodes are twins, and so on. Walk both together. This uses O(1) extra space; copying the values into an array also works, with O(n) space.",
+   "title": "Make the twins walk side by side",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Twins are node i and node n − 1 − i. Find the middle with slow and fast pointers.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "4"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        },
+        {
+         "id": "2",
+         "value": "2"
+        },
+        {
+         "id": "3",
+         "value": "3"
+        }
+       ],
+       "pointers": {
+        "fast": null,
+        "slow": "2"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Reverse the second half, so its nodes line up with the first half's twins.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "first half",
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "4"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "second half, reversed",
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "3"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "4 + 3 = 7.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "first half",
+       "marks": {
+        "0": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "4"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "second half, reversed",
+       "marks": {
+        "0": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "3"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "2 + 2 = 4.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "first half",
+       "marks": {
+        "1": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "4"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        }
+       ]
+      },
+      {
+       "kind": "list",
+       "label": "second half, reversed",
+       "marks": {
+        "1": "active"
+       },
+       "next": {
+        "0": "1",
+        "1": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "3"
+        },
+        {
+         "id": "1",
+         "value": "2"
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "best",
+         "7",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def pairSum(self, head: Optional[ListNode]) -> int:\n        slow, fast = head, head\n        while fast:\n            slow = slow.next\n            fast = fast.next.next\n        prev = None\n        while slow:\n            slow.next, prev, slow = prev, slow, slow.next\n        best = 0\n        while prev:\n            best = max(best, head.val + prev.val)\n            head, prev = head.next, prev.next\n        return best",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public int pairSum(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        ListNode prev = null;\n        while (slow != null) {\n            ListNode next = slow.next;\n            slow.next = prev;\n            prev = slow;\n            slow = next;\n        }\n        int best = 0;\n        while (prev != null) {\n            best = Math.max(best, head.val + prev.val);\n            head = head.next;\n            prev = prev.next;\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Even length: slow ends on the first node of the second half."
+     },
+     {
+      "line": 12,
+      "text": "Reverse the second half, one node at a time."
+     },
+     {
+      "line": 20,
+      "text": "A twin pair: one from each half."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 4,
+     "text": "Even length: slow ends on the first node of the second half."
+    },
+    {
+     "line": 9,
+     "text": "Reverse the second half, one node at a time."
+    },
+    {
+     "line": 12,
+     "text": "A twin pair: one from each half."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Three passes over at most n nodes, no extra list."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Palindrome Linked List and Reorder List use the same three steps.",
+   "title": "Pattern: middle, reverse, walk together",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "100001: the only twins are the two nodes.",
+   "question": "head = [1,100000]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Fast & slow pointers",
+  "Linked list"
+ ],
+ "schema": 2,
+ "signals": [
+  "twin nodes",
+  "largest sum"
+ ],
+ "slug": "maximum-twin-sum-of-a-linked-list",
+ "tagline": "Reverse the second half, then walk both halves together.",
+ "title": "Maximum Twin Sum of a Linked List"
+}

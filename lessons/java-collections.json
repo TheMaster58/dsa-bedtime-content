@@ -1,0 +1,94 @@
+{
+ "blocks": [
+  {
+   "text": "Interview Java uses a handful of types from `java.util`. Pick by the question you'll ask most often: \"what's at index i?\" is an array or `ArrayList`, \"have I seen x?\" is a `HashSet`, \"what goes with x?\" is a `HashMap`, and \"what's next?\" is an `ArrayDeque` or a `PriorityQueue`.",
+   "type": "p"
+  },
+  {
+   "text": "Arrays have a fixed size",
+   "type": "heading"
+  },
+  {
+   "text": "An array is the fastest thing there is, but its length is set when it's made. New arrays are filled with zeros (`false` for booleans, `null` for objects). Printing one directly shows something like `[I@1b6d3586`, not the values, so use `Arrays.toString`.",
+   "type": "p"
+  },
+  {
+   "code": "int[] nums = new int[4];\nnums[1] = 7;\nSystem.out.println(Arrays.toString(nums));  // [0, 7, 0, 0]\nSystem.out.println(nums.length);  // 4\nint[] primes = {2, 3, 5, 7};\nSystem.out.println(primes[primes.length - 1]);  // 7\nArrays.fill(nums, -1);\nSystem.out.println(Arrays.toString(nums));  // [-1, -1, -1, -1]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "ArrayList grows",
+   "type": "heading"
+  },
+  {
+   "text": "`List<Integer>` with an `ArrayList` behind it is the dynamic array: `add` at the end and `get(i)` are O(1). Lists hold objects, so `int` values are boxed into `Integer` (lesson 9 covers the traps).",
+   "type": "p"
+  },
+  {
+   "code": "List<Integer> list = new ArrayList<>();\nlist.add(3);\nlist.add(1);\nlist.add(0, 9);\nSystem.out.println(list);  // [9, 3, 1]\nSystem.out.println(list.get(1) + \" \" + list.size());  // 3 3\nlist.remove(list.size() - 1);\nSystem.out.println(list);  // [9, 3]\nSystem.out.println(list.contains(9));  // true",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Lists to arrays and back",
+   "type": "heading"
+  },
+  {
+   "text": "Many LeetCode methods return an `int[]` or `int[][]` while you build the answer in a list. A loop does it plainly; `toArray` works for a list of arrays.",
+   "type": "p"
+  },
+  {
+   "code": "List<Integer> picked = List.of(4, 1, 7);\nint[] out = new int[picked.size()];\nfor (int i = 0; i < out.length; i++) {\n    out[i] = picked.get(i);\n}\nSystem.out.println(Arrays.toString(out));  // [4, 1, 7]\nList<int[]> pairs = new ArrayList<>();\npairs.add(new int[] {1, 3});\npairs.add(new int[] {6, 9});\nint[][] grid = pairs.toArray(new int[0][]);\nSystem.out.println(Arrays.deepToString(grid));\n// [[1, 3], [6, 9]]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "`List.of(1, 2, 3)` and `Arrays.asList(...)` make lists you can't add to: `add` throws `UnsupportedOperationException`. Wrap one in `new ArrayList<>(...)` when you need to change it.",
+   "title": "List.of can't change",
+   "type": "callout"
+  },
+  {
+   "text": "Costs to know",
+   "type": "heading"
+  },
+  {
+   "items": [
+    "Array `a[i]`, `ArrayList` `get`/`set`/`add` at the end: O(1).",
+    "`ArrayList` `add(0, x)`, `remove(0)`, `contains`, `indexOf`: O(n).",
+    "`HashMap` and `HashSet` `get`, `put`, `contains`: O(1) on average.",
+    "`ArrayDeque` at either end: O(1). `PriorityQueue` `offer`/`poll`: O(log n), `peek`: O(1).",
+    "`TreeMap` and `TreeSet`: O(log n), and they keep keys sorted."
+   ],
+   "type": "bullets"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "A `HashSet<Integer>`: `contains` is O(1) on average. A list would be O(n) each time.",
+   "question": "You need to ask \"is x one of the numbers I've seen?\" a million times. Which type?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "Collections at a glance"
+ ],
+ "schema": 2,
+ "signals": [
+  "Collections at a glance"
+ ],
+ "slug": "java-collections",
+ "tagline": "Arrays, lists, sets, maps and queues: which one to reach for, and what each costs.",
+ "title": "Collections at a glance"
+}

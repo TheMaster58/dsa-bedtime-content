@@ -40,6 +40,56 @@
   "space": "O(L)",
   "why": "Up to m × n starting cells; each search branches up to 4 ways (really 3 after the first step) for L letters. The recursion is L deep."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "return false;",
+    "got": "false",
+    "input": "board = [[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"D\", \"E\", \"E\"]], word = \"SEE\"",
+    "kind": "return",
+    "line": 11,
+    "want": "true",
+    "why": "The method returns the opposite answer here."
+   },
+   {
+    "buggy": "if (r < 0 || c < 0 || r > board.length",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "board = [[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"D\", \"E\", \"E\"]], word = \"SEE\"",
+    "kind": "comparison",
+    "line": 22,
+    "want": "true",
+    "why": "`>=` became `>`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "&& c >= board[0].length",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "board = [[\"A\", \"B\", \"C\", \"E\"], [\"S\", \"F\", \"C\", \"S\"], [\"A\", \"D\", \"E\", \"E\"]], word = \"SEE\"",
+    "kind": "logic",
+    "line": 23,
+    "want": "true",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   }
+  ],
+  "code": "class Solution {\n    private char[][] board;\n    private String word;\n\n    public boolean exist(char[][] board, String word) {\n        this.board = board;\n        this.word = word;\n        for (int r = 0; r < board.length; r++) {\n            for (int c = 0; c < board[0].length; c++) {\n                if (dfs(r, c, 0)) {\n                    return true;\n                }\n            }\n        }\n        return false;\n    }\n\n    private boolean dfs(int r, int c, int i) {\n        if (i == word.length()) {\n            return true;\n        }\n        if (r < 0 || c < 0 || r >= board.length\n                || c >= board[0].length\n                || board[r][c] != word.charAt(i)) {\n            return false;\n        }\n        board[r][c] = '#';\n        boolean found = dfs(r + 1, c, i + 1)\n                || dfs(r - 1, c, i + 1)\n                || dfs(r, c + 1, i + 1)\n                || dfs(r, c - 1, i + 1);\n        board[r][c] = word.charAt(i);\n        return found;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private char[][] board;\n    private String word;\n    public boolean exist(char[][] board, String word) {",
+    "        this.board = board;\n        this.word = word;\n        for (int r = 0; r < board.length; r++) {",
+    "            for (int c = 0; c < board[0].length; c++) {\n                if (dfs(r, c, 0)) {",
+    "                    return true;\n                }\n            }\n        }",
+    "        return false;\n    }",
+    "    private boolean dfs(int r, int c, int i) {",
+    "        if (i == word.length()) {\n            return true;\n        }",
+    "        if (r < 0 || c < 0 || r >= board.length\n                || c >= board[0].length\n                || board[r][c] != word.charAt(i)) {",
+    "            return false;\n        }",
+    "        board[r][c] = '#';",
+    "        boolean found = dfs(r + 1, c, i + 1)\n                || dfs(r - 1, c, i + 1)\n                || dfs(r, c + 1, i + 1)\n                || dfs(r, c - 1, i + 1);",
+    "        board[r][c] = word.charAt(i);\n        return found;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def exist(self, board: List[List[str]], word: str) -> bool:",
@@ -74,11 +124,17 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Given a grid of letters and a `word`, return `true` if the word can be spelled by moving between **adjacent** cells (up, down, left, right). A cell can't be used twice in the same word."
+    },
     "text": "Given a grid of letters and a `word`, return `True` if the word can be spelled by moving between **adjacent** cells (up, down, left, right). A cell can't be used twice in the same word.",
     "type": "p"
    },
    {
     "input": "board = [[\"A\",\"B\",\"C\",\"E\"],[\"S\",\"F\",\"C\",\"S\"],[\"A\",\"D\",\"E\",\"E\"]], word = \"ABCCED\"",
+    "javaText": {
+     "output": "true"
+    },
     "output": "True",
     "type": "example"
    }

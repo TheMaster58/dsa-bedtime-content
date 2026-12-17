@@ -106,11 +106,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def plusOne(self, digits: List[int]) -> List[int]:\n        for i in range(len(digits) - 1, -1, -1):\n            if digits[i] < 9:\n                digits[i] += 1\n                return digits\n            digits[i] = 0\n        return [1] + digits",
+   "java": {
+    "code": "class Solution {\n    public int[] plusOne(int[] digits) {\n        for (int i = digits.length - 1; i >= 0; i--) {\n            if (digits[i] < 9) {\n                digits[i]++;\n                return digits;\n            }\n            digits[i] = 0;\n        }\n        int[] res = new int[digits.length + 1];\n        res[0] = 1;\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "No carry left: stop early."
+     },
+     {
+      "line": 10,
+      "text": "All 9s: 999 + 1 = 1000. A new array starts as all 0s."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

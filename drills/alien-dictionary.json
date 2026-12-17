@@ -40,6 +40,56 @@
   "space": "O(1)",
   "why": "C = total characters across all words. At most 26 letters and 26² edges."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "String a = words[i], b = words[i];",
+    "got": "\"abc\"",
+    "input": "words = [\"abc\", \"ab\"]",
+    "kind": "off-by-one",
+    "line": 12,
+    "want": "[\"abc\", \"ab\"]",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "int len = Math.max(a.length(), b.length());",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "words = [\"abc\", \"ab\"]",
+    "kind": "min-max",
+    "line": 13,
+    "want": "[\"abc\", \"ab\"]",
+    "why": "`Math.min` became `Math.max`: it keeps the wrong extreme."
+   },
+   {
+    "buggy": "while (k <= len && a.charAt(k) == b.charAt(k)) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "words = [\"abc\", \"ab\"]",
+    "kind": "comparison",
+    "line": 15,
+    "want": "[\"abc\", \"ab\"]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public String alienOrder(String[] words) {\n        Map<Character, Set<Character>> adj = new HashMap<>();\n        Map<Character, Integer> indegree = new HashMap<>();\n        for (String w : words) {\n            for (char ch : w.toCharArray()) {\n                adj.putIfAbsent(ch, new HashSet<>());\n                indegree.putIfAbsent(ch, 0);\n            }\n        }\n        for (int i = 0; i + 1 < words.length; i++) {\n            String a = words[i], b = words[i + 1];\n            int len = Math.min(a.length(), b.length());\n            int k = 0;\n            while (k < len && a.charAt(k) == b.charAt(k)) {\n                k++;\n            }\n            if (k == len) {\n                if (a.length() > b.length()) {\n                    return \"\";\n                }\n                continue;\n            }\n            char x = a.charAt(k), y = b.charAt(k);\n            if (adj.get(x).add(y)) {\n                indegree.put(y, indegree.get(y) + 1);\n            }\n        }\n        Deque<Character> queue = new ArrayDeque<>();\n        for (char ch : indegree.keySet()) {\n            if (indegree.get(ch) == 0) {\n                queue.add(ch);\n            }\n        }\n        StringBuilder order = new StringBuilder();\n        while (!queue.isEmpty()) {\n            char ch = queue.poll();\n            order.append(ch);\n            for (char next : adj.get(ch)) {\n                indegree.put(next, indegree.get(next) - 1);\n                if (indegree.get(next) == 0) {\n                    queue.add(next);\n                }\n            }\n        }\n        boolean all = order.length() == indegree.size();\n        return all ? order.toString() : \"\";\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public String alienOrder(String[] words) {",
+    "        Map<Character, Set<Character>> adj = new HashMap<>();\n        Map<Character, Integer> indegree = new HashMap<>();",
+    "        for (String w : words) {\n            for (char ch : w.toCharArray()) {\n                adj.putIfAbsent(ch, new HashSet<>());\n                indegree.putIfAbsent(ch, 0);\n            }\n        }",
+    "        for (int i = 0; i + 1 < words.length; i++) {\n            String a = words[i], b = words[i + 1];\n            int len = Math.min(a.length(), b.length());\n            int k = 0;",
+    "            while (k < len && a.charAt(k) == b.charAt(k)) {\n                k++;\n            }\n            if (k == len) {",
+    "                if (a.length() > b.length()) {\n                    return \"\";\n                }\n                continue;\n            }",
+    "            char x = a.charAt(k), y = b.charAt(k);\n            if (adj.get(x).add(y)) {\n                indegree.put(y, indegree.get(y) + 1);\n            }\n        }",
+    "        Deque<Character> queue = new ArrayDeque<>();\n        for (char ch : indegree.keySet()) {\n            if (indegree.get(ch) == 0) {\n                queue.add(ch);\n            }\n        }",
+    "        StringBuilder order = new StringBuilder();\n        while (!queue.isEmpty()) {\n            char ch = queue.poll();\n            order.append(ch);",
+    "            for (char next : adj.get(ch)) {\n                indegree.put(next, indegree.get(next) - 1);",
+    "                if (indegree.get(next) == 0) {\n                    queue.add(next);\n                }\n            }\n        }",
+    "        boolean all = order.length() == indegree.size();\n        return all ? order.toString() : \"\";\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import deque",

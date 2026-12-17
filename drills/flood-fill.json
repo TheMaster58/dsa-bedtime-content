@@ -40,6 +40,65 @@
   "space": "O(rows · cols)",
   "why": "Each pixel is painted once; recursion can be as deep as the region."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (old != color) {",
+    "got": "raises StackOverflowError",
+    "input": "image = [[0, 0, 0], [0, 0, 0]], sr = 0, sc = 0, color = 0",
+    "kind": "comparison",
+    "line": 8,
+    "want": "[[0, 0, 0], [0, 0, 0]]",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "if (r < 0 && c < 0 || r >= image.length",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "image = [[1, 1, 1], [1, 1, 0], [1, 0, 1]], sr = 1, sc = 1, color = 2",
+    "kind": "logic",
+    "line": 18,
+    "want": "[[2, 2, 2], [2, 2, 0], [2, 0, 1]]",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   },
+   {
+    "buggy": "paint(r, c);",
+    "got": "[[2, 2, 2], [2, 2, 0], [1, 0, 1]]",
+    "input": "image = [[1, 1, 1], [1, 1, 0], [1, 0, 1]], sr = 1, sc = 1, color = 2",
+    "kind": "off-by-one",
+    "line": 23,
+    "want": "[[2, 2, 2], [2, 2, 0], [2, 0, 1]]",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    private int[][] image;\n    private int old, color;\n\n    public int[][] floodFill(int[][] image, int sr, int sc,\n            int color) {\n        old = image[sr][sc];\n        if (old == color) {\n            return image;\n        }\n        this.image = image;\n        this.color = color;\n        paint(sr, sc);\n        return image;\n    }\n\n    private void paint(int r, int c) {\n        if (r < 0 || c < 0 || r >= image.length\n                || c >= image[0].length || image[r][c] != old) {\n            return;\n        }\n        image[r][c] = color;\n        paint(r + 1, c);\n        paint(r - 1, c);\n        paint(r, c + 1);\n        paint(r, c - 1);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private int[][] image;\n    private int old, color;\n    public int[][] floodFill(int[][] image, int sr, int sc,\n            int color) {",
+    "        old = image[sr][sc];",
+    "        if (old == color) {\n            return image;\n        }",
+    "        this.image = image;\n        this.color = color;",
+    "        paint(sr, sc);\n        return image;\n    }",
+    "    private void paint(int r, int c) {",
+    "        if (r < 0 || c < 0 || r >= image.length\n                || c >= image[0].length || image[r][c] != old) {",
+    "            return;\n        }",
+    "        image[r][c] = color;",
+    "        paint(r + 1, c);\n        paint(r - 1, c);",
+    "        paint(r, c + 1);",
+    "        paint(r, c - 1);\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ],
+    [
+     9,
+     10
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:",

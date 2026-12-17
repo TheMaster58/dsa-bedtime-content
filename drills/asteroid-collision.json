@@ -40,6 +40,56 @@
   "space": "O(n)",
   "why": "Each asteroid is pushed and popped at most once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (alive || a < 0 && !stack.isEmpty()",
+    "got": "raises NullPointerException",
+    "input": "asteroids = [8, -8]",
+    "kind": "logic",
+    "line": 6,
+    "want": "[]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "if (stack.peek() <= -a) {",
+    "got": "[-8]",
+    "input": "asteroids = [8, -8]",
+    "kind": "comparison",
+    "line": 8,
+    "want": "[]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "for (int i = res.length; i >= 0; i--) {",
+    "got": "raises NoSuchElementException",
+    "input": "asteroids = [8, -8]",
+    "kind": "off-by-one",
+    "line": 22,
+    "want": "[]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public int[] asteroidCollision(int[] asteroids) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        for (int a : asteroids) {\n            boolean alive = true;\n            while (alive && a < 0 && !stack.isEmpty()\n                    && stack.peek() > 0) {\n                if (stack.peek() < -a) {\n                    stack.pop();\n                } else if (stack.peek() == -a) {\n                    stack.pop();\n                    alive = false;\n                } else {\n                    alive = false;\n                }\n            }\n            if (alive) {\n                stack.push(a);\n            }\n        }\n        int[] res = new int[stack.size()];\n        for (int i = res.length - 1; i >= 0; i--) {\n            res[i] = stack.pop();\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] asteroidCollision(int[] asteroids) {",
+    "        Deque<Integer> stack = new ArrayDeque<>();",
+    "        for (int a : asteroids) {\n            boolean alive = true;",
+    "            while (alive && a < 0 && !stack.isEmpty()\n                    && stack.peek() > 0) {",
+    "                if (stack.peek() < -a) {",
+    "                    stack.pop();\n                } else if (stack.peek() == -a) {",
+    "                    stack.pop();\n                    alive = false;\n                } else {",
+    "                    alive = false;\n                }\n            }",
+    "            if (alive) {\n                stack.push(a);\n            }\n        }",
+    "        int[] res = new int[stack.size()];",
+    "        for (int i = res.length - 1; i >= 0; i--) {\n            res[i] = stack.pop();\n        }",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def asteroidCollision(self, asteroids: List[int]) -> List[int]:",

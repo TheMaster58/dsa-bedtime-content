@@ -18,6 +18,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Square every number, then `Arrays.sort`: O(n log n)."
+   },
    "text": "`sorted(x * x for x in nums)`: O(n log n).",
    "type": "p"
   },
@@ -269,11 +272,21 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def sortedSquares(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        res = [0] * n\n        l, r = 0, n - 1\n        for k in range(n - 1, -1, -1):\n            if abs(nums[l]) > abs(nums[r]):\n                res[k] = nums[l] * nums[l]\n                l += 1\n            else:\n                res[k] = nums[r] * nums[r]\n                r -= 1\n        return res",
+   "java": {
+    "code": "class Solution {\n    public int[] sortedSquares(int[] nums) {\n        int n = nums.length;\n        int[] res = new int[n];\n        int l = 0, r = n - 1;\n        for (int k = n - 1; k >= 0; k--) {\n            if (Math.abs(nums[l]) > Math.abs(nums[r])) {\n                res[k] = nums[l] * nums[l];\n                l++;\n            } else {\n                res[k] = nums[r] * nums[r];\n                r--;\n            }\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Fill from the largest end of the result."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

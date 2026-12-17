@@ -1,0 +1,361 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Each balloon covers `[start, end]` on the x-axis. An arrow shot straight up at `x` bursts every balloon with start ≤ x ≤ end. Return the fewest arrows that burst them all.",
+   "type": "p"
+  },
+  {
+   "explain": "Shoot at 6 and at 12.",
+   "input": "points = [[10,16],[2,8],[1,6],[7,12]]",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "input": "points = [[1,2],[3,4],[5,6],[7,8]]",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "explain": "Touching ends count: 2 bursts the first two.",
+   "input": "points = [[1,2],[2,3],[3,4],[4,5]]",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The balloon that ends first must be burst by some arrow at or before its end. Shooting exactly at its end bursts it and as many later balloons as possible. So sort by end, shoot at the first end, skip every balloon that starts at or before that point, and repeat.",
+   "title": "Shoot as late as you can",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Sort the balloons by where they end. Shoot each arrow at the end of the first balloon it has to burst: as far right as possible while still bursting it.",
+     "parts": [
+      {
+       "hi": 16,
+       "items": [
+        [
+         1,
+         6
+        ],
+        [
+         2,
+         8
+        ],
+        [
+         7,
+         12
+        ],
+        [
+         10,
+         16
+        ]
+       ],
+       "kind": "intervals",
+       "label": "balloons",
+       "lo": 1
+      }
+     ]
+    },
+    {
+     "caption": "[1, 6] isn't hit by the last arrow: shoot a new one at x = 6.",
+     "parts": [
+      {
+       "hi": 16,
+       "items": [
+        [
+         1,
+         6
+        ],
+        [
+         2,
+         8
+        ],
+        [
+         7,
+         12
+        ],
+        [
+         10,
+         16
+        ]
+       ],
+       "kind": "intervals",
+       "label": "balloons",
+       "lo": 1,
+       "marks": {
+        "0": "good"
+       }
+      },
+      {
+       "items": [
+        [
+         "arrow at",
+         "6"
+        ],
+        [
+         "arrows",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "[2, 8] starts at or before x = 6: the same arrow bursts it.",
+     "parts": [
+      {
+       "hi": 16,
+       "items": [
+        [
+         1,
+         6
+        ],
+        [
+         2,
+         8
+        ],
+        [
+         7,
+         12
+        ],
+        [
+         10,
+         16
+        ]
+       ],
+       "kind": "intervals",
+       "label": "balloons",
+       "lo": 1,
+       "marks": {
+        "0": "good",
+        "1": "active"
+       }
+      },
+      {
+       "items": [
+        [
+         "arrow at",
+         "6"
+        ],
+        [
+         "arrows",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "6",
+       "9",
+       "12",
+       "13"
+      ],
+      "question": "What is arrow at after this step?"
+     },
+     "caption": "[7, 12] isn't hit by the last arrow: shoot a new one at x = 12.",
+     "parts": [
+      {
+       "hi": 16,
+       "items": [
+        [
+         1,
+         6
+        ],
+        [
+         2,
+         8
+        ],
+        [
+         7,
+         12
+        ],
+        [
+         10,
+         16
+        ]
+       ],
+       "kind": "intervals",
+       "label": "balloons",
+       "lo": 1,
+       "marks": {
+        "0": "good",
+        "1": "dim",
+        "2": "good"
+       }
+      },
+      {
+       "items": [
+        [
+         "arrow at",
+         "12"
+        ],
+        [
+         "arrows",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "[10, 16] starts at or before x = 12: the same arrow bursts it.",
+     "parts": [
+      {
+       "hi": 16,
+       "items": [
+        [
+         1,
+         6
+        ],
+        [
+         2,
+         8
+        ],
+        [
+         7,
+         12
+        ],
+        [
+         10,
+         16
+        ]
+       ],
+       "kind": "intervals",
+       "label": "balloons",
+       "lo": 1,
+       "marks": {
+        "0": "good",
+        "1": "dim",
+        "2": "good",
+        "3": "active"
+       }
+      },
+      {
+       "items": [
+        [
+         "arrow at",
+         "12"
+        ],
+        [
+         "arrows",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def findMinArrowShots(self, points: List[List[int]]) -> int:\n        points.sort(key=lambda p: p[1])\n        arrows, x = 0, None\n        for start, end in points:\n            if x is None or start > x:\n                arrows += 1\n                x = end\n        return arrows",
+   "java": {
+    "code": "class Solution {\n    public int findMinArrowShots(int[][] points) {\n        Arrays.sort(points,\n                (p, q) -> Integer.compare(p[1], q[1]));\n        int arrows = 0;\n        long x = Long.MIN_VALUE;\n        for (int[] p : points) {\n            if (p[0] > x) {\n                arrows++;\n                x = p[1];\n            }\n        }\n        return arrows;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Not p[1] - q[1]: that can overflow."
+     },
+     {
+      "line": 6,
+      "text": "Below every start, so the first balloon needs an arrow."
+     },
+     {
+      "line": 8,
+      "text": "Starts after the last arrow, so it needs a new one."
+     },
+     {
+      "line": 10,
+      "text": "As far right as possible while still bursting this balloon."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "By end: the first balloon to end decides the first arrow."
+    },
+    {
+     "line": 6,
+     "text": "Starts after the last arrow, so it needs a new one."
+    },
+    {
+     "line": 8,
+     "text": "As far right as possible while still bursting this balloon."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n log n)",
+   "type": "complexity",
+   "why": "Sorting dominates; one pass after it."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Sort by end and take the earliest end each time. Non-overlapping Intervals is the same idea, counting what you remove.",
+   "title": "Pattern: greedy on interval ends",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "2: one arrow at 3 (bursting [1,10] too), one at 5.",
+   "question": "points = [[1,10],[2,3],[4,5]]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Interval",
+ "minutes": 5,
+ "patterns": [
+  "Greedy",
+  "Intervals"
+ ],
+ "schema": 2,
+ "signals": [
+  "arrows",
+  "overlapping intervals"
+ ],
+ "slug": "minimum-number-of-arrows-to-burst-balloons",
+ "tagline": "Sort by end; shoot at the end of each balloon not yet burst.",
+ "title": "Minimum Number of Arrows to Burst Balloons"
+}

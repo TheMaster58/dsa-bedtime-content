@@ -31,6 +31,61 @@
   "space": "O(n)",
   "why": "Sorting plus one binary search per job."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= n; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "startTime = [1, 1, 1], endTime = [2, 3, 4], profit = [5, 6, 4]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "6",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "int[] dp = new int[n];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "startTime = [1, 1, 1], endTime = [2, 3, 4], profit = [5, 6, 4]",
+    "kind": "off-by-one",
+    "line": 11,
+    "want": "6",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "int mid = (lo - hi) / 2;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "startTime = [1, 1, 1], endTime = [2, 3, 4], profit = [5, 6, 4]",
+    "kind": "arithmetic",
+    "line": 16,
+    "want": "6",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int jobScheduling(int[] startTime, int[] endTime,\n            int[] profit) {\n        int n = startTime.length;\n        int[][] jobs = new int[n][];\n        for (int i = 0; i < n; i++) {\n            jobs[i] = new int[] {\n                endTime[i], startTime[i], profit[i]};\n        }\n        Arrays.sort(jobs, Comparator.comparingInt(j -> j[0]));\n        int[] dp = new int[n + 1];\n        for (int i = 0; i < n; i++) {\n            int s = jobs[i][1], p = jobs[i][2];\n            int lo = 0, hi = i;\n            while (lo < hi) {\n                int mid = (lo + hi) / 2;\n                if (jobs[mid][0] <= s) {\n                    lo = mid + 1;\n                } else {\n                    hi = mid;\n                }\n            }\n            dp[i + 1] = Math.max(dp[i], dp[lo] + p);\n        }\n        return dp[n];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int jobScheduling(int[] startTime, int[] endTime,\n            int[] profit) {",
+    "        int n = startTime.length;\n        int[][] jobs = new int[n][];\n        for (int i = 0; i < n; i++) {",
+    "            jobs[i] = new int[] {\n                endTime[i], startTime[i], profit[i]};\n        }",
+    "        Arrays.sort(jobs, Comparator.comparingInt(j -> j[0]));",
+    "        int[] dp = new int[n + 1];\n        for (int i = 0; i < n; i++) {",
+    "            int s = jobs[i][1], p = jobs[i][2];",
+    "            int lo = 0, hi = i;\n            while (lo < hi) {",
+    "                int mid = (lo + hi) / 2;\n                if (jobs[mid][0] <= s) {",
+    "                    lo = mid + 1;\n                } else {",
+    "                    hi = mid;\n                }\n            }",
+    "            dp[i + 1] = Math.max(dp[i], dp[lo] + p);\n        }",
+    "        return dp[n];\n    }\n}"
+   ],
+   "groups": [
+    [
+     3,
+     4
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import bisect",

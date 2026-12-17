@@ -31,6 +31,53 @@
   "space": "O(1)",
   "why": "A single pass over the L nodes."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= n; i++) {",
+    "got": "raises NullPointerException",
+    "input": "head = [1], n = 1",
+    "kind": "comparison",
+    "line": 5,
+    "want": "[]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "right = right;",
+    "got": "raises NullPointerException",
+    "input": "head = [1], n = 1",
+    "kind": "pointer",
+    "line": 6,
+    "want": "[]",
+    "why": "The pointer no longer moves forward."
+   },
+   {
+    "buggy": "left.next = left.next;",
+    "got": "[1]",
+    "input": "head = [1], n = 1",
+    "kind": "pointer",
+    "line": 12,
+    "want": "[]",
+    "why": "`.next.next` became `.next`: the pointer moves one step instead of two."
+   }
+  ],
+  "code": "class Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {\n        ListNode dummy = new ListNode(0, head);\n        ListNode left = dummy, right = head;\n        for (int i = 0; i < n; i++) {\n            right = right.next;\n        }\n        while (right != null) {\n            left = left.next;\n            right = right.next;\n        }\n        left.next = left.next.next;\n        return dummy.next;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public ListNode removeNthFromEnd(ListNode head, int n) {",
+    "        ListNode dummy = new ListNode(0, head);",
+    "        ListNode left = dummy, right = head;",
+    "        for (int i = 0; i < n; i++) {\n            right = right.next;\n        }",
+    "        while (right != null) {",
+    "            left = left.next;",
+    "            right = right.next;\n        }",
+    "        left.next = left.next.next;",
+    "        return dummy.next;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def removeNthFromEnd(self, head: Optional[ListNode], n: int) -> Optional[ListNode]:",

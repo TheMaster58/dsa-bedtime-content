@@ -297,11 +297,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n\n        def area(r, c):\n            if not (0 <= r < rows and 0 <= c < cols) or grid[r][c] == 0:\n                return 0\n            grid[r][c] = 0\n            return 1 + area(r + 1, c) + area(r - 1, c) + area(r, c + 1) + area(r, c - 1)\n\n        return max(area(r, c) for r in range(rows) for c in range(cols))",
+   "java": {
+    "code": "class Solution {\n    private int[][] grid;\n\n    public int maxAreaOfIsland(int[][] grid) {\n        this.grid = grid;\n        int best = 0;\n        for (int r = 0; r < grid.length; r++) {\n            for (int c = 0; c < grid[0].length; c++) {\n                best = Math.max(best, area(r, c));\n            }\n        }\n        return best;\n    }\n\n    private int area(int r, int c) {\n        if (r < 0 || c < 0 || r >= grid.length\n                || c >= grid[0].length || grid[r][c] == 0) {\n            return 0;\n        }\n        grid[r][c] = 0;\n        return 1 + area(r + 1, c) + area(r - 1, c)\n                + area(r, c + 1) + area(r, c - 1);\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Water cells give 0, so an all-water grid answers 0."
+     },
+     {
+      "line": 20,
+      "text": "Sink the cell before recursing, so neighbours don't count it again."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

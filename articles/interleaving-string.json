@@ -5,6 +5,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Return true if `s3` can be formed by interleaving `s1` and `s2`: merging their letters while keeping each string's own order."
+   },
    "text": "Return True if `s3` can be formed by interleaving `s1` and `s2`: merging their letters while keeping each string's own order.",
    "type": "p"
   },
@@ -31,6 +34,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Having used i letters of s1 and j of s2, you've built exactly the first i + j letters of s3. So `dp[i][j]` is true if the next letter of s3 could come from s1 (`dp[i−1][j]` and `s1[i−1] == s3[i+j−1]`) or from s2 (`dp[i][j−1]` and `s2[j−1] == s3[i+j−1]`)."
+   },
    "style": "insight",
    "text": "Having used i letters of s1 and j of s2, you've built exactly the first i + j letters of s3. So `dp[i][j]` is True if the next letter of s3 could come from s1 (`dp[i−1][j]` and `s1[i−1] == s3[i+j−1]`) or from s2 (`dp[i][j−1]` and `s2[j−1] == s3[i+j−1]`).",
    "title": "Only (i, j) matters",
@@ -40,6 +46,9 @@
    "frames": [
     {
      "caption": "dp[i][j] = can the first i letters of s1 and the first j of s2 interleave into the first i + j letters of s3? dp[0][0] is True.",
+     "javaText": {
+      "caption": "dp[i][j] = can the first i letters of s1 and the first j of s2 interleave into the first i + j letters of s3? dp[0][0] is true."
+     },
      "parts": [
       {
        "compact": true,
@@ -90,6 +99,9 @@
     },
     {
      "caption": "dp[0][1], next letter of s3 is 'a': from the left: s2's 'c' ≠ s3's 'a' → False.",
+     "javaText": {
+      "caption": "dp[0][1], next letter of s3 is 'a': from the left: s2's 'c' ≠ s3's 'a' → false."
+     },
      "parts": [
       {
        "compact": true,
@@ -144,6 +156,9 @@
     },
     {
      "caption": "dp[0][2], next letter of s3 is 'c': from the left: s2's 'a' ≠ s3's 'c' (but left is ·) → False.",
+     "javaText": {
+      "caption": "dp[0][2], next letter of s3 is 'c': from the left: s2's 'a' ≠ s3's 'c' (but left is ·) → false."
+     },
      "parts": [
       {
        "compact": true,
@@ -198,6 +213,9 @@
     },
     {
      "caption": "dp[1][0], next letter of s3 is 'a': from above: s1's 'a' = s3's 'a' → True.",
+     "javaText": {
+      "caption": "dp[1][0], next letter of s3 is 'a': from above: s1's 'a' = s3's 'a' → true."
+     },
      "parts": [
       {
        "compact": true,
@@ -252,6 +270,9 @@
     },
     {
      "caption": "dp[1][1], next letter of s3 is 'c': from above: s1's 'a' ≠ s3's 'c' (but above is ·); from the left: s2's 'c' = s3's 'c' → True.",
+     "javaText": {
+      "caption": "dp[1][1], next letter of s3 is 'c': from above: s1's 'a' ≠ s3's 'c' (but above is ·); from the left: s2's 'c' = s3's 'c' → true."
+     },
      "parts": [
       {
        "compact": true,
@@ -307,6 +328,9 @@
     },
     {
      "caption": "dp[1][2], next letter of s3 is 'a': from above: s1's 'a' = s3's 'a' (but above is ·); from the left: s2's 'a' = s3's 'a' → True.",
+     "javaText": {
+      "caption": "dp[1][2], next letter of s3 is 'a': from above: s1's 'a' = s3's 'a' (but above is ·); from the left: s2's 'a' = s3's 'a' → true."
+     },
      "parts": [
       {
        "compact": true,
@@ -362,6 +386,9 @@
     },
     {
      "caption": "dp[2][0], next letter of s3 is 'c': from above: s1's 'b' ≠ s3's 'c' → False.",
+     "javaText": {
+      "caption": "dp[2][0], next letter of s3 is 'c': from above: s1's 'b' ≠ s3's 'c' → false."
+     },
      "parts": [
       {
        "compact": true,
@@ -416,6 +443,9 @@
     },
     {
      "caption": "dp[2][1], next letter of s3 is 'a': from above: s1's 'b' ≠ s3's 'a'; from the left: s2's 'c' ≠ s3's 'a' (but left is ·) → False.",
+     "javaText": {
+      "caption": "dp[2][1], next letter of s3 is 'a': from above: s1's 'b' ≠ s3's 'a'; from the left: s2's 'c' ≠ s3's 'a' (but left is ·) → false."
+     },
      "parts": [
       {
        "compact": true,
@@ -471,6 +501,9 @@
     },
     {
      "caption": "dp[2][2], next letter of s3 is 'b': from above: s1's 'b' = s3's 'b'; from the left: s2's 'a' ≠ s3's 'b' (but left is ·) → True.",
+     "javaText": {
+      "caption": "dp[2][2], next letter of s3 is 'b': from above: s1's 'b' = s3's 'b'; from the left: s2's 'a' ≠ s3's 'b' (but left is ·) → true."
+     },
      "parts": [
       {
        "compact": true,
@@ -526,6 +559,21 @@
     },
     {
      "caption": "dp[2][2] is True.",
+     "javaText": {
+      "caption": "dp[2][2] is true.",
+      "parts": [
+       {
+        "items": [
+         [
+          "answer",
+          "true",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "items": [
@@ -543,11 +591,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def isInterleave(self, s1: str, s2: str, s3: str) -> bool:\n        m, n = len(s1), len(s2)\n        if m + n != len(s3):\n            return False\n        dp = [[False] * (n + 1) for _ in range(m + 1)]\n        dp[0][0] = True\n        for i in range(m + 1):\n            for j in range(n + 1):\n                k = i + j - 1\n                if i > 0 and dp[i - 1][j] and s1[i - 1] == s3[k]:\n                    dp[i][j] = True\n                if j > 0 and dp[i][j - 1] and s2[j - 1] == s3[k]:\n                    dp[i][j] = True\n        return dp[m][n]",
+   "java": {
+    "code": "class Solution {\n    public boolean isInterleave(\n            String s1, String s2, String s3) {\n        int m = s1.length(), n = s2.length();\n        if (m + n != s3.length()) {\n            return false;\n        }\n        boolean[][] dp = new boolean[m + 1][n + 1];\n        dp[0][0] = true;\n        for (int i = 0; i <= m; i++) {\n            for (int j = 0; j <= n; j++) {\n                int k = i + j - 1;\n                if (i > 0 && dp[i - 1][j]\n                        && s1.charAt(i - 1) == s3.charAt(k)) {\n                    dp[i][j] = true;\n                }\n                if (j > 0 && dp[i][j - 1]\n                        && s2.charAt(j - 1) == s3.charAt(k)) {\n                    dp[i][j] = true;\n                }\n            }\n        }\n        return dp[m][n];\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Lengths must add up, or it's impossible."
+     },
+     {
+      "line": 12,
+      "text": "The index in s3 of the letter being placed."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -587,6 +649,9 @@
   },
   {
    "answer": "If m + n ≠ len(s3) no interleaving can match, and the indexes would go out of range.",
+   "javaText": {
+    "answer": "If m + n ≠ s3.length() no interleaving can match, and the indexes would go out of range."
+   },
    "question": "Why check the lengths first?",
    "type": "quiz"
   }

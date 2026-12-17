@@ -347,11 +347,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        prev, curr = None, head\n        while curr:\n            nxt = curr.next   # save the rest of the list\n            curr.next = prev  # turn the arrow around\n            prev = curr       # step forward\n            curr = nxt\n        return prev",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public ListNode reverseList(ListNode head) {\n        ListNode prev = null, curr = head;\n        while (curr != null) {\n            ListNode next = curr.next;\n            curr.next = prev;\n            prev = curr;\n            curr = next;\n        }\n        return prev;\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Save the rest of the list."
+     },
+     {
+      "line": 9,
+      "text": "Turn the arrow around. The only line that changes the list; everything else moves pointers."
+     },
+     {
+      "line": 10,
+      "text": "Step forward."
+     },
+     {
+      "line": 13,
+      "text": "When curr falls off the end, prev is the old tail, now the head."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -366,6 +388,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "`ListNode newHead = reverseList(head.next)`, then `head.next.next = head` and `head.next = null`. Elegant, but it uses O(n) stack space, and very long lists can overflow Java's call stack."
+   },
    "style": "tip",
    "text": "`new_head = self.reverseList(head.next)`, then `head.next.next = head` and `head.next = None`. Elegant, but it uses O(n) stack space, and very long lists can hit Python's recursion limit.",
    "title": "The recursive version",
@@ -397,6 +422,9 @@
   },
   {
    "answer": "None. The loop never runs and prev is still None.",
+   "javaText": {
+    "answer": "null. The loop never runs and prev is still null."
+   },
    "question": "What does the code return for an empty list?",
    "type": "quiz"
   },

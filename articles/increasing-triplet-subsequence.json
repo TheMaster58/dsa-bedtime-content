@@ -1,0 +1,389 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return true if there are indexes `i < j < k` with `nums[i] < nums[j] < nums[k]`. Can you do it in O(n) time and O(1) space?",
+   "type": "p"
+  },
+  {
+   "input": "nums = [1,2,3,4,5]",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "input": "nums = [5,4,3,2,1]",
+   "output": "false",
+   "type": "example"
+  },
+  {
+   "explain": "For example 0, 4, 6.",
+   "input": "nums = [2,1,5,0,4,6]",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Check every triple: O(n³). Or, for each middle number, look for a smaller one to its left and a bigger one to its right: O(n) with prefix minimums and suffix maximums, but O(n) extra space.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "`first` is the smallest number seen. `second` is the smallest number seen that had a smaller number before it. A new number bigger than `second` completes a triplet. Otherwise it lowers `first` or `second`, keeping both as small as possible, which only makes a later triplet easier to find.",
+   "title": "Two thresholds",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Keep two values: first, the smallest number so far, and second, the smallest number that has a smaller one before it. Anything bigger than second finishes a triplet.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "0",
+        "4",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "first",
+         "∞"
+        ],
+        [
+         "second",
+         "∞"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "2 ≤ first: it's the new smallest, so first = 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "0",
+        "4",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "first",
+         "2"
+        ],
+        [
+         "second",
+         "∞",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "1 ≤ first: it's the new smallest, so first = 1.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "0",
+        "4",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "first",
+         "1"
+        ],
+        [
+         "second",
+         "∞",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "5 > first but ≤ second: second = 5. Something smaller came before it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "0",
+        "4",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "first",
+         "1"
+        ],
+        [
+         "second",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "0 ≤ first: it's the new smallest, so first = 0.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "0",
+        "4",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "first",
+         "0"
+        ],
+        [
+         "second",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "4 > first but ≤ second: second = 4. Something smaller came before it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "active"
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "0",
+        "4",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "first",
+         "0"
+        ],
+        [
+         "second",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "6 > second = 4: a triplet exists.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "5": "good"
+       },
+       "values": [
+        "2",
+        "1",
+        "5",
+        "0",
+        "4",
+        "6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "first",
+         "0"
+        ],
+        [
+         "second",
+         "4"
+        ],
+        [
+         "answer",
+         "true",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Note first may have moved after second was set (first = 0 here). That's fine: second still had a smaller number before it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "2",
+        "1",
+        "5",
+        "0",
+        "4",
+        "6"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def increasingTriplet(self, nums: List[int]) -> bool:\n        first = second = float(\"inf\")\n        for x in nums:\n            if x <= first:\n                first = x\n            elif x <= second:\n                second = x\n            else:\n                return True\n        return False",
+   "java": {
+    "code": "class Solution {\n    public boolean increasingTriplet(int[] nums) {\n        int first = Integer.MAX_VALUE;\n        int second = Integer.MAX_VALUE;\n        for (int x : nums) {\n            if (x <= first) {\n                first = x;\n            } else if (x <= second) {\n                second = x;\n            } else {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "≤, not <: an equal number can't be the middle of a strictly increasing triple."
+     },
+     {
+      "line": 8,
+      "text": "x is above first, so it can be a middle with first before it."
+     },
+     {
+      "line": 11,
+      "text": "x is above second, which is above something earlier."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "≤, not <: an equal number can't be the middle of a strictly increasing triple."
+    },
+    {
+     "line": 7,
+     "text": "x is above first, so it can be a middle with first before it."
+    },
+    {
+     "line": 10,
+     "text": "x is above second, which is above something earlier."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass with two variables."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Keeping the smallest possible end for each length is the idea behind the O(n log n) Longest Increasing Subsequence too.",
+   "title": "Pattern: keep the best thresholds",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "false: no number is strictly bigger than another.",
+   "question": "nums = [1,1,1,1]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "i < j < k increasing",
+  "O(1) space"
+ ],
+ "slug": "increasing-triplet-subsequence",
+ "tagline": "Track the smallest and the smallest with something smaller before it.",
+ "title": "Increasing Triplet Subsequence"
+}

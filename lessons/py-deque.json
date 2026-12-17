@@ -96,6 +96,7 @@
   },
   {
    "code": "from collections import deque\nq = deque([1, 2])\nq.append(3)\nprint(q.popleft(), q.popleft())  # 1 2\nprint(len(q), q[0])  # 1 3",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -106,6 +107,7 @@
   },
   {
    "code": "from collections import deque\ngraph = {1: [2, 3], 2: [4], 3: [4], 4: []}\nseen = {1}\nq = deque([1])\norder = []\nwhile q:\n    node = q.popleft()\n    order.append(node)\n    for nxt in graph[node]:\n        if nxt not in seen:\n            seen.add(nxt)\n            q.append(nxt)\nprint(order)  # [1, 2, 3, 4]",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -118,6 +120,7 @@
   },
   {
    "code": "from collections import deque\nlast = deque(maxlen=3)\nfor x in [1, 2, 3, 4, 5]:\n    last.append(x)\nprint(list(last))  # [3, 4, 5]",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"

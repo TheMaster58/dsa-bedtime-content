@@ -1,0 +1,433 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A flowerbed is a row of plots, `1` for a flower and `0` for empty. Flowers can't be planted next to each other. Can `n` new flowers be planted without breaking the rule?",
+   "type": "p"
+  },
+  {
+   "input": "flowerbed = [1,0,0,0,1], n = 1",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "input": "flowerbed = [1,0,0,0,1], n = 2",
+   "output": "false",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Going left to right, if a plot and both its neighbours are empty, plant there. Waiting one plot can't make room for more: planting now only blocks the next plot, and planting later would block it too. Treat the spaces past both ends as empty, and stop as soon as `n` reaches 0.",
+   "title": "Plant as early as you can",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Walk left to right. Plant in a plot when it and both neighbours are empty (past either end counts as empty). Planting as early as possible never hurts.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "flowerbed",
+       "values": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "need",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Plot 0 already has a flower.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "flowerbed",
+       "marks": {
+        "0": "dim"
+       },
+       "values": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "need",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Plot 1 is empty, but a neighbour has a flower.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "flowerbed",
+       "marks": {
+        "1": "bad"
+       },
+       "values": [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "need",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Plot 2 is empty with empty neighbours: plant. 1 still to plant.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "flowerbed",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "need",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Plot 3 is empty, but a neighbour has a flower.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "flowerbed",
+       "marks": {
+        "3": "bad"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "need",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Plot 4 is empty, but a neighbour has a flower.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "flowerbed",
+       "marks": {
+        "4": "bad"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "need",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Plot 5 already has a flower.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "flowerbed",
+       "marks": {
+        "5": "dim"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "need",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Plot 6 is empty, but a neighbour has a flower.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "flowerbed",
+       "marks": {
+        "6": "bad"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "need",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Plot 7 is empty with empty neighbours: plant. 0 still to plant.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "flowerbed",
+       "marks": {
+        "7": "good"
+       },
+       "values": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "need",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Need is 0, so the answer is true.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "flowerbed",
+       "values": [
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "true",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def canPlaceFlowers(self, flowerbed: List[int], n: int) -> bool:\n        size = len(flowerbed)\n        for i in range(size):\n            if n == 0:\n                break\n            if flowerbed[i] == 0 \\\n                    and (i == 0 or flowerbed[i - 1] == 0) \\\n                    and (i == size - 1 or flowerbed[i + 1] == 0):\n                flowerbed[i] = 1\n                n -= 1\n        return n == 0",
+   "java": {
+    "code": "class Solution {\n    public boolean canPlaceFlowers(int[] flowerbed, int n) {\n        int size = flowerbed.length;\n        for (int i = 0; i < size && n > 0; i++) {\n            boolean leftFree = i == 0 || flowerbed[i - 1] == 0;\n            boolean rightFree = i == size - 1\n                    || flowerbed[i + 1] == 0;\n            if (flowerbed[i] == 0 && leftFree && rightFree) {\n                flowerbed[i] = 1;\n                n--;\n            }\n        }\n        return n == 0;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Stop early: n = 0 is always possible, even for a full bed."
+     },
+     {
+      "line": 5,
+      "text": "Before the first plot counts as empty."
+     },
+     {
+      "line": 9,
+      "text": "Mark it, so the next plot sees this new flower."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Stop early: n = 0 is always possible, even for a full bed."
+    },
+    {
+     "line": 8,
+     "text": "Before the first plot counts as empty."
+    },
+    {
+     "line": 10,
+     "text": "Mark it, so the next plot sees this new flower."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(m)",
+   "type": "complexity",
+   "why": "One pass over the m plots, changing the bed in place."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When taking an item now can only block the next one, taking every item as early as possible gives the most.",
+   "title": "Pattern: greedy, earliest first",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "true: a single empty plot has no neighbours.",
+   "question": "flowerbed = [0], n = 1?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Arrays",
+ "minutes": 5,
+ "patterns": [
+  "Greedy"
+ ],
+ "schema": 2,
+ "signals": [
+  "no two adjacent",
+  "plant n flowers"
+ ],
+ "slug": "can-place-flowers",
+ "tagline": "Greedy: plant in the first empty plot with empty neighbours.",
+ "title": "Can Place Flowers"
+}

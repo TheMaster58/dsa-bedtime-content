@@ -1,0 +1,131 @@
+{
+ "bugs": [
+  {
+   "buggy": "out.append([w for w in products[i:i - 3] if w.startswith(prefix)])",
+   "got": "[[], [], [], [], [], []]",
+   "input": "products = ['havana'], searchWord = 'havana'",
+   "kind": "arithmetic",
+   "line": 9,
+   "want": "[['havana'], ['havana'], ['havana'], ['havana'], ['havana'], ['havana']]",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def suggestedProducts(self, products: List[str], searchWord: str) -> List[List[str]]:\n        products.sort()\n        out = []\n        prefix = \"\"\n        for ch in searchWord:\n            prefix += ch\n            i = bisect.bisect_left(products, prefix)\n            out.append([w for w in products[i:i + 3] if w.startswith(prefix)])\n        return out",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(log n)",
+   "O(n · m)",
+   "O(n log n + L · log n)",
+   "O(k log n)"
+  ],
+  "space": "O(1)",
+  "why": "Sorting, then one binary search per typed letter (not counting the output)."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int end = Math.min(i - 3, products.length);",
+    "got": "[[], [], [], [], [], []]",
+    "input": "products = [\"havana\"], searchWord = \"havana\"",
+    "kind": "arithmetic",
+    "line": 11,
+    "want": "[[\"havana\"], [\"havana\"], [\"havana\"], [\"havana\"], [\"havana\"], [\"havana\"]]",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   },
+   {
+    "buggy": "for (int j = i; j <= end; j++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "products = [\"havana\"], searchWord = \"tatiana\"",
+    "kind": "comparison",
+    "line": 12,
+    "want": "[[], [], [], [], [], [], []]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (a[mid].compareTo(key) <= 0) {",
+    "got": "[[\"havana\"], [\"havana\"], [\"havana\"], [\"havana\"], [\"havana\"], []]",
+    "input": "products = [\"havana\"], searchWord = \"havana\"",
+    "kind": "comparison",
+    "line": 26,
+    "want": "[[\"havana\"], [\"havana\"], [\"havana\"], [\"havana\"], [\"havana\"], [\"havana\"]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public List<List<String>> suggestedProducts(\n            String[] products, String searchWord) {\n        Arrays.sort(products);\n        List<List<String>> out = new ArrayList<>();\n        String prefix = \"\";\n        for (char ch : searchWord.toCharArray()) {\n            prefix += ch;\n            int i = lowerBound(products, prefix);\n            List<String> row = new ArrayList<>();\n            int end = Math.min(i + 3, products.length);\n            for (int j = i; j < end; j++) {\n                if (products[j].startsWith(prefix)) {\n                    row.add(products[j]);\n                }\n            }\n            out.add(row);\n        }\n        return out;\n    }\n\n    private int lowerBound(String[] a, String key) {\n        int lo = 0, hi = a.length;\n        while (lo < hi) {\n            int mid = (lo + hi) / 2;\n            if (a[mid].compareTo(key) < 0) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        return lo;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<List<String>> suggestedProducts(\n            String[] products, String searchWord) {",
+    "        Arrays.sort(products);\n        List<List<String>> out = new ArrayList<>();",
+    "        String prefix = \"\";\n        for (char ch : searchWord.toCharArray()) {\n            prefix += ch;\n            int i = lowerBound(products, prefix);",
+    "            List<String> row = new ArrayList<>();\n            int end = Math.min(i + 3, products.length);",
+    "            for (int j = i; j < end; j++) {\n                if (products[j].startsWith(prefix)) {",
+    "                    row.add(products[j]);\n                }\n            }",
+    "            out.add(row);\n        }",
+    "        return out;\n    }",
+    "    private int lowerBound(String[] a, String key) {\n        int lo = 0, hi = a.length;\n        while (lo < hi) {",
+    "            int mid = (lo + hi) / 2;\n            if (a[mid].compareTo(key) < 0) {",
+    "                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }",
+    "        return lo;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def suggestedProducts(self, products: List[str], searchWord: str) -> List[List[str]]:",
+   "        products.sort()",
+   "        out = []",
+   "        prefix = \"\"",
+   "        for ch in searchWord:",
+   "            prefix += ch",
+   "            i = bisect.bisect_left(products, prefix)",
+   "            out.append([w for w in products[i:i + 3] if w.startswith(prefix)])",
+   "        return out"
+  ],
+  "groups": [
+   [
+    1,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "search-suggestions-system",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Two pointers",
+   "2-D dynamic programming",
+   "Binary search",
+   "Tree BFS"
+  ],
+  "lesson": "binary-search",
+  "patterns": [
+   "Sorting",
+   "Binary search",
+   "Trie"
+  ],
+  "problem": [
+   {
+    "text": "After each letter of `searchWord` is typed, suggest up to three products that start with what's been typed so far, smallest first in alphabetical order. Return the suggestions for each prefix.",
+    "type": "p"
+   },
+   {
+    "input": "products = [\"mobile\",\"mouse\",\"moneypot\",\"monitor\",\"mousepad\"], searchWord = \"mouse\"",
+    "output": "[[\"mobile\",\"moneypot\",\"monitor\"],[\"mobile\",\"moneypot\",\"monitor\"],[\"mouse\",\"mousepad\"],[\"mouse\",\"mousepad\"],[\"mouse\",\"mousepad\"]]",
+    "type": "example"
+   },
+   {
+    "input": "products = [\"havana\"], searchWord = \"tatiana\"",
+    "output": "[[],[],[],[],[],[],[]]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "prefix",
+   "three suggestions"
+  ]
+ }
+}

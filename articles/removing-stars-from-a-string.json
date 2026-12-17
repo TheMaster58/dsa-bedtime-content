@@ -1,0 +1,596 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Each `*` in `s` removes itself and the closest letter to its left that hasn't been removed yet. Return the string after all the stars are gone. The input always allows this.",
+   "type": "p"
+  },
+  {
+   "input": "s = \"leet**cod*e\"",
+   "output": "\"lecoe\"",
+   "type": "example"
+  },
+  {
+   "input": "s = \"erase*****\"",
+   "output": "\"\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "The letter a star removes is the last one kept so far. That's exactly what a stack gives you: push letters, and pop one for each star. What remains, bottom to top, is the answer.",
+   "title": "Closest on the left = top of a stack",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Read left to right. A letter goes on the stack. A star removes the letter on top: the closest one to its left that is still there.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "'l' goes on the stack.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "l"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'e' goes on the stack.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "l",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'e' goes on the stack.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "l",
+        "e",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'t' goes on the stack.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "marks": {
+        "3": "good"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'*' removes 't', the letter on top.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "4": "bad"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "values": [
+        "l",
+        "e",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'*' removes 'e', the letter on top.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "5": "bad"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "values": [
+        "l",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'c' goes on the stack.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "6": "active"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "l",
+        "e",
+        "c"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'o' goes on the stack.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "7": "active"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "marks": {
+        "3": "good"
+       },
+       "values": [
+        "l",
+        "e",
+        "c",
+        "o"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'d' goes on the stack.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "8": "active"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "l",
+        "e",
+        "c",
+        "o",
+        "d"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'*' removes 'd', the letter on top.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "9": "bad"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "values": [
+        "l",
+        "e",
+        "c",
+        "o"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "'e' goes on the stack.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "10": "active"
+       },
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "l",
+        "e",
+        "c",
+        "o",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Read the stack from bottom to top: \"lecoe\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        "l",
+        "e",
+        "e",
+        "t",
+        "*",
+        "*",
+        "c",
+        "o",
+        "d",
+        "*",
+        "e"
+       ]
+      },
+      {
+       "kind": "stack",
+       "label": "kept",
+       "values": [
+        "l",
+        "e",
+        "c",
+        "o",
+        "e"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "lecoe",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def removeStars(self, s: str) -> str:\n        kept = []\n        for c in s:\n            if c == \"*\":\n                kept.pop()\n            else:\n                kept.append(c)\n        return \"\".join(kept)",
+   "java": {
+    "code": "class Solution {\n    public String removeStars(String s) {\n        StringBuilder kept = new StringBuilder();\n        for (char c : s.toCharArray()) {\n            if (c == '*') {\n                kept.deleteCharAt(kept.length() - 1);\n            } else {\n                kept.append(c);\n            }\n        }\n        return kept.toString();\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Used as a stack: push and pop at the end."
+     },
+     {
+      "line": 6,
+      "text": "The star removes the letter most recently kept."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "The star removes the letter most recently kept."
+    },
+    {
+     "line": 9,
+     "text": "Bottom to top is left to right."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each letter is pushed and popped at most once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When each item cancels the closest earlier item still standing, keep the earlier ones on a stack (Backspace String Compare works the same way).",
+   "title": "Pattern: stack for the nearest one on the left",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"a\": the stars remove b, then c.",
+   "question": "s = \"ab*c*\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Stack"
+ ],
+ "schema": 2,
+ "signals": [
+  "star removes the closest letter",
+  "final string"
+ ],
+ "slug": "removing-stars-from-a-string",
+ "tagline": "A stack: letters go on, each star takes the top one off.",
+ "title": "Removing Stars From a String"
+}

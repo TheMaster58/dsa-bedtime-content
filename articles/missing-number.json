@@ -282,11 +282,21 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def missingNumber(self, nums: List[int]) -> int:\n        n = len(nums)\n        return n * (n + 1) // 2 - sum(nums)",
+   "java": {
+    "code": "class Solution {\n    public int missingNumber(int[] nums) {\n        int n = nums.length;\n        int sum = 0;\n        for (int x : nums) {\n            sum += x;\n        }\n        return n * (n + 1) / 2 - sum;\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Gauss's formula for 0 + 1 + … + n. It fits an int: n is at most 10⁴."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -297,6 +307,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "XOR every index 0..n with every value. Each number that's present appears twice and cancels (x ^ x = 0); the missing one is left over. It avoids huge sums in languages where ints overflow: start with `res = nums.length`, then for each i do `res ^= i ^ nums[i]`."
+   },
    "style": "tip",
    "text": "XOR every index 0..n with every value. Each number that's present appears twice and cancels (x ^ x = 0); the missing one is left over. It avoids huge sums in languages where ints overflow: `res = len(nums)` then `for i, x in enumerate(nums): res ^= i ^ x`.",
    "title": "The XOR version",
@@ -307,6 +320,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "why": "One pass to sum. With n at most 10⁴ the sum fits an int easily."
+   },
    "space": "O(1)",
    "time": "O(n)",
    "type": "complexity",

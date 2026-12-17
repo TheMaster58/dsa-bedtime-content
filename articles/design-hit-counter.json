@@ -211,11 +211,21 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import deque\n\nclass HitCounter:\n    def __init__(self):\n        self.hits = deque()\n\n    def hit(self, timestamp: int) -> None:\n        self.hits.append(timestamp)\n\n    def getHits(self, timestamp: int) -> int:\n        while self.hits and self.hits[0] <= timestamp - 300:\n            self.hits.popleft()\n        return len(self.hits)",
+   "java": {
+    "code": "class HitCounter {\n    private final Deque<Integer> hits = new ArrayDeque<>();\n\n    public void hit(int timestamp) {\n        hits.addLast(timestamp);\n    }\n\n    public int getHits(int timestamp) {\n        while (!hits.isEmpty()\n                && hits.peekFirst() <= timestamp - 300) {\n            hits.pollFirst();\n        }\n        return hits.size();\n    }\n}",
+    "notes": [
+     {
+      "line": 11,
+      "text": "Older than 5 minutes: never counted again."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

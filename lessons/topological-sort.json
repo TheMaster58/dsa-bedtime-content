@@ -563,6 +563,9 @@
     },
     {
      "caption": "All 5 courses taken (order [0, 1, 2, 3, 4]), so there's no cycle: **True**.",
+     "javaText": {
+      "caption": "All 5 courses taken (order [0, 1, 2, 3, 4]), so there's no cycle: **true**."
+     },
      "parts": [
       {
        "directed": true,
@@ -638,6 +641,10 @@
   },
   {
    "code": "from collections import deque\n\ndef topo_order(n, edges):              # edges: (a, b) means a before b\n    after = [[] for _ in range(n)]\n    indegree = [0] * n\n    for a, b in edges:\n        after[a].append(b)\n        indegree[b] += 1\n    queue = deque(i for i in range(n) if indegree[i] == 0)\n    order = []\n    while queue:\n        a = queue.popleft()\n        order.append(a)\n        for b in after[a]:\n            indegree[b] -= 1\n            if indegree[b] == 0:\n                queue.append(b)\n    return order if len(order) == n else []   # [] = cycle",
+   "java": {
+    "code": "// edges[i] = {a, b} means a comes before b\nint[] topoOrder(int n, int[][] edges) {\n    List<List<Integer>> after = new ArrayList<>();\n    for (int i = 0; i < n; i++) {\n        after.add(new ArrayList<>());\n    }\n    int[] indegree = new int[n];\n    for (int[] e : edges) {\n        after.get(e[0]).add(e[1]);\n        indegree[e[1]]++;\n    }\n    Deque<Integer> queue = new ArrayDeque<>();\n    for (int i = 0; i < n; i++) {\n        if (indegree[i] == 0) {\n            queue.offer(i);\n        }\n    }\n    int[] order = new int[n];\n    int done = 0;\n    while (!queue.isEmpty()) {\n        int a = queue.poll();\n        order[done++] = a;\n        for (int b : after.get(a)) {\n            if (--indegree[b] == 0) {\n                queue.offer(b);\n            }\n        }\n    }\n    return done == n ? order : new int[0];   // empty = a cycle\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"

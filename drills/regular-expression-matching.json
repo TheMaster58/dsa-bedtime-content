@@ -40,6 +40,61 @@
   "space": "O(m · n)",
   "why": "Each (i, j) is solved once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "memo = new Boolean[s.length() + 1][p.length()];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "s = \"aa\", p = \"a\"",
+    "kind": "off-by-one",
+    "line": 8,
+    "want": "false",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "ans = i != s.length();",
+    "got": "true",
+    "input": "s = \"aa\", p = \"a\"",
+    "kind": "comparison",
+    "line": 18,
+    "want": "false",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "if (j + 1 < p.length() || p.charAt(j + 1) == '*') {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"aa\", p = \"a\"",
+    "kind": "logic",
+    "line": 23,
+    "want": "false",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    private String s, p;\n    private Boolean[][] memo;\n\n    public boolean isMatch(String s, String p) {\n        this.s = s;\n        this.p = p;\n        memo = new Boolean[s.length() + 1][p.length() + 1];\n        return dp(0, 0);\n    }\n\n    private boolean dp(int i, int j) {\n        if (memo[i][j] != null) {\n            return memo[i][j];\n        }\n        boolean ans;\n        if (j == p.length()) {\n            ans = i == s.length();\n        } else {\n            char pc = p.charAt(j);\n            boolean first = i < s.length()\n                    && (pc == s.charAt(i) || pc == '.');\n            if (j + 1 < p.length() && p.charAt(j + 1) == '*') {\n                ans = dp(i, j + 2)\n                        || (first && dp(i + 1, j));\n            } else {\n                ans = first && dp(i + 1, j + 1);\n            }\n        }\n        memo[i][j] = ans;\n        return ans;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private String s, p;\n    private Boolean[][] memo;\n    public boolean isMatch(String s, String p) {",
+    "        this.s = s;\n        this.p = p;",
+    "        memo = new Boolean[s.length() + 1][p.length() + 1];\n        return dp(0, 0);\n    }",
+    "    private boolean dp(int i, int j) {",
+    "        if (memo[i][j] != null) {\n            return memo[i][j];\n        }",
+    "        boolean ans;\n        if (j == p.length()) {",
+    "            ans = i == s.length();\n        } else {\n            char pc = p.charAt(j);",
+    "            boolean first = i < s.length()\n                    && (pc == s.charAt(i) || pc == '.');",
+    "            if (j + 1 < p.length() && p.charAt(j + 1) == '*') {",
+    "                ans = dp(i, j + 2)\n                        || (first && dp(i + 1, j));\n            } else {",
+    "                ans = first && dp(i + 1, j + 1);\n            }\n        }",
+    "        memo[i][j] = ans;\n        return ans;\n    }\n}"
+   ],
+   "groups": [
+    [
+     4,
+     5
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from functools import cache",

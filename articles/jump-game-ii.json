@@ -188,11 +188,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def jump(self, nums: List[int]) -> int:\n        jumps = end = far = 0\n        for i in range(len(nums) - 1):\n            far = max(far, i + nums[i])\n            if i == end:\n                jumps += 1\n                end = far\n        return jumps",
+   "java": {
+    "code": "class Solution {\n    public int jump(int[] nums) {\n        int jumps = 0, end = 0, far = 0;\n        for (int i = 0; i < nums.length - 1; i++) {\n            far = Math.max(far, i + nums[i]);\n            if (i == end) {\n                jumps++;\n                end = far;\n            }\n        }\n        return jumps;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Stop before the last index: no jump is needed from there."
+     },
+     {
+      "line": 6,
+      "text": "Leaving the current window: one more jump, and the next window ends at far."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -282,11 +282,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def goodNodes(self, root: TreeNode) -> int:\n        def go(node, best):\n            if not node:\n                return 0\n            good = 1 if node.val >= best else 0\n            best = max(best, node.val)\n            return good + go(node.left, best) + go(node.right, best)\n\n        return go(root, root.val)",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public int goodNodes(TreeNode root) {\n        return go(root, root.val);\n    }\n\n    private int go(TreeNode node, int best) {\n        if (node == null) {\n            return 0;\n        }\n        int good = node.val >= best ? 1 : 0;\n        best = Math.max(best, node.val);\n        return good + go(node.left, best)\n                + go(node.right, best);\n    }\n}",
+    "notes": [
+     {
+      "line": 13,
+      "text": "Equal counts as good: nothing above is *greater*."
+     },
+     {
+      "line": 14,
+      "text": "What the children will compare against."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

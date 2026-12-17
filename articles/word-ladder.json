@@ -540,11 +540,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import defaultdict, deque\n\nclass Solution:\n    def ladderLength(self, beginWord: str, endWord: str, wordList: List[str]) -> int:\n        if endWord not in wordList:\n            return 0\n        groups = defaultdict(list)\n        for w in wordList:\n            for i in range(len(w)):\n                groups[w[:i] + \"*\" + w[i + 1:]].append(w)\n        q = deque([beginWord])\n        seen = {beginWord}\n        length = 1\n        while q:\n            for _ in range(len(q)):\n                w = q.popleft()\n                if w == endWord:\n                    return length\n                for i in range(len(w)):\n                    for nxt in groups[w[:i] + \"*\" + w[i + 1:]]:\n                        if nxt not in seen:\n                            seen.add(nxt)\n                            q.append(nxt)\n            length += 1\n        return 0",
+   "java": {
+    "code": "class Solution {\n    public int ladderLength(String beginWord,\n            String endWord, List<String> wordList) {\n        if (!wordList.contains(endWord)) {\n            return 0;\n        }\n        Map<String, List<String>> groups = new HashMap<>();\n        for (String w : wordList) {\n            for (int i = 0; i < w.length(); i++) {\n                String p = pattern(w, i);\n                groups.computeIfAbsent(p,\n                        k -> new ArrayList<>()).add(w);\n            }\n        }\n        Deque<String> q = new ArrayDeque<>();\n        q.add(beginWord);\n        Set<String> seen = new HashSet<>(Set.of(beginWord));\n        int length = 1;\n        while (!q.isEmpty()) {\n            int size = q.size();\n            for (int k = 0; k < size; k++) {\n                String w = q.poll();\n                if (w.equals(endWord)) {\n                    return length;\n                }\n                for (int i = 0; i < w.length(); i++) {\n                    List<String> group = groups.getOrDefault(\n                            pattern(w, i), List.of());\n                    for (String next : group) {\n                        if (seen.add(next)) {\n                            q.add(next);\n                        }\n                    }\n                }\n            }\n            length++;\n        }\n        return 0;\n    }\n\n    private String pattern(String w, int i) {\n        return w.substring(0, i) + \"*\" + w.substring(i + 1);\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Each word joins one group per letter position."
+     },
+     {
+      "line": 20,
+      "text": "One BFS level = one more word in the chain."
+     },
+     {
+      "line": 30,
+      "text": "`add` is false if the word was already seen. Mark when queued, so no word is queued twice."
+     },
+     {
+      "line": 42,
+      "text": "\"hot\" with i = 1 gives \"h*t\"."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -163,11 +163,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def subsets(self, nums: List[int]) -> List[List[int]]:\n        res = [[]]\n        for x in nums:\n            res += [s + [x] for s in res]\n        return res",
+   "java": {
+    "code": "class Solution {\n    public List<List<Integer>> subsets(int[] nums) {\n        List<List<Integer>> res = new ArrayList<>();\n        res.add(new ArrayList<>());\n        for (int x : nums) {\n            int size = res.size();\n            for (int i = 0; i < size; i++) {\n                List<Integer> s = new ArrayList<>(res.get(i));\n                s.add(x);\n                res.add(s);\n            }\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Start with the empty subset."
+     },
+     {
+      "line": 6,
+      "text": "Only the subsets that existed before this number: the list doubles each round."
+     },
+     {
+      "line": 8,
+      "text": "A copy, so the old subset stays as it was."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -178,6 +196,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "`go(i, path)`: if `i == nums.length`, record a copy of `path`; otherwise `go(i + 1, path)` without `nums[i]`, then add it, `go(i + 1, path)`, and remove it. Interviewers accept either; the backtracking shape is what Subsets II and Combination Sum build on."
+   },
    "style": "tip",
    "text": "`def go(i, path)`: if `i == len(nums)`, record `path[:]`; otherwise `go(i + 1, path)` without `nums[i]`, then append it, `go(i + 1, path)`, and pop. Interviewers accept either; the backtracking shape is what Subsets II and Combination Sum build on.",
    "title": "The backtracking version",

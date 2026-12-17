@@ -649,5 +649,201 @@
   "id": "grind169",
   "title": "Grind 169",
   "url": "https://www.techinterviewhandbook.org/grind75"
+ },
+ {
+  "articles": 75,
+  "count": 75,
+  "credit": "Study plan by LeetCode",
+  "description": "LeetCode's own study plan: 75 problems in 22 short sections.",
+  "groups": [
+   {
+    "name": "Array / String",
+    "slugs": [
+     "merge-strings-alternately",
+     "greatest-common-divisor-of-strings",
+     "kids-with-the-greatest-number-of-candies",
+     "can-place-flowers",
+     "reverse-vowels-of-a-string",
+     "reverse-words-in-a-string",
+     "product-of-array-except-self",
+     "increasing-triplet-subsequence",
+     "string-compression"
+    ]
+   },
+   {
+    "name": "Two Pointers",
+    "slugs": [
+     "move-zeroes",
+     "is-subsequence",
+     "container-with-most-water",
+     "max-number-of-k-sum-pairs"
+    ]
+   },
+   {
+    "name": "Sliding Window",
+    "slugs": [
+     "maximum-average-subarray-i",
+     "maximum-number-of-vowels-in-a-substring-of-given-length",
+     "max-consecutive-ones-iii",
+     "longest-subarray-of-1s-after-deleting-one-element"
+    ]
+   },
+   {
+    "name": "Prefix Sum",
+    "slugs": [
+     "find-the-highest-altitude",
+     "find-pivot-index"
+    ]
+   },
+   {
+    "name": "Hash Map / Set",
+    "slugs": [
+     "find-the-difference-of-two-arrays",
+     "unique-number-of-occurrences",
+     "determine-if-two-strings-are-close",
+     "equal-row-and-column-pairs"
+    ]
+   },
+   {
+    "name": "Stack",
+    "slugs": [
+     "removing-stars-from-a-string",
+     "asteroid-collision",
+     "decode-string"
+    ]
+   },
+   {
+    "name": "Queue",
+    "slugs": [
+     "number-of-recent-calls",
+     "dota2-senate"
+    ]
+   },
+   {
+    "name": "Linked List",
+    "slugs": [
+     "delete-the-middle-node-of-a-linked-list",
+     "odd-even-linked-list",
+     "reverse-linked-list",
+     "maximum-twin-sum-of-a-linked-list"
+    ]
+   },
+   {
+    "name": "Binary Tree DFS",
+    "slugs": [
+     "maximum-depth-of-binary-tree",
+     "leaf-similar-trees",
+     "count-good-nodes-in-binary-tree",
+     "path-sum-iii",
+     "longest-zigzag-path-in-a-binary-tree",
+     "lowest-common-ancestor-of-a-binary-tree"
+    ]
+   },
+   {
+    "name": "Binary Tree BFS",
+    "slugs": [
+     "binary-tree-right-side-view",
+     "maximum-level-sum-of-a-binary-tree"
+    ]
+   },
+   {
+    "name": "Binary Search Tree",
+    "slugs": [
+     "search-in-a-binary-search-tree",
+     "delete-node-in-a-bst"
+    ]
+   },
+   {
+    "name": "Graph DFS",
+    "slugs": [
+     "keys-and-rooms",
+     "number-of-provinces",
+     "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+     "evaluate-division"
+    ]
+   },
+   {
+    "name": "Graph BFS",
+    "slugs": [
+     "nearest-exit-from-entrance-in-maze",
+     "rotting-oranges"
+    ]
+   },
+   {
+    "name": "Heap / Priority Queue",
+    "slugs": [
+     "kth-largest-element-in-an-array",
+     "smallest-number-in-infinite-set",
+     "maximum-subsequence-score",
+     "total-cost-to-hire-k-workers"
+    ]
+   },
+   {
+    "name": "Binary Search",
+    "slugs": [
+     "guess-number-higher-or-lower",
+     "successful-pairs-of-spells-and-potions",
+     "find-peak-element",
+     "koko-eating-bananas"
+    ]
+   },
+   {
+    "name": "Backtracking",
+    "slugs": [
+     "letter-combinations-of-a-phone-number",
+     "combination-sum-iii"
+    ]
+   },
+   {
+    "name": "1-D DP",
+    "slugs": [
+     "n-th-tribonacci-number",
+     "min-cost-climbing-stairs",
+     "house-robber",
+     "domino-and-tromino-tiling"
+    ]
+   },
+   {
+    "name": "Multidimensional DP",
+    "slugs": [
+     "unique-paths",
+     "longest-common-subsequence",
+     "best-time-to-buy-and-sell-stock-with-transaction-fee",
+     "edit-distance"
+    ]
+   },
+   {
+    "name": "Bit Manipulation",
+    "slugs": [
+     "counting-bits",
+     "single-number",
+     "minimum-flips-to-make-a-or-b-equal-to-c"
+    ]
+   },
+   {
+    "name": "Trie",
+    "slugs": [
+     "implement-trie-prefix-tree",
+     "search-suggestions-system"
+    ]
+   },
+   {
+    "name": "Intervals",
+    "slugs": [
+     "non-overlapping-intervals",
+     "minimum-number-of-arrows-to-burst-balloons"
+    ]
+   },
+   {
+    "name": "Monotonic Stack",
+    "slugs": [
+     "daily-temperatures",
+     "online-stock-span"
+    ]
+   }
+  ],
+  "id": "leetcode75",
+  "title": "LeetCode 75",
+  "url": "https://leetcode.com/studyplan/leetcode-75/"
  }
 ]

@@ -26,6 +26,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Split a word w into `prefix + suffix`. If the prefix is a palindrome and `reverse(suffix)` is another word x, then `x + w` is a palindrome. If the suffix is a palindrome and `reverse(prefix)` is a word y, then `w + y` is. Try every split with a HashMap of words: O(n · k²)."
+   },
    "style": "insight",
    "text": "Split a word w into `prefix + suffix`. If the prefix is a palindrome and `reverse(suffix)` is another word x, then `x + w` is a palindrome. If the suffix is a palindrome and `reverse(prefix)` is a word y, then `w + y` is. Try every split with a dictionary of words: O(n · k²).",
    "title": "Look up the missing mirror",
@@ -214,11 +217,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def palindromePairs(self, words: List[str]) -> List[List[int]]:\n        index = {w: i for i, w in enumerate(words)}\n        res = []\n        for i, w in enumerate(words):\n            for cut in range(len(w) + 1):\n                pre, suf = w[:cut], w[cut:]\n                if pre == pre[::-1]:\n                    j = index.get(suf[::-1])\n                    if j is not None and j != i:\n                        res.append([j, i])\n                if cut < len(w) and suf == suf[::-1]:\n                    j = index.get(pre[::-1])\n                    if j is not None and j != i:\n                        res.append([i, j])\n        return res",
+   "java": {
+    "code": "class Solution {\n    public List<List<Integer>> palindromePairs(String[] words) {\n        Map<String, Integer> index = new HashMap<>();\n        for (int i = 0; i < words.length; i++) {\n            index.put(words[i], i);\n        }\n        List<List<Integer>> res = new ArrayList<>();\n        for (int i = 0; i < words.length; i++) {\n            String w = words[i];\n            for (int cut = 0; cut <= w.length(); cut++) {\n                String pre = w.substring(0, cut);\n                String suf = w.substring(cut);\n                if (isPal(pre)) {\n                    Integer j = index.get(reversed(suf));\n                    if (j != null && j != i) {\n                        res.add(List.of(j, i));\n                    }\n                }\n                if (cut < w.length() && isPal(suf)) {\n                    Integer j = index.get(reversed(pre));\n                    if (j != null && j != i) {\n                        res.add(List.of(i, j));\n                    }\n                }\n            }\n        }\n        return res;\n    }\n\n    private String reversed(String s) {\n        return new StringBuilder(s).reverse().toString();\n    }\n\n    private boolean isPal(String s) {\n        return s.equals(reversed(s));\n    }\n}",
+    "notes": [
+     {
+      "line": 13,
+      "text": "reverse(suffix) + w reads as a palindrome around w's front."
+     },
+     {
+      "line": 14,
+      "text": "`Integer`, so a missing word gives null. After the null check, `j != i` unboxes j and compares numbers."
+     },
+     {
+      "line": 19,
+      "text": "cut < length avoids counting the whole-word split twice."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

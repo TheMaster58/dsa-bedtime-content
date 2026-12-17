@@ -440,11 +440,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def hammingWeight(self, n: int) -> int:\n        count = 0\n        while n:\n            n &= n - 1  # clear the lowest 1 bit\n            count += 1\n        return count",
+   "java": {
+    "code": "class Solution {\n    public int hammingWeight(int n) {\n        int count = 0;\n        while (n != 0) {\n            n &= n - 1;\n            count++;\n        }\n        return count;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "`!= 0`, not `> 0`: with the top bit set, n is negative in Java. Loops once per 1 bit, not 32 times."
+     },
+     {
+      "line": 5,
+      "text": "Clears the lowest 1 bit. The famous trick, worth memorising on its own."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -459,6 +473,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "`Integer.bitCount(n)` does it directly in Java. Say so in an interview, then show the bit trick, which is what they're testing."
+   },
    "style": "tip",
    "text": "`bin(n).count('1')` also works in Python, and from Python 3.10 `n.bit_count()` does it directly. Say so in an interview, then show the bit trick, which is what they're testing.",
    "title": "The one-liner",
@@ -479,6 +496,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "It clears the lowest set bit. Two famous uses: counting 1 bits, and checking for a power of two (`n > 0 && (n & (n - 1)) == 0`, because a power of two has exactly one 1 bit)."
+   },
    "style": "remember",
    "text": "It clears the lowest set bit. Two famous uses: counting 1 bits, and checking for a power of two (`n > 0 and n & (n - 1) == 0`, because a power of two has exactly one 1 bit).",
    "title": "n & (n - 1)",
@@ -495,6 +515,9 @@
   },
   {
    "answer": "`n > 0 and n & (n - 1) == 0`. A power of two has a single 1 bit, so clearing it leaves 0.",
+   "javaText": {
+    "answer": "`n > 0 && (n & (n - 1)) == 0`. A power of two has a single 1 bit, so clearing it leaves 0."
+   },
    "question": "How would you test whether n is a power of two?",
    "type": "quiz"
   }

@@ -202,11 +202,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode provides isBadVersion(version) -> bool.\n\nclass Solution:\n    def firstBadVersion(self, n: int) -> int:\n        lo, hi = 1, n\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if isBadVersion(mid):\n                hi = mid\n            else:\n                lo = mid + 1\n        return lo",
+   "java": {
+    "code": "// LeetCode gives you isBadVersion(version)\n// through the VersionControl parent class.\n\nclass Solution extends VersionControl {\n    public int firstBadVersion(int n) {\n        int lo = 1, hi = n;\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (isBadVersion(mid)) {\n                hi = mid;\n            } else {\n                lo = mid + 1;\n            }\n        }\n        return lo;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "When lo == hi, only one candidate is left: the answer."
+     },
+     {
+      "line": 8,
+      "text": "Not `(lo + hi) / 2`: n can be close to 2³¹, and the sum would overflow."
+     },
+     {
+      "line": 10,
+      "text": "mid itself might be the first bad one, so keep it."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

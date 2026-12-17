@@ -40,6 +40,69 @@
   "space": "O(n)",
   "why": "Each node is visited once, but copying paths can cost O(n) each."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (node != null) {",
+    "got": "raises NullPointerException",
+    "input": "root = [], targetSum = 0",
+    "kind": "comparison",
+    "line": 14,
+    "want": "[]",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "if (leaf || remain == 0) {",
+    "got": "[[1, 2], [1, 3]]",
+    "input": "root = [1, 2, 3], targetSum = 5",
+    "kind": "logic",
+    "line": 20,
+    "want": "[]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "path.remove(path.size());",
+    "got": "raises IndexOutOfBoundsException",
+    "input": "root = [1, 2, 3], targetSum = 5",
+    "kind": "off-by-one",
+    "line": 25,
+    "want": "[]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    private List<List<Integer>> res;\n    private List<Integer> path;\n\n    public List<List<Integer>> pathSum(\n            TreeNode root, int targetSum) {\n        res = new ArrayList<>();\n        path = new ArrayList<>();\n        go(root, targetSum);\n        return res;\n    }\n\n    private void go(TreeNode node, int remain) {\n        if (node == null) {\n            return;\n        }\n        path.add(node.val);\n        remain -= node.val;\n        boolean leaf = node.left == null && node.right == null;\n        if (leaf && remain == 0) {\n            res.add(new ArrayList<>(path));\n        }\n        go(node.left, remain);\n        go(node.right, remain);\n        path.remove(path.size() - 1);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private List<List<Integer>> res;\n    private List<Integer> path;\n    public List<List<Integer>> pathSum(\n            TreeNode root, int targetSum) {",
+    "        res = new ArrayList<>();",
+    "        path = new ArrayList<>();",
+    "        go(root, targetSum);\n        return res;\n    }",
+    "    private void go(TreeNode node, int remain) {",
+    "        if (node == null) {\n            return;\n        }",
+    "        path.add(node.val);\n        remain -= node.val;",
+    "        boolean leaf = node.left == null && node.right == null;",
+    "        if (leaf && remain == 0) {\n            res.add(new ArrayList<>(path));\n        }",
+    "        go(node.left, remain);",
+    "        go(node.right, remain);",
+    "        path.remove(path.size() - 1);\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def pathSum(self, root: Optional[TreeNode], targetSum: int) -> List[List[int]]:",

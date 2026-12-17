@@ -1,0 +1,72 @@
+{
+ "blocks": [
+  {
+   "text": "Use a for-each loop when you only need the values, and an index loop when you need the position or want to look at neighbours.",
+   "type": "p"
+  },
+  {
+   "code": "int[] nums = {4, 8, 15};\nfor (int x : nums) {\n    System.out.println(x);  // 4; 8; 15\n}\nfor (int i = 1; i < nums.length; i++) {\n    System.out.println(nums[i] - nums[i - 1]);  // 4; 7\n}",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Maps: loop over entries",
+   "type": "heading"
+  },
+  {
+   "text": "`entrySet()` gives each key with its value in one go. Looping over `keySet()` and calling `get` does twice the work.",
+   "type": "p"
+  },
+  {
+   "code": "Map<String, Integer> stock = new TreeMap<>();\nstock.put(\"pear\", 3);\nstock.put(\"fig\", 0);\nfor (Map.Entry<String, Integer> e : stock.entrySet()) {\n    System.out.println(e.getKey() + \"=\" + e.getValue());\n    // fig=0; pear=3\n}\nfor (String k : stock.keySet()) {\n    System.out.println(k);  // fig; pear\n}",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Changing a collection while looping",
+   "type": "heading"
+  },
+  {
+   "text": "Adding to or removing from a list or map inside its own for-each loop usually throws `ConcurrentModificationException`; when it doesn't, it quietly skips elements. Use `removeIf`, an explicit `Iterator`, or loop over a copy.",
+   "type": "p"
+  },
+  {
+   "code": "List<Integer> nums = new ArrayList<>(List.of(1, 2, 3, 4));\nnums.removeIf(x -> x % 2 == 0);\nSystem.out.println(nums);  // [1, 3]\nMap<String, Integer> m = new HashMap<>(Map.of(\"a\", 0, \"b\", 2));\nm.values().removeIf(v -> v == 0);\nSystem.out.println(m);  // {b=2}\n// throws ConcurrentModificationException\nfor (Integer x : nums) {\n    nums.add(x);\n}",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "When a loop adds to the queue it's reading, take `int size = queue.size();` first and loop that many times: that's exactly one level.",
+   "title": "Snapshots for BFS levels",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "`map.values().removeIf(v -> v == 0);`. Removing through the map's own view is safe; calling `map.remove` inside a for-each isn't.",
+   "question": "You want to delete every key with a zero count from a `HashMap`. What's the one-liner?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "Iterating safely"
+ ],
+ "schema": 2,
+ "signals": [
+  "Iterating safely"
+ ],
+ "slug": "java-iteration",
+ "tagline": "for-each, index loops, map entries, and changing a collection while you walk it.",
+ "title": "Iterating safely"
+}

@@ -1,0 +1,146 @@
+{
+ "bugs": [
+  {
+   "buggy": "if n != 0:",
+   "got": "0",
+   "input": "n = 4",
+   "kind": "comparison",
+   "line": 3,
+   "want": "4",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "for _ in range(n + 2):",
+   "got": "44",
+   "input": "n = 4",
+   "kind": "arithmetic",
+   "line": 6,
+   "want": "4",
+   "why": "A `-` became `+`, so the computed value is wrong."
+  },
+  {
+   "buggy": "a, b, c = b, c, a - b + c",
+   "got": "0",
+   "input": "n = 4",
+   "kind": "arithmetic",
+   "line": 7,
+   "want": "4",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def tribonacci(self, n: int) -> int:\n        if n == 0:\n            return 0\n        a, b, c = 0, 1, 1\n        for _ in range(n - 2):\n            a, b, c = b, c, a + b + c\n        return c",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n³)",
+   "O(n²)",
+   "O(n · m)"
+  ],
+  "space": "O(1)",
+  "why": "One step per number; three variables."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (n != 0) {",
+    "got": "0",
+    "input": "n = 4",
+    "kind": "comparison",
+    "line": 3,
+    "want": "4",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "for (int i = 0; i < n + 2; i++) {",
+    "got": "44",
+    "input": "n = 4",
+    "kind": "arithmetic",
+    "line": 7,
+    "want": "4",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   },
+   {
+    "buggy": "int next = a - b + c;",
+    "got": "0",
+    "input": "n = 4",
+    "kind": "arithmetic",
+    "line": 8,
+    "want": "4",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int tribonacci(int n) {\n        if (n == 0) {\n            return 0;\n        }\n        int a = 0, b = 1, c = 1;\n        for (int i = 0; i < n - 2; i++) {\n            int next = a + b + c;\n            a = b;\n            b = c;\n            c = next;\n        }\n        return c;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int tribonacci(int n) {",
+    "        if (n == 0) {\n            return 0;\n        }",
+    "        int a = 0, b = 1, c = 1;",
+    "        for (int i = 0; i < n - 2; i++) {",
+    "            int next = a + b + c;",
+    "            a = b;",
+    "            b = c;",
+    "            c = next;\n        }",
+    "        return c;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def tribonacci(self, n: int) -> int:",
+   "        if n == 0:\n            return 0",
+   "        a, b, c = 0, 1, 1",
+   "        for _ in range(n - 2):\n            a, b, c = b, c, a + b + c",
+   "        return c"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "n-th-tribonacci-number",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "1-D dynamic programming",
+   "Stack",
+   "2-D dynamic programming",
+   "Simulation and in-place tricks"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "1-D DP"
+  ],
+  "problem": [
+   {
+    "text": "The Tribonacci sequence is T0 = 0, T1 = 1, T2 = 1, and T(n + 3) = T(n) + T(n + 1) + T(n + 2). Return T(n), for n up to 37.",
+    "type": "p"
+   },
+   {
+    "explain": "T3 = 0 + 1 + 1 = 2, T4 = 1 + 1 + 2 = 4.",
+    "input": "n = 4",
+    "output": "4",
+    "type": "example"
+   },
+   {
+    "input": "n = 25",
+    "output": "1389537",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "sum of the three before",
+   "T(n)"
+  ]
+ }
+}

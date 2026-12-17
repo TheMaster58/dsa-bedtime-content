@@ -1,0 +1,167 @@
+{
+ "blocks": [
+  {
+   "text": "`ArrayDeque` is a double-ended queue: adding or removing at either end is O(1). Declare it as a `Deque<...>` and use it as a stack or as a queue. Both uses run BFS, DFS and monotonic stacks.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "A stack: push and pop at the same end.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "push(1), push(2), push(3)",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "pop() takes the newest: 3",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": [
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "A queue: offer at the back, poll from the front.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "offer(1), offer(2), offer(3)",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "poll() takes the oldest: 1",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "queue",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "2",
+        "3"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "Stack and queue",
+   "type": "viz"
+  },
+  {
+   "text": "As a stack",
+   "type": "heading"
+  },
+  {
+   "code": "Deque<Integer> stack = new ArrayDeque<>();\nstack.push(1);\nstack.push(2);\nstack.push(3);\nSystem.out.println(stack.peek());  // 3\nSystem.out.println(stack.pop() + \" \" + stack);  // 3 [2, 1]\nSystem.out.println(stack.isEmpty());  // false",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "As a queue",
+   "type": "heading"
+  },
+  {
+   "code": "Deque<Integer> queue = new ArrayDeque<>();\nqueue.offer(1);\nqueue.offer(2);\nqueue.offer(3);\nSystem.out.println(queue.peek());  // 1\nSystem.out.println(queue.poll() + \" \" + queue);  // 1 [2, 3]\nSystem.out.println(queue.size());  // 2",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Printing a deque used as a stack lists the top first: `[2, 1]`.",
+   "type": "p"
+  },
+  {
+   "style": "warning",
+   "text": "`push` and `pop` work at the front and `offer` adds at the back; `peek` and `poll` read the front in both styles. Pick push/pop or offer/poll for each deque. `pop` throws on an empty deque, while `poll` and `peek` return `null`, so check `isEmpty()` first.",
+   "title": "Don't mix the two sets of calls",
+   "type": "callout"
+  },
+  {
+   "style": "tip",
+   "text": "The old `Stack` class is synchronized and slow, and `LinkedList` allocates a node per element. `ArrayDeque` is faster than both. One catch: it can't hold `null`.",
+   "title": "Skip Stack and LinkedList",
+   "type": "callout"
+  },
+  {
+   "text": "Both ends: a sliding window maximum",
+   "type": "heading"
+  },
+  {
+   "code": "int[] nums = {1, 3, -1, -3, 5, 3};\nint k = 3;\nDeque<Integer> dq = new ArrayDeque<>();\nList<Integer> best = new ArrayList<>();\nfor (int i = 0; i < nums.length; i++) {\n    while (!dq.isEmpty() && nums[dq.peekLast()] <= nums[i]) {\n        dq.pollLast();\n    }\n    dq.offerLast(i);\n    if (dq.peekFirst() <= i - k) {\n        dq.pollFirst();\n    }\n    if (i >= k - 1) {\n        best.add(nums[dq.peekFirst()]);\n    }\n}\nSystem.out.println(best);  // [3, 3, 5, 5]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "3. `push` adds at the front and `poll` takes from the front, so the deque acts as a stack here. Mixing the calls is how bugs start.",
+   "question": "You `push` 1, 2, 3 onto a `Deque` and then call `poll()`. What comes out?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "ArrayDeque as a stack and a queue"
+ ],
+ "schema": 2,
+ "signals": [
+  "ArrayDeque as a stack and a queue"
+ ],
+ "slug": "java-deque",
+ "tagline": "One class for both: push and pop for a stack, offer and poll for a queue.",
+ "title": "ArrayDeque as a stack and a queue"
+}

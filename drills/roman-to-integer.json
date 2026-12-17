@@ -31,6 +31,53 @@
   "space": "O(1)",
   "why": "One pass."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int total = 1;",
+    "got": "4",
+    "input": "s = \"III\"",
+    "kind": "start-value",
+    "line": 7,
+    "want": "3",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 0; i <= s.length(); i++) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"III\"",
+    "kind": "comparison",
+    "line": 8,
+    "want": "3",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "boolean beforeBigger = i < s.length()",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"III\"",
+    "kind": "off-by-one",
+    "line": 10,
+    "want": "3",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    private static final Map<Character, Integer> VALUE = Map.of(\n            'I', 1, 'V', 5, 'X', 10, 'L', 50,\n            'C', 100, 'D', 500, 'M', 1000);\n\n    public int romanToInt(String s) {\n        int total = 0;\n        for (int i = 0; i < s.length(); i++) {\n            int v = VALUE.get(s.charAt(i));\n            boolean beforeBigger = i + 1 < s.length()\n                    && v < VALUE.get(s.charAt(i + 1));\n            if (beforeBigger) {\n                total -= v;\n            } else {\n                total += v;\n            }\n        }\n        return total;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private static final Map<Character, Integer> VALUE = Map.of(\n            'I', 1, 'V', 5, 'X', 10, 'L', 50,\n            'C', 100, 'D', 500, 'M', 1000);\n    public int romanToInt(String s) {",
+    "        int total = 0;",
+    "        for (int i = 0; i < s.length(); i++) {",
+    "            int v = VALUE.get(s.charAt(i));",
+    "            boolean beforeBigger = i + 1 < s.length()\n                    && v < VALUE.get(s.charAt(i + 1));",
+    "            if (beforeBigger) {",
+    "                total -= v;\n            } else {",
+    "                total += v;\n            }\n        }",
+    "        return total;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def romanToInt(self, s: str) -> int:",

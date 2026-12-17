@@ -201,11 +201,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import deque\n\nclass Solution:\n    def updateMatrix(self, mat: List[List[int]]) -> List[List[int]]:\n        rows, cols = len(mat), len(mat[0])\n        q = deque()\n        for r in range(rows):\n            for c in range(cols):\n                if mat[r][c] == 0:\n                    q.append((r, c))\n                else:\n                    mat[r][c] = -1\n        while q:\n            r, c = q.popleft()\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < rows and 0 <= y < cols and mat[x][y] == -1:\n                    mat[x][y] = mat[r][c] + 1\n                    q.append((x, y))\n        return mat",
+   "java": {
+    "code": "class Solution {\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n\n    public int[][] updateMatrix(int[][] mat) {\n        int rows = mat.length, cols = mat[0].length;\n        Deque<int[]> q = new ArrayDeque<>();\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                if (mat[r][c] == 0) {\n                    q.add(new int[] {r, c});\n                } else {\n                    mat[r][c] = -1;\n                }\n            }\n        }\n        while (!q.isEmpty()) {\n            int[] cell = q.poll();\n            int r = cell[0], c = cell[1];\n            for (int[] d : DIRS) {\n                int x = r + d[0], y = c + d[1];\n                if (x >= 0 && x < rows && y >= 0 && y < cols\n                        && mat[x][y] == -1) {\n                    mat[x][y] = mat[r][c] + 1;\n                    q.add(new int[] {x, y});\n                }\n            }\n        }\n        return mat;\n    }\n}",
+    "notes": [
+     {
+      "line": 13,
+      "text": "−1 = not reached yet."
+     },
+     {
+      "line": 24,
+      "text": "One step further than the cell we came from."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

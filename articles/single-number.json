@@ -18,6 +18,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "A set or a counting HashMap finds it in O(n) time but O(n) space."
+   },
    "text": "A set or Counter finds it in O(n) time but O(n) space.",
    "type": "p"
   },
@@ -222,11 +225,21 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def singleNumber(self, nums: List[int]) -> int:\n        acc = 0\n        for x in nums:\n            acc ^= x\n        return acc",
+   "java": {
+    "code": "class Solution {\n    public int singleNumber(int[] nums) {\n        int acc = 0;\n        for (int x : nums) {\n            acc ^= x;\n        }\n        return acc;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Pairs cancel to 0 wherever they appear."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

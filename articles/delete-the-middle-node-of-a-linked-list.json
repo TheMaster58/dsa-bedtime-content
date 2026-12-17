@@ -1,0 +1,376 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Delete the middle node of a linked list and return its head. For `n` nodes the middle is node ⌊n / 2⌋, counting from 0. A list with one node becomes empty.",
+   "type": "p"
+  },
+  {
+   "explain": "n = 7, so node 3 (value 7) goes.",
+   "input": "head = [1,3,4,7,1,2,6]",
+   "output": "[1,3,4,1,2,6]",
+   "type": "example"
+  },
+  {
+   "explain": "n = 2, so node 1 goes.",
+   "input": "head = [2,1]",
+   "output": "[2]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "To delete a node you need the one before it. With slow at the head and fast two nodes ahead, moving slow 1 and fast 2 until fast reaches the end leaves slow right before the middle. Then `slow.next = slow.next.next` unlinks it.",
+   "title": "Stop one node early",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Start fast two steps ahead of slow. When fast can't move two more steps, slow sits just before the middle.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "3"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        },
+        {
+         "id": "3",
+         "value": "7"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        },
+        {
+         "id": "5",
+         "value": "2"
+        },
+        {
+         "id": "6",
+         "value": "6"
+        }
+       ],
+       "pointers": {
+        "fast": "2",
+        "slow": "0"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "slow moves 1, fast moves 2: slow at 3.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "3"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        },
+        {
+         "id": "3",
+         "value": "7"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        },
+        {
+         "id": "5",
+         "value": "2"
+        },
+        {
+         "id": "6",
+         "value": "6"
+        }
+       ],
+       "pointers": {
+        "fast": "4",
+        "slow": "1"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "slow moves 1, fast moves 2: slow at 4.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "3"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        },
+        {
+         "id": "3",
+         "value": "7"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        },
+        {
+         "id": "5",
+         "value": "2"
+        },
+        {
+         "id": "6",
+         "value": "6"
+        }
+       ],
+       "pointers": {
+        "fast": "6",
+        "slow": "2"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "Skip the middle: slow.next now points past 7.",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "list",
+       "marks": {
+        "3": "bad"
+       },
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "4",
+        "3": "4",
+        "4": "5",
+        "5": "6",
+        "6": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "3"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        },
+        {
+         "id": "3",
+         "value": "7"
+        },
+        {
+         "id": "4",
+         "value": "1"
+        },
+        {
+         "id": "5",
+         "value": "2"
+        },
+        {
+         "id": "6",
+         "value": "6"
+        }
+       ],
+       "pointers": {
+        "slow": "2"
+       }
+      }
+     ]
+    },
+    {
+     "caption": "The list is now [1, 3, 4, 1, 2, 6].",
+     "parts": [
+      {
+       "kind": "list",
+       "label": "result",
+       "next": {
+        "0": "1",
+        "1": "2",
+        "2": "3",
+        "3": "4",
+        "4": "5",
+        "5": null
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "value": "1"
+        },
+        {
+         "id": "1",
+         "value": "3"
+        },
+        {
+         "id": "2",
+         "value": "4"
+        },
+        {
+         "id": "3",
+         "value": "1"
+        },
+        {
+         "id": "4",
+         "value": "2"
+        },
+        {
+         "id": "5",
+         "value": "6"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def deleteMiddle(self, head: Optional[ListNode]) -> Optional[ListNode]:\n        if not head.next:\n            return None\n        slow, fast = head, head.next.next\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n        slow.next = slow.next.next\n        return head",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public ListNode deleteMiddle(ListNode head) {\n        if (head.next == null) {\n            return null;\n        }\n        ListNode slow = head;\n        ListNode fast = head.next.next;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        slow.next = slow.next.next;\n        return head;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "One node: deleting it leaves an empty list."
+     },
+     {
+      "line": 10,
+      "text": "A two-node head start puts slow one before the middle."
+     },
+     {
+      "line": 15,
+      "text": "Unlink the middle."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "One node: deleting it leaves an empty list."
+    },
+    {
+     "line": 5,
+     "text": "A two-node head start puts slow one before the middle."
+    },
+    {
+     "line": 9,
+     "text": "Unlink the middle."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One pass; two pointers."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Fast moves twice as far as slow, so slow ends in the middle. Shifting where fast starts shifts where slow stops.",
+   "title": "Pattern: fast and slow pointers",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[1,2,4]: n = 4, so node 2 (value 3) goes.",
+   "question": "head = [1,2,3,4]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Linked List",
+ "minutes": 5,
+ "patterns": [
+  "Fast & slow pointers",
+  "Linked list"
+ ],
+ "schema": 2,
+ "signals": [
+  "middle node",
+  "delete"
+ ],
+ "slug": "delete-the-middle-node-of-a-linked-list",
+ "tagline": "Fast pointer starts two ahead, so slow stops just before the middle.",
+ "title": "Delete the Middle Node of a Linked List"
+}

@@ -491,6 +491,9 @@
     },
     {
      "caption": "Serialized: **\"1,2,N,N,3,4,N,N,5,N,N\"**. Deserializing reads the tokens in the same order: a number makes a node and recurses left then right; N returns None.",
+     "javaText": {
+      "caption": "Serialized: **\"1,2,N,N,3,4,N,N,5,N,N\"**. Deserializing reads the tokens in the same order: a number makes a node and recurses left then right; N returns null."
+     },
      "parts": [
       {
        "compact": true,
@@ -529,11 +532,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Codec:\n    def serialize(self, root: Optional[TreeNode]) -> str:\n        out = []\n\n        def dfs(node):\n            if not node:\n                out.append(\"N\")\n                return\n            out.append(str(node.val))\n            dfs(node.left)\n            dfs(node.right)\n\n        dfs(root)\n        return \",\".join(out)\n\n    def deserialize(self, data: str) -> Optional[TreeNode]:\n        tokens = iter(data.split(\",\"))\n\n        def build():\n            token = next(tokens)\n            if token == \"N\":\n                return None\n            node = TreeNode(int(token))\n            node.left = build()\n            node.right = build()\n            return node\n\n        return build()",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Codec {\n    public String serialize(TreeNode root) {\n        List<String> out = new ArrayList<>();\n        write(root, out);\n        return String.join(\",\", out);\n    }\n\n    private void write(TreeNode node, List<String> out) {\n        if (node == null) {\n            out.add(\"N\");\n            return;\n        }\n        out.add(String.valueOf(node.val));\n        write(node.left, out);\n        write(node.right, out);\n    }\n\n    public TreeNode deserialize(String data) {\n        Iterator<String> tokens =\n                Arrays.asList(data.split(\",\")).iterator();\n        return build(tokens);\n    }\n\n    private TreeNode build(Iterator<String> tokens) {\n        String token = tokens.next();\n        if (token.equals(\"N\")) {\n            return null;\n        }\n        TreeNode node = new TreeNode(Integer.parseInt(token));\n        node.left = build(tokens);\n        node.right = build(tokens);\n        return node;\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Commas separate tokens, so multi-digit and negative numbers are fine."
+     },
+     {
+      "line": 13,
+      "text": "The marker for an empty child."
+     },
+     {
+      "line": 23,
+      "text": "An iterator hands out tokens one at a time, in order, across all recursive calls."
+     },
+     {
+      "line": 29,
+      "text": "Strings are compared with `equals`; `==` would compare identity."
+     },
+     {
+      "line": 33,
+      "text": "Same order as serialize: node, then left, then right."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

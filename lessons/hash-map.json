@@ -23,6 +23,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "A nested loop that searches for something you've already passed is usually O(n²). Store what you pass in a **set** (just membership) or a **HashMap** (membership plus extra data like an index or a count), and each search becomes O(1)."
+   },
    "text": "A nested loop that searches for something you've already passed is usually O(n²). Store what you pass in a **set** (just membership) or a **dict** (membership plus extra data like an index or a count), and each search becomes O(1).",
    "type": "p"
   },
@@ -424,6 +427,10 @@
   },
   {
    "code": "def solve(nums, target):\n    seen = {}                        # value -> what you need later\n    for i, x in enumerate(nums):\n        if target - x in seen:       # the question you keep asking\n            return [seen[target - x], i]\n        seen[x] = i                  # remember x for later elements\n    return []",
+   "java": {
+    "code": "int[] solve(int[] nums, int target) {\n    // value -> what you need later (here, its index)\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        int x = nums[i];\n        if (seen.containsKey(target - x)) { // x's partner?\n            return new int[] {seen.get(target - x), i};\n        }\n        seen.put(x, i);  // remember x for later elements\n    }\n    return new int[0];\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -438,6 +445,13 @@
     "Using a list for lookups: `x in some_list` is O(n).",
     "Using a list as a dict key: convert it to a tuple first."
    ],
+   "javaText": {
+    "items": [
+     "Storing before checking, so an element pairs with itself.",
+     "Using a list for lookups: `list.contains(x)` is O(n).",
+     "Using an `int[]` as a HashMap key: arrays compare by identity. Use a `List`, a `String` or a record."
+    ]
+   },
    "type": "bullets"
   },
   {

@@ -40,6 +40,56 @@
   "space": "O(1) extra",
   "why": "Each cell is read once; the output doesn't count."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int top = 0, bottom = matrix.length;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "kind": "off-by-one",
+    "line": 4,
+    "want": "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "int left = 0, right = matrix[0].length + 1;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "kind": "arithmetic",
+    "line": 5,
+    "want": "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   },
+   {
+    "buggy": "while (top < bottom && left <= right) {",
+    "got": "[1, 2, 3, 6, 9, 8, 7, 4]",
+    "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "[1, 2, 3, 6, 9, 8, 7, 4, 5]",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   }
+  ],
+  "code": "class Solution {\n    public List<Integer> spiralOrder(int[][] matrix) {\n        List<Integer> res = new ArrayList<>();\n        int top = 0, bottom = matrix.length - 1;\n        int left = 0, right = matrix[0].length - 1;\n        while (top <= bottom && left <= right) {\n            for (int c = left; c <= right; c++) {\n                res.add(matrix[top][c]);\n            }\n            top++;\n            for (int r = top; r <= bottom; r++) {\n                res.add(matrix[r][right]);\n            }\n            right--;\n            if (top <= bottom) {\n                for (int c = right; c >= left; c--) {\n                    res.add(matrix[bottom][c]);\n                }\n                bottom--;\n            }\n            if (left <= right) {\n                for (int r = bottom; r >= top; r--) {\n                    res.add(matrix[r][left]);\n                }\n                left++;\n            }\n        }\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<Integer> spiralOrder(int[][] matrix) {",
+    "        List<Integer> res = new ArrayList<>();\n        int top = 0, bottom = matrix.length - 1;",
+    "        int left = 0, right = matrix[0].length - 1;\n        while (top <= bottom && left <= right) {",
+    "            for (int c = left; c <= right; c++) {\n                res.add(matrix[top][c]);\n            }\n            top++;",
+    "            for (int r = top; r <= bottom; r++) {\n                res.add(matrix[r][right]);\n            }",
+    "            right--;\n            if (top <= bottom) {",
+    "                for (int c = right; c >= left; c--) {\n                    res.add(matrix[bottom][c]);\n                }",
+    "                bottom--;\n            }",
+    "            if (left <= right) {",
+    "                for (int r = bottom; r >= top; r--) {\n                    res.add(matrix[r][left]);\n                }",
+    "                left++;\n            }\n        }",
+    "        return res;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def spiralOrder(self, matrix: List[List[int]]) -> List[int]:",

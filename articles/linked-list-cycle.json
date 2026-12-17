@@ -5,11 +5,17 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Return `true` if the linked list has a **cycle**: following `next` from the head eventually revisits a node. Can you do it with O(1) memory?"
+   },
    "text": "Return `True` if the linked list has a **cycle**: following `next` from the head eventually revisits a node. Can you do it with O(1) memory?",
    "type": "p"
   },
   {
    "input": "1 → 2 → 3 → 4 → 5 → 6 → (back to 3)",
+   "javaText": {
+    "output": "true"
+   },
    "output": "True",
    "type": "example"
   },
@@ -235,6 +241,9 @@
     },
     {
      "caption": "Step 4: they land on the same node (5). Only a cycle lets the fast pointer come round behind the slow one: **True**.",
+     "javaText": {
+      "caption": "Step 4: they land on the same node (5). Only a cycle lets the fast pointer come round behind the slow one: **true**."
+     },
      "parts": [
       {
        "kind": "list",
@@ -287,11 +296,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:\n                return True\n        return False",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public boolean hasCycle(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n            if (slow == fast) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Check both: fast needs a next node *and* a next-next node to jump."
+     },
+     {
+      "line": 10,
+      "text": "For objects, `==` compares identity: the same node, not just the same value."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -22,6 +22,38 @@
   "space": "O(n)",
   "why": "Sorting plus n heap operations; the heap can hold n rooms."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (!ends.isEmpty() || ends.peek() <= iv[0]) {",
+    "got": "raises NullPointerException",
+    "input": "intervals = [[7, 10], [2, 4]]",
+    "kind": "logic",
+    "line": 7,
+    "want": "1",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    public int minMeetingRooms(int[][] intervals) {\n        Arrays.sort(intervals,\n                Comparator.comparingInt(a -> a[0]));\n        PriorityQueue<Integer> ends = new PriorityQueue<>();\n        for (int[] iv : intervals) {\n            if (!ends.isEmpty() && ends.peek() <= iv[0]) {\n                ends.poll();\n            }\n            ends.add(iv[1]);\n        }\n        return ends.size();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int minMeetingRooms(int[][] intervals) {",
+    "        Arrays.sort(intervals,\n                Comparator.comparingInt(a -> a[0]));",
+    "        PriorityQueue<Integer> ends = new PriorityQueue<>();",
+    "        for (int[] iv : intervals) {",
+    "            if (!ends.isEmpty() && ends.peek() <= iv[0]) {\n                ends.poll();\n            }",
+    "            ends.add(iv[1]);\n        }",
+    "        return ends.size();\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import heapq",

@@ -34,6 +34,50 @@
   "space": "O(n)",
   "why": "Each node (and each empty child) is written and read once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (node != null) {",
+    "detail": "round trip of [21, 9, 49, None, None, 15, 7, 25, -26] gave []",
+    "kind": "comparison",
+    "line": 9,
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "write(node.left, out);",
+    "detail": "round trip of [21, 9, 49, None, None, 15, 7, 25, -26] gave [21, 9, 9]",
+    "kind": "left-right",
+    "line": 15,
+    "why": "`.right` became `.left`: it follows the wrong child."
+   },
+   {
+    "buggy": "node.left = build(tokens);",
+    "detail": "round trip of [21, 9, 49, None, None, 15, 7, 25, -26] gave [21, 49, None, 7]",
+    "kind": "left-right",
+    "line": 31,
+    "why": "`.right` became `.left`: it follows the wrong child."
+   }
+  ],
+  "code": "class Codec {\n    public String serialize(TreeNode root) {\n        List<String> out = new ArrayList<>();\n        write(root, out);\n        return String.join(\",\", out);\n    }\n\n    private void write(TreeNode node, List<String> out) {\n        if (node == null) {\n            out.add(\"N\");\n            return;\n        }\n        out.add(String.valueOf(node.val));\n        write(node.left, out);\n        write(node.right, out);\n    }\n\n    public TreeNode deserialize(String data) {\n        Iterator<String> tokens =\n                Arrays.asList(data.split(\",\")).iterator();\n        return build(tokens);\n    }\n\n    private TreeNode build(Iterator<String> tokens) {\n        String token = tokens.next();\n        if (token.equals(\"N\")) {\n            return null;\n        }\n        TreeNode node = new TreeNode(Integer.parseInt(token));\n        node.left = build(tokens);\n        node.right = build(tokens);\n        return node;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Codec {\n    public String serialize(TreeNode root) {",
+    "        List<String> out = new ArrayList<>();\n        write(root, out);\n        return String.join(\",\", out);\n    }",
+    "    private void write(TreeNode node, List<String> out) {",
+    "        if (node == null) {\n            out.add(\"N\");\n            return;\n        }",
+    "        out.add(String.valueOf(node.val));\n        write(node.left, out);\n        write(node.right, out);\n    }",
+    "    public TreeNode deserialize(String data) {",
+    "        Iterator<String> tokens =\n                Arrays.asList(data.split(\",\")).iterator();",
+    "        return build(tokens);\n    }",
+    "    private TreeNode build(Iterator<String> tokens) {\n        String token = tokens.next();",
+    "        if (token.equals(\"N\")) {\n            return null;\n        }",
+    "        TreeNode node = new TreeNode(Integer.parseInt(token));",
+    "        node.left = build(tokens);\n        node.right = build(tokens);\n        return node;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Codec:\n    def serialize(self, root: Optional[TreeNode]) -> str:",

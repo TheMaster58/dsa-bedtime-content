@@ -1,0 +1,248 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "The Tribonacci sequence is T0 = 0, T1 = 1, T2 = 1, and T(n + 3) = T(n) + T(n + 1) + T(n + 2). Return T(n), for n up to 37.",
+   "type": "p"
+  },
+  {
+   "explain": "T3 = 0 + 1 + 1 = 2, T4 = 1 + 1 + 2 = 4.",
+   "input": "n = 4",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "input": "n = 25",
+   "output": "1389537",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Plain recursion recomputes the same values over and over. Instead build from the start: each new number needs only the three before it, so keep three variables and slide them along.",
+   "title": "Bottom up, three at a time",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "T0 = 0, T1 = 1, T2 = 1. Each later number is the sum of the three before it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "T",
+       "values": [
+        "0",
+        "1",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "T3 = 0 + 1 + 1 = 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "T",
+       "marks": {
+        "0": "compare",
+        "1": "compare",
+        "2": "compare",
+        "3": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "T4 = 1 + 1 + 2 = 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "T",
+       "marks": {
+        "1": "compare",
+        "2": "compare",
+        "3": "compare",
+        "4": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "4"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "T5 = 1 + 2 + 4 = 7.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "T",
+       "marks": {
+        "2": "compare",
+        "3": "compare",
+        "4": "compare",
+        "5": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "4",
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "T6 = 2 + 4 + 7 = 13.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "T",
+       "marks": {
+        "3": "compare",
+        "4": "compare",
+        "5": "compare",
+        "6": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "4",
+        "7",
+        "13"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Only the last three are ever needed, so three variables are enough. T6 = 13.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "T",
+       "marks": {
+        "6": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "2",
+        "4",
+        "7",
+        "13"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "13",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def tribonacci(self, n: int) -> int:\n        if n == 0:\n            return 0\n        a, b, c = 0, 1, 1\n        for _ in range(n - 2):\n            a, b, c = b, c, a + b + c\n        return c",
+   "java": {
+    "code": "class Solution {\n    public int tribonacci(int n) {\n        if (n == 0) {\n            return 0;\n        }\n        int a = 0, b = 1, c = 1;\n        for (int i = 0; i < n - 2; i++) {\n            int next = a + b + c;\n            a = b;\n            b = c;\n            c = next;\n        }\n        return c;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "T0, T1, T2."
+     },
+     {
+      "line": 9,
+      "text": "Slide the three along by one."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "T0, T1, T2."
+    },
+    {
+     "line": 7,
+     "text": "Slide the three along by one."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "One step per number; three variables."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When each value depends on a fixed number of earlier ones, keep just those in variables (Climbing Stairs keeps two).",
+   "title": "Pattern: 1-D DP with a rolling window",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Both 1: the loop runs zero times, and c already holds 1.",
+   "question": "n = 1 and n = 2?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Dynamic Programming",
+ "minutes": 5,
+ "patterns": [
+  "1-D DP"
+ ],
+ "schema": 2,
+ "signals": [
+  "sum of the three before",
+  "T(n)"
+ ],
+ "slug": "n-th-tribonacci-number",
+ "tagline": "Keep the last three numbers and roll them forward.",
+ "title": "N-th Tribonacci Number"
+}

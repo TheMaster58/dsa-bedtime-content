@@ -40,6 +40,65 @@
   "space": "O(1)",
   "why": "Each character is visited at most once by one of the pointers."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int l = 0, r = c.length;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "s = \" \"",
+    "kind": "off-by-one",
+    "line": 4,
+    "want": "true",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "while (l < r || !Character.isLetterOrDigit(c[l])) {",
+    "got": "true",
+    "input": "s = \"0P\"",
+    "kind": "logic",
+    "line": 6,
+    "want": "false",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "return false;",
+    "got": "false",
+    "input": "s = \" \"",
+    "kind": "return",
+    "line": 20,
+    "want": "true",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isPalindrome(String s) {\n        char[] c = s.toCharArray();\n        int l = 0, r = c.length - 1;\n        while (l < r) {\n            while (l < r && !Character.isLetterOrDigit(c[l])) {\n                l++;\n            }\n            while (l < r && !Character.isLetterOrDigit(c[r])) {\n                r--;\n            }\n            char a = Character.toLowerCase(c[l]);\n            char b = Character.toLowerCase(c[r]);\n            if (a != b) {\n                return false;\n            }\n            l++;\n            r--;\n        }\n        return true;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isPalindrome(String s) {",
+    "        char[] c = s.toCharArray();",
+    "        int l = 0, r = c.length - 1;",
+    "        while (l < r) {",
+    "            while (l < r && !Character.isLetterOrDigit(c[l])) {\n                l++;\n            }",
+    "            while (l < r && !Character.isLetterOrDigit(c[r])) {\n                r--;\n            }",
+    "            char a = Character.toLowerCase(c[l]);",
+    "            char b = Character.toLowerCase(c[r]);",
+    "            if (a != b) {\n                return false;\n            }",
+    "            l++;",
+    "            r--;\n        }",
+    "        return true;\n    }\n}"
+   ],
+   "groups": [
+    [
+     4,
+     5
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def isPalindrome(self, s: str) -> bool:",
@@ -74,12 +133,18 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "A phrase is a palindrome if, after **lower-casing** it and **removing everything except letters and digits**, it reads the same forwards and backwards. Return `true` if `s` is one."
+    },
     "text": "A phrase is a palindrome if, after **lower-casing** it and **removing everything except letters and digits**, it reads the same forwards and backwards. Return `True` if `s` is one.",
     "type": "p"
    },
    {
     "explain": "\"amanaplanacanalpanama\".",
     "input": "s = \"A man, a plan, a canal: Panama\"",
+    "javaText": {
+     "output": "true"
+    },
     "output": "True",
     "type": "example"
    }

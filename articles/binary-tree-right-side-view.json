@@ -217,11 +217,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nfrom collections import deque\n\nclass Solution:\n    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:\n        if not root:\n            return []\n        view = []\n        q = deque([root])\n        while q:\n            view.append(q[-1].val)\n            for _ in range(len(q)):\n                node = q.popleft()\n                if node.left:\n                    q.append(node.left)\n                if node.right:\n                    q.append(node.right)\n        return view",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public List<Integer> rightSideView(TreeNode root) {\n        List<Integer> view = new ArrayList<>();\n        if (root == null) {\n            return view;\n        }\n        Deque<TreeNode> q = new ArrayDeque<>();\n        q.add(root);\n        while (!q.isEmpty()) {\n            view.add(q.peekLast().val);\n            int size = q.size();\n            for (int i = 0; i < size; i++) {\n                TreeNode node = q.poll();\n                if (node.left != null) {\n                    q.add(node.left);\n                }\n                if (node.right != null) {\n                    q.add(node.right);\n                }\n            }\n        }\n        return view;\n    }\n}",
+    "notes": [
+     {
+      "line": 13,
+      "text": "Before the level is processed, the queue holds exactly that level; its last node is the rightmost."
+     },
+     {
+      "line": 14,
+      "text": "Read once, so only this level's nodes are taken."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -250,6 +264,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Anything \"per level\" (averages, right view, zigzag) is level-order BFS that reads `q.size()` once per level. A DFS that visits right first and records the first node at each new depth also works."
+   },
    "style": "remember",
    "text": "Anything \"per level\" (averages, right view, zigzag) is level-order BFS with `for _ in range(len(q))`. A DFS that visits right first and records the first node at each new depth also works.",
    "title": "Pattern: per-level BFS",

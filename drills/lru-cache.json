@@ -27,6 +27,43 @@
   "space": "O(capacity)",
   "why": "Every step is a dict access or a constant number of pointer changes."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (v != null) {",
+    "detail": "get(3) wrong, capacity 2",
+    "kind": "comparison",
+    "line": 12,
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "if (data.size() >= cap) {",
+    "detail": "get(3) wrong, capacity 2",
+    "kind": "comparison",
+    "line": 21,
+    "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class LRUCache {\n    private final int cap;\n    private final LinkedHashMap<Integer, Integer> data =\n            new LinkedHashMap<>();\n\n    public LRUCache(int capacity) {\n        cap = capacity;\n    }\n\n    public int get(int key) {\n        Integer v = data.get(key);\n        if (v == null) {\n            return -1;\n        }\n        data.putLast(key, v);\n        return v;\n    }\n\n    public void put(int key, int value) {\n        data.putLast(key, value);\n        if (data.size() > cap) {\n            data.pollFirstEntry();\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class LRUCache {\n    private final int cap;\n    private final LinkedHashMap<Integer, Integer> data =\n            new LinkedHashMap<>();\n    public LRUCache(int capacity) {",
+    "        cap = capacity;\n    }",
+    "    public int get(int key) {",
+    "        Integer v = data.get(key);",
+    "        if (v == null) {\n            return -1;\n        }",
+    "        data.putLast(key, v);",
+    "        return v;\n    }",
+    "    public void put(int key, int value) {",
+    "        data.putLast(key, value);",
+    "        if (data.size() > cap) {",
+    "            data.pollFirstEntry();\n        }\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  },
+  "why": "Every step is a HashMap access or a constant number of pointer changes."
+ },
  "order": {
   "chunks": [
    "from collections import OrderedDict",

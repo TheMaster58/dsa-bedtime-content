@@ -177,11 +177,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def firstMissingPositive(self, nums: List[int]) -> int:\n        n = len(nums)\n        for i in range(n):\n            while 1 <= nums[i] <= n and nums[nums[i] - 1] != nums[i]:\n                v = nums[i]\n                nums[i], nums[v - 1] = nums[v - 1], nums[i]\n        for i in range(n):\n            if nums[i] != i + 1:\n                return i + 1\n        return n + 1",
+   "java": {
+    "code": "class Solution {\n    public int firstMissingPositive(int[] nums) {\n        int n = nums.length;\n        for (int i = 0; i < n; i++) {\n            while (nums[i] >= 1 && nums[i] <= n\n                    && nums[nums[i] - 1] != nums[i]) {\n                int v = nums[i];\n                nums[i] = nums[v - 1];\n                nums[v - 1] = v;\n            }\n        }\n        for (int i = 0; i < n; i++) {\n            if (nums[i] != i + 1) {\n                return i + 1;\n            }\n        }\n        return n + 1;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Stop on out-of-range values and duplicates already in place."
+     },
+     {
+      "line": 7,
+      "text": "Use v, saved first: nums[i] changes during the swap."
+     },
+     {
+      "line": 17,
+      "text": "1..n are all present."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

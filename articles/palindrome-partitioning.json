@@ -304,11 +304,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def partition(self, s: str) -> List[List[str]]:\n        res, path = [], []\n\n        def go(start):\n            if start == len(s):\n                res.append(path[:])\n                return\n            for end in range(start + 1, len(s) + 1):\n                piece = s[start:end]\n                if piece == piece[::-1]:\n                    path.append(piece)\n                    go(end)\n                    path.pop()\n\n        go(0)\n        return res",
+   "java": {
+    "code": "class Solution {\n    private List<List<String>> res;\n    private List<String> path;\n    private String s;\n\n    public List<List<String>> partition(String s) {\n        this.s = s;\n        res = new ArrayList<>();\n        path = new ArrayList<>();\n        go(0);\n        return res;\n    }\n\n    private void go(int start) {\n        if (start == s.length()) {\n            res.add(new ArrayList<>(path));\n            return;\n        }\n        for (int end = start + 1; end <= s.length(); end++) {\n            String piece = s.substring(start, end);\n            if (isPalindrome(piece)) {\n                path.add(piece);\n                go(end);\n                path.remove(path.size() - 1);\n            }\n        }\n    }\n\n    private boolean isPalindrome(String p) {\n        for (int l = 0, r = p.length() - 1; l < r; l++, r--) {\n            if (p.charAt(l) != p.charAt(r)) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+    "notes": [
+     {
+      "line": 20,
+      "text": "Every possible next piece: letters start to end - 1."
+     },
+     {
+      "line": 21,
+      "text": "Only palindromes may be pieces."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

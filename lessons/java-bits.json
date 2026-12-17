@@ -1,0 +1,349 @@
+{
+ "blocks": [
+  {
+   "text": "An `int` is 32 bits in two's complement: the top bit is the sign. `&`, `|` and `^` work bit by bit, `~` flips every bit, and `<<` shifts left.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "12 in binary, lowest bit on the right.",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "12",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "12 & 10 keeps the bits set in both: 8",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "12",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "10",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "12 & 10",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "12 ^ 10 keeps the bits that differ: 6",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "12",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "10",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "12 ^ 10",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "12 & (12 - 1) drops the lowest 1 bit: 8",
+     "parts": [
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "12",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "0",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "11",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "1"
+       ]
+      },
+      {
+       "indexLabels": [
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "12 & 11",
+       "values": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "Bit by bit",
+   "type": "viz"
+  },
+  {
+   "code": "int a = 12, b = 10;\nSystem.out.println((a & b) + \" \" + (a | b) + \" \" + (a ^ b));\n// 8 14 6\nSystem.out.println(Integer.toBinaryString(a));  // 1100\nSystem.out.println(Integer.bitCount(a));  // 2\nSystem.out.println(1 << 4);  // 16\nSystem.out.println(~0);  // -1\nSystem.out.println((a >> 2) & 1);  // 1",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "`&` binds more loosely than `==`, so `n & 1 == 0` doesn't compile. Write `(n & 1) == 0`.",
+   "title": "Brackets around &",
+   "type": "callout"
+  },
+  {
+   "text": "Two right shifts",
+   "type": "heading"
+  },
+  {
+   "text": "`>>` copies the sign bit in from the left, so negative numbers stay negative. `>>>` fills with zeros, treating the 32 bits as unsigned. For \"count the 1 bits\" on a negative input, `>>` never reaches zero and the loop runs forever: use `>>>`.",
+   "type": "p"
+  },
+  {
+   "code": "int n = -8;\nSystem.out.println(n >> 1);  // -4\nSystem.out.println(n >>> 28);  // 15\nint count = 0;\nfor (int x = -1; x != 0; x >>>= 1) {\n    count += x & 1;\n}\nSystem.out.println(count);  // 32",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Tricks worth knowing",
+   "type": "heading"
+  },
+  {
+   "code": "int n = 40;\nSystem.out.println(n & (n - 1));  // 32\nSystem.out.println(n & -n);  // 8\nSystem.out.println((n & (n - 1)) == 0);  // false\nSystem.out.println(5 ^ 9 ^ 5);  // 9\nlong big = 1L << 40;\nSystem.out.println(big);  // 1099511627776\nSystem.out.println(Integer.reverse(1));  // -2147483648",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "items": [
+    "`n & (n - 1)` drops the lowest 1 bit; `n & -n` keeps only it.",
+    "`n > 0 && (n & (n - 1)) == 0` tests for a power of two (0 isn't one).",
+    "`x ^ x` is 0 and `x ^ 0` is x, so pairs cancel.",
+    "`Integer.reverse` flips all 32 bits, so 1 becomes the sign bit."
+   ],
+   "type": "bullets"
+  },
+  {
+   "style": "tip",
+   "text": "`1 << 40` shifts an int, and Java only uses the low 5 bits of the distance, so it's really `1 << 8`. Use `1L << 40` for longs.",
+   "title": "1L, not 1",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "XOR them all together. `x ^ x` is 0 and `x ^ 0` is x, so the pairs cancel and the single number is left.",
+   "question": "Every number appears twice except one. How do you find it in O(1) space?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "Bits, including >>>"
+ ],
+ "schema": 2,
+ "signals": [
+  "Bits, including >>>"
+ ],
+ "slug": "java-bits",
+ "tagline": "The operators, the helpers in Integer, and why Java has two right shifts.",
+ "title": "Bits, including >>>"
+}

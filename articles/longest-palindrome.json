@@ -19,6 +19,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Each side of a palindrome mirrors the other, so letters are used in pairs: `count / 2 * 2` of each. If any letter has an odd count, one spare can sit in the centre: + 1."
+   },
    "style": "insight",
    "text": "Each side of a palindrome mirrors the other, so letters are used in pairs: `count // 2 * 2` of each. If any letter has an odd count, one spare can sit in the centre: + 1.",
    "title": "Pairs plus one",
@@ -239,11 +242,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import Counter\n\nclass Solution:\n    def longestPalindrome(self, s: str) -> int:\n        counts = Counter(s).values()\n        length = sum(c // 2 * 2 for c in counts)\n        if any(c % 2 for c in counts):\n            length += 1\n        return length",
+   "java": {
+    "code": "class Solution {\n    public int longestPalindrome(String s) {\n        Map<Character, Integer> counts = new HashMap<>();\n        for (char c : s.toCharArray()) {\n            counts.merge(c, 1, Integer::sum);\n        }\n        int length = 0;\n        boolean odd = false;\n        for (int c : counts.values()) {\n            length += c / 2 * 2;\n            if (c % 2 == 1) {\n                odd = true;\n            }\n        }\n        return odd ? length + 1 : length;\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Round down to an even number: the letters usable in pairs."
+     },
+     {
+      "line": 15,
+      "text": "One leftover letter can sit in the middle."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

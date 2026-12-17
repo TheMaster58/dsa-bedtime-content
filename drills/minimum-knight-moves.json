@@ -40,6 +40,65 @@
   "space": "O(|x| · |y|)",
   "why": "The BFS explores roughly the rectangle up to the target."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (q.isEmpty()) {",
+    "got": "-1",
+    "input": "x = 2, y = 1",
+    "kind": "logic",
+    "line": 15,
+    "want": "1",
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "if (cur[0] != x && cur[1] == y) {",
+    "got": "3",
+    "input": "x = 5, y = 5",
+    "kind": "comparison",
+    "line": 17,
+    "want": "4",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "q.add(new int[] {na, nb, cur[2]});",
+    "got": "0",
+    "input": "x = 2, y = 1",
+    "kind": "off-by-one",
+    "line": 24,
+    "want": "1",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    private static final int[][] JUMPS = {\n            {1, 2}, {2, 1}, {-1, 2}, {-2, 1},\n            {1, -2}, {2, -1}, {-1, -2}, {-2, -1}};\n\n    private record Cell(int a, int b) {}\n\n    public int minKnightMoves(int x, int y) {\n        x = Math.abs(x);\n        y = Math.abs(y);\n        Deque<int[]> q = new ArrayDeque<>();\n        q.add(new int[] {0, 0, 0});\n        Set<Cell> seen = new HashSet<>();\n        seen.add(new Cell(0, 0));\n        while (!q.isEmpty()) {\n            int[] cur = q.poll();\n            if (cur[0] == x && cur[1] == y) {\n                return cur[2];\n            }\n            for (int[] j : JUMPS) {\n                int na = cur[0] + j[0], nb = cur[1] + j[1];\n                if (na >= -2 && nb >= -2\n                        && seen.add(new Cell(na, nb))) {\n                    q.add(new int[] {na, nb, cur[2] + 1});\n                }\n            }\n        }\n        return -1;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private static final int[][] JUMPS = {\n            {1, 2}, {2, 1}, {-1, 2}, {-2, 1},\n            {1, -2}, {2, -1}, {-1, -2}, {-2, -1}};\n    private record Cell(int a, int b) {}\n    public int minKnightMoves(int x, int y) {",
+    "        x = Math.abs(x);\n        y = Math.abs(y);",
+    "        Deque<int[]> q = new ArrayDeque<>();",
+    "        q.add(new int[] {0, 0, 0});\n        Set<Cell> seen = new HashSet<>();",
+    "        seen.add(new Cell(0, 0));\n        while (!q.isEmpty()) {",
+    "            int[] cur = q.poll();",
+    "            if (cur[0] == x && cur[1] == y) {\n                return cur[2];\n            }",
+    "            for (int[] j : JUMPS) {",
+    "                int na = cur[0] + j[0], nb = cur[1] + j[1];",
+    "                if (na >= -2 && nb >= -2\n                        && seen.add(new Cell(na, nb))) {",
+    "                    q.add(new int[] {na, nb, cur[2] + 1});\n                }\n            }\n        }",
+    "        return -1;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import deque",

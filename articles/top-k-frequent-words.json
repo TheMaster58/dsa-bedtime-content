@@ -18,6 +18,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Order words with a comparator: higher count first, and equal counts fall back to alphabetical order. A heap with the same key gives O(n log k) for the follow-up."
+   },
    "style": "insight",
    "text": "Sort by the tuple `(-count, word)`: negating the count puts the most frequent first, and equal counts fall back to alphabetical order. A heap with the same key gives O(n log k) for the follow-up.",
    "title": "One key does both orders",
@@ -108,11 +111,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\nfrom collections import Counter\n\nclass Solution:\n    def topKFrequent(self, words: List[str], k: int) -> List[str]:\n        count = Counter(words)\n        return heapq.nsmallest(k, count, key=lambda w: (-count[w], w))",
+   "java": {
+    "code": "class Solution {\n    public List<String> topKFrequent(String[] words, int k) {\n        Map<String, Integer> count = new HashMap<>();\n        for (String w : words) {\n            count.merge(w, 1, Integer::sum);\n        }\n        PriorityQueue<String> heap = new PriorityQueue<>(\n                (a, b) -> {\n                    int ca = count.get(a), cb = count.get(b);\n                    if (ca != cb) {\n                        return Integer.compare(ca, cb);\n                    }\n                    return b.compareTo(a);\n                });\n        for (String w : count.keySet()) {\n            heap.add(w);\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n        List<String> res = new ArrayList<>();\n        while (!heap.isEmpty()) {\n            res.add(heap.poll());\n        }\n        Collections.reverse(res);\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "The worst word on top: lower count first, then later in the alphabet."
+     },
+     {
+      "line": 9,
+      "text": "Unboxed to plain ints, so `!=` compares the numbers, not two Integer objects."
+     },
+     {
+      "line": 18,
+      "text": "Drop the worst of the k + 1: O(n log k) overall."
+     },
+     {
+      "line": 25,
+      "text": "The heap gives the worst first, so reverse for best first."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -141,6 +166,10 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Multi-level ordering → a comparator that checks one key, then the next. Top K Frequent Elements is the same without ties.",
+    "title": "Pattern: sort with a multi-level comparator"
+   },
    "style": "remember",
    "text": "Multi-level ordering → a tuple key, negating numbers that should go high-to-low. Top K Frequent Elements is the same without ties.",
    "title": "Pattern: sort keys as tuples",
@@ -152,6 +181,9 @@
   },
   {
    "answer": "That would also reverse the alphabetical tie-break.",
+   "javaText": {
+    "question": "Why not sort by count and word, then reverse the whole list?"
+   },
    "question": "Why not `key=lambda w: (count[w], w)` with reverse=True?",
    "type": "quiz"
   }

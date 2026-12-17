@@ -712,11 +712,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def solveNQueens(self, n: int) -> List[List[str]]:\n        res = []\n        queen_col = [0] * n\n        cols, diag, anti = set(), set(), set()\n\n        def go(r):\n            if r == n:\n                res.append([\".\" * c + \"Q\" + \".\" * (n - c - 1) for c in queen_col])\n                return\n            for c in range(n):\n                if c in cols or r - c in diag or r + c in anti:\n                    continue\n                queen_col[r] = c\n                cols.add(c)\n                diag.add(r - c)\n                anti.add(r + c)\n                go(r + 1)\n                cols.remove(c)\n                diag.remove(r - c)\n                anti.remove(r + c)\n\n        go(0)\n        return res",
+   "java": {
+    "code": "class Solution {\n    private List<List<String>> res;\n    private int[] queenCol;\n    private boolean[] cols, diag, anti;\n    private int n;\n\n    public List<List<String>> solveNQueens(int n) {\n        this.n = n;\n        res = new ArrayList<>();\n        queenCol = new int[n];\n        cols = new boolean[n];\n        diag = new boolean[2 * n];\n        anti = new boolean[2 * n];\n        go(0);\n        return res;\n    }\n\n    private void go(int r) {\n        if (r == n) {\n            List<String> board = new ArrayList<>();\n            for (int c : queenCol) {\n                char[] row = new char[n];\n                Arrays.fill(row, '.');\n                row[c] = 'Q';\n                board.add(new String(row));\n            }\n            res.add(board);\n            return;\n        }\n        for (int c = 0; c < n; c++) {\n            if (cols[c] || diag[r - c + n] || anti[r + c]) {\n                continue;\n            }\n            queenCol[r] = c;\n            cols[c] = diag[r - c + n] = anti[r + c] = true;\n            go(r + 1);\n            cols[c] = diag[r - c + n] = anti[r + c] = false;\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 12,
+      "text": "r - c runs from -(n-1) to n-1, so it's stored shifted by n."
+     },
+     {
+      "line": 20,
+      "text": "Build the strings only when a full board is found."
+     },
+     {
+      "line": 32,
+      "text": "Safe only if the column and both diagonals are free."
+     },
+     {
+      "line": 37,
+      "text": "Backtrack: free the column and diagonals for the next try."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

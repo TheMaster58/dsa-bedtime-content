@@ -1,0 +1,136 @@
+{
+ "bugs": [
+  {
+   "buggy": "self.next += 2",
+   "detail": "[])",
+   "kind": "step",
+   "line": 11,
+   "why": "The step is 2 instead of 1, so values are skipped."
+  },
+  {
+   "buggy": "return self.next",
+   "detail": "[])",
+   "kind": "off-by-one",
+   "line": 12,
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if num < self.next or num not in self.in_heap:",
+   "detail": "[1])",
+   "kind": "logic",
+   "line": 14,
+   "why": "`and` became `or`, so the condition is far too loose."
+  }
+ ],
+ "code": "class SmallestInfiniteSet:\n    def __init__(self):\n        self.next = 1\n        self.heap = []\n        self.in_heap = set()\n    def popSmallest(self) -> int:\n        if self.heap:\n            x = heapq.heappop(self.heap)\n            self.in_heap.remove(x)\n            return x\n        self.next += 1\n        return self.next - 1\n    def addBack(self, num: int) -> None:\n        if num < self.next and num not in self.in_heap:\n            heapq.heappush(self.heap, num)\n            self.in_heap.add(num)",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(1)",
+   "O(2ⁿ)",
+   "O(n²)",
+   "O(log k) per call"
+  ],
+  "space": "O(k)",
+  "why": "k is how many numbers wait in the heap."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (heap.isEmpty()) {",
+    "detail": "raises NullPointerException (Cannot invoke \"java.lang.Integer.intValue()\" because the return value of \"java.util.PriorityQueue.poll()\" is null)",
+    "kind": "logic",
+    "line": 7,
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "return next += 2;",
+    "detail": "[])",
+    "kind": "step",
+    "line": 12,
+    "why": "The step is 2 instead of 1, so values are skipped."
+   },
+   {
+    "buggy": "if (num < next || inHeap.add(num)) {",
+    "detail": "[1])",
+    "kind": "logic",
+    "line": 16,
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class SmallestInfiniteSet {\n    private int next = 1;\n    private PriorityQueue<Integer> heap = new PriorityQueue<>();\n    private final Set<Integer> inHeap = new HashSet<>();\n\n    public int popSmallest() {\n        if (!heap.isEmpty()) {\n            int x = heap.poll();\n            inHeap.remove(x);\n            return x;\n        }\n        return next++;\n    }\n\n    public void addBack(int num) {\n        if (num < next && inHeap.add(num)) {\n            heap.add(num);\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class SmallestInfiniteSet {\n    private int next = 1;\n    private PriorityQueue<Integer> heap = new PriorityQueue<>();\n    private final Set<Integer> inHeap = new HashSet<>();\n    public int popSmallest() {",
+    "        if (!heap.isEmpty()) {",
+    "            int x = heap.poll();",
+    "            inHeap.remove(x);",
+    "            return x;\n        }",
+    "        return next++;\n    }",
+    "    public void addBack(int num) {",
+    "        if (num < next && inHeap.add(num)) {",
+    "            heap.add(num);\n        }\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class SmallestInfiniteSet:\n    def __init__(self):",
+   "        self.next = 1\n        self.heap = []",
+   "        self.in_heap = set()",
+   "    def popSmallest(self) -> int:\n        if self.heap:",
+   "            x = heapq.heappop(self.heap)",
+   "            self.in_heap.remove(x)",
+   "            return x",
+   "        self.next += 1\n        return self.next - 1",
+   "    def addBack(self, num: int) -> None:",
+   "        if num < self.next and num not in self.in_heap:",
+   "            heapq.heappush(self.heap, num)",
+   "            self.in_heap.add(num)"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    10,
+    11
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "smallest-number-in-infinite-set",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "2-D dynamic programming",
+   "Sliding window",
+   "Tree DFS (and BSTs)",
+   "Heaps and top-k"
+  ],
+  "lesson": "heap",
+  "patterns": [
+   "Heap",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "`SmallestInfiniteSet` starts with every positive integer. `popSmallest()` removes and returns the smallest one. `addBack(num)` puts `num` back if it isn't in the set already.",
+    "type": "p"
+   },
+   {
+    "explain": "2 was never removed, so the first addBack does nothing.",
+    "input": "addBack(2), popSmallest(), popSmallest(), popSmallest(), addBack(1), popSmallest(), popSmallest()",
+    "output": "-, 1, 2, 3, -, 1, 4",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "popSmallest",
+   "addBack"
+  ]
+ }
+}

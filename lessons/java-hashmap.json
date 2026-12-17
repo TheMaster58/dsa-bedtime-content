@@ -1,0 +1,357 @@
+{
+ "blocks": [
+  {
+   "text": "`HashMap` and `HashSet` are hash tables: adding, removing and looking up are O(1) on average. Keys need working `equals` and `hashCode`: `Integer`, `String`, `Character`, `List` and records all have them. Arrays don't, so never use an `int[]` as a key.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Counting the letters of \"banana\" with a HashMap.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [],
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "count.merge('b', 1, Integer::sum) → 1",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "0": "active"
+       },
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ]
+       ],
+       "hot": "b",
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "count.merge('a', 1, Integer::sum) → 1",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "1": "active"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "a",
+         "1"
+        ]
+       ],
+       "hot": "a",
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "count.merge('n', 1, Integer::sum) → 1",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "2": "active"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "a",
+         "1"
+        ],
+        [
+         "n",
+         "1"
+        ]
+       ],
+       "hot": "n",
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "count.merge('a', 1, Integer::sum) → 2",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "3": "active"
+       },
+       "pointers": {
+        "i": 3
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "a",
+         "2"
+        ],
+        [
+         "n",
+         "1"
+        ]
+       ],
+       "hot": "a",
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "count.merge('n', 1, Integer::sum) → 2",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "4": "active"
+       },
+       "pointers": {
+        "i": 4
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "a",
+         "2"
+        ],
+        [
+         "n",
+         "2"
+        ]
+       ],
+       "hot": "n",
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    },
+    {
+     "caption": "count.merge('a', 1, Integer::sum) → 3",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "word",
+       "marks": {
+        "5": "active"
+       },
+       "pointers": {
+        "i": 5
+       },
+       "values": [
+        "b",
+        "a",
+        "n",
+        "a",
+        "n",
+        "a"
+       ]
+      },
+      {
+       "entries": [
+        [
+         "b",
+         "1"
+        ],
+        [
+         "a",
+         "3"
+        ],
+        [
+         "n",
+         "2"
+        ]
+       ],
+       "hot": "a",
+       "kind": "map",
+       "label": "count"
+      }
+     ]
+    }
+   ],
+   "title": "Counting with merge",
+   "type": "viz"
+  },
+  {
+   "text": "The everyday calls",
+   "type": "heading"
+  },
+  {
+   "code": "Map<String, Integer> ages = new HashMap<>();\nages.put(\"ann\", 31);\nages.put(\"bob\", 25);\nSystem.out.println(ages.get(\"dan\"));  // null\nSystem.out.println(ages.getOrDefault(\"dan\", 0));  // 0\nSystem.out.println(ages.containsKey(\"ann\") + \" \" + ages.size());\n// true 2\nfor (Map.Entry<String, Integer> e : ages.entrySet()) {\n    System.out.println(e.getKey() + \" \" + e.getValue());\n    // ann 31; bob 25\n}\nSet<Integer> seen = new HashSet<>();\nSystem.out.println(seen.add(3) + \" \" + seen.add(3));\n// true false",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "`set.add(x)` returns `false` when x was already there, so \"contains duplicate\" is one line: `if (!seen.add(x)) return true;`.",
+   "title": "add tells you if it was new",
+   "type": "callout"
+  },
+  {
+   "text": "Counting and grouping in one line",
+   "type": "heading"
+  },
+  {
+   "text": "`merge(key, 1, Integer::sum)` adds 1, starting from 1 if the key is new. `computeIfAbsent(key, k -> new ArrayList<>())` returns the list for a key, making it first if needed.",
+   "type": "p"
+  },
+  {
+   "code": "Map<Character, Integer> count = new HashMap<>();\nfor (char c : \"banana\".toCharArray()) {\n    count.merge(c, 1, Integer::sum);\n}\nSystem.out.println(count);  // {a=3, b=1, n=2}\nMap<String, List<String>> groups = new HashMap<>();\nfor (String w : List.of(\"eat\", \"tea\", \"tan\", \"ate\")) {\n    char[] cs = w.toCharArray();\n    Arrays.sort(cs);\n    String k = new String(cs);\n    groups.computeIfAbsent(k, x -> new ArrayList<>()).add(w);\n}\nSystem.out.println(groups.get(\"aet\"));  // [eat, tea, ate]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "Printing or looping over a `HashMap` gives its keys in no useful order. Use a `LinkedHashMap` to keep the order keys were added, or a `TreeMap` to keep them sorted.",
+   "title": "A HashMap has no order",
+   "type": "callout"
+  },
+  {
+   "text": "TreeMap: the nearest key",
+   "type": "heading"
+  },
+  {
+   "text": "A `TreeMap` keeps its keys sorted, so it can answer \"the largest key at or below x\" (`floorKey`) and \"the smallest at or above x\" (`ceilingKey`) in O(log n). Both return `null` when there's no such key. Time Based Key-Value Store and My Calendar are this.",
+   "type": "p"
+  },
+  {
+   "code": "TreeMap<Integer, String> at = new TreeMap<>();\nat.put(1, \"bar\");\nat.put(4, \"baz\");\nSystem.out.println(at.floorKey(3));  // 1\nSystem.out.println(at.get(at.floorKey(5)));  // baz\nSystem.out.println(at.ceilingKey(5));  // null\nSystem.out.println(at.firstKey() + \" \" + at.lastKey());  // 1 4",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "It returns `null`. Unboxing `null` into an `int` throws a `NullPointerException`. Use `getOrDefault(k, 0)`.",
+   "question": "What does `map.get(k)` return for a key that isn't there, and why is `int v = map.get(k);` risky?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "HashMap and HashSet"
+ ],
+ "schema": 2,
+ "signals": [
+  "HashMap and HashSet"
+ ],
+ "slug": "java-hashmap",
+ "tagline": "O(1) lookups, and getOrDefault, merge and computeIfAbsent to skip the boilerplate.",
+ "title": "HashMap and HashSet"
+}

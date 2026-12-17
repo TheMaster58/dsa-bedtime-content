@@ -31,6 +31,69 @@
   "space": "O(1)",
   "why": "Three numbers updated per day."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int sold = Integer.MIN_VALUE, rest = 1;",
+    "got": "1",
+    "input": "prices = [1]",
+    "kind": "start-value",
+    "line": 4,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 1; i <= prices.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "prices = [1]",
+    "kind": "comparison",
+    "line": 5,
+    "want": "0",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "return Math.min(sold, rest);",
+    "got": "-2147483648",
+    "input": "prices = [1]",
+    "kind": "min-max",
+    "line": 14,
+    "want": "0",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int hold = -prices[0];\n        int sold = Integer.MIN_VALUE, rest = 0;\n        for (int i = 1; i < prices.length; i++) {\n            int p = prices[i];\n            int newHold = Math.max(hold, rest - p);\n            int newSold = hold + p;\n            int newRest = Math.max(rest, sold);\n            hold = newHold;\n            sold = newSold;\n            rest = newRest;\n        }\n        return Math.max(sold, rest);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int maxProfit(int[] prices) {",
+    "        int hold = -prices[0];",
+    "        int sold = Integer.MIN_VALUE, rest = 0;",
+    "        for (int i = 1; i < prices.length; i++) {",
+    "            int p = prices[i];",
+    "            int newHold = Math.max(hold, rest - p);",
+    "            int newSold = hold + p;",
+    "            int newRest = Math.max(rest, sold);",
+    "            hold = newHold;",
+    "            sold = newSold;",
+    "            rest = newRest;\n        }",
+    "        return Math.max(sold, rest);\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:",

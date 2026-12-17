@@ -443,11 +443,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\n\nclass Solution:\n    def minCostConnectPoints(self, points: List[List[int]]) -> int:\n        n = len(points)\n        seen = set()\n        heap = [(0, 0)]  # (cost to join the tree, point)\n        total = 0\n        while len(seen) < n:\n            cost, i = heapq.heappop(heap)\n            if i in seen:\n                continue\n            seen.add(i)\n            total += cost\n            xi, yi = points[i]\n            for j in range(n):\n                if j not in seen:\n                    xj, yj = points[j]\n                    heapq.heappush(heap, (abs(xi - xj) + abs(yi - yj), j))\n        return total",
+   "java": {
+    "code": "class Solution {\n    public int minCostConnectPoints(int[][] points) {\n        int n = points.length;\n        boolean[] seen = new boolean[n];\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(a[0], b[0]));\n        heap.add(new int[] {0, 0});\n        int total = 0, joined = 0;\n        while (joined < n) {\n            int[] top = heap.poll();\n            int i = top[1];\n            if (seen[i]) {\n                continue;\n            }\n            seen[i] = true;\n            joined++;\n            total += top[0];\n            for (int j = 0; j < n; j++) {\n                if (!seen[j]) {\n                    int[] p = points[i], q = points[j];\n                    int d = Math.abs(p[0] - q[0])\n                            + Math.abs(p[1] - q[1]);\n                    heap.add(new int[] {d, j});\n                }\n            }\n        }\n        return total;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Entries are {cost to join the tree, point}, cheapest first."
+     },
+     {
+      "line": 7,
+      "text": "Start from point 0 at cost 0."
+     },
+     {
+      "line": 13,
+      "text": "An older, more expensive way to reach a point already in the tree."
+     },
+     {
+      "line": 23,
+      "text": "Every edge from the new point to the outside."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -1,0 +1,467 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A flip changes one bit of `a` or `b` from 0 to 1 or 1 to 0. Return the fewest flips so that `a OR b` equals `c`.",
+   "type": "p"
+  },
+  {
+   "explain": "010 | 110 must become 101.",
+   "input": "a = 2, b = 6, c = 5",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "input": "a = 4, b = 2, c = 7",
+   "output": "1",
+   "type": "example"
+  },
+  {
+   "input": "a = 1, b = 2, c = 3",
+   "output": "0",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "OR works bit by bit, so go through the positions. Where `c` has a 1, you need at least one 1 in `a` or `b`: 0 flips if there is one, else 1. Where `c` has a 0, both bits must be 0: one flip for each 1.",
+   "title": "Each bit is its own small problem",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Look at one bit position at a time; the positions don't affect each other.",
+     "parts": [
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "a",
+       "values": [
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "b",
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "c",
+       "values": [
+        "0",
+        "1",
+        "0",
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Bit 0: c has 1: flip one 0 to 1.",
+     "parts": [
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "b",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "c",
+       "marks": {
+        "3": "bad"
+       },
+       "values": [
+        "0",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "flips",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Bit 1: c has 0: both must be 0, so flip 2.",
+     "parts": [
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "b",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "c",
+       "marks": {
+        "2": "bad"
+       },
+       "values": [
+        "0",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "flips",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Bit 2: c has 1: a or b already has 1.",
+     "parts": [
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "b",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "c",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "flips",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Bit 3: c has 0: both must be 0, so flip 0.",
+     "parts": [
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "a",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "0",
+        "0",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "b",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "0",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "indexLabels": [
+        "3",
+        "2",
+        "1",
+        "0"
+       ],
+       "kind": "array",
+       "label": "c",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "0",
+        "1",
+        "0",
+        "1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "flips",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def minFlips(self, a: int, b: int, c: int) -> int:\n        flips = 0\n        while a or b or c:\n            x, y, z = a & 1, b & 1, c & 1\n            if z:\n                flips += 1 if x == 0 and y == 0 else 0\n            else:\n                flips += x + y\n            a, b, c = a >> 1, b >> 1, c >> 1\n        return flips",
+   "java": {
+    "code": "class Solution {\n    public int minFlips(int a, int b, int c) {\n        int flips = 0;\n        while (a != 0 || b != 0 || c != 0) {\n            int x = a & 1, y = b & 1, z = c & 1;\n            if (z == 1) {\n                if (x == 0 && y == 0) {\n                    flips++;\n                }\n            } else {\n                flips += x + y;\n            }\n            a >>= 1;\n            b >>= 1;\n            c >>= 1;\n        }\n        return flips;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "The lowest bit of each."
+     },
+     {
+      "line": 11,
+      "text": "c's bit is 0: every 1 must be flipped."
+     },
+     {
+      "line": 13,
+      "text": "Move on to the next bit."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "The lowest bit of each."
+    },
+    {
+     "line": 9,
+     "text": "c's bit is 0: every 1 must be flipped."
+    },
+    {
+     "line": 10,
+     "text": "Move on to the next bit."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(log max)",
+   "type": "complexity",
+   "why": "One step per bit, at most 31."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "AND, OR and XOR act on each bit separately, so count per bit and add up.",
+   "title": "Pattern: bitwise problems split by position",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "3: all three 1s in a must go.",
+   "question": "a = 7, b = 0, c = 0?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary",
+ "minutes": 5,
+ "patterns": [
+  "Bit manipulation"
+ ],
+ "schema": 2,
+ "signals": [
+  "a OR b",
+  "fewest bit flips"
+ ],
+ "slug": "minimum-flips-to-make-a-or-b-equal-to-c",
+ "tagline": "Bit by bit: a 1 in c needs one 1; a 0 in c needs both 0.",
+ "title": "Minimum Flips to Make a OR b Equal to c"
+}

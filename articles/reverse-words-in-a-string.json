@@ -1,0 +1,299 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Reverse the order of the words in a string. A word is a run of characters that aren't spaces. The input may have spaces at either end and several spaces between words; the output has the words joined by single spaces and nothing else.",
+   "type": "p"
+  },
+  {
+   "input": "s = \"the sky is blue\"",
+   "output": "\"blue is sky the\"",
+   "type": "example"
+  },
+  {
+   "input": "s = \"  hello world  \"",
+   "output": "\"world hello\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Don't try to move spaces around. Cut the string into its words (splitting on runs of spaces drops the empty pieces), reverse the order of the words, and join them with one space each. To do it without the split, scan from the end: skip spaces, then cut out the word before them.",
+   "title": "Words first, spaces later",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Spaces only separate words, and there may be several of them. First cut the string into its words.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "values": [
+        " ",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "s",
+        "k",
+        "y",
+        " ",
+        " ",
+        "i",
+        "s",
+        " ",
+        "b",
+        "l",
+        "u",
+        "e",
+        " "
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The words: the, sky, is, blue. Now read them from the last to the first.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "values": [
+        "the",
+        "sky",
+        "is",
+        "blue"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take \"blue\".",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "the",
+        "sky",
+        "is",
+        "blue"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "blue"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take \"is\".",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "the",
+        "sky",
+        "is",
+        "blue"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "blue",
+        "is"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take \"sky\".",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "the",
+        "sky",
+        "is",
+        "blue"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "blue",
+        "is",
+        "sky"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Take \"the\".",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "words",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "the",
+        "sky",
+        "is",
+        "blue"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "blue",
+        "is",
+        "sky",
+        "the"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Join with single spaces: \"blue is sky the\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "result",
+       "values": [
+        "b",
+        "l",
+        "u",
+        "e",
+        " ",
+        "i",
+        "s",
+        " ",
+        "s",
+        "k",
+        "y",
+        " ",
+        "t",
+        "h",
+        "e"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def reverseWords(self, s: str) -> str:\n        words = s.split()\n        words.reverse()\n        return \" \".join(words)",
+   "java": {
+    "code": "class Solution {\n    public String reverseWords(String s) {\n        StringBuilder sb = new StringBuilder();\n        int i = s.length() - 1;\n        while (i >= 0) {\n            while (i >= 0 && s.charAt(i) == ' ') {\n                i--;\n            }\n            if (i < 0) {\n                break;\n            }\n            int end = i;\n            while (i >= 0 && s.charAt(i) != ' ') {\n                i--;\n            }\n            if (sb.length() > 0) {\n                sb.append(' ');\n            }\n            sb.append(s, i + 1, end + 1);\n        }\n        return sb.toString();\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Scan from the end, so words come out last to first."
+     },
+     {
+      "line": 6,
+      "text": "Skip any run of spaces."
+     },
+     {
+      "line": 17,
+      "text": "One space between words, none at the ends."
+     },
+     {
+      "line": 19,
+      "text": "The word runs from i + 1 to end."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "With no argument, split ignores leading, trailing and repeated spaces."
+    },
+    {
+     "line": 5,
+     "text": "Exactly one space between words, none at the ends."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Splitting, reversing and joining are each one pass; the words take O(n) space."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Reverse the words, not the characters. The in-place version reverses the whole string and then each word back again.",
+   "title": "Pattern: reverse at the right level",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"example good a\": the three spaces become one.",
+   "question": "s = \"a good example\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "String"
+ ],
+ "schema": 2,
+ "signals": [
+  "reverse word order",
+  "extra spaces"
+ ],
+ "slug": "reverse-words-in-a-string",
+ "tagline": "Split on spaces, then join the words back to front.",
+ "title": "Reverse Words in a String"
+}

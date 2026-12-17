@@ -34,6 +34,43 @@
   "space": "O(n)",
   "why": "Each item is pushed and popped at most twice in total."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (inbox.isEmpty()) {",
+    "detail": "raises NullPointerException (Cannot invoke \"java.lang.Integer.intValue()\" because the return value of \"java.util.Deque.peek()\" is null)",
+    "kind": "logic",
+    "line": 16,
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "return inbox.isEmpty() || outbox.isEmpty();",
+    "detail": "empty() wrong",
+    "kind": "logic",
+    "line": 24,
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class MyQueue {\n    private Deque<Integer> inbox = new ArrayDeque<>();\n    private Deque<Integer> outbox = new ArrayDeque<>();\n\n    public void push(int x) {\n        inbox.push(x);\n    }\n\n    public int pop() {\n        peek();\n        return outbox.pop();\n    }\n\n    public int peek() {\n        if (outbox.isEmpty()) {\n            while (!inbox.isEmpty()) {\n                outbox.push(inbox.pop());\n            }\n        }\n        return outbox.peek();\n    }\n\n    public boolean empty() {\n        return inbox.isEmpty() && outbox.isEmpty();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class MyQueue {\n    private Deque<Integer> inbox = new ArrayDeque<>();\n    private Deque<Integer> outbox = new ArrayDeque<>();\n    public void push(int x) {",
+    "        inbox.push(x);\n    }",
+    "    public int pop() {",
+    "        peek();",
+    "        return outbox.pop();\n    }",
+    "    public int peek() {",
+    "        if (outbox.isEmpty()) {",
+    "            while (!inbox.isEmpty()) {",
+    "                outbox.push(inbox.pop());\n            }\n        }",
+    "        return outbox.peek();\n    }",
+    "    public boolean empty() {",
+    "        return inbox.isEmpty() && outbox.isEmpty();\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class MyQueue:\n    def __init__(self):",

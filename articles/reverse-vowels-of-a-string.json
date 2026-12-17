@@ -1,0 +1,235 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Reverse only the vowels of a string and return it. The vowels are a, e, i, o and u, in lower or upper case. Every other character stays where it is.",
+   "type": "p"
+  },
+  {
+   "input": "s = \"IceCreAm\"",
+   "output": "\"AceCreIm\"",
+   "type": "example"
+  },
+  {
+   "input": "s = \"leetcode\"",
+   "output": "\"leotcede\"",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Reversing a list swaps the first with the last, then moves both inward. Do the same, but let each pointer skip characters that aren't vowels before swapping. Strings can't be changed in place, so work on a list of characters.",
+   "title": "Reverse with two pointers, skipping",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Two pointers from the ends. Each moves inward until it sits on a vowel; then swap the two vowels and move both.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "pointers": {
+        "i": 0,
+        "j": 7
+       },
+       "values": [
+        "I",
+        "c",
+        "e",
+        "C",
+        "r",
+        "e",
+        "A",
+        "m"
+       ]
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 1,
+      "choices": [
+       "i",
+       "j"
+      ],
+      "question": "Which pointer moves next?"
+     },
+     "caption": "i stops on 'I', j stops on 'A': swap them.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "active",
+        "6": "active"
+       },
+       "pointers": {
+        "i": 0,
+        "j": 6
+       },
+       "values": [
+        "A",
+        "c",
+        "e",
+        "C",
+        "r",
+        "e",
+        "I",
+        "m"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i stops on 'e', j stops on 'e': swap them.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "2": "active",
+        "5": "active"
+       },
+       "pointers": {
+        "i": 2,
+        "j": 5
+       },
+       "values": [
+        "A",
+        "c",
+        "e",
+        "C",
+        "r",
+        "e",
+        "I",
+        "m"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The pointers met. Result: \"AceCreIm\".",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "2": "good",
+        "5": "good",
+        "6": "good"
+       },
+       "values": [
+        "A",
+        "c",
+        "e",
+        "C",
+        "r",
+        "e",
+        "I",
+        "m"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def reverseVowels(self, s: str) -> str:\n        vowels = set(\"aeiouAEIOU\")\n        chars = list(s)\n        i, j = 0, len(chars) - 1\n        while i < j:\n            while i < j and chars[i] not in vowels:\n                i += 1\n            while i < j and chars[j] not in vowels:\n                j -= 1\n            chars[i], chars[j] = chars[j], chars[i]\n            i += 1\n            j -= 1\n        return \"\".join(chars)",
+   "java": {
+    "code": "class Solution {\n    public String reverseVowels(String s) {\n        char[] a = s.toCharArray();\n        int i = 0, j = a.length - 1;\n        while (i < j) {\n            while (i < j && !isVowel(a[i])) {\n                i++;\n            }\n            while (i < j && !isVowel(a[j])) {\n                j--;\n            }\n            char t = a[i];\n            a[i] = a[j];\n            a[j] = t;\n            i++;\n            j--;\n        }\n        return new String(a);\n    }\n\n    private boolean isVowel(char c) {\n        return \"aeiouAEIOU\".indexOf(c) >= 0;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Java strings can't change, so work on a char array."
+     },
+     {
+      "line": 6,
+      "text": "Keep i < j inside the skips, or they could cross."
+     },
+     {
+      "line": 22,
+      "text": "Both cases count."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Both cases count."
+    },
+    {
+     "line": 7,
+     "text": "Keep i < j inside the skips, or they could cross."
+    },
+    {
+     "line": 11,
+     "text": "If i == j here, the swap does nothing, which is fine."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each pointer moves at most n steps; the character list is a copy of s."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Reversing something in place, or reversing only some of its items, is two pointers walking toward each other and swapping.",
+   "title": "Pattern: two pointers from both ends",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "\"Aa\": both are vowels, so they swap.",
+   "question": "s = \"aA\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "String",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers",
+  "String"
+ ],
+ "schema": 2,
+ "signals": [
+  "reverse only vowels",
+  "both cases"
+ ],
+ "slug": "reverse-vowels-of-a-string",
+ "tagline": "Two pointers skip consonants and swap vowels.",
+ "title": "Reverse Vowels of a String"
+}

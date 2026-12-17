@@ -1,0 +1,289 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A spell and a potion succeed together when their strengths multiplied are at least `success`. For each spell, return how many potions it succeeds with.",
+   "type": "p"
+  },
+  {
+   "input": "spells = [5,1,3], potions = [1,2,3,4,5], success = 7",
+   "output": "[4,0,3]",
+   "type": "example"
+  },
+  {
+   "input": "spells = [3,1,2], potions = [8,5,8], success = 16",
+   "output": "[2,0,2]",
+   "type": "example"
+  },
+  {
+   "text": "The obvious way",
+   "type": "heading"
+  },
+  {
+   "text": "Try every spell with every potion: O(n · m), too slow for 10⁵ of each.",
+   "type": "p"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Sort the potions. For a spell, the working potions are a run at the end. Binary search for the first potion where spell × potion ≥ success, and count everything from there. The product can pass 2³¹, so in Java use a `long`.",
+   "title": "Once a potion works, every stronger one works",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Sort the potions. For each spell, binary search for the first potion strong enough; every potion after it works too.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "spells",
+       "values": [
+        "5",
+        "1",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "potions (sorted)",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Spell 5 needs a potion ≥ 7 / 5, rounded up: 2. The first such potion is at index 1, so 4 pairs work.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "spells",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "5",
+        "1",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "potions (sorted)",
+       "marks": {
+        "0": "dim",
+        "1": "good",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "[4]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Spell 1 needs a potion ≥ 7 / 1, rounded up: 7. The first such potion is at index 5, so 0 pairs work.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "spells",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "5",
+        "1",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "potions (sorted)",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "[4,0]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Spell 3 needs a potion ≥ 7 / 3, rounded up: 3. The first such potion is at index 2, so 3 pairs work.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "spells",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "5",
+        "1",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "potions (sorted)",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "good",
+        "3": "good",
+        "4": "good"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+       ]
+      },
+      {
+       "items": [
+        [
+         "pairs",
+         "[4,0,3]",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def successfulPairs(self, spells: List[int], potions: List[int], success: int) -> List[int]:\n        potions.sort()\n        m = len(potions)\n        out = []\n        for s in spells:\n            lo, hi = 0, m\n            while lo < hi:\n                mid = (lo + hi) // 2\n                if s * potions[mid] >= success:\n                    hi = mid\n                else:\n                    lo = mid + 1\n            out.append(m - lo)\n        return out",
+   "java": {
+    "code": "class Solution {\n    public int[] successfulPairs(int[] spells, int[] potions,\n                                 long success) {\n        Arrays.sort(potions);\n        int m = potions.length;\n        int[] out = new int[spells.length];\n        for (int i = 0; i < spells.length; i++) {\n            long s = spells[i];\n            int lo = 0, hi = m;\n            while (lo < hi) {\n                int mid = (lo + hi) / 2;\n                if (s * potions[mid] >= success) {\n                    hi = mid;\n                } else {\n                    lo = mid + 1;\n                }\n            }\n            out[i] = m - lo;\n        }\n        return out;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Sorted, the working potions form one run at the end."
+     },
+     {
+      "line": 8,
+      "text": "A long, so the product can pass 2³¹."
+     },
+     {
+      "line": 18,
+      "text": "lo is the first working potion."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Sorted, the working potions form one run at the end."
+    },
+    {
+     "line": 10,
+     "text": "mid works: the first working potion is here or to the left."
+    },
+    {
+     "line": 14,
+     "text": "lo is the first working potion; count it and everything after."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O((n + m) log m)",
+   "type": "complexity",
+   "why": "Sorting, then one binary search per spell (not counting the output)."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "To count items past a threshold many times, sort once and binary search for where the threshold starts.",
+   "title": "Pattern: sort, then binary search a threshold",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[0]: no potion is strong enough.",
+   "question": "spells = [1], potions = [1,1], success = 3?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary Search",
+ "minutes": 5,
+ "patterns": [
+  "Binary search",
+  "Sorting"
+ ],
+ "schema": 2,
+ "signals": [
+  "product at least success",
+  "count per spell"
+ ],
+ "slug": "successful-pairs-of-spells-and-potions",
+ "tagline": "Sort potions; binary search each spell's weakest working potion.",
+ "title": "Successful Pairs of Spells and Potions"
+}

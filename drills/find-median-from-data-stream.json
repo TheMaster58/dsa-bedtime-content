@@ -27,6 +27,39 @@
   "space": "O(n)",
   "why": "A few heap pushes and pops per add; the median reads two tops."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (large.size() >= small.size()) {",
+    "detail": "after [-4, 2] findMedian() = 2.0, expected -1.0",
+    "kind": "comparison",
+    "line": 10,
+    "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (small.size() >= large.size()) {",
+    "detail": "after [-4, 2] findMedian() = -4.0, expected -1.0",
+    "kind": "comparison",
+    "line": 16,
+    "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class MedianFinder {\n    private final PriorityQueue<Integer> small =\n            new PriorityQueue<>(Collections.reverseOrder());\n    private final PriorityQueue<Integer> large =\n            new PriorityQueue<>();\n\n    public void addNum(int num) {\n        small.add(num);\n        large.add(small.poll());\n        if (large.size() > small.size()) {\n            small.add(large.poll());\n        }\n    }\n\n    public double findMedian() {\n        if (small.size() > large.size()) {\n            return small.peek();\n        }\n        return (small.peek() + large.peek()) / 2.0;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class MedianFinder {\n    private final PriorityQueue<Integer> small =\n            new PriorityQueue<>(Collections.reverseOrder());\n    private final PriorityQueue<Integer> large =\n            new PriorityQueue<>();\n    public void addNum(int num) {",
+    "        small.add(num);",
+    "        large.add(small.poll());",
+    "        if (large.size() > small.size()) {",
+    "            small.add(large.poll());\n        }\n    }",
+    "    public double findMedian() {",
+    "        if (small.size() > large.size()) {\n            return small.peek();\n        }",
+    "        return (small.peek() + large.peek()) / 2.0;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import heapq",

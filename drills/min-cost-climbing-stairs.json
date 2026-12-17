@@ -40,6 +40,51 @@
   "space": "O(1)",
   "why": "One pass, two variables."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int a = 0, b = 1;",
+    "got": "16",
+    "input": "cost = [10, 15, 20]",
+    "kind": "start-value",
+    "line": 3,
+    "want": "15",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 2; i < cost.length; i++) {",
+    "got": "10",
+    "input": "cost = [10, 15, 20]",
+    "kind": "comparison",
+    "line": 4,
+    "want": "15",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "int c = Math.min(b + cost[i], a + cost[i - 2]);",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "cost = [10, 15, 20]",
+    "kind": "off-by-one",
+    "line": 5,
+    "want": "15",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public int minCostClimbingStairs(int[] cost) {\n        int a = 0, b = 0;\n        for (int i = 2; i <= cost.length; i++) {\n            int c = Math.min(b + cost[i - 1], a + cost[i - 2]);\n            a = b;\n            b = c;\n        }\n        return b;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int minCostClimbingStairs(int[] cost) {",
+    "        int a = 0, b = 0;",
+    "        for (int i = 2; i <= cost.length; i++) {",
+    "            int c = Math.min(b + cost[i - 1], a + cost[i - 2]);",
+    "            a = b;",
+    "            b = c;\n        }",
+    "        return b;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def minCostClimbingStairs(self, cost: List[int]) -> int:",

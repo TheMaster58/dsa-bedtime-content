@@ -40,6 +40,56 @@
   "space": "O(n)",
   "why": "There are up to 2ⁿ⁻¹ ways to cut; each check is O(n). A DP table of palindromes can speed up the checks."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (start != s.length()) {",
+    "got": "[[]]",
+    "input": "s = \"a\"",
+    "kind": "comparison",
+    "line": 15,
+    "want": "[[\"a\"]]",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "for (int end = start; end <= s.length(); end++) {",
+    "got": "raises StackOverflowError",
+    "input": "s = \"a\"",
+    "kind": "off-by-one",
+    "line": 19,
+    "want": "[[\"a\"]]",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "return false;",
+    "got": "[]",
+    "input": "s = \"a\"",
+    "kind": "return",
+    "line": 35,
+    "want": "[[\"a\"]]",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    private List<List<String>> res;\n    private List<String> path;\n    private String s;\n\n    public List<List<String>> partition(String s) {\n        this.s = s;\n        res = new ArrayList<>();\n        path = new ArrayList<>();\n        go(0);\n        return res;\n    }\n\n    private void go(int start) {\n        if (start == s.length()) {\n            res.add(new ArrayList<>(path));\n            return;\n        }\n        for (int end = start + 1; end <= s.length(); end++) {\n            String piece = s.substring(start, end);\n            if (isPalindrome(piece)) {\n                path.add(piece);\n                go(end);\n                path.remove(path.size() - 1);\n            }\n        }\n    }\n\n    private boolean isPalindrome(String p) {\n        for (int l = 0, r = p.length() - 1; l < r; l++, r--) {\n            if (p.charAt(l) != p.charAt(r)) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private List<List<String>> res;\n    private List<String> path;\n    private String s;\n    public List<List<String>> partition(String s) {",
+    "        this.s = s;\n        res = new ArrayList<>();",
+    "        path = new ArrayList<>();\n        go(0);\n        return res;\n    }",
+    "    private void go(int start) {\n        if (start == s.length()) {",
+    "            res.add(new ArrayList<>(path));\n            return;\n        }",
+    "        for (int end = start + 1; end <= s.length(); end++) {",
+    "            String piece = s.substring(start, end);\n            if (isPalindrome(piece)) {",
+    "                path.add(piece);\n                go(end);",
+    "                path.remove(path.size() - 1);\n            }\n        }\n    }",
+    "    private boolean isPalindrome(String p) {\n        for (int l = 0, r = p.length() - 1; l < r; l++, r--) {",
+    "            if (p.charAt(l) != p.charAt(r)) {\n                return false;\n            }\n        }",
+    "        return true;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def partition(self, s: str) -> List[List[str]]:",

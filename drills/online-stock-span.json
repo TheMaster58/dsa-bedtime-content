@@ -1,0 +1,89 @@
+{
+ "bugs": [
+  {
+   "buggy": "while self.stack or self.stack[-1][0] <= price:",
+   "detail": "raises IndexError",
+   "kind": "logic",
+   "line": 6,
+   "why": "`and` became `or`, so the condition is far too loose."
+  }
+ ],
+ "code": "class StockSpanner:\n    def __init__(self):\n        self.stack = []\n    def next(self, price: int) -> int:\n        span = 1\n        while self.stack and self.stack[-1][0] <= price:\n            span += self.stack.pop()[1]\n        self.stack.append((price, span))\n        return span",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(1) on average",
+   "O(n³)",
+   "O(n log n)",
+   "O(n²)"
+  ],
+  "space": "O(n)",
+  "why": "Each price is pushed once and popped at most once."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (!stack.isEmpty() && stack.peek()[0] < price) {",
+    "detail": "next(3) after [8, 6, 5, 3] gave 1, expected 2",
+    "kind": "comparison",
+    "line": 6,
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   }
+  ],
+  "code": "class StockSpanner {\n    private final Deque<int[]> stack = new ArrayDeque<>();\n\n    public int next(int price) {\n        int span = 1;\n        while (!stack.isEmpty() && stack.peek()[0] <= price) {\n            span += stack.pop()[1];\n        }\n        stack.push(new int[] {price, span});\n        return span;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class StockSpanner {\n    private final Deque<int[]> stack = new ArrayDeque<>();\n    public int next(int price) {",
+    "        int span = 1;",
+    "        while (!stack.isEmpty() && stack.peek()[0] <= price) {\n            span += stack.pop()[1];\n        }",
+    "        stack.push(new int[] {price, span});",
+    "        return span;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class StockSpanner:\n    def __init__(self):",
+   "        self.stack = []",
+   "    def next(self, price: int) -> int:",
+   "        span = 1",
+   "        while self.stack and self.stack[-1][0] <= price:\n            span += self.stack.pop()[1]",
+   "        self.stack.append((price, span))",
+   "        return span"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "online-stock-span",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Graph BFS and DFS",
+   "Stack",
+   "Binary search",
+   "Two pointers"
+  ],
+  "lesson": "stack",
+  "patterns": [
+   "Monotonic stack",
+   "Design"
+  ],
+  "problem": [
+   {
+    "text": "Build `StockSpanner`. `next(price)` takes today's price and returns its span: the number of days in a row, ending today and going back, whose price was at most today's.",
+    "type": "p"
+   },
+   {
+    "input": "next(100), next(80), next(60), next(70), next(60), next(75), next(85)",
+    "output": "1, 1, 1, 2, 1, 4, 6",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "consecutive days",
+   "price at most today's"
+  ]
+ }
+}

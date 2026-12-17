@@ -40,6 +40,61 @@
   "space": "O(n)",
   "why": "One pass."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int best = 1;",
+    "got": "1",
+    "input": "s = \"\"",
+    "kind": "start-value",
+    "line": 5,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 0; i <= s.length(); i++) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"\"",
+    "kind": "comparison",
+    "line": 6,
+    "want": "0",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "best = Math.min(best, i - stack.peek());",
+    "got": "0",
+    "input": "s = \"(()\"",
+    "kind": "min-max",
+    "line": 14,
+    "want": "2",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int longestValidParentheses(String s) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        stack.push(-1);\n        int best = 0;\n        for (int i = 0; i < s.length(); i++) {\n            if (s.charAt(i) == '(') {\n                stack.push(i);\n            } else {\n                stack.pop();\n                if (stack.isEmpty()) {\n                    stack.push(i);\n                } else {\n                    best = Math.max(best, i - stack.peek());\n                }\n            }\n        }\n        return best;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int longestValidParentheses(String s) {",
+    "        Deque<Integer> stack = new ArrayDeque<>();",
+    "        stack.push(-1);",
+    "        int best = 0;",
+    "        for (int i = 0; i < s.length(); i++) {",
+    "            if (s.charAt(i) == '(') {",
+    "                stack.push(i);\n            } else {",
+    "                stack.pop();",
+    "                if (stack.isEmpty()) {",
+    "                    stack.push(i);\n                } else {",
+    "                    best = Math.max(best, i - stack.peek());\n                }\n            }\n        }",
+    "        return best;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def longestValidParentheses(self, s: str) -> int:",

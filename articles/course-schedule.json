@@ -5,12 +5,18 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "There are `numCourses` courses. `prerequisites[i] = [a, b]` means you must take b before a. Return `true` if you can finish every course."
+   },
    "text": "There are `numCourses` courses. `prerequisites[i] = [a, b]` means you must take b before a. Return `True` if you can finish every course.",
    "type": "p"
   },
   {
    "explain": "0 needs 1 and 1 needs 0: a cycle.",
    "input": "numCourses = 2, prerequisites = [[1,0],[0,1]]",
+   "javaText": {
+    "output": "false"
+   },
    "output": "False",
    "type": "example"
   },
@@ -562,6 +568,9 @@
     },
     {
      "caption": "All 5 courses taken (order [0, 1, 2, 3, 4]), so there's no cycle: **True**.",
+     "javaText": {
+      "caption": "All 5 courses taken (order [0, 1, 2, 3, 4]), so there's no cycle: **true**."
+     },
      "parts": [
       {
        "directed": true,
@@ -631,11 +640,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import deque\n\nclass Solution:\n    def canFinish(self, numCourses: int, prerequisites: List[List[int]]) -> bool:\n        after = [[] for _ in range(numCourses)]\n        indegree = [0] * numCourses\n        for course, pre in prerequisites:\n            after[pre].append(course)\n            indegree[course] += 1\n        queue = deque(c for c in range(numCourses) if indegree[c] == 0)\n        taken = 0\n        while queue:\n            c = queue.popleft()\n            taken += 1\n            for nxt in after[c]:\n                indegree[nxt] -= 1\n                if indegree[nxt] == 0:\n                    queue.append(nxt)\n        return taken == numCourses",
+   "java": {
+    "code": "class Solution {\n    public boolean canFinish(\n            int numCourses, int[][] prerequisites) {\n        List<List<Integer>> after = new ArrayList<>();\n        for (int i = 0; i < numCourses; i++) {\n            after.add(new ArrayList<>());\n        }\n        int[] indegree = new int[numCourses];\n        for (int[] p : prerequisites) {\n            after.get(p[1]).add(p[0]);\n            indegree[p[0]]++;\n        }\n        Deque<Integer> queue = new ArrayDeque<>();\n        for (int c = 0; c < numCourses; c++) {\n            if (indegree[c] == 0) {\n                queue.add(c);\n            }\n        }\n        int taken = 0;\n        while (!queue.isEmpty()) {\n            int c = queue.poll();\n            taken++;\n            for (int next : after.get(c)) {\n                indegree[next]--;\n                if (indegree[next] == 0) {\n                    queue.add(next);\n                }\n            }\n        }\n        return taken == numCourses;\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Each pair is [course, pre]. Edge pre → course: finishing pre helps course."
+     },
+     {
+      "line": 13,
+      "text": "ArrayDeque is Java's everyday queue: `add` at the back, `poll` from the front."
+     },
+     {
+      "line": 16,
+      "text": "Courses with nothing left to wait for."
+     },
+     {
+      "line": 30,
+      "text": "Anything not taken is stuck in (or behind) a cycle."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -685,6 +716,9 @@
   },
   {
    "answer": "True: take 0, then 1, then 2.",
+   "javaText": {
+    "answer": "true: take 0, then 1, then 2."
+   },
    "question": "numCourses = 3, prerequisites = [[1,0],[2,1]]?",
    "type": "quiz"
   },

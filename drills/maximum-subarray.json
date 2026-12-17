@@ -40,6 +40,57 @@
   "space": "O(1)",
   "why": "One pass, two variables. This is Kadane's algorithm, and it's the simplest example of dynamic programming you'll see."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int cur = 1;",
+    "got": "4",
+    "input": "nums = [3]",
+    "kind": "start-value",
+    "line": 4,
+    "want": "3",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "cur = 1;",
+    "got": "0",
+    "input": "nums = [-3, -1, -2]",
+    "kind": "start-value",
+    "line": 7,
+    "want": "-1",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "best = Math.min(best, cur);",
+    "got": "-3",
+    "input": "nums = [-3, -1, -2]",
+    "kind": "min-max",
+    "line": 10,
+    "want": "-1",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int maxSubArray(int[] nums) {\n        int best = nums[0];\n        int cur = 0;\n        for (int x : nums) {\n            if (cur < 0) {\n                cur = 0;\n            }\n            cur += x;\n            best = Math.max(best, cur);\n        }\n        return best;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int maxSubArray(int[] nums) {",
+    "        int best = nums[0];",
+    "        int cur = 0;",
+    "        for (int x : nums) {",
+    "            if (cur < 0) {\n                cur = 0;\n            }",
+    "            cur += x;",
+    "            best = Math.max(best, cur);\n        }",
+    "        return best;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:",

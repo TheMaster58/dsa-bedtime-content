@@ -1,0 +1,127 @@
+{
+ "bugs": [
+  {
+   "buggy": "cash, hold = min(cash, hold + p - fee), max(hold, cash - p)",
+   "got": "-2",
+   "input": "prices = [9, 8, 7], fee = 1",
+   "kind": "min-max",
+   "line": 5,
+   "want": "0",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def maxProfit(self, prices: List[int], fee: int) -> int:\n        cash, hold = 0, -prices[0]\n        for p in prices[1:]:\n            cash, hold = max(cash, hold + p - fee), max(hold, cash - p)\n        return cash",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n³)",
+   "O(n)",
+   "O(n · m)",
+   "O(n + m)"
+  ],
+  "space": "O(1)",
+  "why": "Two numbers, updated once per day."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int cash = 1;",
+    "got": "1",
+    "input": "prices = [5], fee = 0",
+    "kind": "start-value",
+    "line": 3,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 1; i <= prices.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "prices = [5], fee = 0",
+    "kind": "comparison",
+    "line": 5,
+    "want": "0",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "int newCash = Math.min(cash, hold + p - fee);",
+    "got": "-2",
+    "input": "prices = [9, 8, 7], fee = 1",
+    "kind": "min-max",
+    "line": 7,
+    "want": "0",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int maxProfit(int[] prices, int fee) {\n        int cash = 0;\n        int hold = -prices[0];\n        for (int i = 1; i < prices.length; i++) {\n            int p = prices[i];\n            int newCash = Math.max(cash, hold + p - fee);\n            hold = Math.max(hold, cash - p);\n            cash = newCash;\n        }\n        return cash;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int maxProfit(int[] prices, int fee) {",
+    "        int cash = 0;",
+    "        int hold = -prices[0];",
+    "        for (int i = 1; i < prices.length; i++) {",
+    "            int p = prices[i];",
+    "            int newCash = Math.max(cash, hold + p - fee);",
+    "            hold = Math.max(hold, cash - p);",
+    "            cash = newCash;\n        }",
+    "        return cash;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     5,
+     6
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def maxProfit(self, prices: List[int], fee: int) -> int:",
+   "        cash, hold = 0, -prices[0]",
+   "        for p in prices[1:]:\n            cash, hold = max(cash, hold + p - fee), max(hold, cash - p)",
+   "        return cash"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Graph BFS and DFS",
+   "Topological sort",
+   "1-D dynamic programming",
+   "Heaps and top-k"
+  ],
+  "lesson": "dp-1d",
+  "patterns": [
+   "DP",
+   "State machine"
+  ],
+  "problem": [
+   {
+    "text": "`prices[i]` is a stock's price on day `i`. You can make as many trades as you like, holding at most one share at a time, and each sale costs `fee`. Return the largest profit.",
+    "type": "p"
+   },
+   {
+    "explain": "Buy at 1, sell at 8 (+5); buy at 4, sell at 9 (+3).",
+    "input": "prices = [1,3,2,8,4,9], fee = 2",
+    "output": "8",
+    "type": "example"
+   },
+   {
+    "input": "prices = [1,3,7,5,10,3], fee = 3",
+    "output": "6",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "fee per sale",
+   "many trades"
+  ]
+ }
+}

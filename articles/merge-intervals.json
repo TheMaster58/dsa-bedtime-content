@@ -338,11 +338,33 @@
    "type": "callout"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:\n        intervals.sort(key=lambda iv: iv[0])\n        merged = []\n        for start, end in intervals:\n            if merged and start <= merged[-1][1]:\n                merged[-1][1] = max(merged[-1][1], end)\n            else:\n                merged.append([start, end])\n        return merged",
+   "java": {
+    "code": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        Arrays.sort(intervals,\n                Comparator.comparingInt(a -> a[0]));\n        List<int[]> out = new ArrayList<>();\n        for (int[] iv : intervals) {\n            int[] last = out.isEmpty() ? null : out.getLast();\n            if (last != null && iv[0] <= last[1]) {\n                last[1] = Math.max(last[1], iv[1]);\n            } else {\n                out.add(new int[] {iv[0], iv[1]});\n            }\n        }\n        return out.toArray(new int[0][]);\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Sort by start time. This is what makes one pass enough."
+     },
+     {
+      "line": 7,
+      "text": "The last merged interval, if any. `getLast` is new in Java 21."
+     },
+     {
+      "line": 8,
+      "text": "Overlaps (or touches) it."
+     },
+     {
+      "line": 9,
+      "text": "max, not iv[1]: [1, 10] absorbing [2, 3] must stay [1, 10]."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

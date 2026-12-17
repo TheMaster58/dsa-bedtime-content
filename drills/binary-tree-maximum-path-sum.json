@@ -40,6 +40,59 @@
   "space": "O(h)",
   "why": "One post-order pass."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "best = 0;",
+    "got": "0",
+    "input": "root = [-3]",
+    "kind": "start-value",
+    "line": 5,
+    "want": "-3",
+    "why": "The starting value should be the smallest int; with `0`, all-negative inputs go wrong."
+   },
+   {
+    "buggy": "if (node != null) {",
+    "got": "-2147483648",
+    "input": "root = [-3]",
+    "kind": "comparison",
+    "line": 11,
+    "want": "-3",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "best = Math.min(best, node.val + left + right);",
+    "got": "-2147483648",
+    "input": "root = [-3]",
+    "kind": "min-max",
+    "line": 16,
+    "want": "-3",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    private int best;\n\n    public int maxPathSum(TreeNode root) {\n        best = Integer.MIN_VALUE;\n        gain(root);\n        return best;\n    }\n\n    private int gain(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        int left = Math.max(gain(node.left), 0);\n        int right = Math.max(gain(node.right), 0);\n        best = Math.max(best, node.val + left + right);\n        return node.val + Math.max(left, right);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private int best;\n    public int maxPathSum(TreeNode root) {",
+    "        best = Integer.MIN_VALUE;",
+    "        gain(root);",
+    "        return best;\n    }",
+    "    private int gain(TreeNode node) {",
+    "        if (node == null) {\n            return 0;\n        }",
+    "        int left = Math.max(gain(node.left), 0);",
+    "        int right = Math.max(gain(node.right), 0);",
+    "        best = Math.max(best, node.val + left + right);",
+    "        return node.val + Math.max(left, right);\n    }\n}"
+   ],
+   "groups": [
+    [
+     6,
+     7
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def maxPathSum(self, root: Optional[TreeNode]) -> int:",

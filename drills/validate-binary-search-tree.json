@@ -40,6 +40,50 @@
   "space": "O(h)",
   "why": "Each node checked once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (node != null) {",
+    "got": "true",
+    "input": "root = [2, 2, 2]",
+    "kind": "comparison",
+    "line": 7,
+    "want": "false",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "return false;",
+    "got": "false",
+    "input": "root = [2, 1, 3]",
+    "kind": "return",
+    "line": 8,
+    "want": "true",
+    "why": "The method returns the opposite answer here."
+   },
+   {
+    "buggy": "if (node.val <= low && node.val >= high) {",
+    "got": "true",
+    "input": "root = [2, 2, 2]",
+    "kind": "logic",
+    "line": 10,
+    "want": "false",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isValidBST(TreeNode root) {\n        return ok(root, Long.MIN_VALUE, Long.MAX_VALUE);\n    }\n\n    private boolean ok(TreeNode node, long low, long high) {\n        if (node == null) {\n            return true;\n        }\n        if (node.val <= low || node.val >= high) {\n            return false;\n        }\n        return ok(node.left, low, node.val)\n                && ok(node.right, node.val, high);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isValidBST(TreeNode root) {",
+    "        return ok(root, Long.MIN_VALUE, Long.MAX_VALUE);\n    }",
+    "    private boolean ok(TreeNode node, long low, long high) {",
+    "        if (node == null) {\n            return true;\n        }",
+    "        if (node.val <= low || node.val >= high) {\n            return false;\n        }",
+    "        return ok(node.left, low, node.val)\n                && ok(node.right, node.val, high);\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def isValidBST(self, root: Optional[TreeNode]) -> bool:",
@@ -68,12 +112,18 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Return `true` if a binary tree is a valid **binary search tree**: every node's left subtree holds only smaller values, its right subtree only larger values, and both subtrees are BSTs too."
+    },
     "text": "Return `True` if a binary tree is a valid **binary search tree**: every node's left subtree holds only smaller values, its right subtree only larger values, and both subtrees are BSTs too.",
     "type": "p"
    },
    {
     "explain": "4 is in 5's right subtree but is smaller than 5.",
     "input": "root = [5,1,4,null,null,3,6]",
+    "javaText": {
+     "output": "false"
+    },
     "output": "False",
     "type": "example"
    }

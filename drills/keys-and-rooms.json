@@ -1,0 +1,143 @@
+{
+ "bugs": [
+  {
+   "buggy": "return len(seen) != len(rooms)",
+   "got": "True",
+   "input": "rooms = [[], [0]]",
+   "kind": "comparison",
+   "line": 10,
+   "want": "False",
+   "why": "The test is inverted: `==` became `!=`."
+  }
+ ],
+ "code": "class Solution:\n    def canVisitAllRooms(self, rooms: List[List[int]]) -> bool:\n        seen = {0}\n        stack = [0]\n        while stack:\n            for key in rooms[stack.pop()]:\n                if key not in seen:\n                    seen.add(key)\n                    stack.append(key)\n        return len(seen) == len(rooms)",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n)",
+   "O(n · m)",
+   "O(n + k)",
+   "O(n + m)"
+  ],
+  "space": "O(n)",
+  "why": "Every room and every key is looked at once."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (stack.isEmpty()) {",
+    "got": "false",
+    "input": "rooms = [[1], [2], [3], []]",
+    "kind": "logic",
+    "line": 8,
+    "want": "true",
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "visited += 2;",
+    "got": "false",
+    "input": "rooms = [[1], [2], [3], []]",
+    "kind": "step",
+    "line": 12,
+    "want": "true",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   },
+   {
+    "buggy": "return visited != rooms.size();",
+    "got": "true",
+    "input": "rooms = [[], [0]]",
+    "kind": "comparison",
+    "line": 17,
+    "want": "false",
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class Solution {\n    public boolean canVisitAllRooms(List<List<Integer>> rooms) {\n        boolean[] seen = new boolean[rooms.size()];\n        seen[0] = true;\n        int visited = 1;\n        Deque<Integer> stack = new ArrayDeque<>();\n        stack.push(0);\n        while (!stack.isEmpty()) {\n            for (int key : rooms.get(stack.pop())) {\n                if (!seen[key]) {\n                    seen[key] = true;\n                    visited++;\n                    stack.push(key);\n                }\n            }\n        }\n        return visited == rooms.size();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean canVisitAllRooms(List<List<Integer>> rooms) {",
+    "        boolean[] seen = new boolean[rooms.size()];",
+    "        seen[0] = true;\n        int visited = 1;",
+    "        Deque<Integer> stack = new ArrayDeque<>();",
+    "        stack.push(0);",
+    "        while (!stack.isEmpty()) {",
+    "            for (int key : rooms.get(stack.pop())) {",
+    "                if (!seen[key]) {",
+    "                    seen[key] = true;",
+    "                    visited++;",
+    "                    stack.push(key);\n                }\n            }\n        }",
+    "        return visited == rooms.size();\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def canVisitAllRooms(self, rooms: List[List[int]]) -> bool:",
+   "        seen = {0}",
+   "        stack = [0]",
+   "        while stack:",
+   "            for key in rooms[stack.pop()]:",
+   "                if key not in seen:",
+   "                    seen.add(key)",
+   "                    stack.append(key)",
+   "        return len(seen) == len(rooms)"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "keys-and-rooms",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Stack",
+   "Tree DFS (and BSTs)",
+   "2-D dynamic programming",
+   "Graph BFS and DFS"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph DFS"
+  ],
+  "problem": [
+   {
+    "text": "There are `n` rooms, and only room 0 is unlocked. `rooms[i]` lists the keys you find in room `i`; key `k` opens room `k`. Can you visit every room?",
+    "type": "p"
+   },
+   {
+    "input": "rooms = [[1],[2],[3],[]]",
+    "output": "true",
+    "type": "example"
+   },
+   {
+    "explain": "Room 2's only key is inside room 2.",
+    "input": "rooms = [[1,3],[3,0,1],[2],[0]]",
+    "output": "false",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "keys open rooms",
+   "visit every room"
+  ]
+ }
+}

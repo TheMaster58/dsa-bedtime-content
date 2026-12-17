@@ -281,11 +281,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def maxProfit(self, prices: List[int]) -> int:\n        hold, sold, rest = -prices[0], float(\"-inf\"), 0\n        for p in prices[1:]:\n            hold, sold, rest = max(hold, rest - p), hold + p, max(rest, sold)\n        return max(sold, rest)",
+   "java": {
+    "code": "class Solution {\n    public int maxProfit(int[] prices) {\n        int hold = -prices[0];\n        int sold = Integer.MIN_VALUE, rest = 0;\n        for (int i = 1; i < prices.length; i++) {\n            int p = prices[i];\n            int newHold = Math.max(hold, rest - p);\n            int newSold = hold + p;\n            int newRest = Math.max(rest, sold);\n            hold = newHold;\n            sold = newSold;\n            rest = newRest;\n        }\n        return Math.max(sold, rest);\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Day 0: buy (−price)…"
+     },
+     {
+      "line": 4,
+      "text": "…or do nothing (rest = 0). You can't have sold yet: MIN_VALUE stands in for −∞, and it's only compared, never added to."
+     },
+     {
+      "line": 7,
+      "text": "Buying needs rest: a sale yesterday forces today's cooldown."
+     },
+     {
+      "line": 9,
+      "text": "Yesterday's sale turns into rest after the cooldown day."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -329,6 +351,9 @@
   },
   {
    "answer": "All three new values must come from yesterday's values, not from ones already updated today.",
+   "javaText": {
+    "question": "Why compute all three new values before assigning any?"
+   },
    "question": "Why is the tuple assignment important?",
    "type": "quiz"
   }

@@ -199,11 +199,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\n\nclass Solution:\n    def kClosest(self, points: List[List[int]], k: int) -> List[List[int]]:\n        heap = []  # (-distance², x, y): farthest kept point on top\n        for x, y in points:\n            heapq.heappush(heap, (-(x * x + y * y), x, y))\n            if len(heap) > k:\n                heapq.heappop(heap)\n        return [[x, y] for _, x, y in heap]",
+   "java": {
+    "code": "class Solution {\n    public int[][] kClosest(int[][] points, int k) {\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(dist(b), dist(a)));\n        for (int[] p : points) {\n            heap.add(p);\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n        return heap.toArray(new int[0][]);\n    }\n\n    private int dist(int[] p) {\n        return p[0] * p[0] + p[1] * p[1];\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "The farthest kept point on top: a max-heap by squared distance."
+     },
+     {
+      "line": 8,
+      "text": "Removes the farthest of the k + 1."
+     },
+     {
+      "line": 15,
+      "text": "Squared distance: no square root needed to compare."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -232,6 +250,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Same idea as Kth Largest: keep the current winners in a heap whose top is the weakest winner: a `PriorityQueue` ordered farthest first, trimmed to k."
+   },
    "style": "remember",
    "text": "Same idea as Kth Largest: keep the current winners in a heap whose top is the weakest winner. `heapq.nsmallest(k, points, key=...)` does it in one line.",
    "title": "Pattern: k best → heap of size k, worst on top",

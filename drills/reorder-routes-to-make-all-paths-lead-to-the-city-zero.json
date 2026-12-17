@@ -1,0 +1,148 @@
+{
+ "bugs": [
+  {
+   "buggy": "seen[0] = False",
+   "got": "1",
+   "input": "n = 3, connections = [[1, 0], [2, 0]]",
+   "kind": "flag",
+   "line": 8,
+   "want": "0",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "if seen[nxt]:",
+   "got": "0",
+   "input": "n = 2, connections = [[0, 1]]",
+   "kind": "logic",
+   "line": 13,
+   "want": "1",
+   "why": "A `not` went missing, so the test is inverted."
+  }
+ ],
+ "code": "class Solution:\n    def minReorder(self, n: int, connections: List[List[int]]) -> int:\n        adj = [[] for _ in range(n)]\n        for a, b in connections:\n            adj[a].append((b, 1))\n            adj[b].append((a, 0))\n        seen = [False] * n\n        seen[0] = True\n        stack, flips = [0], 0\n        while stack:\n            city = stack.pop()\n            for nxt, cost in adj[city]:\n                if not seen[nxt]:\n                    seen[nxt] = True\n                    flips += cost\n                    stack.append(nxt)\n        return flips",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(log n)",
+   "O(k log n)",
+   "O(n²)"
+  ],
+  "space": "O(n)",
+  "why": "n − 1 roads, each stored twice and crossed once."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "seen[0] = false;",
+    "got": "1",
+    "input": "n = 3, connections = [[1, 0], [2, 0]]",
+    "kind": "flag",
+    "line": 12,
+    "want": "0",
+    "why": "A flag is set to the wrong value."
+   },
+   {
+    "buggy": "int flips = 1;",
+    "got": "2",
+    "input": "n = 2, connections = [[0, 1]]",
+    "kind": "start-value",
+    "line": 15,
+    "want": "1",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "while (stack.isEmpty()) {",
+    "got": "0",
+    "input": "n = 2, connections = [[0, 1]]",
+    "kind": "logic",
+    "line": 16,
+    "want": "1",
+    "why": "A `!` went missing, so the test is inverted."
+   }
+  ],
+  "code": "class Solution {\n    public int minReorder(int n, int[][] connections) {\n        List<List<int[]>> adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            adj.add(new ArrayList<>());\n        }\n        for (int[] c : connections) {\n            adj.get(c[0]).add(new int[] {c[1], 1});\n            adj.get(c[1]).add(new int[] {c[0], 0});\n        }\n        boolean[] seen = new boolean[n];\n        seen[0] = true;\n        Deque<Integer> stack = new ArrayDeque<>();\n        stack.push(0);\n        int flips = 0;\n        while (!stack.isEmpty()) {\n            int city = stack.pop();\n            for (int[] e : adj.get(city)) {\n                if (!seen[e[0]]) {\n                    seen[e[0]] = true;\n                    flips += e[1];\n                    stack.push(e[0]);\n                }\n            }\n        }\n        return flips;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int minReorder(int n, int[][] connections) {",
+    "        List<List<int[]>> adj = new ArrayList<>();",
+    "        for (int i = 0; i < n; i++) {\n            adj.add(new ArrayList<>());\n        }",
+    "        for (int[] c : connections) {\n            adj.get(c[0]).add(new int[] {c[1], 1});",
+    "            adj.get(c[1]).add(new int[] {c[0], 0});\n        }",
+    "        boolean[] seen = new boolean[n];\n        seen[0] = true;",
+    "        Deque<Integer> stack = new ArrayDeque<>();\n        stack.push(0);\n        int flips = 0;",
+    "        while (!stack.isEmpty()) {\n            int city = stack.pop();",
+    "            for (int[] e : adj.get(city)) {",
+    "                if (!seen[e[0]]) {\n                    seen[e[0]] = true;\n                    flips += e[1];",
+    "                    stack.push(e[0]);\n                }\n            }\n        }",
+    "        return flips;\n    }\n}"
+   ],
+   "groups": [
+    [
+     5,
+     6
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def minReorder(self, n: int, connections: List[List[int]]) -> int:",
+   "        adj = [[] for _ in range(n)]",
+   "        for a, b in connections:\n            adj[a].append((b, 1))",
+   "            adj[b].append((a, 0))",
+   "        seen = [False] * n\n        seen[0] = True",
+   "        stack, flips = [0], 0\n        while stack:",
+   "            city = stack.pop()\n            for nxt, cost in adj[city]:",
+   "                if not seen[nxt]:",
+   "                    seen[nxt] = True",
+   "                    flips += cost",
+   "                    stack.append(nxt)",
+   "        return flips"
+  ],
+  "groups": [
+   [
+    8,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "reorder-routes-to-make-all-paths-lead-to-the-city-zero",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Binary search",
+   "Graph BFS and DFS",
+   "1-D dynamic programming",
+   "Union-find"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph DFS"
+  ],
+  "problem": [
+   {
+    "text": "`n` cities and `n - 1` one-way roads form a tree. `connections[i] = [a, b]` is a road from `a` to `b`. Return the fewest roads to reverse so every city can reach city 0.",
+    "type": "p"
+   },
+   {
+    "explain": "Reverse 0→1, 1→3 and 4→5.",
+    "input": "n = 6, connections = [[0,1],[1,3],[2,3],[4,0],[4,5]]",
+    "output": "3",
+    "type": "example"
+   },
+   {
+    "input": "n = 3, connections = [[1,0],[2,0]]",
+    "output": "0",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "one-way roads",
+   "tree",
+   "reach city 0"
+  ]
+ }
+}

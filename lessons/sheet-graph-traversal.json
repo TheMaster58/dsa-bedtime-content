@@ -23,6 +23,10 @@
   },
   {
    "code": "from collections import deque\n\ndef bfs(grid, start):\n    rows, cols = len(grid), len(grid[0])\n    seen = {start}\n    queue = deque([start])\n    while queue:\n        r, c = queue.popleft()\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in seen:\n                seen.add((nr, nc))          # mark when queued\n                queue.append((nr, nc))\n    return seen",
+   "java": {
+    "code": "boolean[][] bfs(int[][] grid, int sr, int sc) {\n    int rows = grid.length, cols = grid[0].length;\n    int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n    boolean[][] seen = new boolean[rows][cols];\n    Deque<int[]> queue = new ArrayDeque<>();\n    seen[sr][sc] = true;\n    queue.offer(new int[] {sr, sc});\n    while (!queue.isEmpty()) {\n        int[] cell = queue.poll();\n        for (int[] d : dirs) {\n            int nr = cell[0] + d[0], nc = cell[1] + d[1];\n            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols\n                    && !seen[nr][nc]) {\n                seen[nr][nc] = true;  // mark when queued\n                queue.offer(new int[] {nr, nc});\n            }\n        }\n    }\n    return seen;\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -49,7 +53,12 @@
     "**Shortest Path to Get Food** · O(rows · cols) time · O(rows · cols) space",
     "**Minimum Knight Moves** · O(|x| · |y|) time · O(|x| · |y|) space",
     "**All Nodes Distance K in Binary Tree** · O(n) time · O(n) space",
-    "**Bus Routes** · O(total stops on all routes) time · O(total stops) space"
+    "**Bus Routes** · O(total stops on all routes) time · O(total stops) space",
+    "**Keys and Rooms** · O(n + k) time · O(n) space",
+    "**Number of Provinces** · O(n²) time · O(n) space",
+    "**Reorder Routes to Make All Paths Lead to the City Zero** · O(n) time · O(n) space",
+    "**Evaluate Division** · O(q · (v + e)) time · O(v + e) space",
+    "**Nearest Exit from Entrance in Maze** · O(m · n) time · O(m · n) space"
    ],
    "type": "bullets"
   },
@@ -62,6 +71,12 @@
     "Marking visited when popping instead of when pushing (cells get queued twice).",
     "Recursive DFS on big grids hitting the recursion limit."
    ],
+   "javaText": {
+    "items": [
+     "Marking visited when popping instead of when pushing (cells get queued twice).",
+     "Recursive DFS on big grids overflowing Java's call stack."
+    ]
+   },
    "type": "bullets"
   }
  ],

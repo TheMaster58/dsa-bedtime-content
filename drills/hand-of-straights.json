@@ -40,6 +40,65 @@
   "space": "O(n)",
   "why": "Sorting the distinct values; each run is removed in O(groupSize)."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "return true;",
+    "got": "true",
+    "input": "hand = [1, 2, 3, 4, 5], groupSize = 4",
+    "kind": "return",
+    "line": 4,
+    "want": "false",
+    "why": "The method returns the opposite answer here."
+   },
+   {
+    "buggy": "for (int y = x; y <= x + groupSize; y++) {",
+    "got": "false",
+    "input": "hand = [1, 1, 2, 2, 3, 3], groupSize = 3",
+    "kind": "comparison",
+    "line": 15,
+    "want": "true",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "count.put(y, have + need);",
+    "got": "false",
+    "input": "hand = [1, 1, 2, 2, 3, 3], groupSize = 3",
+    "kind": "arithmetic",
+    "line": 20,
+    "want": "true",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isNStraightHand(int[] hand, int groupSize) {\n        if (hand.length % groupSize != 0) {\n            return false;\n        }\n        TreeMap<Integer, Integer> count = new TreeMap<>();\n        for (int x : hand) {\n            count.merge(x, 1, Integer::sum);\n        }\n        for (int x : count.keySet()) {\n            int need = count.get(x);\n            if (need == 0) {\n                continue;\n            }\n            for (int y = x; y < x + groupSize; y++) {\n                int have = count.getOrDefault(y, 0);\n                if (have < need) {\n                    return false;\n                }\n                count.put(y, have - need);\n            }\n        }\n        return true;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isNStraightHand(int[] hand, int groupSize) {",
+    "        if (hand.length % groupSize != 0) {\n            return false;\n        }",
+    "        TreeMap<Integer, Integer> count = new TreeMap<>();",
+    "        for (int x : hand) {\n            count.merge(x, 1, Integer::sum);\n        }",
+    "        for (int x : count.keySet()) {",
+    "            int need = count.get(x);",
+    "            if (need == 0) {\n                continue;\n            }",
+    "            for (int y = x; y < x + groupSize; y++) {",
+    "                int have = count.getOrDefault(y, 0);",
+    "                if (have < need) {\n                    return false;\n                }",
+    "                count.put(y, have - need);\n            }\n        }",
+    "        return true;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     6,
+     7
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import Counter",

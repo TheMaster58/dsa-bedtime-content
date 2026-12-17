@@ -11,6 +11,47 @@
   "space": "O(n)",
   "why": "Counting is O(n); selecting k with a heap is O(n log k)."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (heap.size() >= k) {",
+    "got": "[\"i\"]",
+    "input": "words = [\"i\", \"love\", \"leetcode\", \"i\", \"love\", \"coding\"], k = 2",
+    "kind": "comparison",
+    "line": 17,
+    "want": "[\"i\", \"love\"]",
+    "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "while (heap.isEmpty()) {",
+    "got": "[]",
+    "input": "words = [\"i\", \"love\", \"leetcode\", \"i\", \"love\", \"coding\"], k = 2",
+    "kind": "logic",
+    "line": 22,
+    "want": "[\"i\", \"love\"]",
+    "why": "A `!` went missing, so the test is inverted."
+   }
+  ],
+  "code": "class Solution {\n    public List<String> topKFrequent(String[] words, int k) {\n        Map<String, Integer> count = new HashMap<>();\n        for (String w : words) {\n            count.merge(w, 1, Integer::sum);\n        }\n        PriorityQueue<String> heap = new PriorityQueue<>(\n                (a, b) -> {\n                    int ca = count.get(a), cb = count.get(b);\n                    if (ca != cb) {\n                        return Integer.compare(ca, cb);\n                    }\n                    return b.compareTo(a);\n                });\n        for (String w : count.keySet()) {\n            heap.add(w);\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n        List<String> res = new ArrayList<>();\n        while (!heap.isEmpty()) {\n            res.add(heap.poll());\n        }\n        Collections.reverse(res);\n        return res;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<String> topKFrequent(String[] words, int k) {",
+    "        Map<String, Integer> count = new HashMap<>();",
+    "        for (String w : words) {\n            count.merge(w, 1, Integer::sum);\n        }",
+    "        PriorityQueue<String> heap = new PriorityQueue<>(\n                (a, b) -> {",
+    "                    int ca = count.get(a), cb = count.get(b);",
+    "                    if (ca != cb) {\n                        return Integer.compare(ca, cb);\n                    }",
+    "                    return b.compareTo(a);\n                });",
+    "        for (String w : count.keySet()) {\n            heap.add(w);\n            if (heap.size() > k) {",
+    "                heap.poll();\n            }\n        }",
+    "        List<String> res = new ArrayList<>();",
+    "        while (!heap.isEmpty()) {\n            res.add(heap.poll());\n        }",
+    "        Collections.reverse(res);\n        return res;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import heapq",

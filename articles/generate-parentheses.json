@@ -470,11 +470,25 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def generateParenthesis(self, n: int) -> List[str]:\n        res = []\n\n        def go(path, opened, closed):\n            if len(path) == 2 * n:\n                res.append(path)\n                return\n            if opened < n:\n                go(path + \"(\", opened + 1, closed)\n            if closed < opened:\n                go(path + \")\", opened, closed + 1)\n\n        go(\"\", 0, 0)\n        return res",
+   "java": {
+    "code": "class Solution {\n    private List<String> res;\n    private int n;\n\n    public List<String> generateParenthesis(int n) {\n        this.n = n;\n        res = new ArrayList<>();\n        go(\"\", 0, 0);\n        return res;\n    }\n\n    private void go(String path, int opened, int closed) {\n        if (path.length() == 2 * n) {\n            res.add(path);\n            return;\n        }\n        if (opened < n) {\n            go(path + \"(\", opened + 1, closed);\n        }\n        if (closed < opened) {\n            go(path + \")\", opened, closed + 1);\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 18,
+      "text": "Strings can't change, so `path + \"(\"` is a new string and there's nothing to undo."
+     },
+     {
+      "line": 20,
+      "text": "Never close more than you've opened, or the prefix is already broken."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

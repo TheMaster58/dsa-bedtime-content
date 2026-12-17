@@ -40,6 +40,61 @@
   "space": "O(target)",
   "why": "At most target + 1 distinct sums, updated once per number."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int total = 1;",
+    "got": "false",
+    "input": "nums = [1, 5, 11, 5]",
+    "kind": "start-value",
+    "line": 3,
+    "want": "true",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "if (total % 2 != 1) {",
+    "got": "false",
+    "input": "nums = [1, 5, 11, 5]",
+    "kind": "comparison",
+    "line": 7,
+    "want": "true",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "return true;",
+    "got": "true",
+    "input": "nums = [1, 2, 3, 5]",
+    "kind": "return",
+    "line": 8,
+    "want": "false",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    public boolean canPartition(int[] nums) {\n        int total = 0;\n        for (int x : nums) {\n            total += x;\n        }\n        if (total % 2 == 1) {\n            return false;\n        }\n        int target = total / 2;\n        Set<Integer> sums = new HashSet<>(Set.of(0));\n        for (int x : nums) {\n            List<Integer> added = new ArrayList<>();\n            for (int s : sums) {\n                if (s + x <= target) {\n                    added.add(s + x);\n                }\n            }\n            sums.addAll(added);\n            if (sums.contains(target)) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean canPartition(int[] nums) {",
+    "        int total = 0;",
+    "        for (int x : nums) {\n            total += x;\n        }",
+    "        if (total % 2 == 1) {\n            return false;\n        }",
+    "        int target = total / 2;",
+    "        Set<Integer> sums = new HashSet<>(Set.of(0));",
+    "        for (int x : nums) {\n            List<Integer> added = new ArrayList<>();",
+    "            for (int s : sums) {\n                if (s + x <= target) {",
+    "                    added.add(s + x);\n                }\n            }",
+    "            sums.addAll(added);\n            if (sums.contains(target)) {",
+    "                return true;\n            }\n        }",
+    "        return false;\n    }\n}"
+   ],
+   "groups": [
+    [
+     3,
+     5
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def canPartition(self, nums: List[int]) -> bool:",
@@ -80,6 +135,9 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Given positive integers `nums`, return true if they can be split into two groups with equal sums."
+    },
     "text": "Given positive integers `nums`, return True if they can be split into two groups with equal sums.",
     "type": "p"
    },

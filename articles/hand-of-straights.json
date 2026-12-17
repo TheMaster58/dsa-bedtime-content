@@ -192,6 +192,21 @@
     },
     {
      "caption": "Every card fits in a group: True.",
+     "javaText": {
+      "caption": "Every card fits in a group: true.",
+      "parts": [
+       {
+        "items": [
+         [
+          "answer",
+          "true",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "items": [
@@ -209,11 +224,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import Counter\n\nclass Solution:\n    def isNStraightHand(self, hand: List[int], groupSize: int) -> bool:\n        if len(hand) % groupSize:\n            return False\n        count = Counter(hand)\n        for x in sorted(count):\n            need = count[x]\n            if need == 0:\n                continue\n            for y in range(x, x + groupSize):\n                if count[y] < need:\n                    return False\n                count[y] -= need\n        return True",
+   "java": {
+    "code": "class Solution {\n    public boolean isNStraightHand(int[] hand, int groupSize) {\n        if (hand.length % groupSize != 0) {\n            return false;\n        }\n        TreeMap<Integer, Integer> count = new TreeMap<>();\n        for (int x : hand) {\n            count.merge(x, 1, Integer::sum);\n        }\n        for (int x : count.keySet()) {\n            int need = count.get(x);\n            if (need == 0) {\n                continue;\n            }\n            for (int y = x; y < x + groupSize; y++) {\n                int have = count.getOrDefault(y, 0);\n                if (have < need) {\n                    return false;\n                }\n                count.put(y, have - need);\n            }\n        }\n        return true;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Quick reject: the cards can't divide evenly."
+     },
+     {
+      "line": 6,
+      "text": "A TreeMap keeps its keys sorted, so we can walk the cards from smallest up."
+     },
+     {
+      "line": 11,
+      "text": "Every remaining copy of x must start its own run."
+     },
+     {
+      "line": 18,
+      "text": "A missing card breaks a run."
+     },
+     {
+      "line": 20,
+      "text": "Changing a value (not adding a key) is safe while looping over the keys."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -257,6 +298,9 @@
   },
   {
    "answer": "False: 5 cards can't form groups of 4.",
+   "javaText": {
+    "answer": "false: 5 cards can't form groups of 4."
+   },
    "question": "hand = [1, 2, 3, 4, 5], groupSize = 4?",
    "type": "quiz"
   }

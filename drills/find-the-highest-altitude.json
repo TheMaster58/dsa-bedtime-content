@@ -1,0 +1,132 @@
+{
+ "bugs": [
+  {
+   "buggy": "altitude = highest = 1",
+   "got": "4",
+   "input": "gain = [3]",
+   "kind": "start-value",
+   "line": 3,
+   "want": "3",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "highest = min(highest, altitude)",
+   "got": "0",
+   "input": "gain = [3]",
+   "kind": "min-max",
+   "line": 6,
+   "want": "3",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def largestAltitude(self, gain: List[int]) -> int:\n        altitude = highest = 0\n        for g in gain:\n            altitude += g\n            highest = max(highest, altitude)\n        return highest",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(k log n)",
+   "O(n log n)",
+   "O(n · m)"
+  ],
+  "space": "O(1)",
+  "why": "One pass."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int altitude = 1;",
+    "got": "4",
+    "input": "gain = [3]",
+    "kind": "start-value",
+    "line": 3,
+    "want": "3",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "int highest = 1;",
+    "got": "1",
+    "input": "gain = [-4, -3, -2, -1, 4, 3, 2]",
+    "kind": "start-value",
+    "line": 4,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "highest = Math.min(highest, altitude);",
+    "got": "0",
+    "input": "gain = [3]",
+    "kind": "min-max",
+    "line": 7,
+    "want": "3",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int largestAltitude(int[] gain) {\n        int altitude = 0;\n        int highest = 0;\n        for (int g : gain) {\n            altitude += g;\n            highest = Math.max(highest, altitude);\n        }\n        return highest;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int largestAltitude(int[] gain) {",
+    "        int altitude = 0;",
+    "        int highest = 0;",
+    "        for (int g : gain) {",
+    "            altitude += g;",
+    "            highest = Math.max(highest, altitude);\n        }",
+    "        return highest;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def largestAltitude(self, gain: List[int]) -> int:",
+   "        altitude = highest = 0",
+   "        for g in gain:",
+   "            altitude += g",
+   "            highest = max(highest, altitude)",
+   "        return highest"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "find-the-highest-altitude",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Topological sort",
+   "Tries",
+   "Prefix and suffix",
+   "Binary search"
+  ],
+  "lesson": "prefix-sums",
+  "patterns": [
+   "Prefix sums"
+  ],
+  "problem": [
+   {
+    "text": "A biker starts at altitude 0. `gain[i]` is the change in altitude between point `i` and point `i + 1`. Return the highest altitude of any point.",
+    "type": "p"
+   },
+   {
+    "explain": "The altitudes are 0, −5, −4, 1, 1, −6.",
+    "input": "gain = [-5,1,5,0,-7]",
+    "output": "1",
+    "type": "example"
+   },
+   {
+    "explain": "Every later point is lower than the start.",
+    "input": "gain = [-4,-3,-2,-1,4,3,2]",
+    "output": "0",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "running total",
+   "highest point"
+  ]
+ }
+}

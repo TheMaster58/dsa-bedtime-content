@@ -40,6 +40,55 @@
   "space": "O(h)",
   "why": "Each node is visited at most once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (root == null || root != p || root == q) {",
+    "got": "2",
+    "input": "root = [1, 2], p = 1, q = 2",
+    "kind": "comparison",
+    "line": 4,
+    "want": "1",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "TreeNode left = lowestCommonAncestor(root.right, p, q);",
+    "got": "null",
+    "input": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 5, q = 4",
+    "kind": "left-right",
+    "line": 7,
+    "want": "5",
+    "why": "`.left` became `.right`: it follows the wrong child."
+   },
+   {
+    "buggy": "if (left != null || right != null) {",
+    "got": "3",
+    "input": "root = [3, 5, 1, 6, 2, 0, 8, null, null, 7, 4], p = 5, q = 4",
+    "kind": "logic",
+    "line": 9,
+    "want": "5",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    public TreeNode lowestCommonAncestor(\n            TreeNode root, TreeNode p, TreeNode q) {\n        if (root == null || root == p || root == q) {\n            return root;\n        }\n        TreeNode left = lowestCommonAncestor(root.left, p, q);\n        TreeNode right = lowestCommonAncestor(root.right, p, q);\n        if (left != null && right != null) {\n            return root;\n        }\n        return left != null ? left : right;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public TreeNode lowestCommonAncestor(\n            TreeNode root, TreeNode p, TreeNode q) {",
+    "        if (root == null || root == p || root == q) {\n            return root;\n        }",
+    "        TreeNode left = lowestCommonAncestor(root.left, p, q);",
+    "        TreeNode right = lowestCommonAncestor(root.right, p, q);",
+    "        if (left != null && right != null) {\n            return root;\n        }",
+    "        return left != null ? left : right;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':",

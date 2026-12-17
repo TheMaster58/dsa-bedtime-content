@@ -288,11 +288,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def longestConsecutive(self, nums: List[int]) -> int:\n        s = set(nums)\n        best = 0\n        for n in s:\n            if n - 1 not in s:           # n starts a run\n                length = 1\n                while n + length in s:\n                    length += 1\n                best = max(best, length)\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int longestConsecutive(int[] nums) {\n        Set<Integer> set = new HashSet<>();\n        for (int x : nums) {\n            set.add(x);\n        }\n        int best = 0;\n        for (int n : set) {\n            if (!set.contains(n - 1)) {\n                int length = 1;\n                while (set.contains(n + length)) {\n                    length++;\n                }\n                best = Math.max(best, length);\n            }\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Looping over the set also skips duplicate values."
+     },
+     {
+      "line": 9,
+      "text": "n starts a run. This check keeps it O(n): runs are only counted from their start."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

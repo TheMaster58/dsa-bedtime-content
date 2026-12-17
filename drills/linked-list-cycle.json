@@ -40,6 +40,57 @@
   "space": "O(1)",
   "why": "Before the cycle, slow takes at most n steps; inside it, fast closes the gap by one node per step. Two pointers, no set."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (fast != null || fast.next != null) {",
+    "got": "raises NullPointerException",
+    "input": "[], -1",
+    "kind": "logic",
+    "line": 4,
+    "want": "false",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "fast = fast.next;",
+    "got": "true",
+    "input": "[3, -4], -1",
+    "kind": "pointer",
+    "line": 6,
+    "want": "false",
+    "why": "`.next.next` became `.next`: the pointer moves one step instead of two."
+   },
+   {
+    "buggy": "return true;",
+    "got": "true",
+    "input": "[], -1",
+    "kind": "return",
+    "line": 11,
+    "want": "false",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    public boolean hasCycle(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n            if (slow == fast) {\n                return true;\n            }\n        }\n        return false;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean hasCycle(ListNode head) {",
+    "        ListNode slow = head, fast = head;",
+    "        while (fast != null && fast.next != null) {",
+    "            slow = slow.next;",
+    "            fast = fast.next.next;",
+    "            if (slow == fast) {",
+    "                return true;\n            }\n        }",
+    "        return false;\n    }\n}"
+   ],
+   "groups": [
+    [
+     3,
+     4
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def hasCycle(self, head: Optional[ListNode]) -> bool:",
@@ -73,11 +124,17 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Return `true` if the linked list has a **cycle**: following `next` from the head eventually revisits a node. Can you do it with O(1) memory?"
+    },
     "text": "Return `True` if the linked list has a **cycle**: following `next` from the head eventually revisits a node. Can you do it with O(1) memory?",
     "type": "p"
    },
    {
     "input": "1 → 2 → 3 → 4 → 5 → 6 → (back to 3)",
+    "javaText": {
+     "output": "true"
+    },
     "output": "True",
     "type": "example"
    }

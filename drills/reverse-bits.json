@@ -31,6 +31,41 @@
   "space": "O(1)",
   "why": "Always 32 steps, whatever the input."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int result = 1;",
+    "got": "-1073741825",
+    "input": "n = 4294967293",
+    "kind": "start-value",
+    "line": 3,
+    "want": "3221225471",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 0; i <= 32; i++) {",
+    "got": "1928352384",
+    "input": "n = 43261596",
+    "kind": "comparison",
+    "line": 4,
+    "want": "964176192",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public int reverseBits(int n) {\n        int result = 0;\n        for (int i = 0; i < 32; i++) {\n            result = (result << 1) | (n & 1);\n            n >>>= 1;\n        }\n        return result;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int reverseBits(int n) {",
+    "        int result = 0;",
+    "        for (int i = 0; i < 32; i++) {",
+    "            result = (result << 1) | (n & 1);",
+    "            n >>>= 1;\n        }",
+    "        return result;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def reverseBits(self, n: int) -> int:",

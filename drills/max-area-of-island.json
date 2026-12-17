@@ -40,6 +40,61 @@
   "space": "O(rows · cols)",
   "why": "Each cell is sunk once; recursion can go as deep as one big island."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int best = 1;",
+    "got": "1",
+    "input": "grid = [[0, 0]]",
+    "kind": "start-value",
+    "line": 6,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "best = Math.min(best, area(r, c));",
+    "got": "0",
+    "input": "grid = [[0, 0, 1, 0, 0, 0], [1, 1, 0, 0, 1, 1], [0, 1, 0, 1, 1, 0], [0, 0, 0, 0, 1, 0]]",
+    "kind": "min-max",
+    "line": 9,
+    "want": "5",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   },
+   {
+    "buggy": "|| c >= grid[0].length || grid[r][c] != 0) {",
+    "got": "raises StackOverflowError",
+    "input": "grid = [[0, 0]]",
+    "kind": "comparison",
+    "line": 17,
+    "want": "0",
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class Solution {\n    private int[][] grid;\n\n    public int maxAreaOfIsland(int[][] grid) {\n        this.grid = grid;\n        int best = 0;\n        for (int r = 0; r < grid.length; r++) {\n            for (int c = 0; c < grid[0].length; c++) {\n                best = Math.max(best, area(r, c));\n            }\n        }\n        return best;\n    }\n\n    private int area(int r, int c) {\n        if (r < 0 || c < 0 || r >= grid.length\n                || c >= grid[0].length || grid[r][c] == 0) {\n            return 0;\n        }\n        grid[r][c] = 0;\n        return 1 + area(r + 1, c) + area(r - 1, c)\n                + area(r, c + 1) + area(r, c - 1);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private int[][] grid;\n    public int maxAreaOfIsland(int[][] grid) {",
+    "        this.grid = grid;",
+    "        int best = 0;",
+    "        for (int r = 0; r < grid.length; r++) {",
+    "            for (int c = 0; c < grid[0].length; c++) {",
+    "                best = Math.max(best, area(r, c));\n            }\n        }",
+    "        return best;\n    }",
+    "    private int area(int r, int c) {",
+    "        if (r < 0 || c < 0 || r >= grid.length\n                || c >= grid[0].length || grid[r][c] == 0) {",
+    "            return 0;\n        }",
+    "        grid[r][c] = 0;",
+    "        return 1 + area(r + 1, c) + area(r - 1, c)\n                + area(r, c + 1) + area(r, c - 1);\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def maxAreaOfIsland(self, grid: List[List[int]]) -> int:",

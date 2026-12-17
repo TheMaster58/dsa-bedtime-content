@@ -150,11 +150,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def rob(self, nums: List[int]) -> int:\n        def line(houses):\n            prev2, prev1 = 0, 0\n            for x in houses:\n                prev2, prev1 = prev1, max(prev1, prev2 + x)\n            return prev1\n\n        if len(nums) == 1:\n            return nums[0]\n        return max(line(nums[1:]), line(nums[:-1]))",
+   "java": {
+    "code": "class Solution {\n    public int rob(int[] nums) {\n        int n = nums.length;\n        if (n == 1) {\n            return nums[0];\n        }\n        return Math.max(line(nums, 1, n - 1),\n                line(nums, 0, n - 2));\n    }\n\n    private int line(int[] nums, int from, int to) {\n        int prev2 = 0, prev1 = 0;\n        for (int i = from; i <= to; i++) {\n            int cur = Math.max(prev1, prev2 + nums[i]);\n            prev2 = prev1;\n            prev1 = cur;\n        }\n        return prev1;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "With one house, both ranges below would be empty, so handle it directly."
+     },
+     {
+      "line": 7,
+      "text": "Skip the first house, or skip the last one."
+     },
+     {
+      "line": 11,
+      "text": "Exactly the House Robber solution, on houses from..to. Indexes avoid copying the array."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -177,6 +195,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "why": "Two linear passes over index ranges, with no copies: O(1) extra space."
+   },
    "space": "O(n)",
    "time": "O(n)",
    "type": "complexity",
@@ -203,6 +224,9 @@
   },
   {
    "answer": "nums[1:] and nums[:-1] would both be empty, giving 0 instead of nums[0].",
+   "javaText": {
+    "answer": "Both ranges (1 to n − 1 and 0 to n − 2) would be empty, giving 0 instead of nums[0]."
+   },
    "question": "Why isn't the single-house case covered by the formula?",
    "type": "quiz"
   }

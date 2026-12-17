@@ -1,0 +1,271 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Find the contiguous subarray of length `k` with the largest average and return that average.",
+   "type": "p"
+  },
+  {
+   "explain": "(12 − 5 − 6 + 50) / 4 = 51 / 4.",
+   "input": "nums = [1,12,-5,-6,50,3], k = 4",
+   "output": "12.75",
+   "type": "example"
+  },
+  {
+   "input": "nums = [5], k = 1",
+   "output": "5.0",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Every window has the same length, so the largest average belongs to the largest sum. Moving the window one step changes its sum by the number coming in minus the number going out, so each step costs O(1) instead of re-adding k numbers.",
+   "title": "Compare sums, divide once",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Sum the first 4 numbers: 2. Then slide: add the number coming in, subtract the one going out.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "window"
+       },
+       "values": [
+        "1",
+        "12",
+        "-5",
+        "-6",
+        "50",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "sum",
+         "2",
+         "hot"
+        ],
+        [
+         "best",
+         "2"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "2",
+       "50",
+       "51",
+       "54"
+      ],
+      "question": "What is best after this step?"
+     },
+     "caption": "In 50, out 1: sum = 51.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "dim",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "values": [
+        "1",
+        "12",
+        "-5",
+        "-6",
+        "50",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "sum",
+         "51",
+         "hot"
+        ],
+        [
+         "best",
+         "51"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "In 3, out 12: sum = 42.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "1": "dim",
+        "2": "window",
+        "3": "window",
+        "4": "window",
+        "5": "active"
+       },
+       "values": [
+        "1",
+        "12",
+        "-5",
+        "-6",
+        "50",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "sum",
+         "42",
+         "hot"
+        ],
+        [
+         "best",
+         "51"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Best sum 51, so the best average is 51 / 4 = 12.75.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "12",
+        "-5",
+        "-6",
+        "50",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "12.75",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def findMaxAverage(self, nums: List[int], k: int) -> float:\n        window = sum(nums[:k])\n        best = window\n        for i in range(k, len(nums)):\n            window += nums[i] - nums[i - k]\n            best = max(best, window)\n        return best / k",
+   "java": {
+    "code": "class Solution {\n    public double findMaxAverage(int[] nums, int k) {\n        int window = 0;\n        for (int i = 0; i < k; i++) {\n            window += nums[i];\n        }\n        int best = window;\n        for (int i = k; i < nums.length; i++) {\n            window += nums[i] - nums[i - k];\n            best = Math.max(best, window);\n        }\n        return (double) best / k;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "The first window, summed once."
+     },
+     {
+      "line": 9,
+      "text": "nums[i] comes in; nums[i - k] leaves."
+     },
+     {
+      "line": 12,
+      "text": "Cast first, or integer division drops the fraction."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "The first window, summed once."
+    },
+    {
+     "line": 6,
+     "text": "nums[i] comes in; nums[i - k] leaves."
+    },
+    {
+     "line": 8,
+     "text": "Divide only at the end, once."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each number enters and leaves the window once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Keep a running total for the window and update it by what enters and leaves, instead of recomputing.",
+   "title": "Pattern: fixed-size sliding window",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "-1.5: the best window is [-1, -2].",
+   "question": "nums = [-1,-2,-3], k = 2?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Sliding Window",
+ "minutes": 5,
+ "patterns": [
+  "Sliding window"
+ ],
+ "schema": 2,
+ "signals": [
+  "length k",
+  "largest average"
+ ],
+ "slug": "maximum-average-subarray-i",
+ "tagline": "Fixed-size window: add the new number, drop the old one.",
+ "title": "Maximum Average Subarray I"
+}

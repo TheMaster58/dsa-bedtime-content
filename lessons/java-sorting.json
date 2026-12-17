@@ -1,0 +1,74 @@
+{
+ "blocks": [
+  {
+   "text": "`Arrays.sort(int[])` sorts primitives in O(n log n), but takes no comparator. To sort in another order, or to sort arrays of arrays and objects, pass a comparator to `Arrays.sort` or `list.sort`.",
+   "type": "p"
+  },
+  {
+   "code": "int[] nums = {5, 2, 9, 1};\nArrays.sort(nums);\nSystem.out.println(Arrays.toString(nums));  // [1, 2, 5, 9]\nInteger[] boxed = {5, 2, 9, 1};\nArrays.sort(boxed, Collections.reverseOrder());\nSystem.out.println(Arrays.toString(boxed));  // [9, 5, 2, 1]\nList<String> words =\n        new ArrayList<>(List.of(\"pear\", \"fig\", \"apple\"));\nwords.sort(Comparator.comparingInt(String::length));\nSystem.out.println(words);  // [fig, pear, apple]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Sorting intervals",
+   "type": "heading"
+  },
+  {
+   "code": "int[][] iv = {{8, 10}, {1, 3}, {2, 6}};\nArrays.sort(iv, (x, y) -> Integer.compare(x[0], y[0]));\nSystem.out.println(Arrays.deepToString(iv));\n// [[1, 3], [2, 6], [8, 10]]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Ties: thenComparing",
+   "type": "heading"
+  },
+  {
+   "text": "Chain comparators to break ties. Here: longest first, then alphabetical.",
+   "type": "p"
+  },
+  {
+   "code": "List<String> w = new ArrayList<>(\n        List.of(\"bat\", \"apple\", \"cat\", \"kiwi\"));\nw.sort(Comparator.comparingInt(String::length).reversed()\n        .thenComparing(Comparator.naturalOrder()));\nSystem.out.println(w);  // [apple, kiwi, bat, cat]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "insight",
+   "text": "Sorting objects (lists, `Integer[]`, `int[][]`) keeps equal elements in their original order, so sorting by the tie-break key first and then by the main key works. `thenComparing` is simpler.",
+   "title": "Sorting objects is stable",
+   "type": "callout"
+  },
+  {
+   "style": "warning",
+   "text": "`(a, b) -> a - b` overflows for values far apart. Use `Integer.compare(a, b)` or `Comparator.comparingInt`.",
+   "title": "Never subtract in a comparator",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Sort it, then reverse it in place with two pointers. Or box it into an `Integer[]` and sort that with `Collections.reverseOrder()`, which is slower.",
+   "question": "How do you sort an `int[] nums` from largest to smallest?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "Sorting with comparators"
+ ],
+ "schema": 2,
+ "signals": [
+  "Sorting with comparators"
+ ],
+ "slug": "java-sorting",
+ "tagline": "Arrays.sort, sorting objects and 2D arrays, and comparators that read well.",
+ "title": "Sorting with comparators"
+}

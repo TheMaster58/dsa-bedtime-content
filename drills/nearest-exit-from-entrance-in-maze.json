@@ -1,0 +1,161 @@
+{
+ "bugs": [
+  {
+   "buggy": "for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c)):",
+   "got": "-1",
+   "input": "maze = [['.', '.']], entrance = [0, 1]",
+   "kind": "off-by-one",
+   "line": 9,
+   "want": "1",
+   "why": "A `- 1` went missing: an off-by-one error."
+  },
+  {
+   "buggy": "if 0 < nr < rows and 0 <= nc < cols and maze[nr][nc] == \".\":",
+   "got": "-1",
+   "input": "maze = [['.', '.']], entrance = [0, 1]",
+   "kind": "comparison",
+   "line": 10,
+   "want": "1",
+   "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+  },
+  {
+   "buggy": "return steps - 1",
+   "got": "-1",
+   "input": "maze = [['.', '.']], entrance = [0, 1]",
+   "kind": "arithmetic",
+   "line": 12,
+   "want": "1",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def nearestExit(self, maze: List[List[str]], entrance: List[int]) -> int:\n        rows, cols = len(maze), len(maze[0])\n        r0, c0 = entrance\n        maze[r0][c0] = \"+\"\n        queue = deque([(r0, c0, 0)])\n        while queue:\n            r, c, steps = queue.popleft()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= nr < rows and 0 <= nc < cols and maze[nr][nc] == \".\":\n                    if nr in (0, rows - 1) or nc in (0, cols - 1):\n                        return steps + 1\n                    maze[nr][nc] = \"+\"\n                    queue.append((nr, nc, steps + 1))\n        return -1",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(2ⁿ)",
+   "O(m · n)",
+   "O(n)",
+   "O(1)"
+  ],
+  "space": "O(m · n)",
+  "why": "Each cell enters the queue at most once."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (queue.isEmpty()) {",
+    "got": "-1",
+    "input": "maze = [[\".\", \".\"]], entrance = [0, 1]",
+    "kind": "logic",
+    "line": 8,
+    "want": "1",
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "if (r <= 0 || r >= rows || c < 0 || c >= cols) {",
+    "got": "-1",
+    "input": "maze = [[\".\", \".\"]], entrance = [0, 1]",
+    "kind": "comparison",
+    "line": 12,
+    "want": "1",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "return cur[2];",
+    "got": "0",
+    "input": "maze = [[\".\", \".\"]], entrance = [0, 1]",
+    "kind": "off-by-one",
+    "line": 20,
+    "want": "1",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public int nearestExit(char[][] maze, int[] entrance) {\n        int rows = maze.length, cols = maze[0].length;\n        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n        maze[entrance[0]][entrance[1]] = '+';\n        Deque<int[]> queue = new ArrayDeque<>();\n        queue.add(new int[] {entrance[0], entrance[1], 0});\n        while (!queue.isEmpty()) {\n            int[] cur = queue.poll();\n            for (int[] d : dirs) {\n                int r = cur[0] + d[0], c = cur[1] + d[1];\n                if (r < 0 || r >= rows || c < 0 || c >= cols) {\n                    continue;\n                }\n                if (maze[r][c] != '.') {\n                    continue;\n                }\n                if (r == 0 || r == rows - 1\n                        || c == 0 || c == cols - 1) {\n                    return cur[2] + 1;\n                }\n                maze[r][c] = '+';\n                queue.add(new int[] {r, c, cur[2] + 1});\n            }\n        }\n        return -1;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int nearestExit(char[][] maze, int[] entrance) {",
+    "        int rows = maze.length, cols = maze[0].length;\n        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};",
+    "        maze[entrance[0]][entrance[1]] = '+';\n        Deque<int[]> queue = new ArrayDeque<>();",
+    "        queue.add(new int[] {entrance[0], entrance[1], 0});",
+    "        while (!queue.isEmpty()) {\n            int[] cur = queue.poll();",
+    "            for (int[] d : dirs) {\n                int r = cur[0] + d[0], c = cur[1] + d[1];",
+    "                if (r < 0 || r >= rows || c < 0 || c >= cols) {\n                    continue;\n                }",
+    "                if (maze[r][c] != '.') {\n                    continue;\n                }",
+    "                if (r == 0 || r == rows - 1\n                        || c == 0 || c == cols - 1) {",
+    "                    return cur[2] + 1;\n                }",
+    "                maze[r][c] = '+';\n                queue.add(new int[] {r, c, cur[2] + 1});\n            }\n        }",
+    "        return -1;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def nearestExit(self, maze: List[List[str]], entrance: List[int]) -> int:",
+   "        rows, cols = len(maze), len(maze[0])",
+   "        r0, c0 = entrance\n        maze[r0][c0] = \"+\"",
+   "        queue = deque([(r0, c0, 0)])",
+   "        while queue:",
+   "            r, c, steps = queue.popleft()",
+   "            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):",
+   "                if 0 <= nr < rows and 0 <= nc < cols and maze[nr][nc] == \".\":",
+   "                    if nr in (0, rows - 1) or nc in (0, cols - 1):\n                        return steps + 1",
+   "                    maze[nr][nc] = \"+\"",
+   "                    queue.append((nr, nc, steps + 1))",
+   "        return -1"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    8,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "nearest-exit-from-entrance-in-maze",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Graph BFS and DFS",
+   "Backtracking",
+   "Hash maps and sets",
+   "Topological sort"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph BFS",
+   "Matrix"
+  ],
+  "problem": [
+   {
+    "text": "A maze has empty cells `.` and walls `+`. From `entrance` you can move up, down, left or right through empty cells. An exit is an empty cell on the border, not counting the entrance. Return the fewest steps to an exit, or −1 if there's none.",
+    "type": "p"
+   },
+   {
+    "explain": "Step up to (0, 2).",
+    "input": "maze = [[\"+\",\"+\",\".\",\"+\"],[\".\",\".\",\".\",\"+\"],[\"+\",\"+\",\"+\",\".\"]], entrance = [1,2]",
+    "output": "1",
+    "type": "example"
+   },
+   {
+    "input": "maze = [[\".\",\"+\"]], entrance = [0,0]",
+    "output": "-1",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "fewest steps",
+   "border cell"
+  ]
+ }
+}

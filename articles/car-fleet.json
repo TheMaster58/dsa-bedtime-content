@@ -246,11 +246,33 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def carFleet(self, target: int, position: List[int], speed: List[int]) -> int:\n        cars = sorted(zip(position, speed), reverse=True)\n        fleets = []  # arrival time of each fleet's leader\n        for pos, sp in cars:\n            t = (target - pos) / sp\n            if not fleets or t > fleets[-1]:\n                fleets.append(t)\n        return len(fleets)",
+   "java": {
+    "code": "class Solution {\n    public int carFleet(\n            int target, int[] position, int[] speed) {\n        int n = position.length;\n        int[][] cars = new int[n][];\n        for (int i = 0; i < n; i++) {\n            cars[i] = new int[] {position[i], speed[i]};\n        }\n        Arrays.sort(cars,\n                (a, b) -> Integer.compare(b[0], a[0]));\n        int fleets = 0;\n        double last = -1;\n        for (int[] car : cars) {\n            double t = (double) (target - car[0]) / car[1];\n            if (t > last) {\n                fleets++;\n                last = t;\n            }\n        }\n        return fleets;\n    }\n}",
+    "notes": [
+     {
+      "line": 9,
+      "text": "Closest to the target first: comparing b with a reverses the order."
+     },
+     {
+      "line": 12,
+      "text": "The arrival time of the fleet just ahead."
+     },
+     {
+      "line": 14,
+      "text": "Cast to double first, or the division drops the fraction."
+     },
+     {
+      "line": 15,
+      "text": "Arriving later than the fleet ahead means it never catches up: a new fleet."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

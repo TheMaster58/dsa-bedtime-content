@@ -34,6 +34,50 @@
   "space": "O(total letters)",
   "why": "Without dots a search is O(L). Each dot can branch up to 26 ways (d = number of dots), though real tries are much sparser."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "node.end = false;",
+    "detail": "search('..') wrong with words ['ca', 'cb', 'cbc', 'cc']",
+    "kind": "flag",
+    "line": 15,
+    "why": "A flag is set to the wrong value."
+   },
+   {
+    "buggy": "if (ch != '.') {",
+    "detail": "search('bb') wrong with words ['ca']",
+    "kind": "comparison",
+    "line": 27,
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "return true;",
+    "detail": "search('c.ca') wrong with words ['ca', 'cb', 'cc']",
+    "kind": "return",
+    "line": 33,
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class WordDictionary {\n    private static class Node {\n        Map<Character, Node> children = new HashMap<>();\n        boolean end;\n    }\n\n    private final Node root = new Node();\n\n    public void addWord(String word) {\n        Node node = root;\n        for (char ch : word.toCharArray()) {\n            node = node.children\n                    .computeIfAbsent(ch, c -> new Node());\n        }\n        node.end = true;\n    }\n\n    public boolean search(String word) {\n        return dfs(root, word, 0);\n    }\n\n    private boolean dfs(Node node, String word, int i) {\n        if (i == word.length()) {\n            return node.end;\n        }\n        char ch = word.charAt(i);\n        if (ch == '.') {\n            for (Node child : node.children.values()) {\n                if (dfs(child, word, i + 1)) {\n                    return true;\n                }\n            }\n            return false;\n        }\n        Node next = node.children.get(ch);\n        return next != null && dfs(next, word, i + 1);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class WordDictionary {\n    private static class Node {\n        Map<Character, Node> children = new HashMap<>();\n        boolean end;\n    }\n    private final Node root = new Node();\n    public void addWord(String word) {",
+    "        Node node = root;\n        for (char ch : word.toCharArray()) {",
+    "            node = node.children\n                    .computeIfAbsent(ch, c -> new Node());\n        }",
+    "        node.end = true;\n    }",
+    "    public boolean search(String word) {\n        return dfs(root, word, 0);\n    }",
+    "    private boolean dfs(Node node, String word, int i) {",
+    "        if (i == word.length()) {\n            return node.end;\n        }",
+    "        char ch = word.charAt(i);\n        if (ch == '.') {",
+    "            for (Node child : node.children.values()) {\n                if (dfs(child, word, i + 1)) {",
+    "                    return true;\n                }\n            }",
+    "            return false;\n        }",
+    "        Node next = node.children.get(ch);\n        return next != null && dfs(next, word, i + 1);\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class WordDictionary:\n    def __init__(self):",
@@ -73,6 +117,9 @@
    },
    {
     "input": "addWord(\"bad\"), addWord(\"dad\"), addWord(\"mad\"), search(\"pad\"), search(\".ad\"), search(\"b..\")",
+    "javaText": {
+     "output": "false, true, true"
+    },
     "output": "False, True, True",
     "type": "example"
    }

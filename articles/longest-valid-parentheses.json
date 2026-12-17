@@ -553,11 +553,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def longestValidParentheses(self, s: str) -> int:\n        stack = [-1]\n        best = 0\n        for i, c in enumerate(s):\n            if c == \"(\":\n                stack.append(i)\n            else:\n                stack.pop()\n                if not stack:\n                    stack.append(i)\n                else:\n                    best = max(best, i - stack[-1])\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int longestValidParentheses(String s) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        stack.push(-1);\n        int best = 0;\n        for (int i = 0; i < s.length(); i++) {\n            if (s.charAt(i) == '(') {\n                stack.push(i);\n            } else {\n                stack.pop();\n                if (stack.isEmpty()) {\n                    stack.push(i);\n                } else {\n                    best = Math.max(best, i - stack.peek());\n                }\n            }\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "A base just before the string."
+     },
+     {
+      "line": 12,
+      "text": "An unmatched ')' becomes the new base: no run can cross it."
+     },
+     {
+      "line": 14,
+      "text": "Everything after the top is valid."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

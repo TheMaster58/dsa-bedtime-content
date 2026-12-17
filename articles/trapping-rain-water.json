@@ -843,11 +843,25 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def trap(self, height: List[int]) -> int:\n        l, r = 0, len(height) - 1\n        left_max = right_max = total = 0\n        while l < r:\n            if height[l] < height[r]:\n                left_max = max(left_max, height[l])\n                total += left_max - height[l]\n                l += 1\n            else:\n                right_max = max(right_max, height[r])\n                total += right_max - height[r]\n                r -= 1\n        return total",
+   "java": {
+    "code": "class Solution {\n    public int trap(int[] height) {\n        int l = 0, r = height.length - 1;\n        int leftMax = 0, rightMax = 0, total = 0;\n        while (l < r) {\n            if (height[l] < height[r]) {\n                leftMax = Math.max(leftMax, height[l]);\n                total += leftMax - height[l];\n                l++;\n            } else {\n                rightMax = Math.max(rightMax, height[r]);\n                total += rightMax - height[r];\n                r--;\n            }\n        }\n        return total;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "The lower side is the one we can settle now."
+     },
+     {
+      "line": 7,
+      "text": "Update first, so a bar taller than everything so far holds 0 water."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

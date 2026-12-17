@@ -1,0 +1,356 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Return true if `s` is a subsequence of `t`: you can delete some letters of `t` (possibly none) and get `s`, without changing the order of the rest.",
+   "type": "p"
+  },
+  {
+   "input": "s = \"abc\", t = \"ahbgdc\"",
+   "output": "true",
+   "type": "example"
+  },
+  {
+   "input": "s = \"axc\", t = \"ahbgdc\"",
+   "output": "false",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Keep a pointer to the next letter of `s` you need. Walk `t`; when its letter is that one, use it and move the pointer. Using the earliest match never hurts, because it leaves the most of `t` for the rest of `s`.",
+   "title": "Match as early as possible",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Walk t once. Whenever its letter matches the next letter of s that we still need, move on in s.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "pointers": {
+        "i": 0
+       },
+       "values": [
+        "a",
+        "c",
+        "e"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "values": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "t[0] = 'a' matches s[0]. 2 letters of s still to find.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "a",
+        "c",
+        "e"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "t[1] = 'b' isn't the letter we need; skip it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good"
+       },
+       "pointers": {
+        "i": 1
+       },
+       "values": [
+        "a",
+        "c",
+        "e"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "marks": {
+        "1": "dim"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "t[2] = 'c' matches s[1]. 1 letters of s still to find.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "a",
+        "c",
+        "e"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "t[3] = 'd' isn't the letter we need; skip it.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "a",
+        "c",
+        "e"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "marks": {
+        "3": "dim"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "t[4] = 'e' matches s[2]. 0 letters of s still to find.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "pointers": {
+        "i": 2
+       },
+       "values": [
+        "a",
+        "c",
+        "e"
+       ]
+      },
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "t",
+       "marks": {
+        "4": "good"
+       },
+       "values": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "i = 3: every letter of s was found in order, so the answer is true.",
+     "parts": [
+      {
+       "compact": true,
+       "kind": "array",
+       "label": "s",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "values": [
+        "a",
+        "c",
+        "e"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "true",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def isSubsequence(self, s: str, t: str) -> bool:\n        i = 0\n        for c in t:\n            if i < len(s) and s[i] == c:\n                i += 1\n        return i == len(s)",
+   "java": {
+    "code": "class Solution {\n    public boolean isSubsequence(String s, String t) {\n        int i = 0;\n        for (int j = 0; j < t.length(); j++) {\n            if (i < s.length() && s.charAt(i) == t.charAt(j)) {\n                i++;\n            }\n        }\n        return i == s.length();\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Check i first: once all of s is found, there's nothing left to match."
+     },
+     {
+      "line": 9,
+      "text": "The empty string is a subsequence of anything."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Check i first: once all of s is found, there's nothing left to match."
+    },
+    {
+     "line": 7,
+     "text": "The empty string is a subsequence of anything: i starts at its end."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(|t|)",
+   "type": "complexity",
+   "why": "One pass over t."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "One pointer per sequence, advancing the shorter one on matches. For many s against one t, store each letter's positions in t and binary search for the next one.",
+   "title": "Pattern: greedy two pointers",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "true: nothing needs to be found.",
+   "question": "s = \"\", t = \"abc\"?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Two Pointers",
+ "minutes": 5,
+ "patterns": [
+  "Two pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "delete letters, keep order",
+  "s inside t"
+ ],
+ "slug": "is-subsequence",
+ "tagline": "Walk t once; move in s on every match.",
+ "title": "Is Subsequence"
+}

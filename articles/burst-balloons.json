@@ -354,11 +354,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def maxCoins(self, nums: List[int]) -> int:\n        v = [1] + nums + [1]\n        n = len(v)\n        dp = [[0] * n for _ in range(n)]\n        for length in range(2, n):\n            for l in range(0, n - length):\n                r = l + length\n                for k in range(l + 1, r):\n                    dp[l][r] = max(dp[l][r], dp[l][k] + v[l] * v[k] * v[r] + dp[k][r])\n        return dp[0][n - 1]",
+   "java": {
+    "code": "class Solution {\n    public int maxCoins(int[] nums) {\n        int n = nums.length + 2;\n        int[] v = new int[n];\n        v[0] = v[n - 1] = 1;\n        for (int i = 0; i < nums.length; i++) {\n            v[i + 1] = nums[i];\n        }\n        int[][] dp = new int[n][n];\n        for (int length = 2; length < n; length++) {\n            for (int l = 0; l + length < n; l++) {\n                int r = l + length;\n                for (int k = l + 1; k < r; k++) {\n                    int coins = dp[l][k] + v[l] * v[k] * v[r]\n                            + dp[k][r];\n                    dp[l][r] = Math.max(dp[l][r], coins);\n                }\n            }\n        }\n        return dp[0][n - 1];\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "The imaginary 1s at both ends."
+     },
+     {
+      "line": 10,
+      "text": "Short ranges first: longer ranges are built from them."
+     },
+     {
+      "line": 14,
+      "text": "k bursts last, between the ends l and r."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -628,11 +628,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\n\nclass Solution:\n    def swimInWater(self, grid: List[List[int]]) -> int:\n        n = len(grid)\n        heap = [(grid[0][0], 0, 0)]\n        seen = {(0, 0)}\n        t = 0\n        while heap:\n            h, r, c = heapq.heappop(heap)\n            t = max(t, h)\n            if (r, c) == (n - 1, n - 1):\n                return t\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < n and 0 <= y < n and (x, y) not in seen:\n                    seen.add((x, y))\n                    heapq.heappush(heap, (grid[x][y], x, y))\n        return t",
+   "java": {
+    "code": "class Solution {\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n\n    public int swimInWater(int[][] grid) {\n        int n = grid.length;\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(a[0], b[0]));\n        heap.add(new int[] {grid[0][0], 0, 0});\n        boolean[][] seen = new boolean[n][n];\n        seen[0][0] = true;\n        int t = 0;\n        while (!heap.isEmpty()) {\n            int[] top = heap.poll();\n            t = Math.max(t, top[0]);\n            int r = top[1], c = top[2];\n            if (r == n - 1 && c == n - 1) {\n                return t;\n            }\n            for (int[] d : DIRS) {\n                int x = r + d[0], y = c + d[1];\n                if (x >= 0 && x < n && y >= 0 && y < n\n                        && !seen[x][y]) {\n                    seen[x][y] = true;\n                    heap.add(new int[] {grid[x][y], x, y});\n                }\n            }\n        }\n        return t;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "{height, row, col}: the lowest frontier cell comes out first."
+     },
+     {
+      "line": 15,
+      "text": "The water only ever needs to rise; it's the highest cell used so far."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

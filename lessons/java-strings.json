@@ -1,0 +1,85 @@
+{
+ "blocks": [
+  {
+   "text": "A `String` can't be changed: every `+` makes a new one. Read characters with `charAt(i)`, or turn the string into a `char[]` with `toCharArray()` when you want to sort or edit it.",
+   "type": "p"
+  },
+  {
+   "code": "String s = \"racecar\";\nSystem.out.println(s.length() + \" \" + s.charAt(0));  // 7 r\nSystem.out.println(s.substring(1, 4));  // ace\nSystem.out.println(s.indexOf(\"car\"));  // 4\nchar[] cs = s.toCharArray();\nArrays.sort(cs);\nSystem.out.println(new String(cs));  // aaccerr\nSystem.out.println(String.join(\"-\", List.of(\"a\", \"b\")));  // a-b",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "`==` checks whether two variables point at the same object, not whether the text matches. Two equal strings built at run time are usually different objects. Always use `a.equals(b)`.",
+   "title": "Compare strings with equals",
+   "type": "callout"
+  },
+  {
+   "code": "String a = \"ab\";\nString b = new StringBuilder(\"ba\").reverse().toString();\nSystem.out.println(a.equals(b));  // true\nSystem.out.println(a == b);  // false",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "StringBuilder for building",
+   "type": "heading"
+  },
+  {
+   "text": "Adding to a string in a loop copies it every time, which is O(n²). A `StringBuilder` appends in O(1) and turns into a string once, at the end.",
+   "type": "p"
+  },
+  {
+   "code": "StringBuilder sb = new StringBuilder();\nfor (int i = 0; i < 4; i++) {\n    sb.append(i).append(',');\n}\nsb.setLength(sb.length() - 1);\nSystem.out.println(sb);  // 0,1,2,3\nSystem.out.println(sb.reverse());  // 3,2,1,0",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "A char is a number",
+   "type": "heading"
+  },
+  {
+   "text": "A `char` is a 16-bit number, so `c - 'a'` turns a lowercase letter into 0 to 25. That gives a counting array that's faster than a map, and `(char) ('a' + i)` goes back the other way.",
+   "type": "p"
+  },
+  {
+   "code": "int[] count = new int[26];\nfor (char c : \"hello\".toCharArray()) {\n    count[c - 'a']++;\n}\nSystem.out.println(count['l' - 'a']);  // 2\nSystem.out.println((char) ('a' + 2));  // c\nSystem.out.println('a' + 1);  // 98\nSystem.out.println(Character.isLetterOrDigit('#'));  // false\nSystem.out.println(Character.toLowerCase('Q'));  // q",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "insight",
+   "text": "Adding to a `char` gives an `int`. Cast back with `(char)` when you want a letter.",
+   "title": "Why 'a' + 1 prints 98",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Either the sorted `char[]` as a `String`, or the 26 counts joined into a string. Both are equal for anagrams and work as `HashMap` keys; the counts key takes O(k) for a k-letter word, the sorted one O(k log k).",
+   "question": "Two anagrams have the same letters. What's a good key for grouping them?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "String, StringBuilder and char maths"
+ ],
+ "schema": 2,
+ "signals": [
+  "String, StringBuilder and char maths"
+ ],
+ "slug": "java-strings",
+ "tagline": "Strings can't change, StringBuilder can, and a char is a small number.",
+ "title": "String, StringBuilder and char maths"
+}

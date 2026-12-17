@@ -11,6 +11,23 @@
   "space": "O(1)",
   "why": "One pass, three pointers."
  },
+ "java": {
+  "code": "class Solution {\n    public ListNode reverseList(ListNode head) {\n        ListNode prev = null, curr = head;\n        while (curr != null) {\n            ListNode next = curr.next;\n            curr.next = prev;\n            prev = curr;\n            curr = next;\n        }\n        return prev;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public ListNode reverseList(ListNode head) {",
+    "        ListNode prev = null, curr = head;",
+    "        while (curr != null) {",
+    "            ListNode next = curr.next;",
+    "            curr.next = prev;",
+    "            prev = curr;",
+    "            curr = next;\n        }",
+    "        return prev;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def reverseList(self, head: Optional[ListNode]) -> Optional[ListNode]:",

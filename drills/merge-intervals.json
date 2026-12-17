@@ -31,6 +31,49 @@
   "space": "O(n)",
   "why": "The sort dominates; the sweep is O(n)."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (last != null && iv[0] < last[1]) {",
+    "got": "[[1, 4], [4, 5]]",
+    "input": "intervals = [[1, 4], [4, 5]]",
+    "kind": "comparison",
+    "line": 8,
+    "want": "[[1, 5]]",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "last[1] = Math.min(last[1], iv[1]);",
+    "got": "[[1, 4]]",
+    "input": "intervals = [[1, 4], [4, 5]]",
+    "kind": "min-max",
+    "line": 9,
+    "want": "[[1, 5]]",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int[][] merge(int[][] intervals) {\n        Arrays.sort(intervals,\n                Comparator.comparingInt(a -> a[0]));\n        List<int[]> out = new ArrayList<>();\n        for (int[] iv : intervals) {\n            int[] last = out.isEmpty() ? null : out.getLast();\n            if (last != null && iv[0] <= last[1]) {\n                last[1] = Math.max(last[1], iv[1]);\n            } else {\n                out.add(new int[] {iv[0], iv[1]});\n            }\n        }\n        return out.toArray(new int[0][]);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[][] merge(int[][] intervals) {",
+    "        Arrays.sort(intervals,\n                Comparator.comparingInt(a -> a[0]));",
+    "        List<int[]> out = new ArrayList<>();",
+    "        for (int[] iv : intervals) {",
+    "            int[] last = out.isEmpty() ? null : out.getLast();",
+    "            if (last != null && iv[0] <= last[1]) {",
+    "                last[1] = Math.max(last[1], iv[1]);\n            } else {",
+    "                out.add(new int[] {iv[0], iv[1]});\n            }\n        }",
+    "        return out.toArray(new int[0][]);\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def merge(self, intervals: List[List[int]]) -> List[List[int]]:",

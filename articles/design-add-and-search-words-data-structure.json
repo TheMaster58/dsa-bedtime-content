@@ -10,6 +10,9 @@
   },
   {
    "input": "addWord(\"bad\"), addWord(\"dad\"), addWord(\"mad\"), search(\"pad\"), search(\".ad\"), search(\"b..\")",
+   "javaText": {
+    "output": "false, true, true"
+   },
    "output": "False, True, True",
    "type": "example"
   },
@@ -143,6 +146,9 @@
     },
     {
      "caption": "'.' → try 'b', then 'a' → 'd': it's a word end. Found: **True**.",
+     "javaText": {
+      "caption": "'.' → try 'b', then 'a' → 'd': it's a word end. Found: **true**."
+     },
      "parts": [
       {
        "directed": true,
@@ -264,6 +270,9 @@
     },
     {
      "caption": "search(\"pad\") has no '.', so it walks one path: there's no 'p' child at the root. **False** right away.",
+     "javaText": {
+      "caption": "search(\"pad\") has no '.', so it walks one path: there's no 'p' child at the root. **false** right away."
+     },
      "parts": [
       {
        "directed": true,
@@ -383,11 +392,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class WordDictionary:\n    def __init__(self):\n        self.root = {}           # letter -> child dict; '$' marks a word end\n\n    def addWord(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node['$'] = True\n\n    def search(self, word: str) -> bool:\n        def dfs(node, i):\n            if i == len(word):\n                return '$' in node\n            ch = word[i]\n            if ch == '.':\n                return any(dfs(child, i + 1)\n                           for key, child in node.items() if key != '$')\n            return ch in node and dfs(node[ch], i + 1)\n\n        return dfs(self.root, 0)",
+   "java": {
+    "code": "class WordDictionary {\n    private static class Node {\n        Map<Character, Node> children = new HashMap<>();\n        boolean end;\n    }\n\n    private final Node root = new Node();\n\n    public void addWord(String word) {\n        Node node = root;\n        for (char ch : word.toCharArray()) {\n            node = node.children\n                    .computeIfAbsent(ch, c -> new Node());\n        }\n        node.end = true;\n    }\n\n    public boolean search(String word) {\n        return dfs(root, word, 0);\n    }\n\n    private boolean dfs(Node node, String word, int i) {\n        if (i == word.length()) {\n            return node.end;\n        }\n        char ch = word.charAt(i);\n        if (ch == '.') {\n            for (Node child : node.children.values()) {\n                if (dfs(child, word, i + 1)) {\n                    return true;\n                }\n            }\n            return false;\n        }\n        Node next = node.children.get(ch);\n        return next != null && dfs(next, word, i + 1);\n    }\n}",
+    "notes": [
+     {
+      "line": 2,
+      "text": "A trie node, kept inside the class that uses it."
+     },
+     {
+      "line": 24,
+      "text": "All letters used: is this a word end?"
+     },
+     {
+      "line": 30,
+      "text": "A dot tries every child, stopping at the first success."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -431,6 +458,9 @@
   },
   {
    "answer": "False. No stored word has two letters.",
+   "javaText": {
+    "answer": "false. No stored word has two letters."
+   },
    "question": "search(\"..\")?",
    "type": "quiz"
   },

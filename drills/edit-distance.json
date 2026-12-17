@@ -40,6 +40,61 @@
   "space": "O(m · n)",
   "why": "One cell per pair of prefixes (two rows are enough)."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int[][] dp = new int[m][n + 1];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "word1 = \"\", word2 = \"abc\"",
+    "kind": "off-by-one",
+    "line": 5,
+    "want": "3",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int j = 0; j < n; j++) {",
+    "got": "0",
+    "input": "word1 = \"\", word2 = \"abc\"",
+    "kind": "comparison",
+    "line": 9,
+    "want": "3",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "if (a[i + 1] == b[j - 1]) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "word1 = \"horse\", word2 = \"ros\"",
+    "kind": "arithmetic",
+    "line": 14,
+    "want": "3",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int minDistance(String word1, String word2) {\n        char[] a = word1.toCharArray(), b = word2.toCharArray();\n        int m = a.length, n = b.length;\n        int[][] dp = new int[m + 1][n + 1];\n        for (int i = 0; i <= m; i++) {\n            dp[i][0] = i;\n        }\n        for (int j = 0; j <= n; j++) {\n            dp[0][j] = j;\n        }\n        for (int i = 1; i <= m; i++) {\n            for (int j = 1; j <= n; j++) {\n                if (a[i - 1] == b[j - 1]) {\n                    dp[i][j] = dp[i - 1][j - 1];\n                } else {\n                    int best = Math.min(dp[i - 1][j],\n                            dp[i][j - 1]);\n                    best = Math.min(best, dp[i - 1][j - 1]);\n                    dp[i][j] = 1 + best;\n                }\n            }\n        }\n        return dp[m][n];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int minDistance(String word1, String word2) {",
+    "        char[] a = word1.toCharArray(), b = word2.toCharArray();",
+    "        int m = a.length, n = b.length;\n        int[][] dp = new int[m + 1][n + 1];",
+    "        for (int i = 0; i <= m; i++) {\n            dp[i][0] = i;\n        }",
+    "        for (int j = 0; j <= n; j++) {\n            dp[0][j] = j;\n        }",
+    "        for (int i = 1; i <= m; i++) {\n            for (int j = 1; j <= n; j++) {",
+    "                if (a[i - 1] == b[j - 1]) {",
+    "                    dp[i][j] = dp[i - 1][j - 1];\n                } else {",
+    "                    int best = Math.min(dp[i - 1][j],\n                            dp[i][j - 1]);",
+    "                    best = Math.min(best, dp[i - 1][j - 1]);",
+    "                    dp[i][j] = 1 + best;\n                }\n            }\n        }",
+    "        return dp[m][n];\n    }\n}"
+   ],
+   "groups": [
+    [
+     3,
+     4
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def minDistance(self, word1: str, word2: str) -> int:",

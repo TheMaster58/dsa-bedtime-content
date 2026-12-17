@@ -34,6 +34,50 @@
   "space": "O(total names + content)",
   "why": "ls also sorts the entries: O(k log k)."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (name.isEmpty()) {",
+    "detail": "ls(/) wrong",
+    "kind": "logic",
+    "line": 12,
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "return List.of(parts[parts.length]);",
+    "detail": "raises ArrayIndexOutOfBoundsException (Index 2 out of bounds for length 2)",
+    "kind": "off-by-one",
+    "line": 24,
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "String old = node.content != null ? \"\" : node.content;",
+    "detail": "read /a wrong",
+    "kind": "comparison",
+    "line": 36,
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class FileSystem {\n    private static class Node {\n        TreeMap<String, Node> children = new TreeMap<>();\n        String content;\n    }\n\n    private final Node root = new Node();\n\n    private Node walk(String path) {\n        Node node = root;\n        for (String name : path.split(\"/\")) {\n            if (!name.isEmpty()) {\n                node = node.children.computeIfAbsent(name,\n                        k -> new Node());\n            }\n        }\n        return node;\n    }\n\n    public List<String> ls(String path) {\n        Node node = walk(path);\n        if (node.content != null) {\n            String[] parts = path.split(\"/\");\n            return List.of(parts[parts.length - 1]);\n        }\n        return new ArrayList<>(node.children.keySet());\n    }\n\n    public void mkdir(String path) {\n        walk(path);\n    }\n\n    public void addContentToFile(\n            String filePath, String content) {\n        Node node = walk(filePath);\n        String old = node.content == null ? \"\" : node.content;\n        node.content = old + content;\n    }\n\n    public String readContentFromFile(String filePath) {\n        return walk(filePath).content;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class FileSystem {\n    private static class Node {\n        TreeMap<String, Node> children = new TreeMap<>();\n        String content;\n    }\n    private final Node root = new Node();\n    private Node walk(String path) {",
+    "        Node node = root;\n        for (String name : path.split(\"/\")) {\n            if (!name.isEmpty()) {",
+    "                node = node.children.computeIfAbsent(name,\n                        k -> new Node());\n            }\n        }",
+    "        return node;\n    }",
+    "    public List<String> ls(String path) {\n        Node node = walk(path);\n        if (node.content != null) {",
+    "            String[] parts = path.split(\"/\");\n            return List.of(parts[parts.length - 1]);\n        }",
+    "        return new ArrayList<>(node.children.keySet());\n    }",
+    "    public void mkdir(String path) {\n        walk(path);\n    }",
+    "    public void addContentToFile(\n            String filePath, String content) {",
+    "        Node node = walk(filePath);\n        String old = node.content == null ? \"\" : node.content;",
+    "        node.content = old + content;\n    }",
+    "    public String readContentFromFile(String filePath) {\n        return walk(filePath).content;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Node:\n    def __init__(self):",

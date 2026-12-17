@@ -40,6 +40,53 @@
   "space": "O(1)",
   "why": "One look at each triplet."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (t[0] >= target[0] || t[1] > target[1]",
+    "got": "false",
+    "input": "triplets = [[2, 5, 3], [1, 8, 4], [1, 7, 5]], target = [2, 7, 5]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "true",
+    "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "matched[i] = false;",
+    "got": "false",
+    "input": "triplets = [[2, 5, 3], [1, 8, 4], [1, 7, 5]], target = [2, 7, 5]",
+    "kind": "flag",
+    "line": 12,
+    "want": "true",
+    "why": "A flag is set to the wrong value."
+   },
+   {
+    "buggy": "return matched[0] || matched[1] && matched[2];",
+    "got": "true",
+    "input": "triplets = [[1, 4, 1]], target = [1, 4, 3]",
+    "kind": "logic",
+    "line": 16,
+    "want": "false",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    public boolean mergeTriplets(\n            int[][] triplets, int[] target) {\n        boolean[] matched = new boolean[3];\n        for (int[] t : triplets) {\n            if (t[0] > target[0] || t[1] > target[1]\n                    || t[2] > target[2]) {\n                continue;\n            }\n            for (int i = 0; i < 3; i++) {\n                if (t[i] == target[i]) {\n                    matched[i] = true;\n                }\n            }\n        }\n        return matched[0] && matched[1] && matched[2];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean mergeTriplets(\n            int[][] triplets, int[] target) {",
+    "        boolean[] matched = new boolean[3];",
+    "        for (int[] t : triplets) {",
+    "            if (t[0] > target[0] || t[1] > target[1]\n                    || t[2] > target[2]) {",
+    "                continue;\n            }",
+    "            for (int i = 0; i < 3; i++) {",
+    "                if (t[i] == target[i]) {",
+    "                    matched[i] = true;\n                }\n            }\n        }",
+    "        return matched[0] && matched[1] && matched[2];\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:",

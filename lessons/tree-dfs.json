@@ -294,11 +294,18 @@
   },
   {
    "code": "def solve(node):\n    if not node:\n        return 0                  # answer for an empty tree\n    left = solve(node.left)       # trust these\n    right = solve(node.right)\n    return 1 + max(left, right)   # combine at this node",
+   "java": {
+    "code": "int solve(TreeNode node) {\n    if (node == null) {\n        return 0;                    // answer for an empty tree\n    }\n    int left = solve(node.left);     // trust these\n    int right = solve(node.right);\n    return 1 + Math.max(left, right); // combine at this node\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "When the answer can bend through a node (Max Path Sum, Diameter), return the simple value to the parent and update a `best` field for the real answer."
+   },
    "style": "tip",
    "text": "When the answer can bend through a node (Max Path Sum, Diameter), return the simple value to the parent and update a `nonlocal` best for the real answer.",
    "title": "Return one thing, record another",
@@ -313,6 +320,12 @@
     "Checking a BST only against the parent instead of a (low, high) range.",
     "Deep recursion on a long chain: Python's default limit is about 1,000."
    ],
+   "javaText": {
+    "items": [
+     "Checking a BST only against the parent instead of a (low, high) range.",
+     "Deep recursion on a long chain: Java can run out of stack after several thousand levels."
+    ]
+   },
    "type": "bullets"
   },
   {

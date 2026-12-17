@@ -22,6 +22,35 @@
   "space": "O(m + n)",
   "why": "One pass over each string; O(1) with the two-pointer version."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "out.deleteCharAt(out.length());",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"a#c\", t = \"b\"",
+    "kind": "off-by-one",
+    "line": 12,
+    "want": "false",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public boolean backspaceCompare(String s, String t) {\n        return typed(s).equals(typed(t));\n    }\n\n    private String typed(String text) {\n        StringBuilder out = new StringBuilder();\n        for (char c : text.toCharArray()) {\n            if (c != '#') {\n                out.append(c);\n            } else if (out.length() > 0) {\n                out.deleteCharAt(out.length() - 1);\n            }\n        }\n        return out.toString();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean backspaceCompare(String s, String t) {",
+    "        return typed(s).equals(typed(t));\n    }",
+    "    private String typed(String text) {",
+    "        StringBuilder out = new StringBuilder();",
+    "        for (char c : text.toCharArray()) {",
+    "            if (c != '#') {",
+    "                out.append(c);\n            } else if (out.length() > 0) {",
+    "                out.deleteCharAt(out.length() - 1);\n            }\n        }",
+    "        return out.toString();\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def backspaceCompare(self, s: str, t: str) -> bool:",
@@ -52,6 +81,9 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "In strings `s` and `t`, `#` means backspace. Return true if both end up as the same text. Backspace on empty text does nothing."
+    },
     "text": "In strings `s` and `t`, `#` means backspace. Return True if both end up as the same text. Backspace on empty text does nothing.",
     "type": "p"
    },

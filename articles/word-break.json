@@ -5,12 +5,18 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Given a string `s` and a list of words `wordDict`, return `true` if `s` can be cut into a sequence of HashMap words (each word may be used many times)."
+   },
    "text": "Given a string `s` and a list of words `wordDict`, return `True` if `s` can be cut into a sequence of dictionary words (each word may be used many times).",
    "type": "p"
   },
   {
    "explain": "\"apple\" + \"pen\" + \"apple\".",
    "input": "s = \"applepenapple\", wordDict = [\"apple\", \"pen\"]",
+   "javaText": {
+    "output": "true"
+   },
    "output": "True",
    "type": "example"
   },
@@ -27,6 +33,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Let dp[i] mean the first i letters can be split. The first i letters work if, for some j < i, the first j letters work *and* letters j to i − 1 form a word. Check prefixes in order of length, so every dp[j] is ready when needed."
+   },
    "style": "insight",
    "text": "Let dp[i] mean the first i letters can be split. The first i letters work if, for some j < i, the first j letters work *and* s[j:i] is a word. Check prefixes in order of length, so every dp[j] is ready when needed.",
    "title": "Remember which prefixes work",
@@ -36,6 +45,9 @@
    "frames": [
     {
      "caption": "dp[i] = can the first i letters be split into dictionary words? dp[0] = True (the empty prefix). Dictionary: ['apple', 'pen'].",
+     "javaText": {
+      "caption": "dp[i] = can the first i letters be split into HashMap words? dp[0] = true (the empty prefix). Dictionary: ['apple', 'pen']."
+     },
      "parts": [
       {
        "compact": true,
@@ -85,6 +97,9 @@
     },
     {
      "caption": "dp[1]: no word ends here after a valid split, so dp[1] stays False.",
+     "javaText": {
+      "caption": "dp[1]: no word ends here after a valid split, so dp[1] stays false."
+     },
      "parts": [
       {
        "compact": true,
@@ -150,6 +165,9 @@
       "question": "Where does i jump to?"
      },
      "caption": "dp[4]: no word ends here after a valid split, so dp[4] stays False.",
+     "javaText": {
+      "caption": "dp[4]: no word ends here after a valid split, so dp[4] stays false."
+     },
      "parts": [
       {
        "compact": true,
@@ -208,6 +226,9 @@
     },
     {
      "caption": "dp[5]: dp[0] is True and \"apple\" is a word, so the first 5 letters split cleanly. dp[5] = **True**.",
+     "javaText": {
+      "caption": "dp[5]: dp[0] is true and \"apple\" is a word, so the first 5 letters split cleanly. dp[5] = **true**."
+     },
      "parts": [
       {
        "compact": true,
@@ -278,6 +299,9 @@
       "question": "Where does i jump to?"
      },
      "caption": "dp[8]: dp[5] is True and \"pen\" is a word, so the first 8 letters split cleanly. dp[8] = **True**.",
+     "javaText": {
+      "caption": "dp[8]: dp[5] is true and \"pen\" is a word, so the first 8 letters split cleanly. dp[8] = **true**."
+     },
      "parts": [
       {
        "compact": true,
@@ -336,6 +360,9 @@
     },
     {
      "caption": "dp[9]: no word ends here after a valid split, so dp[9] stays False.",
+     "javaText": {
+      "caption": "dp[9]: no word ends here after a valid split, so dp[9] stays false."
+     },
      "parts": [
       {
        "compact": true,
@@ -399,6 +426,9 @@
     },
     {
      "caption": "dp[13]: dp[8] is True and \"apple\" is a word, so the first 13 letters split cleanly. dp[13] = **True**.",
+     "javaText": {
+      "caption": "dp[13]: dp[8] is true and \"apple\" is a word, so the first 13 letters split cleanly. dp[13] = **true**."
+     },
      "parts": [
       {
        "compact": true,
@@ -459,6 +489,9 @@
     },
     {
      "caption": "dp[13] = **True**: \"apple pen apple\".",
+     "javaText": {
+      "caption": "dp[13] = **true**: \"apple pen apple\"."
+     },
      "parts": [
       {
        "compact": true,
@@ -510,11 +543,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def wordBreak(self, s: str, wordDict: List[str]) -> bool:\n        words = set(wordDict)\n        dp = [True] + [False] * len(s)\n        for i in range(1, len(s) + 1):\n            for j in range(i):\n                if dp[j] and s[j:i] in words:\n                    dp[i] = True\n                    break\n        return dp[len(s)]",
+   "java": {
+    "code": "class Solution {\n    public boolean wordBreak(String s, List<String> wordDict) {\n        Set<String> words = new HashSet<>(wordDict);\n        boolean[] dp = new boolean[s.length() + 1];\n        dp[0] = true;\n        for (int i = 1; i <= s.length(); i++) {\n            for (int j = 0; j < i; j++) {\n                if (dp[j]\n                        && words.contains(s.substring(j, i))) {\n                    dp[i] = true;\n                    break;\n                }\n            }\n        }\n        return dp[s.length()];\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "A set makes each lookup O(1), plus the cost of the substring."
+     },
+     {
+      "line": 4,
+      "text": "dp[i] is about the first i letters, so there are length + 1 slots."
+     },
+     {
+      "line": 9,
+      "text": "`substring(j, i)` is letters j to i - 1, like Python's `s[j:i]`."
+     },
+     {
+      "line": 11,
+      "text": "One working split is enough; stop looking."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -537,6 +592,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "why": "n² pairs (j, i), and each substring and lookup costs up to k, its length. A common speed-up: only try j where i - j ≤ the longest word's length."
+   },
    "space": "O(n)",
    "time": "O(n² · k)",
    "type": "complexity",
@@ -558,11 +616,17 @@
   },
   {
    "answer": "False. \"cat sand\" and \"cats and\" both reach index 7, but \"og\" isn't a word, so dp[9] never becomes True.",
+   "javaText": {
+    "answer": "false. \"cat sand\" and \"cats and\" both reach index 7, but \"og\" isn't a word, so dp[9] never becomes true."
+   },
    "question": "\"catsandog\" with [\"cats\", \"dog\", \"sand\", \"and\", \"cat\"]?",
    "type": "quiz"
   },
   {
    "answer": "The empty prefix needs no words, so it's trivially splittable. It lets the first word (j = 0) count.",
+   "javaText": {
+    "question": "Why is dp[0] true?"
+   },
    "question": "Why is dp[0] True?",
    "type": "quiz"
   }

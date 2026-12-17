@@ -238,11 +238,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def asteroidCollision(self, asteroids: List[int]) -> List[int]:\n        stack = []\n        for a in asteroids:\n            alive = True\n            while alive and a < 0 and stack and stack[-1] > 0:\n                if stack[-1] < -a:\n                    stack.pop()\n                elif stack[-1] == -a:\n                    stack.pop()\n                    alive = False\n                else:\n                    alive = False\n            if alive:\n                stack.append(a)\n        return stack",
+   "java": {
+    "code": "class Solution {\n    public int[] asteroidCollision(int[] asteroids) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        for (int a : asteroids) {\n            boolean alive = true;\n            while (alive && a < 0 && !stack.isEmpty()\n                    && stack.peek() > 0) {\n                if (stack.peek() < -a) {\n                    stack.pop();\n                } else if (stack.peek() == -a) {\n                    stack.pop();\n                    alive = false;\n                } else {\n                    alive = false;\n                }\n            }\n            if (alive) {\n                stack.push(a);\n            }\n        }\n        int[] res = new int[stack.size()];\n        for (int i = res.length - 1; i >= 0; i--) {\n            res[i] = stack.pop();\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Only a right-mover then a left-mover collide."
+     },
+     {
+      "line": 10,
+      "text": "Same size: both explode. (`peek()` is unboxed here because `-a` is an int.)"
+     },
+     {
+      "line": 23,
+      "text": "The top of the stack is the last asteroid, so fill from the end."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

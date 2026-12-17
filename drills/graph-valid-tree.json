@@ -40,6 +40,61 @@
   "space": "O(n)",
   "why": "α is the inverse Ackermann function: at most 4 for any realistic n."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (edges.length != n) {",
+    "got": "false",
+    "input": "n = 1, edges = []",
+    "kind": "off-by-one",
+    "line": 5,
+    "want": "true",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int i = 0; i <= n; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "n = 1, edges = []",
+    "kind": "comparison",
+    "line": 9,
+    "want": "true",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "return false;",
+    "got": "false",
+    "input": "n = 1, edges = []",
+    "kind": "return",
+    "line": 19,
+    "want": "true",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    private int[] parent;\n\n    public boolean validTree(int n, int[][] edges) {\n        if (edges.length != n - 1) {\n            return false;\n        }\n        parent = new int[n];\n        for (int i = 0; i < n; i++) {\n            parent[i] = i;\n        }\n        for (int[] e : edges) {\n            int ra = find(e[0]), rb = find(e[1]);\n            if (ra == rb) {\n                return false;\n            }\n            parent[ra] = rb;\n        }\n        return true;\n    }\n\n    private int find(int x) {\n        while (parent[x] != x) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private int[] parent;\n    public boolean validTree(int n, int[][] edges) {",
+    "        if (edges.length != n - 1) {\n            return false;\n        }",
+    "        parent = new int[n];",
+    "        for (int i = 0; i < n; i++) {\n            parent[i] = i;\n        }",
+    "        for (int[] e : edges) {",
+    "            int ra = find(e[0]), rb = find(e[1]);",
+    "            if (ra == rb) {\n                return false;\n            }",
+    "            parent[ra] = rb;\n        }",
+    "        return true;\n    }",
+    "    private int find(int x) {\n        while (parent[x] != x) {",
+    "            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }",
+    "        return x;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def validTree(self, n: int, edges: List[List[int]]) -> bool:",
@@ -82,11 +137,17 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Given `n` nodes labelled 0..n-1 and a list of undirected `edges`, return `true` if they form a valid **tree**: connected, with no cycles."
+    },
     "text": "Given `n` nodes labelled 0..n-1 and a list of undirected `edges`, return `True` if they form a valid **tree**: connected, with no cycles.",
     "type": "p"
    },
    {
     "input": "n = 5, edges = [[0,1],[0,2],[0,3],[1,4]]",
+    "javaText": {
+     "output": "true"
+    },
     "output": "True",
     "type": "example"
    }

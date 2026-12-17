@@ -64,6 +64,7 @@
   },
   {
    "code": "class ListNode:\n    def __init__(self, val=0, next=None):\n        self.val = val\n        self.next = next\n\nhead = ListNode(1, ListNode(2, ListNode(3)))\nvals = []\nnode = head\nwhile node:\n    vals.append(node.val)\n    node = node.next\nprint(vals)  # [1, 2, 3]",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -78,6 +79,7 @@
   },
   {
    "code": "from typing import List\n\nclass Solution:\n    def twoSum(self, nums: List[int], target: int) -> List[int]:\n        seen = {}\n        for i, x in enumerate(nums):\n            if target - x in seen:\n                return [seen[target - x], i]\n            seen[x] = i\n        return []\n\nprint(Solution().twoSum([2, 7, 11, 15], 9))  # [0, 1]",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -100,6 +102,7 @@
   },
   {
    "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}\n        self.is_word = False\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word):\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.is_word = True\n\nt = Trie()\nt.insert(\"cat\")\nprint(sorted(t.root.children), t.root.children[\"c\"].is_word)\n# ['c'] False",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"

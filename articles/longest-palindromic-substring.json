@@ -276,11 +276,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def longestPalindrome(self, s: str) -> str:\n        def expand(l, r):\n            while l >= 0 and r < len(s) and s[l] == s[r]:\n                l, r = l - 1, r + 1\n            return l + 1, r - 1      # the last matching ends\n\n        best_l, best_r = 0, 0\n        for i in range(len(s)):\n            for l, r in (expand(i, i), expand(i, i + 1)):\n                if r - l > best_r - best_l:\n                    best_l, best_r = l, r\n        return s[best_l:best_r + 1]",
+   "java": {
+    "code": "class Solution {\n    public String longestPalindrome(String s) {\n        int bestL = 0, bestR = 0;\n        for (int i = 0; i < s.length(); i++) {\n            int[] odd = expand(s, i, i);\n            if (odd[1] - odd[0] > bestR - bestL) {\n                bestL = odd[0];\n                bestR = odd[1];\n            }\n            int[] even = expand(s, i, i + 1);\n            if (even[1] - even[0] > bestR - bestL) {\n                bestL = even[0];\n                bestR = even[1];\n            }\n        }\n        return s.substring(bestL, bestR + 1);\n    }\n\n    private int[] expand(String s, int l, int r) {\n        while (l >= 0 && r < s.length()\n                && s.charAt(l) == s.charAt(r)) {\n            l--;\n            r++;\n        }\n        return new int[] {l + 1, r - 1};\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Odd-length centre at i."
+     },
+     {
+      "line": 10,
+      "text": "Even-length centre, between i and i + 1."
+     },
+     {
+      "line": 25,
+      "text": "The loop stops one step too far on each side, so step back."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

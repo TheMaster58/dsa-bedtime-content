@@ -185,11 +185,41 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\nfrom collections import defaultdict\n\nclass Twitter:\n    def __init__(self):\n        self.time = 0\n        self.tweets = defaultdict(list)   # user -> [(time, tweetId)], oldest first\n        self.follows = defaultdict(set)\n\n    def postTweet(self, userId: int, tweetId: int) -> None:\n        self.time += 1\n        self.tweets[userId].append((self.time, tweetId))\n\n    def getNewsFeed(self, userId: int) -> List[int]:\n        heap = []\n        for u in self.follows[userId] | {userId}:\n            if self.tweets[u]:\n                i = len(self.tweets[u]) - 1\n                t, tid = self.tweets[u][i]\n                heap.append((-t, tid, u, i))\n        heapq.heapify(heap)\n        feed = []\n        while heap and len(feed) < 10:\n            _, tid, u, i = heapq.heappop(heap)\n            feed.append(tid)\n            if i > 0:\n                t, nid = self.tweets[u][i - 1]\n                heapq.heappush(heap, (-t, nid, u, i - 1))\n        return feed\n\n    def follow(self, followerId: int, followeeId: int) -> None:\n        if followerId != followeeId:\n            self.follows[followerId].add(followeeId)\n\n    def unfollow(self, followerId: int, followeeId: int) -> None:\n        self.follows[followerId].discard(followeeId)",
+   "java": {
+    "code": "class Twitter {\n    private int time = 0;\n    private Map<Integer, List<int[]>> tweets = new HashMap<>();\n    private Map<Integer, Set<Integer>> follows =\n            new HashMap<>();\n\n    public void postTweet(int userId, int tweetId) {\n        time++;\n        tweets.computeIfAbsent(userId, k -> new ArrayList<>())\n                .add(new int[] {time, tweetId});\n    }\n\n    public List<Integer> getNewsFeed(int userId) {\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(b[0], a[0]));\n        Set<Integer> users = new HashSet<>(\n                follows.getOrDefault(userId, Set.of()));\n        users.add(userId);\n        for (int u : users) {\n            List<int[]> ts = tweets.getOrDefault(u, List.of());\n            if (!ts.isEmpty()) {\n                int i = ts.size() - 1;\n                int[] t = ts.get(i);\n                heap.add(new int[] {t[0], t[1], u, i});\n            }\n        }\n        List<Integer> feed = new ArrayList<>();\n        while (!heap.isEmpty() && feed.size() < 10) {\n            int[] top = heap.poll();\n            feed.add(top[1]);\n            int u = top[2], i = top[3];\n            if (i > 0) {\n                int[] t = tweets.get(u).get(i - 1);\n                heap.add(new int[] {t[0], t[1], u, i - 1});\n            }\n        }\n        return feed;\n    }\n\n    public void follow(int followerId, int followeeId) {\n        if (followerId != followeeId) {\n            follows.computeIfAbsent(followerId,\n                    k -> new HashSet<>()).add(followeeId);\n        }\n    }\n\n    public void unfollow(int followerId, int followeeId) {\n        Set<Integer> set = follows.get(followerId);\n        if (set != null) {\n            set.remove(followeeId);\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "User → {time, tweetId} pairs, oldest first."
+     },
+     {
+      "line": 8,
+      "text": "A global clock: later tweets have bigger times."
+     },
+     {
+      "line": 14,
+      "text": "Entries are {time, tweetId, user, index}, newest on top."
+     },
+     {
+      "line": 18,
+      "text": "The user's own tweets count too."
+     },
+     {
+      "line": 33,
+      "text": "Replace the popped tweet with that user's next older one."
+     },
+     {
+      "line": 50,
+      "text": "Removing someone you don't follow is fine: `remove` just returns false."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -31,6 +31,42 @@
   "space": "O(1)",
   "why": "n - 1 additions and two variables."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= n - 1; i++) {",
+    "got": "2",
+    "input": "n = 1",
+    "kind": "comparison",
+    "line": 4,
+    "want": "1",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "int next = one - two;",
+    "got": "0",
+    "input": "n = 2",
+    "kind": "arithmetic",
+    "line": 5,
+    "want": "2",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int climbStairs(int n) {\n        int one = 1, two = 1;\n        for (int i = 0; i < n - 1; i++) {\n            int next = one + two;\n            two = one;\n            one = next;\n        }\n        return one;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int climbStairs(int n) {",
+    "        int one = 1, two = 1;",
+    "        for (int i = 0; i < n - 1; i++) {",
+    "            int next = one + two;",
+    "            two = one;",
+    "            one = next;\n        }",
+    "        return one;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def climbStairs(self, n: int) -> int:",

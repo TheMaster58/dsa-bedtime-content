@@ -40,6 +40,65 @@
   "space": "O(n)",
   "why": "At worst every subset is explored; recursion depth n."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (remain != 0) {",
+    "got": "[[]]",
+    "input": "candidates = [2, 5, 2, 1, 2], target = 5",
+    "kind": "comparison",
+    "line": 17,
+    "want": "[[1, 2, 2], [5]]",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "if (i > start && c[i] == c[i]) {",
+    "got": "[[1, 2, 2]]",
+    "input": "candidates = [2, 5, 2, 1, 2], target = 5",
+    "kind": "off-by-one",
+    "line": 22,
+    "want": "[[1, 2, 2], [5]]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "go(i + 1, remain + c[i]);",
+    "got": "[]",
+    "input": "candidates = [2, 5, 2, 1, 2], target = 5",
+    "kind": "arithmetic",
+    "line": 29,
+    "want": "[[1, 2, 2], [5]]",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    private List<List<Integer>> res;\n    private List<Integer> path;\n    private int[] c;\n\n    public List<List<Integer>> combinationSum2(\n            int[] candidates, int target) {\n        c = candidates.clone();\n        Arrays.sort(c);\n        res = new ArrayList<>();\n        path = new ArrayList<>();\n        go(0, target);\n        return res;\n    }\n\n    private void go(int start, int remain) {\n        if (remain == 0) {\n            res.add(new ArrayList<>(path));\n            return;\n        }\n        for (int i = start; i < c.length; i++) {\n            if (i > start && c[i] == c[i - 1]) {\n                continue;\n            }\n            if (c[i] > remain) {\n                break;\n            }\n            path.add(c[i]);\n            go(i + 1, remain - c[i]);\n            path.remove(path.size() - 1);\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private List<List<Integer>> res;\n    private List<Integer> path;\n    private int[] c;\n    public List<List<Integer>> combinationSum2(\n            int[] candidates, int target) {",
+    "        c = candidates.clone();\n        Arrays.sort(c);",
+    "        res = new ArrayList<>();\n        path = new ArrayList<>();",
+    "        go(0, target);\n        return res;\n    }",
+    "    private void go(int start, int remain) {",
+    "        if (remain == 0) {\n            res.add(new ArrayList<>(path));",
+    "            return;\n        }",
+    "        for (int i = start; i < c.length; i++) {",
+    "            if (i > start && c[i] == c[i - 1]) {\n                continue;\n            }",
+    "            if (c[i] > remain) {\n                break;\n            }",
+    "            path.add(c[i]);\n            go(i + 1, remain - c[i]);",
+    "            path.remove(path.size() - 1);\n        }\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ],
+    [
+     8,
+     9
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:",

@@ -27,6 +27,9 @@
     {
      "blocks": [
       {
+       "javaText": {
+        "text": "Try every start, and from each start keep a running sum as you extend to the right. Keeping the running sum (rather than re-adding the whole stretch) is what makes this O(n²) instead of O(n³)."
+       },
        "text": "Try every start, and from each start keep a running sum as you extend to the right. Keeping the running sum (rather than re-adding the whole slice) is what makes this O(n²) instead of O(n³).",
        "type": "p"
       },
@@ -412,6 +415,15 @@
       },
       {
        "code": "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        best = nums[0]\n        for i in range(len(nums)):\n            s = 0\n            for j in range(i, len(nums)):\n                s += nums[j]\n                best = max(best, s)\n        return best",
+       "java": {
+        "code": "class Solution {\n    public int maxSubArray(int[] nums) {\n        int best = nums[0];\n        for (int i = 0; i < nums.length; i++) {\n            int s = 0;\n            for (int j = i; j < nums.length; j++) {\n                s += nums[j];\n                best = Math.max(best, s);\n            }\n        }\n        return best;\n    }\n}",
+        "notes": [
+         {
+          "line": 7,
+          "text": "Extend the current run by one instead of summing it from scratch."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -628,6 +640,15 @@
       },
       {
        "code": "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        def best(lo, hi):\n            if lo == hi:\n                return nums[lo]\n            mid = (lo + hi) // 2\n            s, left = 0, float(\"-inf\")\n            for k in range(mid, lo - 1, -1):\n                s += nums[k]\n                left = max(left, s)\n            s, right = 0, float(\"-inf\")\n            for k in range(mid + 1, hi + 1):\n                s += nums[k]\n                right = max(right, s)\n            return max(best(lo, mid), best(mid + 1, hi), left + right)\n\n        return best(0, len(nums) - 1)",
+       "java": {
+        "code": "class Solution {\n    private int[] nums;\n\n    public int maxSubArray(int[] nums) {\n        this.nums = nums;\n        return best(0, nums.length - 1);\n    }\n\n    private int best(int lo, int hi) {\n        if (lo == hi) {\n            return nums[lo];\n        }\n        int mid = (lo + hi) / 2;\n        int s = 0, left = Integer.MIN_VALUE;\n        for (int k = mid; k >= lo; k--) {\n            s += nums[k];\n            left = Math.max(left, s);\n        }\n        s = 0;\n        int right = Integer.MIN_VALUE;\n        for (int k = mid + 1; k <= hi; k++) {\n            s += nums[k];\n            right = Math.max(right, s);\n        }\n        int halves = Math.max(best(lo, mid), best(mid + 1, hi));\n        return Math.max(halves, left + right);\n    }\n}",
+        "notes": [
+         {
+          "line": 26,
+          "text": "The best run that crosses the middle: best ending at mid plus best starting at mid + 1."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -1157,11 +1178,29 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def maxSubArray(self, nums: List[int]) -> int:\n        best = nums[0]\n        cur = 0\n        for x in nums:\n            if cur < 0:\n                cur = 0\n            cur += x\n            best = max(best, cur)\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int maxSubArray(int[] nums) {\n        int best = nums[0];\n        int cur = 0;\n        for (int x : nums) {\n            if (cur < 0) {\n                cur = 0;\n            }\n            cur += x;\n            best = Math.max(best, cur);\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Not 0! If every number is negative, the answer is the largest single number, e.g. -1 for [-3, -1, -2]."
+     },
+     {
+      "line": 7,
+      "text": "A negative running sum can only hurt what comes next, so discard it."
+     },
+     {
+      "line": 10,
+      "text": "Record the best stretch seen at any point."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

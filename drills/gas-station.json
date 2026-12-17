@@ -40,6 +40,60 @@
   "space": "O(1)",
   "why": "One pass."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int total = 1;",
+    "got": "2",
+    "input": "gas = [2, 3, 4], cost = [3, 4, 3]",
+    "kind": "start-value",
+    "line": 3,
+    "want": "-1",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 0; i <= gas.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "gas = [2, 3, 4], cost = [3, 4, 3]",
+    "kind": "comparison",
+    "line": 4,
+    "want": "-1",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "start = i;",
+    "got": "2",
+    "input": "gas = [1, 2, 3, 4, 5], cost = [3, 4, 5, 1, 2]",
+    "kind": "off-by-one",
+    "line": 14,
+    "want": "3",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public int canCompleteCircuit(int[] gas, int[] cost) {\n        int total = 0;\n        for (int i = 0; i < gas.length; i++) {\n            total += gas[i] - cost[i];\n        }\n        if (total < 0) {\n            return -1;\n        }\n        int start = 0, tank = 0;\n        for (int i = 0; i < gas.length; i++) {\n            tank += gas[i] - cost[i];\n            if (tank < 0) {\n                start = i + 1;\n                tank = 0;\n            }\n        }\n        return start;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int canCompleteCircuit(int[] gas, int[] cost) {",
+    "        int total = 0;",
+    "        for (int i = 0; i < gas.length; i++) {\n            total += gas[i] - cost[i];\n        }",
+    "        if (total < 0) {\n            return -1;\n        }",
+    "        int start = 0, tank = 0;",
+    "        for (int i = 0; i < gas.length; i++) {",
+    "            tank += gas[i] - cost[i];",
+    "            if (tank < 0) {",
+    "                start = i + 1;",
+    "                tank = 0;\n            }\n        }",
+    "        return start;\n    }\n}"
+   ],
+   "groups": [
+    [
+     3,
+     4
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def canCompleteCircuit(self, gas: List[int], cost: List[int]) -> int:",

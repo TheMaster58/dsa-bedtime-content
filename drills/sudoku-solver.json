@@ -11,6 +11,27 @@
   "space": "O(m)",
   "why": "m = empty cells; real puzzles are pruned far below the bound."
  },
+ "java": {
+  "code": "class Solution {\n    private boolean[][] rows, cols, boxes;\n    private List<int[]> empty;\n    private char[][] board;\n\n    public void solveSudoku(char[][] board) {\n        this.board = board;\n        rows = new boolean[9][10];\n        cols = new boolean[9][10];\n        boxes = new boolean[9][10];\n        empty = new ArrayList<>();\n        for (int r = 0; r < 9; r++) {\n            for (int c = 0; c < 9; c++) {\n                if (board[r][c] == '.') {\n                    empty.add(new int[] {r, c});\n                } else {\n                    int d = board[r][c] - '0';\n                    rows[r][d] = cols[c][d] = true;\n                    boxes[r / 3 * 3 + c / 3][d] = true;\n                }\n            }\n        }\n        solve(0);\n    }\n\n    private boolean solve(int k) {\n        if (k == empty.size()) {\n            return true;\n        }\n        int r = empty.get(k)[0], c = empty.get(k)[1];\n        int b = r / 3 * 3 + c / 3;\n        for (int d = 1; d <= 9; d++) {\n            if (rows[r][d] || cols[c][d] || boxes[b][d]) {\n                continue;\n            }\n            board[r][c] = (char) ('0' + d);\n            rows[r][d] = cols[c][d] = boxes[b][d] = true;\n            if (solve(k + 1)) {\n                return true;\n            }\n            rows[r][d] = cols[c][d] = boxes[b][d] = false;\n        }\n        board[r][c] = '.';\n        return false;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private boolean[][] rows, cols, boxes;\n    private List<int[]> empty;\n    private char[][] board;\n    public void solveSudoku(char[][] board) {",
+    "        this.board = board;\n        rows = new boolean[9][10];\n        cols = new boolean[9][10];\n        boxes = new boolean[9][10];",
+    "        empty = new ArrayList<>();\n        for (int r = 0; r < 9; r++) {\n            for (int c = 0; c < 9; c++) {\n                if (board[r][c] == '.') {",
+    "                    empty.add(new int[] {r, c});\n                } else {\n                    int d = board[r][c] - '0';\n                    rows[r][d] = cols[c][d] = true;",
+    "                    boxes[r / 3 * 3 + c / 3][d] = true;\n                }\n            }\n        }",
+    "        solve(0);\n    }",
+    "    private boolean solve(int k) {\n        if (k == empty.size()) {\n            return true;\n        }",
+    "        int r = empty.get(k)[0], c = empty.get(k)[1];\n        int b = r / 3 * 3 + c / 3;\n        for (int d = 1; d <= 9; d++) {",
+    "            if (rows[r][d] || cols[c][d] || boxes[b][d]) {\n                continue;\n            }",
+    "            board[r][c] = (char) ('0' + d);\n            rows[r][d] = cols[c][d] = boxes[b][d] = true;",
+    "            if (solve(k + 1)) {\n                return true;\n            }\n            rows[r][d] = cols[c][d] = boxes[b][d] = false;\n        }",
+    "        board[r][c] = '.';\n        return false;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def solveSudoku(self, board: List[List[str]]) -> None:",

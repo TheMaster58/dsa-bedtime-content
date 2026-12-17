@@ -31,6 +31,52 @@
   "space": "O(1)",
   "why": "One pass, in place."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int write = 1;",
+    "got": "[0, 1, 3, 12, 0]",
+    "input": "nums = [0, 1, 0, 3, 12]",
+    "kind": "start-value",
+    "line": 3,
+    "want": "[1, 3, 12, 0, 0]",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 0; i <= nums.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [0]",
+    "kind": "comparison",
+    "line": 4,
+    "want": "[0]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "write += 2;",
+    "got": "[1, 0, 3, 0, 12]",
+    "input": "nums = [0, 1, 0, 3, 12]",
+    "kind": "step",
+    "line": 9,
+    "want": "[1, 3, 12, 0, 0]",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   }
+  ],
+  "code": "class Solution {\n    public void moveZeroes(int[] nums) {\n        int write = 0;\n        for (int i = 0; i < nums.length; i++) {\n            if (nums[i] != 0) {\n                int tmp = nums[write];\n                nums[write] = nums[i];\n                nums[i] = tmp;\n                write++;\n            }\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public void moveZeroes(int[] nums) {",
+    "        int write = 0;",
+    "        for (int i = 0; i < nums.length; i++) {",
+    "            if (nums[i] != 0) {",
+    "                int tmp = nums[write];",
+    "                nums[write] = nums[i];",
+    "                nums[i] = tmp;",
+    "                write++;\n            }\n        }\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def moveZeroes(self, nums: List[int]) -> None:",

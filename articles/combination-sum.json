@@ -924,11 +924,37 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:\n        candidates.sort()\n        res, path = [], []\n\n        def dfs(start, remain):\n            if remain == 0:\n                res.append(path[:])\n                return\n            for i in range(start, len(candidates)):\n                c = candidates[i]\n                if c > remain:\n                    break\n                path.append(c)\n                dfs(i, remain - c)\n                path.pop()\n\n        dfs(0, target)\n        return res",
+   "java": {
+    "code": "class Solution {\n    private List<List<Integer>> res;\n    private List<Integer> path;\n\n    public List<List<Integer>> combinationSum(\n            int[] candidates, int target) {\n        res = new ArrayList<>();\n        path = new ArrayList<>();\n        Arrays.sort(candidates);\n        dfs(candidates, 0, target);\n        return res;\n    }\n\n    private void dfs(int[] candidates, int start, int remain) {\n        if (remain == 0) {\n            res.add(new ArrayList<>(path));\n            return;\n        }\n        for (int i = start; i < candidates.length; i++) {\n            int c = candidates[i];\n            if (c > remain) {\n                break;\n            }\n            path.add(c);\n            dfs(candidates, i, remain - c);\n            path.remove(path.size() - 1);\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Fresh lists for every call."
+     },
+     {
+      "line": 16,
+      "text": "Save a copy. Adding `path` itself would save a list that later gets emptied."
+     },
+     {
+      "line": 22,
+      "text": "Sorted, so everything after c is too big as well."
+     },
+     {
+      "line": 25,
+      "text": "Pass i, not i + 1: the same number may be used again."
+     },
+     {
+      "line": 26,
+      "text": "Undo the choice before trying the next candidate. That's the 'back' in backtracking."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -981,6 +1007,10 @@
   },
   {
    "answer": "`path` is one list that keeps changing. Appending it stores a reference, so every saved answer would end up as the final (empty) path.",
+   "javaText": {
+    "answer": "`path` is one list that keeps changing. Adding it stores a reference, so every saved answer would end up as the final (empty) path.",
+    "question": "Why `res.add(new ArrayList<>(path))` and not `res.add(path)`?"
+   },
    "question": "Why `res.append(path[:])` and not `res.append(path)`?",
    "type": "quiz"
   }

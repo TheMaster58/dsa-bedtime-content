@@ -31,6 +31,56 @@
   "space": "O(total letters)",
   "why": "Each start cell explores at most 4 then 3 directions per step, up to the longest word length L. Pruning makes it much faster in practice."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int r = 0; r <= board.length; r++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "board = [[\"a\", \"b\"], [\"c\", \"d\"]], words = [\"abcb\"]",
+    "kind": "comparison",
+    "line": 25,
+    "want": "[]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "for (int c = 0; c <= board[0].length; c++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "board = [[\"a\", \"b\"], [\"c\", \"d\"]], words = [\"abcb\"]",
+    "kind": "comparison",
+    "line": 26,
+    "want": "[]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "boolean inside = nr >= 0 || nr < board.length",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "board = [[\"a\", \"b\"], [\"c\", \"d\"]], words = [\"abcb\"]",
+    "kind": "logic",
+    "line": 45,
+    "want": "[]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    private static class Node {\n        Map<Character, Node> children = new HashMap<>();\n        String word;\n    }\n\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n    private char[][] board;\n    private List<String> found;\n\n    public List<String> findWords(\n            char[][] board, String[] words) {\n        Node root = new Node();\n        for (String w : words) {\n            Node node = root;\n            for (char ch : w.toCharArray()) {\n                node = node.children\n                        .computeIfAbsent(ch, c -> new Node());\n            }\n            node.word = w;\n        }\n        this.board = board;\n        found = new ArrayList<>();\n        for (int r = 0; r < board.length; r++) {\n            for (int c = 0; c < board[0].length; c++) {\n                if (root.children.containsKey(board[r][c])) {\n                    dfs(r, c, root);\n                }\n            }\n        }\n        return found;\n    }\n\n    private void dfs(int r, int c, Node parent) {\n        char ch = board[r][c];\n        Node node = parent.children.get(ch);\n        if (node.word != null) {\n            found.add(node.word);\n            node.word = null;\n        }\n        board[r][c] = '#';\n        for (int[] d : DIRS) {\n            int nr = r + d[0], nc = c + d[1];\n            boolean inside = nr >= 0 && nr < board.length\n                    && nc >= 0 && nc < board[0].length;\n            if (inside && node.children\n                    .containsKey(board[nr][nc])) {\n                dfs(nr, nc, node);\n            }\n        }\n        board[r][c] = ch;\n        if (node.children.isEmpty() && node.word == null) {\n            parent.children.remove(ch);\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private static class Node {\n        Map<Character, Node> children = new HashMap<>();\n        String word;\n    }\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n    private char[][] board;\n    private List<String> found;\n    public List<String> findWords(\n            char[][] board, String[] words) {",
+    "        Node root = new Node();\n        for (String w : words) {\n            Node node = root;\n            for (char ch : w.toCharArray()) {",
+    "                node = node.children\n                        .computeIfAbsent(ch, c -> new Node());\n            }",
+    "            node.word = w;\n        }",
+    "        this.board = board;\n        found = new ArrayList<>();\n        for (int r = 0; r < board.length; r++) {\n            for (int c = 0; c < board[0].length; c++) {",
+    "                if (root.children.containsKey(board[r][c])) {\n                    dfs(r, c, root);\n                }\n            }\n        }",
+    "        return found;\n    }",
+    "    private void dfs(int r, int c, Node parent) {\n        char ch = board[r][c];\n        Node node = parent.children.get(ch);",
+    "        if (node.word != null) {\n            found.add(node.word);\n            node.word = null;\n        }\n        board[r][c] = '#';\n        for (int[] d : DIRS) {\n            int nr = r + d[0], nc = c + d[1];",
+    "            boolean inside = nr >= 0 && nr < board.length\n                    && nc >= 0 && nc < board[0].length;",
+    "            if (inside && node.children\n                    .containsKey(board[nr][nc])) {\n                dfs(nr, nc, node);\n            }\n        }",
+    "        board[r][c] = ch;\n        if (node.children.isEmpty() && node.word == null) {\n            parent.children.remove(ch);\n        }\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def findWords(self, board: List[List[str]], words: List[str]) -> List[str]:",

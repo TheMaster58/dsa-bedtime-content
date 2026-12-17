@@ -5,12 +5,18 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Return `true` if a binary tree is a valid **binary search tree**: every node's left subtree holds only smaller values, its right subtree only larger values, and both subtrees are BSTs too."
+   },
    "text": "Return `True` if a binary tree is a valid **binary search tree**: every node's left subtree holds only smaller values, its right subtree only larger values, and both subtrees are BSTs too.",
    "type": "p"
   },
   {
    "explain": "4 is in 5's right subtree but is smaller than 5.",
    "input": "root = [5,1,4,null,null,3,6]",
+   "javaText": {
+    "output": "false"
+   },
    "output": "False",
    "type": "example"
   },
@@ -169,6 +175,9 @@
     },
     {
      "caption": "Node 6 must be between 3 and 5. It isn't: **False**. It's fine next to its parent, but breaks the rule for an ancestor higher up.",
+     "javaText": {
+      "caption": "Node 6 must be between 3 and 5. It isn't: **false**. It's fine next to its parent, but breaks the rule for an ancestor higher up."
+     },
      "parts": [
       {
        "kind": "tree",
@@ -208,11 +217,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def isValidBST(self, root: Optional[TreeNode]) -> bool:\n        def ok(node, low, high):\n            if not node:\n                return True\n            if not (low < node.val < high):\n                return False\n            return ok(node.left, low, node.val) and ok(node.right, node.val, high)\n\n        return ok(root, float('-inf'), float('inf'))",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public boolean isValidBST(TreeNode root) {\n        return ok(root, Long.MIN_VALUE, Long.MAX_VALUE);\n    }\n\n    private boolean ok(TreeNode node, long low, long high) {\n        if (node == null) {\n            return true;\n        }\n        if (node.val <= low || node.val >= high) {\n            return false;\n        }\n        return ok(node.left, low, node.val)\n                && ok(node.right, node.val, high);\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Bounds are `long`, so a node holding `Integer.MIN_VALUE` or `MAX_VALUE` still fits strictly inside them."
+     },
+     {
+      "line": 14,
+      "text": "Strict: duplicates aren't allowed in this problem."
+     },
+     {
+      "line": 16,
+      "text": "Left subtree: same lower bound, upper bound tightens to this node."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -258,11 +285,18 @@
   },
   {
    "answer": "False. Duplicates break the strict inequality.",
+   "javaText": {
+    "answer": "false. Duplicates break the strict inequality."
+   },
    "question": "[2,2,2]?",
    "type": "quiz"
   },
   {
    "answer": "Node values can be any int, including the extremes; infinity is always strictly larger.",
+   "javaText": {
+    "answer": "Node values can be any int, including the extremes; a long bound is always strictly beyond them.",
+    "question": "Why use long bounds rather than the largest int?"
+   },
    "question": "Why use float('inf') rather than the largest int?",
    "type": "quiz"
   }

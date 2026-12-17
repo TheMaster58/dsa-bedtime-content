@@ -22,6 +22,56 @@
   "space": "O(n)",
   "why": "Each node and edge is removed once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= n; i++) {",
+    "got": "[0, 1]",
+    "input": "n = 1, edges = []",
+    "kind": "comparison",
+    "line": 6,
+    "want": "[0]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "for (int x = 0; x <= n; x++) {",
+    "got": "raises IndexOutOfBoundsException",
+    "input": "n = 4, edges = [[1, 0], [1, 2], [1, 3]]",
+    "kind": "comparison",
+    "line": 19,
+    "want": "[1]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "while (remaining >= 2) {",
+    "got": "raises NoSuchElementException",
+    "input": "n = 6, edges = [[3, 0], [3, 1], [3, 2], [3, 4], [5, 4]]",
+    "kind": "comparison",
+    "line": 25,
+    "want": "[3, 4]",
+    "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public List<Integer> findMinHeightTrees(\n            int n, int[][] edges) {\n        List<Integer> leaves = new ArrayList<>();\n        if (n <= 2) {\n            for (int i = 0; i < n; i++) {\n                leaves.add(i);\n            }\n            return leaves;\n        }\n        List<Set<Integer>> adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            adj.add(new HashSet<>());\n        }\n        for (int[] e : edges) {\n            adj.get(e[0]).add(e[1]);\n            adj.get(e[1]).add(e[0]);\n        }\n        for (int x = 0; x < n; x++) {\n            if (adj.get(x).size() == 1) {\n                leaves.add(x);\n            }\n        }\n        int remaining = n;\n        while (remaining > 2) {\n            remaining -= leaves.size();\n            List<Integer> newLeaves = new ArrayList<>();\n            for (int leaf : leaves) {\n                int nb = adj.get(leaf).iterator().next();\n                adj.get(nb).remove(leaf);\n                if (adj.get(nb).size() == 1) {\n                    newLeaves.add(nb);\n                }\n            }\n            leaves = newLeaves;\n        }\n        return leaves;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<Integer> findMinHeightTrees(\n            int n, int[][] edges) {",
+    "        List<Integer> leaves = new ArrayList<>();\n        if (n <= 2) {",
+    "            for (int i = 0; i < n; i++) {\n                leaves.add(i);\n            }\n            return leaves;\n        }",
+    "        List<Set<Integer>> adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            adj.add(new HashSet<>());\n        }",
+    "        for (int[] e : edges) {\n            adj.get(e[0]).add(e[1]);\n            adj.get(e[1]).add(e[0]);\n        }",
+    "        for (int x = 0; x < n; x++) {\n            if (adj.get(x).size() == 1) {\n                leaves.add(x);\n            }\n        }",
+    "        int remaining = n;\n        while (remaining > 2) {\n            remaining -= leaves.size();",
+    "            List<Integer> newLeaves = new ArrayList<>();\n            for (int leaf : leaves) {",
+    "                int nb = adj.get(leaf).iterator().next();\n                adj.get(nb).remove(leaf);\n                if (adj.get(nb).size() == 1) {",
+    "                    newLeaves.add(nb);\n                }\n            }",
+    "            leaves = newLeaves;\n        }",
+    "        return leaves;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import defaultdict",

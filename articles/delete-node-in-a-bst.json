@@ -1,0 +1,236 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Delete the node with value `key` from a binary search tree and return the root. The result must still be a BST. If `key` isn't there, return the tree unchanged. Any valid answer is accepted.",
+   "type": "p"
+  },
+  {
+   "explain": "[5,2,6,null,4,null,7] is also correct.",
+   "input": "root = [5,3,6,2,4,null,7], key = 3",
+   "output": "[5,4,6,2,null,null,7]",
+   "type": "example"
+  },
+  {
+   "input": "root = [5,3,6,2,4,null,7], key = 0",
+   "output": "[5,3,6,2,4,null,7]",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Search for `key` by comparing, as in any BST. When you find it: with no left child, replace it by its right child; with no right child, by its left child. With two children, copy in its successor (the smallest value in its right subtree) and delete that successor from the right subtree. The successor has no left child, so that second deletion is an easy case.",
+   "title": "Three cases once you find it",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Delete 3. First find it the BST way: 3 < 5, so go left.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "5",
+        "3",
+        "6",
+        "2",
+        "4",
+        null,
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Found 3. It has two children, so it can't simply be removed.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "1": "bad"
+       },
+       "values": [
+        "5",
+        "3",
+        "6",
+        "2",
+        "4",
+        null,
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Its successor is the smallest value in its right subtree: 4. Copy 4 into this node.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "1": "compare",
+        "4": "compare"
+       },
+       "values": [
+        "5",
+        "3",
+        "6",
+        "2",
+        "4",
+        null,
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Now delete 4 from the right subtree. That 4 has no left child, so it is replaced by its right child (nothing).",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "4": "bad"
+       },
+       "values": [
+        "5",
+        "4",
+        "6",
+        "2",
+        "4",
+        null,
+        "7"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Done: the tree is still a BST.",
+     "parts": [
+      {
+       "kind": "tree",
+       "label": "BST",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "5",
+        "4",
+        "6",
+        "2",
+        null,
+        null,
+        "7"
+       ]
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:\n        if not root:\n            return None\n        if key < root.val:\n            root.left = self.deleteNode(root.left, key)\n        elif key > root.val:\n            root.right = self.deleteNode(root.right, key)\n        elif not root.left:\n            return root.right\n        elif not root.right:\n            return root.left\n        else:\n            succ = root.right\n            while succ.left:\n                succ = succ.left\n            root.val = succ.val\n            root.right = self.deleteNode(root.right, succ.val)\n        return root",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public TreeNode deleteNode(TreeNode root, int key) {\n        if (root == null) {\n            return null;\n        }\n        if (key < root.val) {\n            root.left = deleteNode(root.left, key);\n        } else if (key > root.val) {\n            root.right = deleteNode(root.right, key);\n        } else if (root.left == null) {\n            return root.right;\n        } else if (root.right == null) {\n            return root.left;\n        } else {\n            TreeNode succ = root.right;\n            while (succ.left != null) {\n                succ = succ.left;\n            }\n            root.val = succ.val;\n            root.right = deleteNode(root.right, succ.val);\n        }\n        return root;\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Each call returns the new root of its subtree."
+     },
+     {
+      "line": 14,
+      "text": "No left child: the right child takes its place."
+     },
+     {
+      "line": 19,
+      "text": "The smallest value on the right is as far left as you can go."
+     },
+     {
+      "line": 23,
+      "text": "Remove the copied value from below."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "Each call returns the new root of its subtree."
+    },
+    {
+     "line": 10,
+     "text": "No left child: the right child takes its place."
+    },
+    {
+     "line": 15,
+     "text": "The smallest value on the right is as far left as you can go."
+    },
+    {
+     "line": 18,
+     "text": "Remove the copied value from below."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(h)",
+   "time": "O(h)",
+   "type": "complexity",
+   "why": "One path down, and at most one more down the right subtree; recursion uses the stack."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Recursive tree edits are simplest when each call returns the subtree's new root and the parent reattaches it.",
+   "title": "Pattern: return the new subtree root",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "[5,3,6,2,4]: 7 is a leaf, so it just goes.",
+   "question": "root = [5,3,6,2,4,null,7], key = 7?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Tree",
+ "minutes": 5,
+ "patterns": [
+  "BST",
+  "Tree DFS"
+ ],
+ "schema": 2,
+ "signals": [
+  "delete a key",
+  "keep it a BST"
+ ],
+ "slug": "delete-node-in-a-bst",
+ "tagline": "Find it; with two children, copy in the successor and delete that instead.",
+ "title": "Delete Node in a BST"
+}

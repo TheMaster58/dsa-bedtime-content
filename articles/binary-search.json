@@ -159,14 +159,40 @@
     "Equal → return `mid`. Too small → `lo = mid + 1`. Too big → `hi = mid - 1`.",
     "If the range empties, return -1."
    ],
+   "javaText": {
+    "items": [
+     "Set `lo = 0`, `hi = nums.length - 1`.",
+     "While `lo <= hi`: `mid = (lo + hi) / 2`.",
+     "Equal → return `mid`. Too small → `lo = mid + 1`. Too big → `hi = mid - 1`.",
+     "If the range empties, return -1."
+    ]
+   },
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        lo, hi = 0, len(nums) - 1\n        while lo <= hi:\n            mid = (lo + hi) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] < target:\n                lo = mid + 1\n            else:\n                hi = mid - 1\n        return -1",
+   "java": {
+    "code": "class Solution {\n    public int search(int[] nums, int target) {\n        int lo = 0, hi = nums.length - 1;\n        while (lo <= hi) {\n            int mid = lo + (hi - lo) / 2;\n            if (nums[mid] == target) {\n                return mid;\n            }\n            if (nums[mid] < target) {\n                lo = mid + 1;\n            } else {\n                hi = mid - 1;\n            }\n        }\n        return -1;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "`<=` because a one-element range [lo, lo] still needs checking."
+     },
+     {
+      "line": 5,
+      "text": "The middle, written so `lo + hi` can never overflow an int."
+     },
+     {
+      "line": 10,
+      "text": "`+ 1` because mid is already ruled out; without it the loop can get stuck."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -195,6 +221,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Inclusive range `[lo, hi]`, `while lo <= hi`, move past `mid` with `± 1`. Java's `Arrays.binarySearch` does the same; in an interview, writing it by hand is expected at least once."
+   },
    "style": "remember",
    "text": "Inclusive range `[lo, hi]`, `while lo <= hi`, move past `mid` with `± 1`. Python's `bisect` module does the same; in an interview, writing it by hand is expected at least once.",
    "title": "Pattern: binary search template",
@@ -206,6 +235,10 @@
   },
   {
    "answer": "`/` gives a float in Python, and list indexes must be ints. Use `//`.",
+   "javaText": {
+    "answer": "`lo + hi` can pass the int limit when both are near 2³¹, and turn negative. `lo + (hi - lo) / 2` never does.",
+    "question": "Why `lo + (hi - lo) / 2` rather than `(lo + hi) / 2`?"
+   },
    "question": "Why not `mid = (lo + hi) / 2`?",
    "type": "quiz"
   }

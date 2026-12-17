@@ -22,6 +22,47 @@
   "space": "O(1)",
   "why": "Each cell is swapped a constant number of times."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int j = i + 1; j <= n; j++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "kind": "comparison",
+    "line": 5,
+    "want": "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "for (int l = 0, r = n; l < r; l++, r--) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "kind": "off-by-one",
+    "line": 12,
+    "want": "[[7, 4, 1], [8, 5, 2], [9, 6, 3]]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public void rotate(int[][] matrix) {\n        int n = matrix.length;\n        for (int i = 0; i < n; i++) {\n            for (int j = i + 1; j < n; j++) {\n                int tmp = matrix[i][j];\n                matrix[i][j] = matrix[j][i];\n                matrix[j][i] = tmp;\n            }\n        }\n        for (int[] row : matrix) {\n            for (int l = 0, r = n - 1; l < r; l++, r--) {\n                int tmp = row[l];\n                row[l] = row[r];\n                row[r] = tmp;\n            }\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public void rotate(int[][] matrix) {",
+    "        int n = matrix.length;",
+    "        for (int i = 0; i < n; i++) {",
+    "            for (int j = i + 1; j < n; j++) {",
+    "                int tmp = matrix[i][j];",
+    "                matrix[i][j] = matrix[j][i];",
+    "                matrix[j][i] = tmp;\n            }\n        }",
+    "        for (int[] row : matrix) {",
+    "            for (int l = 0, r = n - 1; l < r; l++, r--) {",
+    "                int tmp = row[l];",
+    "                row[l] = row[r];",
+    "                row[r] = tmp;\n            }\n        }\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def rotate(self, matrix: List[List[int]]) -> None:",

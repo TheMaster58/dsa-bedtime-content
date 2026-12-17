@@ -329,11 +329,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def combinationSum2(self, candidates: List[int], target: int) -> List[List[int]]:\n        c = sorted(candidates)\n        res, path = [], []\n\n        def go(start, remain):\n            if remain == 0:\n                res.append(path[:])\n                return\n            for i in range(start, len(c)):\n                if i > start and c[i] == c[i - 1]:\n                    continue\n                if c[i] > remain:\n                    break\n                path.append(c[i])\n                go(i + 1, remain - c[i])\n                path.pop()\n\n        go(0, target)\n        return res",
+   "java": {
+    "code": "class Solution {\n    private List<List<Integer>> res;\n    private List<Integer> path;\n    private int[] c;\n\n    public List<List<Integer>> combinationSum2(\n            int[] candidates, int target) {\n        c = candidates.clone();\n        Arrays.sort(c);\n        res = new ArrayList<>();\n        path = new ArrayList<>();\n        go(0, target);\n        return res;\n    }\n\n    private void go(int start, int remain) {\n        if (remain == 0) {\n            res.add(new ArrayList<>(path));\n            return;\n        }\n        for (int i = start; i < c.length; i++) {\n            if (i > start && c[i] == c[i - 1]) {\n                continue;\n            }\n            if (c[i] > remain) {\n                break;\n            }\n            path.add(c[i]);\n            go(i + 1, remain - c[i]);\n            path.remove(path.size() - 1);\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 23,
+      "text": "i > start: the first copy at this level is allowed; later equal ones are skipped."
+     },
+     {
+      "line": 26,
+      "text": "Sorted, so every later number is too big as well."
+     },
+     {
+      "line": 29,
+      "text": "i + 1: each number at most once. (Combination Sum passes i: reuse allowed.)"
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -366,6 +384,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Sort + `start` index + `if (i > start && c[i] == c[i - 1]) continue;`. It's the same rule as Subsets II."
+   },
    "style": "remember",
    "text": "Sort + `start` index + `if i > start and c[i] == c[i-1]: continue`. It's the same rule as Subsets II.",
    "title": "Pattern: combinations with duplicates",

@@ -40,6 +40,65 @@
   "space": "O(n)",
   "why": "One pass; the stack holds the terms."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int num = 1;",
+    "got": "17",
+    "input": "s = \"3+2*2\"",
+    "kind": "start-value",
+    "line": 4,
+    "want": "7",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 0; i <= s.length(); i++) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"3+2*2\"",
+    "kind": "comparison",
+    "line": 6,
+    "want": "7",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "boolean end = i == s.length();",
+    "got": "5",
+    "input": "s = \"3+2*2\"",
+    "kind": "off-by-one",
+    "line": 11,
+    "want": "7",
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    public int calculate(String s) {\n        Deque<Integer> stack = new ArrayDeque<>();\n        int num = 0;\n        char op = '+';\n        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);\n            if (Character.isDigit(c)) {\n                num = num * 10 + (c - '0');\n            }\n            boolean end = i == s.length() - 1;\n            if ((!Character.isDigit(c) && c != ' ') || end) {\n                switch (op) {\n                    case '+' -> stack.push(num);\n                    case '-' -> stack.push(-num);\n                    case '*' -> stack.push(stack.pop() * num);\n                    default -> stack.push(stack.pop() / num);\n                }\n                op = c;\n                num = 0;\n            }\n        }\n        int sum = 0;\n        for (int v : stack) {\n            sum += v;\n        }\n        return sum;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int calculate(String s) {",
+    "        Deque<Integer> stack = new ArrayDeque<>();\n        int num = 0;\n        char op = '+';",
+    "        for (int i = 0; i < s.length(); i++) {\n            char c = s.charAt(i);",
+    "            if (Character.isDigit(c)) {\n                num = num * 10 + (c - '0');\n            }",
+    "            boolean end = i == s.length() - 1;",
+    "            if ((!Character.isDigit(c) && c != ' ') || end) {",
+    "                switch (op) {\n                    case '+' -> stack.push(num);",
+    "                    case '-' -> stack.push(-num);",
+    "                    case '*' -> stack.push(stack.pop() * num);",
+    "                    default -> stack.push(stack.pop() / num);\n                }",
+    "                op = c;\n                num = 0;\n            }\n        }",
+    "        int sum = 0;\n        for (int v : stack) {\n            sum += v;\n        }\n        return sum;\n    }\n}"
+   ],
+   "groups": [
+    [
+     3,
+     4
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def calculate(self, s: str) -> int:",

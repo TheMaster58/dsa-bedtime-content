@@ -207,11 +207,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def inorderSuccessor(self, root: TreeNode, p: TreeNode) -> Optional[TreeNode]:\n        succ = None\n        node = root\n        while node:\n            if p.val < node.val:\n                succ = node\n                node = node.left\n            else:\n                node = node.right\n        return succ",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public TreeNode inorderSuccessor(\n            TreeNode root, TreeNode p) {\n        TreeNode succ = null;\n        TreeNode node = root;\n        while (node != null) {\n            if (p.val < node.val) {\n                succ = node;\n                node = node.left;\n            } else {\n                node = node.right;\n            }\n        }\n        return succ;\n    }\n}",
+    "notes": [
+     {
+      "line": 11,
+      "text": "Bigger than p: the best candidate so far, since we only move to smaller ones from here."
+     },
+     {
+      "line": 14,
+      "text": "Not bigger: the successor must be to the right."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -24,6 +24,10 @@
   },
   {
    "code": "def bits_set(n):\n    count = 0\n    while n:\n        n &= n - 1          # drop the lowest 1 bit\n        count += 1\n    return count\n\ndef is_power_of_two(n):\n    return n > 0 and n & (n - 1) == 0",
+   "java": {
+    "code": "int bitsSet(int n) {\n    int count = 0;\n    while (n != 0) {\n        n &= n - 1;        // drop the lowest 1 bit\n        count++;\n    }\n    return count;\n}\n\nboolean isPowerOfTwo(int n) {\n    return n > 0 && (n & (n - 1)) == 0;   // & needs brackets\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -40,7 +44,8 @@
     "**Missing Number** · O(n) time · O(1) space",
     "**Sum of Two Integers** · O(1) time · O(1) space",
     "**Single Number** · O(n) time · O(1) space",
-    "**Add Binary** · O(max(m, n)) time · O(max(m, n)) space"
+    "**Add Binary** · O(max(m, n)) time · O(max(m, n)) space",
+    "**Minimum Flips to Make a OR b Equal to c** · O(log max) time · O(1) space"
    ],
    "type": "bullets"
   }

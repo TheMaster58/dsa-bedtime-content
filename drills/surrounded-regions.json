@@ -40,6 +40,61 @@
   "space": "O(rows · cols)",
   "why": "Each cell is marked at most once; recursion depth can reach the board size."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "save(rows, c);",
+    "got": "[[\"X\", \"X\", \"X\"], [\"X\", \"X\", \"X\"]]",
+    "input": "board = [[\"X\", \"X\", \"X\"], [\"X\", \"O\", \"X\"]]",
+    "kind": "off-by-one",
+    "line": 13,
+    "want": "[[\"X\", \"X\", \"X\"], [\"X\", \"O\", \"X\"]]",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int r = 0; r <= rows; r++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "board = [[\"X\"]]",
+    "kind": "comparison",
+    "line": 15,
+    "want": "[[\"X\"]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "|| c >= board[0].length && board[r][c] != 'O') {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "board = [[\"X\"]]",
+    "kind": "logic",
+    "line": 28,
+    "want": "[[\"X\"]]",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   }
+  ],
+  "code": "class Solution {\n    private char[][] board;\n\n    public void solve(char[][] board) {\n        this.board = board;\n        int rows = board.length, cols = board[0].length;\n        for (int r = 0; r < rows; r++) {\n            save(r, 0);\n            save(r, cols - 1);\n        }\n        for (int c = 0; c < cols; c++) {\n            save(0, c);\n            save(rows - 1, c);\n        }\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                if (board[r][c] == 'O') {\n                    board[r][c] = 'X';\n                } else if (board[r][c] == 'S') {\n                    board[r][c] = 'O';\n                }\n            }\n        }\n    }\n\n    private void save(int r, int c) {\n        if (r < 0 || c < 0 || r >= board.length\n                || c >= board[0].length || board[r][c] != 'O') {\n            return;\n        }\n        board[r][c] = 'S';\n        save(r + 1, c);\n        save(r - 1, c);\n        save(r, c + 1);\n        save(r, c - 1);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private char[][] board;\n    public void solve(char[][] board) {",
+    "        this.board = board;\n        int rows = board.length, cols = board[0].length;",
+    "        for (int r = 0; r < rows; r++) {\n            save(r, 0);\n            save(r, cols - 1);\n        }",
+    "        for (int c = 0; c < cols; c++) {\n            save(0, c);\n            save(rows - 1, c);\n        }",
+    "        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {",
+    "                if (board[r][c] == 'O') {",
+    "                    board[r][c] = 'X';\n                } else if (board[r][c] == 'S') {",
+    "                    board[r][c] = 'O';\n                }\n            }\n        }\n    }",
+    "    private void save(int r, int c) {",
+    "        if (r < 0 || c < 0 || r >= board.length\n                || c >= board[0].length || board[r][c] != 'O') {",
+    "            return;\n        }",
+    "        board[r][c] = 'S';\n        save(r + 1, c);\n        save(r - 1, c);\n        save(r, c + 1);\n        save(r, c - 1);\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def solve(self, board: List[List[str]]) -> None:",

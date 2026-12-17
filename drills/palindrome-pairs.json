@@ -40,6 +40,56 @@
   "space": "O(n · k)",
   "why": "k + 1 splits per word, each checked and reversed in O(k)."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= words.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "words = [\"a\", \"\"]",
+    "kind": "comparison",
+    "line": 4,
+    "want": "[[0, 1], [1, 0]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "for (int i = 0; i <= words.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "words = [\"a\", \"\"]",
+    "kind": "comparison",
+    "line": 8,
+    "want": "[[0, 1], [1, 0]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (j != null || j != i) {",
+    "got": "[[0, 0], [0, 1], [1, 0], [1, 1]]",
+    "input": "words = [\"a\", \"\"]",
+    "kind": "logic",
+    "line": 15,
+    "want": "[[0, 1], [1, 0]]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    public List<List<Integer>> palindromePairs(String[] words) {\n        Map<String, Integer> index = new HashMap<>();\n        for (int i = 0; i < words.length; i++) {\n            index.put(words[i], i);\n        }\n        List<List<Integer>> res = new ArrayList<>();\n        for (int i = 0; i < words.length; i++) {\n            String w = words[i];\n            for (int cut = 0; cut <= w.length(); cut++) {\n                String pre = w.substring(0, cut);\n                String suf = w.substring(cut);\n                if (isPal(pre)) {\n                    Integer j = index.get(reversed(suf));\n                    if (j != null && j != i) {\n                        res.add(List.of(j, i));\n                    }\n                }\n                if (cut < w.length() && isPal(suf)) {\n                    Integer j = index.get(reversed(pre));\n                    if (j != null && j != i) {\n                        res.add(List.of(i, j));\n                    }\n                }\n            }\n        }\n        return res;\n    }\n\n    private String reversed(String s) {\n        return new StringBuilder(s).reverse().toString();\n    }\n\n    private boolean isPal(String s) {\n        return s.equals(reversed(s));\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<List<Integer>> palindromePairs(String[] words) {",
+    "        Map<String, Integer> index = new HashMap<>();\n        for (int i = 0; i < words.length; i++) {\n            index.put(words[i], i);\n        }",
+    "        List<List<Integer>> res = new ArrayList<>();\n        for (int i = 0; i < words.length; i++) {\n            String w = words[i];",
+    "            for (int cut = 0; cut <= w.length(); cut++) {\n                String pre = w.substring(0, cut);",
+    "                String suf = w.substring(cut);\n                if (isPal(pre)) {",
+    "                    Integer j = index.get(reversed(suf));\n                    if (j != null && j != i) {",
+    "                        res.add(List.of(j, i));\n                    }\n                }",
+    "                if (cut < w.length() && isPal(suf)) {\n                    Integer j = index.get(reversed(pre));\n                    if (j != null && j != i) {",
+    "                        res.add(List.of(i, j));\n                    }\n                }\n            }\n        }",
+    "        return res;\n    }",
+    "    private String reversed(String s) {\n        return new StringBuilder(s).reverse().toString();\n    }",
+    "    private boolean isPal(String s) {\n        return s.equals(reversed(s));\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def palindromePairs(self, words: List[str]) -> List[List[int]]:",

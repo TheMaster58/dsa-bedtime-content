@@ -23,6 +23,10 @@
   },
   {
    "code": "def longest(s):\n    state = {}                     # whatever describes the window\n    left = best = 0\n    for right, ch in enumerate(s):\n        state[ch] = state.get(ch, 0) + 1          # add s[right]\n        while state[ch] > 1:                      # window broke the rule\n            state[s[left]] -= 1                   # remove s[left]\n            left += 1\n        best = max(best, right - left + 1)        # window is valid\n    return best",
+   "java": {
+    "code": "int longest(String s) {\n    // whatever describes the window\n    Map<Character, Integer> state = new HashMap<>();\n    int left = 0, best = 0;\n    for (int right = 0; right < s.length(); right++) {\n        char ch = s.charAt(right);\n        state.merge(ch, 1, Integer::sum);  // add s[right]\n        while (state.get(ch) > 1) {               // rule broken\n            // remove s[left]\n            state.merge(s.charAt(left), -1, Integer::sum);\n            left++;\n        }\n        best = Math.max(best, right - left + 1); // valid now\n    }\n    return best;\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -40,7 +44,11 @@
     "**Permutation in String** · O(n) time · O(1) space",
     "**Sliding Window Maximum** · O(n) time · O(k) space",
     "**Find All Anagrams in a String** · O(n) time · O(1) space",
-    "**Design Hit Counter** · O(1) amortised time · O(hits in the window) space"
+    "**Design Hit Counter** · O(1) amortised time · O(hits in the window) space",
+    "**Maximum Average Subarray I** · O(n) time · O(1) space",
+    "**Maximum Number of Vowels in a Substring of Given Length** · O(n) time · O(1) space",
+    "**Max Consecutive Ones III** · O(n) time · O(1) space",
+    "**Longest Subarray of 1's After Deleting One Element** · O(n) time · O(1) space"
    ],
    "type": "bullets"
   },

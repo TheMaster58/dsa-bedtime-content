@@ -215,11 +215,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def widthOfBinaryTree(self, root: Optional[TreeNode]) -> int:\n        best = 0\n        level = [(root, 0)]\n        while level:\n            best = max(best, level[-1][1] - level[0][1] + 1)\n            base = level[0][1]\n            nxt = []\n            for node, pos in level:\n                pos -= base\n                if node.left:\n                    nxt.append((node.left, 2 * pos))\n                if node.right:\n                    nxt.append((node.right, 2 * pos + 1))\n            level = nxt\n        return best",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    private record Item(TreeNode node, long pos) {}\n\n    public int widthOfBinaryTree(TreeNode root) {\n        long best = 0;\n        List<Item> level = List.of(new Item(root, 0));\n        while (!level.isEmpty()) {\n            long first = level.get(0).pos();\n            long last = level.get(level.size() - 1).pos();\n            best = Math.max(best, last - first + 1);\n            List<Item> next = new ArrayList<>();\n            for (Item it : level) {\n                long pos = it.pos() - first;\n                TreeNode n = it.node();\n                if (n.left != null) {\n                    next.add(new Item(n.left, 2 * pos));\n                }\n                if (n.right != null) {\n                    next.add(new Item(n.right, 2 * pos + 1));\n                }\n            }\n            level = next;\n        }\n        return (int) best;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "A node and its position in its level."
+     },
+     {
+      "line": 13,
+      "text": "Gaps in between are counted."
+     },
+     {
+      "line": 16,
+      "text": "Re-centre each level so positions don't grow exponentially."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

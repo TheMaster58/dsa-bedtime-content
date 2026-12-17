@@ -1,0 +1,372 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Pick `k` indexes. The score is (sum of their `nums1` values) × (minimum of their `nums2` values). Return the largest possible score.",
+   "type": "p"
+  },
+  {
+   "explain": "Indexes 0, 2, 3: (1 + 3 + 2) × min(2, 3, 4) = 12.",
+   "input": "nums1 = [1,3,3,2], nums2 = [2,1,3,4], k = 3",
+   "output": "12",
+   "type": "example"
+  },
+  {
+   "explain": "Index 2: 3 × 10.",
+   "input": "nums1 = [4,2,3,1,1], nums2 = [7,5,10,9,6], k = 1",
+   "output": "30",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Sort pairs by `nums2` from largest to smallest. When you reach pair `j`, every pair before it has a `nums2` at least as big, so if pair `j` is in the group, its `nums2` is the minimum. The best group then takes the largest `nums1` values seen so far. A min-heap of size `k` keeps those, dropping the smallest when it grows past `k`.",
+   "title": "Fix the minimum, then take the best sum",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Sort the pairs by nums2, largest first. Then each pair in turn is the minimum of nums2 for the group, and we want the 3 largest nums1 values seen so far.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums2 (sorted)",
+       "values": [
+        "4",
+        "3",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "nums1",
+       "values": [
+        "2",
+        "3",
+        "1",
+        "3"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Add nums1 = 2.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums2 (sorted)",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "4",
+        "3",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "nums1",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (k largest)",
+       "values": [
+        "2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "sum",
+         "2"
+        ],
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "2",
+       "3",
+       "5",
+       "8"
+      ],
+      "question": "What is sum after this step?"
+     },
+     "caption": "Add nums1 = 3.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums2 (sorted)",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "4",
+        "3",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "nums1",
+       "marks": {
+        "1": "active"
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (k largest)",
+       "values": [
+        "2",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "sum",
+         "5"
+        ],
+        [
+         "best",
+         "0",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Add nums1 = 1. Score = 6 × 2 = 12.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums2 (sorted)",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "4",
+        "3",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "nums1",
+       "marks": {
+        "2": "active"
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (k largest)",
+       "values": [
+        "1",
+        "2",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "sum",
+         "6"
+        ],
+        [
+         "best",
+         "12",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Add nums1 = 3. Too many, so drop the smallest, 1. Score = 8 × 1 = 8.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums2 (sorted)",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "4",
+        "3",
+        "2",
+        "1"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "nums1",
+       "marks": {
+        "3": "active"
+       },
+       "values": [
+        "2",
+        "3",
+        "1",
+        "3"
+       ]
+      },
+      {
+       "kind": "array",
+       "label": "heap (k largest)",
+       "values": [
+        "2",
+        "3",
+        "3"
+       ]
+      },
+      {
+       "items": [
+        [
+         "sum",
+         "8"
+        ],
+        [
+         "best",
+         "12",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def maxScore(self, nums1: List[int], nums2: List[int], k: int) -> int:\n        pairs = sorted(zip(nums2, nums1), reverse=True)\n        heap, total, best = [], 0, 0\n        for m, x in pairs:\n            heapq.heappush(heap, x)\n            total += x\n            if len(heap) > k:\n                total -= heapq.heappop(heap)\n            if len(heap) == k:\n                best = max(best, total * m)\n        return best",
+   "java": {
+    "code": "class Solution {\n    public long maxScore(int[] nums1, int[] nums2, int k) {\n        int n = nums1.length;\n        Integer[] order = new Integer[n];\n        for (int i = 0; i < n; i++) {\n            order[i] = i;\n        }\n        Arrays.sort(order, (a, b) -> nums2[b] - nums2[a]);\n        PriorityQueue<Integer> heap = new PriorityQueue<>();\n        long total = 0, best = 0;\n        for (int i : order) {\n            heap.add(nums1[i]);\n            total += nums1[i];\n            if (heap.size() > k) {\n                total -= heap.poll();\n            }\n            if (heap.size() == k) {\n                best = Math.max(best, total * nums2[i]);\n            }\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Largest nums2 first: each new one is the group's minimum."
+     },
+     {
+      "line": 10,
+      "text": "The score can pass 2³¹."
+     },
+     {
+      "line": 15,
+      "text": "Keep only the k largest nums1 values."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 3,
+     "text": "Largest nums2 first: each new one is the group's minimum."
+    },
+    {
+     "line": 9,
+     "text": "Keep only the k largest nums1 values."
+    },
+    {
+     "line": 11,
+     "text": "m is the minimum of nums2 for this group."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n log n)",
+   "type": "complexity",
+   "why": "Sorting, then one heap step per pair."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When a score mixes a minimum of one value with a sum of another, sort on the minimum and keep the best sum with a heap.",
+   "title": "Pattern: sort by one key, heap the other",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "15.",
+   "question": "nums1 = [5], nums2 = [3], k = 1?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Heap",
+ "minutes": 5,
+ "patterns": [
+  "Heap",
+  "Greedy",
+  "Sorting"
+ ],
+ "schema": 2,
+ "signals": [
+  "sum times minimum",
+  "pick k indexes"
+ ],
+ "slug": "maximum-subsequence-score",
+ "tagline": "Sort by nums2 descending; keep the k largest nums1 in a min-heap.",
+ "title": "Maximum Subsequence Score"
+}

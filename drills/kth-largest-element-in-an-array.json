@@ -22,6 +22,33 @@
   "space": "O(k)",
   "why": "n pushes into a heap of size k."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (heap.size() >= k) {",
+    "got": "6",
+    "input": "nums = [3, 2, 1, 5, 6, 4], k = 2",
+    "kind": "comparison",
+    "line": 6,
+    "want": "5",
+    "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        PriorityQueue<Integer> heap = new PriorityQueue<>();\n        for (int x : nums) {\n            heap.add(x);\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n        return heap.peek();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int findKthLargest(int[] nums, int k) {",
+    "        PriorityQueue<Integer> heap = new PriorityQueue<>();",
+    "        for (int x : nums) {",
+    "            heap.add(x);",
+    "            if (heap.size() > k) {",
+    "                heap.poll();\n            }\n        }",
+    "        return heap.peek();\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import heapq",

@@ -11,6 +11,32 @@
   "space": "O(rows · cols)",
   "why": "Each room is filled and queued once."
  },
+ "java": {
+  "code": "class Solution {\n    private static final int EMPTY = Integer.MAX_VALUE;\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n\n    public void wallsAndGates(int[][] rooms) {\n        int rows = rooms.length, cols = rooms[0].length;\n        Deque<int[]> q = new ArrayDeque<>();\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                if (rooms[r][c] == 0) {\n                    q.add(new int[] {r, c});\n                }\n            }\n        }\n        while (!q.isEmpty()) {\n            int[] cell = q.poll();\n            int r = cell[0], c = cell[1];\n            for (int[] d : DIRS) {\n                int x = r + d[0], y = c + d[1];\n                if (x >= 0 && x < rows && y >= 0 && y < cols\n                        && rooms[x][y] == EMPTY) {\n                    rooms[x][y] = rooms[r][c] + 1;\n                    q.add(new int[] {x, y});\n                }\n            }\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private static final int EMPTY = Integer.MAX_VALUE;\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n    public void wallsAndGates(int[][] rooms) {",
+    "        int rows = rooms.length, cols = rooms[0].length;",
+    "        Deque<int[]> q = new ArrayDeque<>();",
+    "        for (int r = 0; r < rows; r++) {",
+    "            for (int c = 0; c < cols; c++) {\n                if (rooms[r][c] == 0) {",
+    "                    q.add(new int[] {r, c});\n                }\n            }\n        }",
+    "        while (!q.isEmpty()) {\n            int[] cell = q.poll();",
+    "            int r = cell[0], c = cell[1];\n            for (int[] d : DIRS) {",
+    "                int x = r + d[0], y = c + d[1];",
+    "                if (x >= 0 && x < rows && y >= 0 && y < cols\n                        && rooms[x][y] == EMPTY) {",
+    "                    rooms[x][y] = rooms[r][c] + 1;",
+    "                    q.add(new int[] {x, y});\n                }\n            }\n        }\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import deque",

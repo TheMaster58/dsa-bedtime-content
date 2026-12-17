@@ -386,11 +386,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def buildTree(self, preorder: List[int], inorder: List[int]) -> Optional[TreeNode]:\n        index = {v: i for i, v in enumerate(inorder)}\n        pre = iter(preorder)\n\n        def build(lo, hi):          # subtree made of inorder[lo..hi]\n            if lo > hi:\n                return None\n            val = next(pre)\n            node = TreeNode(val)\n            mid = index[val]\n            node.left = build(lo, mid - 1)\n            node.right = build(mid + 1, hi)\n            return node\n\n        return build(0, len(inorder) - 1)",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    private Map<Integer, Integer> index;\n    private int[] preorder;\n    private int next;\n\n    public TreeNode buildTree(int[] preorder, int[] inorder) {\n        this.preorder = preorder;\n        next = 0;\n        index = new HashMap<>();\n        for (int i = 0; i < inorder.length; i++) {\n            index.put(inorder[i], i);\n        }\n        return build(0, inorder.length - 1);\n    }\n\n    private TreeNode build(int lo, int hi) {\n        if (lo > hi) {\n            return null;\n        }\n        int val = preorder[next++];\n        TreeNode node = new TreeNode(val);\n        int mid = index.get(val);\n        node.left = build(lo, mid - 1);\n        node.right = build(mid + 1, hi);\n        return node;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Where we are in preorder. Values are used in order, across all calls."
+     },
+     {
+      "line": 14,
+      "text": "Finding a value's in-order position in O(1) instead of scanning."
+     },
+     {
+      "line": 19,
+      "text": "Builds the subtree made of inorder[lo..hi]."
+     },
+     {
+      "line": 26,
+      "text": "Left first: pre-order lists the whole left subtree before the right."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -409,6 +431,10 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "Many solutions pass copies like `Arrays.copyOfRange(preorder, 1, mid + 1)`. That copies arrays at every level: O(n²) time. Indexes and a position counter keep it O(n).",
+    "title": "The copying trap"
+   },
    "style": "warning",
    "text": "Many solutions pass slices like `preorder[1:mid+1]`. That copies lists at every level: O(n²) time. Indexes and an iterator keep it O(n).",
    "title": "The slicing trap",

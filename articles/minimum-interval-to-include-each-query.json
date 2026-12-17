@@ -168,11 +168,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\n\nclass Solution:\n    def minInterval(self, intervals: List[List[int]], queries: List[int]) -> List[int]:\n        intervals.sort()\n        heap = []  # (size, right end)\n        answer = {}\n        i = 0\n        for q in sorted(set(queries)):\n            while i < len(intervals) and intervals[i][0] <= q:\n                left, right = intervals[i]\n                heapq.heappush(heap, (right - left + 1, right))\n                i += 1\n            while heap and heap[0][1] < q:\n                heapq.heappop(heap)\n            answer[q] = heap[0][0] if heap else -1\n        return [answer[q] for q in queries]",
+   "java": {
+    "code": "class Solution {\n    public int[] minInterval(int[][] intervals, int[] queries) {\n        Arrays.sort(intervals,\n                Comparator.comparingInt(iv -> iv[0]));\n        int[] qs = queries.clone();\n        Arrays.sort(qs);\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(a[0], b[0]));\n        Map<Integer, Integer> answer = new HashMap<>();\n        int i = 0;\n        for (int q : qs) {\n            while (i < intervals.length\n                    && intervals[i][0] <= q) {\n                int[] iv = intervals[i];\n                int left = iv[0], right = iv[1];\n                heap.add(new int[] {right - left + 1, right});\n                i++;\n            }\n            while (!heap.isEmpty() && heap.peek()[1] < q) {\n                heap.poll();\n            }\n            answer.put(q, heap.isEmpty() ? -1 : heap.peek()[0]);\n        }\n        int[] res = new int[queries.length];\n        for (int k = 0; k < queries.length; k++) {\n            res[k] = answer.get(queries[k]);\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Queries in order, so intervals can be added once and never revisited."
+     },
+     {
+      "line": 7,
+      "text": "{size, right end}, smallest size first."
+     },
+     {
+      "line": 20,
+      "text": "Ended before q: useless now and later."
+     },
+     {
+      "line": 26,
+      "text": "Back to the original query order."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

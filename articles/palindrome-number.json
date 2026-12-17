@@ -5,6 +5,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Return true if the integer `x` reads the same backwards. Try it without converting to a string."
+   },
    "text": "Return True if the integer `x` reads the same backwards. Try it without converting to a string.",
    "type": "p"
   },
@@ -91,6 +94,20 @@
     },
     {
      "caption": "x = 12, reversed = 12: equal, a palindrome.",
+     "javaText": {
+      "parts": [
+       {
+        "items": [
+         [
+          "answer",
+          "true",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "items": [
@@ -108,11 +125,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def isPalindrome(self, x: int) -> bool:\n        if x < 0 or (x % 10 == 0 and x != 0):\n            return False\n        rev = 0\n        while x > rev:\n            rev = rev * 10 + x % 10\n            x //= 10\n        return x == rev or x == rev // 10",
+   "java": {
+    "code": "class Solution {\n    public boolean isPalindrome(int x) {\n        if (x < 0 || (x % 10 == 0 && x != 0)) {\n            return false;\n        }\n        int rev = 0;\n        while (x > rev) {\n            rev = rev * 10 + x % 10;\n            x /= 10;\n        }\n        return x == rev || x == rev / 10;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "A trailing 0 would need a leading 0."
+     },
+     {
+      "line": 7,
+      "text": "Only half the digits are reversed, so rev can't overflow."
+     },
+     {
+      "line": 11,
+      "text": "rev / 10 drops the middle digit when the length is odd."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -152,6 +187,9 @@
   },
   {
    "answer": "False: it ends in 0.",
+   "javaText": {
+    "answer": "false: it ends in 0."
+   },
    "question": "x = 10?",
    "type": "quiz"
   }

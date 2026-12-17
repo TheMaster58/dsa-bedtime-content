@@ -367,11 +367,29 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def minEatingSpeed(self, piles: List[int], h: int) -> int:\n        lo, hi = 1, max(piles)\n        while lo < hi:\n            mid = (lo + hi) // 2\n            hours = sum((p + mid - 1) // mid for p in piles)\n            if hours <= h:\n                hi = mid\n            else:\n                lo = mid + 1\n        return lo",
+   "java": {
+    "code": "class Solution {\n    public int minEatingSpeed(int[] piles, int h) {\n        int lo = 1, hi = 0;\n        for (int p : piles) {\n            hi = Math.max(hi, p);\n        }\n        while (lo < hi) {\n            int mid = lo + (hi - lo) / 2;\n            long hours = 0;\n            for (int p : piles) {\n                hours += (p + mid - 1) / mid;\n            }\n            if (hours <= h) {\n                hi = mid;\n            } else {\n                lo = mid + 1;\n            }\n        }\n        return lo;\n    }\n}",
+    "notes": [
+     {
+      "line": 9,
+      "text": "A long: with up to 10⁴ piles the total can pass the int limit."
+     },
+     {
+      "line": 11,
+      "text": "Ceiling division with ints: at most 2·10⁹, which still fits in an int."
+     },
+     {
+      "line": 14,
+      "text": "mid works, so it might be the answer: keep it in range."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

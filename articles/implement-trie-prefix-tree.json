@@ -10,6 +10,9 @@
   },
   {
    "input": "insert(\"apple\"), search(\"apple\"), search(\"app\"), startsWith(\"app\")",
+   "javaText": {
+    "output": "true, false, true"
+   },
    "output": "True, False, True",
    "type": "example"
   },
@@ -382,6 +385,9 @@
     },
     {
      "caption": "search(\"ca\"): the path c → a exists, but its last node isn't a word end: **False**. startsWith(\"ca\") only needs the path: **True**.",
+     "javaText": {
+      "caption": "search(\"ca\"): the path c → a exists, but its last node isn't a word end: **false**. startsWith(\"ca\") only needs the path: **true**."
+     },
      "parts": [
       {
        "directed": true,
@@ -494,6 +500,9 @@
     },
     {
      "caption": "search(\"cart\"): the path exists and ends on a word mark: **True**.",
+     "javaText": {
+      "caption": "search(\"cart\"): the path exists and ends on a word mark: **true**."
+     },
      "parts": [
       {
        "directed": true,
@@ -609,11 +618,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class TrieNode:\n    def __init__(self):\n        self.children = {}   # letter -> TrieNode\n        self.end = False     # does a word end here?\n\nclass Trie:\n    def __init__(self):\n        self.root = TrieNode()\n\n    def insert(self, word: str) -> None:\n        node = self.root\n        for ch in word:\n            node = node.children.setdefault(ch, TrieNode())\n        node.end = True\n\n    def _walk(self, s: str):\n        node = self.root\n        for ch in s:\n            node = node.children.get(ch)\n            if node is None:\n                return None\n        return node\n\n    def search(self, word: str) -> bool:\n        node = self._walk(word)\n        return node is not None and node.end\n\n    def startsWith(self, prefix: str) -> bool:\n        return self._walk(prefix) is not None",
+   "java": {
+    "code": "class TrieNode {\n    Map<Character, TrieNode> children = new HashMap<>();\n    boolean end;\n}\n\nclass Trie {\n    private final TrieNode root = new TrieNode();\n\n    public void insert(String word) {\n        TrieNode node = root;\n        for (char ch : word.toCharArray()) {\n            node = node.children\n                    .computeIfAbsent(ch, c -> new TrieNode());\n        }\n        node.end = true;\n    }\n\n    public boolean search(String word) {\n        TrieNode node = walk(word);\n        return node != null && node.end;\n    }\n\n    public boolean startsWith(String prefix) {\n        return walk(prefix) != null;\n    }\n\n    private TrieNode walk(String s) {\n        TrieNode node = root;\n        for (char ch : s.toCharArray()) {\n            node = node.children.get(ch);\n            if (node == null) {\n                return null;\n            }\n        }\n        return node;\n    }\n}",
+    "notes": [
+     {
+      "line": 2,
+      "text": "A map handles any alphabet. A 26-slot array is a common alternative."
+     },
+     {
+      "line": 3,
+      "text": "Does a word end here? Fields start out false."
+     },
+     {
+      "line": 12,
+      "text": "Use the existing child, or create it if missing."
+     },
+     {
+      "line": 20,
+      "text": "The path must exist and end on a word mark."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -657,6 +688,9 @@
   },
   {
    "answer": "False. The path exists, but no word ends at 'l'.",
+   "javaText": {
+    "answer": "false. The path exists, but no word ends at 'l'."
+   },
    "question": "After insert(\"app\") and insert(\"apple\"), what is search(\"appl\")?",
    "type": "quiz"
   },

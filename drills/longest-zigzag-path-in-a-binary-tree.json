@@ -1,0 +1,154 @@
+{
+ "bugs": [
+  {
+   "buggy": "best = 1",
+   "got": "1",
+   "input": "root = [1]",
+   "kind": "start-value",
+   "line": 3,
+   "want": "0",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  },
+  {
+   "buggy": "if node:",
+   "got": "0",
+   "input": "root = [1, 2, None, 3]",
+   "kind": "logic",
+   "line": 6,
+   "want": "1",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "best = min(best, left, right)",
+   "got": "0",
+   "input": "root = [1, 2, None, 3]",
+   "kind": "min-max",
+   "line": 8,
+   "want": "1",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def longestZigZag(self, root: Optional[TreeNode]) -> int:\n        best = 0\n        def dfs(node, left, right):\n            nonlocal best\n            if not node:\n                return\n            best = max(best, left, right)\n            dfs(node.left, right + 1, 0)\n            dfs(node.right, 0, left + 1)\n        dfs(root, 0, 0)\n        return best",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(k log n)",
+   "O(n)",
+   "O(n³)",
+   "O(2ⁿ)"
+  ],
+  "space": "O(h)",
+  "why": "Each node once; the call stack is as deep as the tree."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (node != null) {",
+    "got": "0",
+    "input": "root = [1, 2, null, 3]",
+    "kind": "comparison",
+    "line": 10,
+    "want": "1",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "best = Math.min(best, Math.max(left, right));",
+    "got": "0",
+    "input": "root = [1, 2, null, 3]",
+    "kind": "min-max",
+    "line": 13,
+    "want": "1",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   },
+   {
+    "buggy": "dfs(node.left, right, 0);",
+    "got": "0",
+    "input": "root = [1, 2, null, 3]",
+    "kind": "off-by-one",
+    "line": 14,
+    "want": "1",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class Solution {\n    private int best = 0;\n\n    public int longestZigZag(TreeNode root) {\n        dfs(root, 0, 0);\n        return best;\n    }\n\n    private void dfs(TreeNode node, int left, int right) {\n        if (node == null) {\n            return;\n        }\n        best = Math.max(best, Math.max(left, right));\n        dfs(node.left, right + 1, 0);\n        dfs(node.right, 0, left + 1);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private int best = 0;\n    public int longestZigZag(TreeNode root) {",
+    "        dfs(root, 0, 0);",
+    "        return best;\n    }",
+    "    private void dfs(TreeNode node, int left, int right) {",
+    "        if (node == null) {\n            return;\n        }",
+    "        best = Math.max(best, Math.max(left, right));",
+    "        dfs(node.left, right + 1, 0);",
+    "        dfs(node.right, 0, left + 1);\n    }\n}"
+   ],
+   "groups": [
+    [
+     5,
+     6
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def longestZigZag(self, root: Optional[TreeNode]) -> int:",
+   "        best = 0",
+   "        def dfs(node, left, right):",
+   "            nonlocal best",
+   "            if not node:\n                return",
+   "            best = max(best, left, right)",
+   "            dfs(node.left, right + 1, 0)",
+   "            dfs(node.right, 0, left + 1)",
+   "        dfs(root, 0, 0)",
+   "        return best"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ],
+   [
+    5,
+    7
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "longest-zigzag-path-in-a-binary-tree",
+ "spot": {
+  "answer": 2,
+  "choices": [
+   "Graph BFS and DFS",
+   "Tree BFS",
+   "Tree DFS (and BSTs)",
+   "Sliding window"
+  ],
+  "lesson": "tree-dfs",
+  "patterns": [
+   "Tree DFS"
+  ],
+  "problem": [
+   {
+    "text": "A zigzag path starts at any node and goes down, switching between left and right child at every step. Its length is the number of steps. Return the longest zigzag path in the tree.",
+    "type": "p"
+   },
+   {
+    "explain": "Right, left, right.",
+    "input": "root = [1,null,1,1,1,null,null,1,1,null,1,null,null,null,1]",
+    "output": "3",
+    "type": "example"
+   },
+   {
+    "input": "root = [1]",
+    "output": "0",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "alternate left and right",
+   "longest path"
+  ]
+ }
+}

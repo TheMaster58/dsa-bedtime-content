@@ -31,6 +31,53 @@
   "space": "O(1)",
   "why": "One step per digit."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int result = 1;",
+    "got": "1021",
+    "input": "x = 120",
+    "kind": "start-value",
+    "line": 3,
+    "want": "21",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "&& result < Integer.MIN_VALUE / 10) {",
+    "got": "1056389759",
+    "input": "x = 1534236469",
+    "kind": "logic",
+    "line": 7,
+    "want": "0",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   },
+   {
+    "buggy": "result = result * 10 - digit;",
+    "got": "-21",
+    "input": "x = 120",
+    "kind": "arithmetic",
+    "line": 10,
+    "want": "21",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int reverse(int x) {\n        int result = 0;\n        while (x != 0) {\n            int digit = x % 10;\n            if (result > Integer.MAX_VALUE / 10\n                    || result < Integer.MIN_VALUE / 10) {\n                return 0;\n            }\n            result = result * 10 + digit;\n            x /= 10;\n        }\n        return result;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int reverse(int x) {",
+    "        int result = 0;",
+    "        while (x != 0) {",
+    "            int digit = x % 10;",
+    "            if (result > Integer.MAX_VALUE / 10\n                    || result < Integer.MIN_VALUE / 10) {",
+    "                return 0;\n            }",
+    "            result = result * 10 + digit;",
+    "            x /= 10;\n        }",
+    "        return result;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def reverse(self, x: int) -> int:",

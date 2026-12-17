@@ -181,11 +181,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def floodFill(self, image: List[List[int]], sr: int, sc: int, color: int) -> List[List[int]]:\n        old = image[sr][sc]\n        if old == color:\n            return image\n        rows, cols = len(image), len(image[0])\n\n        def paint(r, c):\n            if 0 <= r < rows and 0 <= c < cols and image[r][c] == old:\n                image[r][c] = color\n                paint(r + 1, c)\n                paint(r - 1, c)\n                paint(r, c + 1)\n                paint(r, c - 1)\n\n        paint(sr, sc)\n        return image",
+   "java": {
+    "code": "class Solution {\n    private int[][] image;\n    private int old, color;\n\n    public int[][] floodFill(int[][] image, int sr, int sc,\n            int color) {\n        old = image[sr][sc];\n        if (old == color) {\n            return image;\n        }\n        this.image = image;\n        this.color = color;\n        paint(sr, sc);\n        return image;\n    }\n\n    private void paint(int r, int c) {\n        if (r < 0 || c < 0 || r >= image.length\n                || c >= image[0].length || image[r][c] != old) {\n            return;\n        }\n        image[r][c] = color;\n        paint(r + 1, c);\n        paint(r - 1, c);\n        paint(r, c + 1);\n        paint(r, c - 1);\n    }\n}",
+    "notes": [
+     {
+      "line": 9,
+      "text": "Otherwise painted cells still look \"old\" and the search never ends."
+     },
+     {
+      "line": 22,
+      "text": "Painting marks the cell as visited."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

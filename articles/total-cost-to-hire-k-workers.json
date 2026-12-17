@@ -1,0 +1,261 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Hire `k` workers in `k` rounds. Each round, look only at the first `candidates` and the last `candidates` workers still available, and hire the cheapest of them, breaking ties by the smaller index. If fewer than 2 × `candidates` remain, look at all of them. Return the total cost.",
+   "type": "p"
+  },
+  {
+   "explain": "Hire 2, then the other 2, then 7.",
+   "input": "costs = [17,12,10,2,7,2,11,20,8], k = 3, candidates = 4",
+   "output": "11",
+   "type": "example"
+  },
+  {
+   "input": "costs = [1,2,4,1], k = 3, candidates = 3",
+   "output": "4",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Keep the front candidates in one min-heap and the back candidates in another, with two pointers marking the untouched middle. Each round take the cheaper top (left wins ties, since its indexes are smaller), then move the next middle worker into that heap. The pointers make sure no worker is in both heaps.",
+   "title": "One heap per end, refilled from the middle",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Two min-heaps hold the first 4 and the last 4 workers. Each round hires the cheaper of the two tops; ties go to the left (the smaller index).",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "costs",
+       "values": [
+        "17",
+        "12",
+        "10",
+        "2",
+        "7",
+        "2",
+        "11",
+        "20",
+        "8"
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Hire worker 3 for 2. Refill that side from the middle.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "costs",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "good",
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "window"
+       },
+       "values": [
+        "17",
+        "12",
+        "10",
+        "2",
+        "7",
+        "2",
+        "11",
+        "20",
+        "8"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Hire worker 5 for 2. Refill that side from the middle.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "costs",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "dim",
+        "4": "window",
+        "5": "good",
+        "6": "window",
+        "7": "window",
+        "8": "window"
+       },
+       "values": [
+        "17",
+        "12",
+        "10",
+        "2",
+        "7",
+        "2",
+        "11",
+        "20",
+        "8"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Hire worker 4 for 7. Refill that side from the middle.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "costs",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "dim",
+        "4": "good",
+        "5": "dim",
+        "6": "window",
+        "7": "window",
+        "8": "window"
+       },
+       "values": [
+        "17",
+        "12",
+        "10",
+        "2",
+        "7",
+        "2",
+        "11",
+        "20",
+        "8"
+       ]
+      },
+      {
+       "items": [
+        [
+         "total",
+         "11",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def totalCost(self, costs: List[int], k: int, candidates: int) -> int:\n        i, j = 0, len(costs) - 1\n        left, right = [], []\n        total = 0\n        for _ in range(k):\n            while len(left) < candidates and i <= j:\n                heapq.heappush(left, costs[i])\n                i += 1\n            while len(right) < candidates and i <= j:\n                heapq.heappush(right, costs[j])\n                j -= 1\n            if not right or (left and left[0] <= right[0]):\n                total += heapq.heappop(left)\n            else:\n                total += heapq.heappop(right)\n        return total",
+   "java": {
+    "code": "class Solution {\n    public long totalCost(int[] costs, int k, int candidates) {\n        int i = 0, j = costs.length - 1;\n        PriorityQueue<Integer> left = new PriorityQueue<>();\n        PriorityQueue<Integer> right = new PriorityQueue<>();\n        long total = 0;\n        for (int round = 0; round < k; round++) {\n            while (left.size() < candidates && i <= j) {\n                left.add(costs[i++]);\n            }\n            while (right.size() < candidates && i <= j) {\n                right.add(costs[j--]);\n            }\n            if (right.isEmpty() || (!left.isEmpty()\n                    && left.peek() <= right.peek())) {\n                total += left.poll();\n            } else {\n                total += right.poll();\n            }\n        }\n        return total;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "The sum can pass 2³¹."
+     },
+     {
+      "line": 8,
+      "text": "Top up each side from the untouched middle."
+     },
+     {
+      "line": 15,
+      "text": "Equal costs: the left worker has the smaller index."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Top up each side from the untouched middle."
+    },
+    {
+     "line": 13,
+     "text": "Equal costs: the left worker has the smaller index."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(c)",
+   "time": "O((k + c) log c)",
+   "type": "complexity",
+   "why": "c is candidates; each round is a few heap steps."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "When choices come from both ends of a list, give each end its own heap and refill from the middle with two pointers.",
+   "title": "Pattern: two heaps from two ends",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "5: only the first and last workers are candidates.",
+   "question": "costs = [5,1,5], k = 1, candidates = 1?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Heap",
+ "minutes": 5,
+ "patterns": [
+  "Heap",
+  "Two pointers"
+ ],
+ "schema": 2,
+ "signals": [
+  "candidates from both ends",
+  "cheapest worker"
+ ],
+ "slug": "total-cost-to-hire-k-workers",
+ "tagline": "Two min-heaps, one per end; hire the cheaper top and refill its side.",
+ "title": "Total Cost to Hire K Workers"
+}

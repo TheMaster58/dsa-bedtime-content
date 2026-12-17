@@ -1,0 +1,155 @@
+{
+ "bugs": [
+  {
+   "buggy": "r = deque(i for i, c in enumerate(senate) if c != \"R\")",
+   "got": "'Dire'",
+   "input": "senate = 'RD'",
+   "kind": "comparison",
+   "line": 4,
+   "want": "'Radiant'",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "while r or d:",
+   "got": "raises IndexError",
+   "input": "senate = 'RDD'",
+   "kind": "logic",
+   "line": 6,
+   "want": "'Dire'",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "r.append(a - n)",
+   "got": "'Radiant'",
+   "input": "senate = 'RDD'",
+   "kind": "arithmetic",
+   "line": 9,
+   "want": "'Dire'",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def predictPartyVictory(self, senate: str) -> str:\n        n = len(senate)\n        r = deque(i for i, c in enumerate(senate) if c == \"R\")\n        d = deque(i for i, c in enumerate(senate) if c == \"D\")\n        while r and d:\n            a, b = r.popleft(), d.popleft()\n            if a < b:\n                r.append(a + n)\n            else:\n                d.append(b + n)\n        return \"Radiant\" if r else \"Dire\"",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n)",
+   "O(n²)",
+   "O(2ⁿ)",
+   "O(log n)"
+  ],
+  "space": "O(n)",
+  "why": "Each comparison removes one senator for good."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= n; i++) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "senate = \"RDD\"",
+    "kind": "comparison",
+    "line": 6,
+    "want": "\"Dire\"",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "while (!r.isEmpty() || !d.isEmpty()) {",
+    "got": "raises NullPointerException",
+    "input": "senate = \"RDD\"",
+    "kind": "logic",
+    "line": 13,
+    "want": "\"Dire\"",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "r.add(a - n);",
+    "got": "\"Radiant\"",
+    "input": "senate = \"RDD\"",
+    "kind": "arithmetic",
+    "line": 17,
+    "want": "\"Dire\"",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public String predictPartyVictory(String senate) {\n        int n = senate.length();\n        Deque<Integer> r = new ArrayDeque<>();\n        Deque<Integer> d = new ArrayDeque<>();\n        for (int i = 0; i < n; i++) {\n            if (senate.charAt(i) == 'R') {\n                r.add(i);\n            } else {\n                d.add(i);\n            }\n        }\n        while (!r.isEmpty() && !d.isEmpty()) {\n            int a = r.poll();\n            int b = d.poll();\n            if (a < b) {\n                r.add(a + n);\n            } else {\n                d.add(b + n);\n            }\n        }\n        return r.isEmpty() ? \"Dire\" : \"Radiant\";\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public String predictPartyVictory(String senate) {",
+    "        int n = senate.length();\n        Deque<Integer> r = new ArrayDeque<>();",
+    "        Deque<Integer> d = new ArrayDeque<>();",
+    "        for (int i = 0; i < n; i++) {",
+    "            if (senate.charAt(i) == 'R') {",
+    "                r.add(i);\n            } else {",
+    "                d.add(i);\n            }\n        }",
+    "        while (!r.isEmpty() && !d.isEmpty()) {\n            int a = r.poll();",
+    "            int b = d.poll();\n            if (a < b) {",
+    "                r.add(a + n);\n            } else {",
+    "                d.add(b + n);\n            }\n        }",
+    "        return r.isEmpty() ? \"Dire\" : \"Radiant\";\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def predictPartyVictory(self, senate: str) -> str:",
+   "        n = len(senate)",
+   "        r = deque(i for i, c in enumerate(senate) if c == \"R\")",
+   "        d = deque(i for i, c in enumerate(senate) if c == \"D\")",
+   "        while r and d:",
+   "            a, b = r.popleft(), d.popleft()",
+   "            if a < b:\n                r.append(a + n)",
+   "            else:\n                d.append(b + n)",
+   "        return \"Radiant\" if r else \"Dire\""
+  ],
+  "groups": [
+   [
+    1,
+    3
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "dota2-senate",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Bit manipulation",
+   "Backtracking",
+   "Binary search",
+   "Simulation and in-place tricks"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Queue",
+   "Greedy"
+  ],
+  "problem": [
+   {
+    "text": "Senators from two parties, Radiant (`R`) and Dire (`D`), act in order, round after round. On a turn a senator can ban one senator from the other party, who then loses all future turns. When only one party has senators left, it wins. Everyone plays their best. Return \"Radiant\" or \"Dire\".",
+    "type": "p"
+   },
+   {
+    "explain": "R goes first and bans D.",
+    "input": "senate = \"RD\"",
+    "output": "\"Radiant\"",
+    "type": "example"
+   },
+   {
+    "explain": "R bans the first D; the second D bans R.",
+    "input": "senate = \"RDD\"",
+    "output": "\"Dire\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "ban an opponent",
+   "which party wins"
+  ]
+ }
+}

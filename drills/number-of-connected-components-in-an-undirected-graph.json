@@ -11,6 +11,43 @@
   "space": "O(n)",
   "why": "One find per edge end, almost constant each."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= n; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "n = 5, edges = [[0, 1], [1, 2], [3, 4]]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "2",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    private int[] parent;\n\n    public int countComponents(int n, int[][] edges) {\n        parent = new int[n];\n        for (int i = 0; i < n; i++) {\n            parent[i] = i;\n        }\n        int components = n;\n        for (int[] e : edges) {\n            int ra = find(e[0]), rb = find(e[1]);\n            if (ra != rb) {\n                parent[ra] = rb;\n                components--;\n            }\n        }\n        return components;\n    }\n\n    private int find(int x) {\n        while (parent[x] != x) {\n            parent[x] = parent[parent[x]];\n            x = parent[x];\n        }\n        return x;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private int[] parent;\n    public int countComponents(int n, int[][] edges) {",
+    "        parent = new int[n];",
+    "        for (int i = 0; i < n; i++) {\n            parent[i] = i;\n        }",
+    "        int components = n;\n        for (int[] e : edges) {",
+    "            int ra = find(e[0]), rb = find(e[1]);",
+    "            if (ra != rb) {\n                parent[ra] = rb;",
+    "                components--;\n            }\n        }",
+    "        return components;\n    }",
+    "    private int find(int x) {\n        while (parent[x] != x) {",
+    "            parent[x] = parent[parent[x]];",
+    "            x = parent[x];\n        }",
+    "        return x;\n    }\n}"
+   ],
+   "groups": [
+    [
+     9,
+     10
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def countComponents(self, n: int, edges: List[List[int]]) -> int:",

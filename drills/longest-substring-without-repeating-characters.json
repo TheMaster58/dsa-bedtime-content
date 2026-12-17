@@ -40,6 +40,60 @@
   "space": "O(k)",
   "why": "Each character enters and leaves the set at most once. k is the alphabet size (the set never holds more distinct letters than that)."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int left = 0, best = 1;",
+    "got": "1",
+    "input": "s = \"\"",
+    "kind": "start-value",
+    "line": 4,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int right = 0; right <= s.length(); right++) {",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"\"",
+    "kind": "comparison",
+    "line": 5,
+    "want": "0",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "left += 2;",
+    "got": "raises StringIndexOutOfBoundsException",
+    "input": "s = \"bbbbb\"",
+    "kind": "step",
+    "line": 9,
+    "want": "1",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   }
+  ],
+  "code": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        Set<Character> seen = new HashSet<>();\n        int left = 0, best = 0;\n        for (int right = 0; right < s.length(); right++) {\n            char ch = s.charAt(right);\n            while (seen.contains(ch)) {\n                seen.remove(s.charAt(left));\n                left++;\n            }\n            seen.add(ch);\n            best = Math.max(best, right - left + 1);\n        }\n        return best;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int lengthOfLongestSubstring(String s) {",
+    "        Set<Character> seen = new HashSet<>();",
+    "        int left = 0, best = 0;",
+    "        for (int right = 0; right < s.length(); right++) {",
+    "            char ch = s.charAt(right);",
+    "            while (seen.contains(ch)) {",
+    "                seen.remove(s.charAt(left));",
+    "                left++;\n            }",
+    "            seen.add(ch);",
+    "            best = Math.max(best, right - left + 1);\n        }",
+    "        return best;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:",

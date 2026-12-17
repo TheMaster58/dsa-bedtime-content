@@ -158,11 +158,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def letterCombinations(self, digits: str) -> List[str]:\n        if not digits:\n            return []\n        keys = {\"2\": \"abc\", \"3\": \"def\", \"4\": \"ghi\", \"5\": \"jkl\",\n                \"6\": \"mno\", \"7\": \"pqrs\", \"8\": \"tuv\", \"9\": \"wxyz\"}\n        words = [\"\"]\n        for d in digits:\n            words = [w + c for w in words for c in keys[d]]\n        return words",
+   "java": {
+    "code": "class Solution {\n    private static final String[] KEYS = {\"\", \"\", \"abc\", \"def\",\n            \"ghi\", \"jkl\", \"mno\", \"pqrs\", \"tuv\", \"wxyz\"};\n\n    public List<String> letterCombinations(String digits) {\n        List<String> words = new ArrayList<>();\n        if (digits.isEmpty()) {\n            return words;\n        }\n        words.add(\"\");\n        for (char d : digits.toCharArray()) {\n            List<String> next = new ArrayList<>();\n            for (String w : words) {\n                for (char c : KEYS[d - '0'].toCharArray()) {\n                    next.add(w + c);\n                }\n            }\n            words = next;\n        }\n        return words;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Indexed by digit, so KEYS[2] is \"abc\"."
+     },
+     {
+      "line": 8,
+      "text": "Without this, \"\" would return [\"\"] instead of []."
+     },
+     {
+      "line": 15,
+      "text": "Every word so far, followed by every letter of this digit."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

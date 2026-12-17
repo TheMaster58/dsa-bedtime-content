@@ -1,0 +1,286 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A number between 1 and `n` was picked. You can call `guess(num)`, which returns −1 if the pick is lower than `num`, 1 if it's higher, and 0 if `num` is the pick. Return the pick.",
+   "type": "p"
+  },
+  {
+   "input": "n = 10, pick = 6",
+   "output": "6",
+   "type": "example"
+  },
+  {
+   "input": "n = 1, pick = 1",
+   "output": "1",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Guess the middle of what's left. The answer says which half to keep, so about log₂ n guesses are enough. Work out the middle as `lo + (hi - lo) / 2`: n can be close to 2³¹, and `lo + hi` would overflow a 32-bit int.",
+   "title": "Each answer halves the range",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "The number is between 1 and 10. Each guess tells us higher or lower, so halve the range.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "1"
+        ],
+        [
+         "hi",
+         "10"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Guess 5: guess() returns 1, so the number is higher.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "active",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "window",
+        "9": "window"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "1"
+        ],
+        [
+         "hi",
+         "10"
+        ],
+        [
+         "mid",
+         "5"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "ask": {
+      "answer": 2,
+      "choices": [
+       "1",
+       "4",
+       "6",
+       "8"
+      ],
+      "question": "What is lo after this step?"
+     },
+     "caption": "Guess 8: guess() returns -1, so the number is lower.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "5": "window",
+        "6": "window",
+        "7": "active",
+        "8": "window",
+        "9": "window"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      },
+      {
+       "items": [
+        [
+         "lo",
+         "6"
+        ],
+        [
+         "hi",
+         "10"
+        ],
+        [
+         "mid",
+         "8"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Guess 6: guess() returns 0. Found it.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "candidates",
+       "marks": {
+        "5": "good",
+        "6": "window"
+       },
+       "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+       ]
+      },
+      {
+       "items": [
+        [
+         "answer",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def guessNumber(self, n: int) -> int:\n        lo, hi = 1, n\n        while True:\n            mid = lo + (hi - lo) // 2\n            res = guess(mid)\n            if res == 0:\n                return mid\n            if res < 0:\n                hi = mid - 1\n            else:\n                lo = mid + 1",
+   "java": {
+    "code": "// LeetCode gives you guess(num)\n// through the GuessGame parent class.\n\nclass Solution extends GuessGame {\n    public int guessNumber(int n) {\n        int lo = 1, hi = n;\n        while (true) {\n            int mid = lo + (hi - lo) / 2;\n            int res = guess(mid);\n            if (res == 0) {\n                return mid;\n            }\n            if (res < 0) {\n                hi = mid - 1;\n            } else {\n                lo = mid + 1;\n            }\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Not `(lo + hi) / 2`: the sum can overflow."
+     },
+     {
+      "line": 13,
+      "text": "−1 means the pick is lower than mid."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 6,
+     "text": "LeetCode provides guess()."
+    },
+    {
+     "line": 9,
+     "text": "−1 means the pick is lower than mid."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(log n)",
+   "type": "complexity",
+   "why": "Each guess halves the range."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Whenever a test tells you \"too high\" or \"too low\", binary search the range. First Bad Version is the same idea.",
+   "title": "Pattern: binary search on an answer",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1, which returns 1 (higher). Then 2 returns 0.",
+   "question": "n = 2, pick = 2: the first guess?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Binary Search",
+ "minutes": 5,
+ "patterns": [
+  "Binary search"
+ ],
+ "schema": 2,
+ "signals": [
+  "guess API",
+  "higher or lower"
+ ],
+ "slug": "guess-number-higher-or-lower",
+ "tagline": "Binary search, with the API telling you which half.",
+ "title": "Guess Number Higher or Lower"
+}

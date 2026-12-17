@@ -302,11 +302,33 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:\n        st = []\n        for t in tokens:\n            if t in (\"+\", \"-\", \"*\", \"/\"):\n                b = st.pop()\n                a = st.pop()\n                if t == \"+\":\n                    st.append(a + b)\n                elif t == \"-\":\n                    st.append(a - b)\n                elif t == \"*\":\n                    st.append(a * b)\n                else:\n                    st.append(int(a / b))\n            else:\n                st.append(int(t))\n        return st[0]",
+   "java": {
+    "code": "class Solution {\n    public int evalRPN(String[] tokens) {\n        Deque<Integer> st = new ArrayDeque<>();\n        for (String t : tokens) {\n            if (t.length() == 1 && \"+-*/\".contains(t)) {\n                int b = st.pop();\n                int a = st.pop();\n                st.push(switch (t) {\n                    case \"+\" -> a + b;\n                    case \"-\" -> a - b;\n                    case \"*\" -> a * b;\n                    default -> a / b;\n                });\n            } else {\n                st.push(Integer.parseInt(t));\n            }\n        }\n        return st.pop();\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Check for an operator, not for digits: \"-3\" is a number."
+     },
+     {
+      "line": 6,
+      "text": "The right operand comes off first."
+     },
+     {
+      "line": 8,
+      "text": "A switch expression picks the value to push."
+     },
+     {
+      "line": 12,
+      "text": "Java's `/` on ints already rounds toward zero, which is what the problem wants: -7 / 2 is -3."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -339,6 +361,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Postfix evaluation, matching brackets and \"undo the last thing\" are all stack problems. Watch the operand order, and that `/` rounds toward zero."
+   },
    "style": "remember",
    "text": "Postfix evaluation, matching brackets and \"undo the last thing\" are all stack problems. Watch the operand order and Python's floor division.",
    "title": "Pattern: stack for expressions",

@@ -40,6 +40,54 @@
   "space": "O(m × n)",
   "why": "One cell per pair of prefixes. Only the previous row is ever read, so it can shrink to O(n) space."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int[][] dp = new int[m][n + 1];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "text1 = \"abc\", text2 = \"abc\"",
+    "kind": "off-by-one",
+    "line": 6,
+    "want": "3",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int i = 1; i < m; i++) {",
+    "got": "0",
+    "input": "text1 = \"abc\", text2 = \"abc\"",
+    "kind": "comparison",
+    "line": 7,
+    "want": "3",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "if (a[i + 1] == b[j - 1]) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "text1 = \"abc\", text2 = \"abc\"",
+    "kind": "arithmetic",
+    "line": 9,
+    "want": "3",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int longestCommonSubsequence(\n            String text1, String text2) {\n        char[] a = text1.toCharArray(), b = text2.toCharArray();\n        int m = a.length, n = b.length;\n        int[][] dp = new int[m + 1][n + 1];\n        for (int i = 1; i <= m; i++) {\n            for (int j = 1; j <= n; j++) {\n                if (a[i - 1] == b[j - 1]) {\n                    dp[i][j] = dp[i - 1][j - 1] + 1;\n                } else {\n                    dp[i][j] = Math.max(dp[i - 1][j],\n                            dp[i][j - 1]);\n                }\n            }\n        }\n        return dp[m][n];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int longestCommonSubsequence(\n            String text1, String text2) {",
+    "        char[] a = text1.toCharArray(), b = text2.toCharArray();",
+    "        int m = a.length, n = b.length;",
+    "        int[][] dp = new int[m + 1][n + 1];",
+    "        for (int i = 1; i <= m; i++) {",
+    "            for (int j = 1; j <= n; j++) {",
+    "                if (a[i - 1] == b[j - 1]) {",
+    "                    dp[i][j] = dp[i - 1][j - 1] + 1;\n                } else {",
+    "                    dp[i][j] = Math.max(dp[i - 1][j],\n                            dp[i][j - 1]);\n                }\n            }\n        }",
+    "        return dp[m][n];\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def longestCommonSubsequence(self, text1: str, text2: str) -> int:",

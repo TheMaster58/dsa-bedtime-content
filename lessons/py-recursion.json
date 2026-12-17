@@ -142,6 +142,7 @@
   },
   {
    "code": "import sys\nprint(sys.getrecursionlimit())  # 1000\ndef depth(n):\n    return 0 if n == 0 else 1 + depth(n - 1)\ntry:\n    depth(5000)\nexcept RecursionError:\n    print(\"too deep\")  # too deep\nsys.setrecursionlimit(10_000)\nprint(depth(5000))  # 5000",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -162,6 +163,7 @@
   },
   {
    "code": "from functools import cache\ncalls = 0\n@cache\ndef fib(n):\n    global calls\n    calls += 1\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\nprint(fib(30), calls)  # 832040 31",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"

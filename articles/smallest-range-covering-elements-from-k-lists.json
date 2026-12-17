@@ -459,11 +459,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\n\nclass Solution:\n    def smallestRange(self, nums: List[List[int]]) -> List[int]:\n        heap = [(row[0], i, 0) for i, row in enumerate(nums)]\n        heapq.heapify(heap)\n        hi = max(row[0] for row in nums)\n        best = [heap[0][0], hi]\n        while True:\n            lo, i, j = heap[0]\n            if hi - lo < best[1] - best[0]:\n                best = [lo, hi]\n            if j + 1 == len(nums[i]):\n                return best\n            nxt = nums[i][j + 1]\n            heapq.heapreplace(heap, (nxt, i, j + 1))\n            hi = max(hi, nxt)",
+   "java": {
+    "code": "class Solution {\n    public int[] smallestRange(List<List<Integer>> nums) {\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                Comparator.<int[]>comparingInt(e -> e[0])\n                        .thenComparingInt(e -> e[1]));\n        int hi = Integer.MIN_VALUE;\n        for (int i = 0; i < nums.size(); i++) {\n            int v = nums.get(i).get(0);\n            heap.add(new int[] {v, i, 0});\n            hi = Math.max(hi, v);\n        }\n        int[] best = {heap.peek()[0], hi};\n        while (true) {\n            int[] top = heap.poll();\n            int lo = top[0], i = top[1], j = top[2];\n            if (hi - lo < best[1] - best[0]) {\n                best = new int[] {lo, hi};\n            }\n            if (j + 1 == nums.get(i).size()) {\n                return best;\n            }\n            int next = nums.get(i).get(j + 1);\n            heap.add(new int[] {next, i, j + 1});\n            hi = Math.max(hi, next);\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Entries are {value, list i, index j}: smallest value first, then lowest list."
+     },
+     {
+      "line": 4,
+      "text": "`<int[]>` names the element type, which Java can't work out through the `.then…` call."
+     },
+     {
+      "line": 10,
+      "text": "The heap gives the min; track the max separately."
+     },
+     {
+      "line": 16,
+      "text": "Strictly smaller, so on a tie the earlier (smaller start) range stays."
+     },
+     {
+      "line": 20,
+      "text": "Can't raise the minimum any more."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

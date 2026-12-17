@@ -131,11 +131,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from functools import cmp_to_key\n\nclass Solution:\n    def largestNumber(self, nums: List[int]) -> str:\n        s = [str(x) for x in nums]\n\n        def order(a, b):\n            if a + b > b + a:\n                return -1\n            if a + b < b + a:\n                return 1\n            return 0\n\n        s.sort(key=cmp_to_key(order))\n        result = \"\".join(s)\n        return \"0\" if result[0] == \"0\" else result",
+   "java": {
+    "code": "class Solution {\n    public String largestNumber(int[] nums) {\n        String[] s = new String[nums.length];\n        for (int i = 0; i < nums.length; i++) {\n            s[i] = String.valueOf(nums[i]);\n        }\n        Arrays.sort(s, (a, b) -> (b + a).compareTo(a + b));\n        if (s[0].equals(\"0\")) {\n            return \"0\";\n        }\n        return String.join(\"\", s);\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "a goes first if a + b is the bigger joining. Both joinings have the same length, so comparing the text compares the numbers."
+     },
+     {
+      "line": 9,
+      "text": "[0, 0] → \"0\", not \"00\"."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

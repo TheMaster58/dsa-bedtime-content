@@ -158,11 +158,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import Counter\n\nclass Solution:\n    def leastInterval(self, tasks: List[str], n: int) -> int:\n        counts = Counter(tasks).values()\n        m = max(counts)\n        with_m = sum(1 for c in counts if c == m)\n        return max(len(tasks), (m - 1) * (n + 1) + with_m)",
+   "java": {
+    "code": "class Solution {\n    public int leastInterval(char[] tasks, int n) {\n        int[] counts = new int[26];\n        for (char t : tasks) {\n            counts[t - 'A']++;\n        }\n        int m = 0, withM = 0;\n        for (int c : counts) {\n            if (c > m) {\n                m = c;\n                withM = 1;\n            } else if (c == m) {\n                withM++;\n            }\n        }\n        int frame = (m - 1) * (n + 1) + withM;\n        return Math.max(tasks.length, frame);\n    }\n}",
+    "notes": [
+     {
+      "line": 13,
+      "text": "Ties at the top all go in the last row."
+     },
+     {
+      "line": 16,
+      "text": "m - 1 full rows of n + 1 slots, plus the last row."
+     },
+     {
+      "line": 17,
+      "text": "If the gaps overflow, there's no idle time: every slot runs a task."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

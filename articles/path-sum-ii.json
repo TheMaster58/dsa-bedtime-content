@@ -288,11 +288,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def pathSum(self, root: Optional[TreeNode], targetSum: int) -> List[List[int]]:\n        res, path = [], []\n\n        def go(node, remain):\n            if not node:\n                return\n            path.append(node.val)\n            remain -= node.val\n            if not node.left and not node.right and remain == 0:\n                res.append(path[:])\n            go(node.left, remain)\n            go(node.right, remain)\n            path.pop()\n\n        go(root, targetSum)\n        return res",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    private List<List<Integer>> res;\n    private List<Integer> path;\n\n    public List<List<Integer>> pathSum(\n            TreeNode root, int targetSum) {\n        res = new ArrayList<>();\n        path = new ArrayList<>();\n        go(root, targetSum);\n        return res;\n    }\n\n    private void go(TreeNode node, int remain) {\n        if (node == null) {\n            return;\n        }\n        path.add(node.val);\n        remain -= node.val;\n        boolean leaf = node.left == null && node.right == null;\n        if (leaf && remain == 0) {\n            res.add(new ArrayList<>(path));\n        }\n        go(node.left, remain);\n        go(node.right, remain);\n        path.remove(path.size() - 1);\n    }\n}",
+    "notes": [
+     {
+      "line": 23,
+      "text": "Only leaves end a path."
+     },
+     {
+      "line": 24,
+      "text": "A copy: the path keeps changing."
+     },
+     {
+      "line": 28,
+      "text": "Backtrack before returning to the parent."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

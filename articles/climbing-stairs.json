@@ -185,11 +185,25 @@
    "type": "callout"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def climbStairs(self, n: int) -> int:\n        one, two = 1, 1  # ways to reach i-1 and i-2\n        for _ in range(n - 1):\n            one, two = one + two, one\n        return one",
+   "java": {
+    "code": "class Solution {\n    public int climbStairs(int n) {\n        int one = 1, two = 1;\n        for (int i = 0; i < n - 1; i++) {\n            int next = one + two;\n            two = one;\n            one = next;\n        }\n        return one;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Ways to reach steps i-1 and i-2. We only need the last two values, so two variables replace the whole table."
+     },
+     {
+      "line": 5,
+      "text": "Work out the new value before shifting, so both use the old numbers."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

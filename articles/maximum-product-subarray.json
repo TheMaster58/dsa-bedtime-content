@@ -338,11 +338,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def maxProduct(self, nums: List[int]) -> int:\n        res = max(nums)\n        cur_max, cur_min = 1, 1\n        for x in nums:\n            candidates = (x, x * cur_max, x * cur_min)\n            cur_max = max(candidates)\n            cur_min = min(candidates)\n            res = max(res, cur_max)\n        return res",
+   "java": {
+    "code": "class Solution {\n    public int maxProduct(int[] nums) {\n        int res = Integer.MIN_VALUE;\n        for (int x : nums) {\n            res = Math.max(res, x);\n        }\n        int curMax = 1, curMin = 1;\n        for (int x : nums) {\n            int a = x * curMax, b = x * curMin;\n            curMax = Math.max(x, Math.max(a, b));\n            curMin = Math.min(x, Math.min(a, b));\n            res = Math.max(res, curMax);\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "A safe starting answer: the best single element."
+     },
+     {
+      "line": 9,
+      "text": "Work out both products from the *old* values before overwriting either."
+     },
+     {
+      "line": 11,
+      "text": "Using the new curMax here, instead of the saved `a`, is the most common bug."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -361,6 +379,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "Updating `curMax` and then computing `curMin` from `x * curMax` is wrong, because the second line uses the *new* `curMax`. Saving both products first avoids it."
+   },
    "style": "warning",
    "text": "Writing `cur_max = max(x, x*cur_max, x*cur_min)` and then `cur_min = min(x, x*cur_max, x*cur_min)` is wrong, because the second line uses the *new* `cur_max`. Building the tuple first avoids it.",
    "title": "The overwrite trap",

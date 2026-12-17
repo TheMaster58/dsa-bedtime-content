@@ -128,11 +128,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def distanceK(self, root: TreeNode, target: TreeNode, k: int) -> List[int]:\n        parent = {root: None}\n        stack = [root]\n        while stack:\n            node = stack.pop()\n            for child in (node.left, node.right):\n                if child:\n                    parent[child] = node\n                    stack.append(child)\n        ring = [target]\n        seen = {target}\n        for _ in range(k):\n            nxt = []\n            for node in ring:\n                for nb in (node.left, node.right, parent[node]):\n                    if nb and nb not in seen:\n                        seen.add(nb)\n                        nxt.append(nb)\n            ring = nxt\n        return [node.val for node in ring]",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public List<Integer> distanceK(\n            TreeNode root, TreeNode target, int k) {\n        Map<TreeNode, TreeNode> parent = new HashMap<>();\n        Deque<TreeNode> stack = new ArrayDeque<>();\n        stack.push(root);\n        while (!stack.isEmpty()) {\n            TreeNode node = stack.pop();\n            TreeNode[] kids = {node.left, node.right};\n            for (TreeNode child : kids) {\n                if (child != null) {\n                    parent.put(child, node);\n                    stack.push(child);\n                }\n            }\n        }\n        List<TreeNode> ring = List.of(target);\n        Set<TreeNode> seen = new HashSet<>();\n        seen.add(target);\n        for (int i = 0; i < k; i++) {\n            List<TreeNode> next = new ArrayList<>();\n            for (TreeNode node : ring) {\n                TreeNode up = parent.get(node);\n                TreeNode[] nbs = {node.left, node.right, up};\n                for (TreeNode nb : nbs) {\n                    if (nb != null && seen.add(nb)) {\n                        next.add(nb);\n                    }\n                }\n            }\n            ring = next;\n        }\n        List<Integer> res = new ArrayList<>();\n        for (TreeNode node : ring) {\n            res.add(node.val);\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Nodes are keys by identity, since TreeNode doesn't override `equals`."
+     },
+     {
+      "line": 27,
+      "text": "Up to three neighbours, like an undirected graph."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

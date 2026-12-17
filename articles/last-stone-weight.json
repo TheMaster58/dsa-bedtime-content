@@ -26,6 +26,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "A max-heap gives the heaviest in O(log n) and takes the leftover back in O(log n). Java's `PriorityQueue` is a min-heap by default; `Collections.reverseOrder()` makes it a max-heap."
+   },
    "style": "insight",
    "text": "A max-heap gives the heaviest in O(log n) and takes the leftover back in O(log n). Python's `heapq` is a min-heap, so push `-weight` and negate when you pop.",
    "title": "\"Repeatedly take the largest\" means a heap",
@@ -35,6 +38,9 @@
    "frames": [
     {
      "caption": "Each turn smash the two heaviest stones. A max-heap hands them over in O(log n). Python has a min-heap, so store negatives.",
+     "javaText": {
+      "caption": "Each turn smash the two heaviest stones. A max-heap hands them over in O(log n). In Java, a PriorityQueue with reverse order."
+     },
      "parts": [
       {
        "kind": "tree",
@@ -199,11 +205,21 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\n\nclass Solution:\n    def lastStoneWeight(self, stones: List[int]) -> int:\n        heap = [-s for s in stones]\n        heapq.heapify(heap)\n        while len(heap) > 1:\n            a = -heapq.heappop(heap)\n            b = -heapq.heappop(heap)\n            if a != b:\n                heapq.heappush(heap, -(a - b))\n        return -heap[0] if heap else 0",
+   "java": {
+    "code": "class Solution {\n    public int lastStoneWeight(int[] stones) {\n        PriorityQueue<Integer> heap =\n                new PriorityQueue<>(Collections.reverseOrder());\n        for (int s : stones) {\n            heap.add(s);\n        }\n        while (heap.size() > 1) {\n            int a = heap.poll(), b = heap.poll();\n            if (a != b) {\n                heap.add(a - b);\n            }\n        }\n        return heap.isEmpty() ? 0 : heap.peek();\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "A max-heap: `reverseOrder` puts the heaviest stone on top. No negating needed, unlike Python."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -232,6 +248,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "`PriorityQueue` only does min-heaps; push `-x` for a max-heap, or `(-priority, item)` pairs."
+   },
    "style": "remember",
    "text": "`heapq` only does min-heaps; push `-x` for a max-heap, or `(-priority, item)` pairs.",
    "title": "Pattern: max-heap by negation",

@@ -40,6 +40,61 @@
   "space": "O(n)",
   "why": "One push or pop per token; the stack can hold up to about n/2 numbers."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (t.length() != 1 && \"+-*/\".contains(t)) {",
+    "got": "raises NumberFormatException",
+    "input": "tokens = [\"7\", \"-2\", \"/\"]",
+    "kind": "comparison",
+    "line": 5,
+    "want": "-3",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "case \"+\" -> a - b;",
+    "got": "3",
+    "input": "tokens = [\"2\", \"1\", \"+\", \"3\", \"*\"]",
+    "kind": "arithmetic",
+    "line": 9,
+    "want": "9",
+    "why": "A `+` became `-`, so the computed value is wrong."
+   },
+   {
+    "buggy": "case \"-\" -> a + b;",
+    "got": "13",
+    "input": "tokens = [\"4\", \"9\", \"-\"]",
+    "kind": "arithmetic",
+    "line": 10,
+    "want": "-5",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int evalRPN(String[] tokens) {\n        Deque<Integer> st = new ArrayDeque<>();\n        for (String t : tokens) {\n            if (t.length() == 1 && \"+-*/\".contains(t)) {\n                int b = st.pop();\n                int a = st.pop();\n                st.push(switch (t) {\n                    case \"+\" -> a + b;\n                    case \"-\" -> a - b;\n                    case \"*\" -> a * b;\n                    default -> a / b;\n                });\n            } else {\n                st.push(Integer.parseInt(t));\n            }\n        }\n        return st.pop();\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int evalRPN(String[] tokens) {",
+    "        Deque<Integer> st = new ArrayDeque<>();",
+    "        for (String t : tokens) {",
+    "            if (t.length() == 1 && \"+-*/\".contains(t)) {",
+    "                int b = st.pop();\n                int a = st.pop();",
+    "                st.push(switch (t) {",
+    "                    case \"+\" -> a + b;",
+    "                    case \"-\" -> a - b;",
+    "                    case \"*\" -> a * b;",
+    "                    default -> a / b;\n                });\n            } else {",
+    "                st.push(Integer.parseInt(t));\n            }\n        }",
+    "        return st.pop();\n    }\n}"
+   ],
+   "groups": [
+    [
+     6,
+     8
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def evalRPN(self, tokens: List[str]) -> int:",

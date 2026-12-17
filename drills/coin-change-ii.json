@@ -31,6 +31,56 @@
   "space": "O(amount)",
   "why": "One pass over the amounts per coin."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int[] dp = new int[amount];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "amount = 3, coins = [2]",
+    "kind": "off-by-one",
+    "line": 3,
+    "want": "0",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int a = c; a < amount; a++) {",
+    "got": "0",
+    "input": "amount = 10, coins = [10]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "1",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   },
+   {
+    "buggy": "dp[a] += dp[a + c];",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "amount = 3, coins = [2]",
+    "kind": "arithmetic",
+    "line": 7,
+    "want": "0",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int change(int amount, int[] coins) {\n        int[] dp = new int[amount + 1];\n        dp[0] = 1;\n        for (int c : coins) {\n            for (int a = c; a <= amount; a++) {\n                dp[a] += dp[a - c];\n            }\n        }\n        return dp[amount];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int change(int amount, int[] coins) {",
+    "        int[] dp = new int[amount + 1];",
+    "        dp[0] = 1;",
+    "        for (int c : coins) {",
+    "            for (int a = c; a <= amount; a++) {",
+    "                dp[a] += dp[a - c];\n            }\n        }",
+    "        return dp[amount];\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def change(self, amount: int, coins: List[int]) -> int:",

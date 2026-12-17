@@ -509,14 +509,40 @@
     "Move the pointer at the **shorter** wall inward. If they're equal, move either.",
     "Return `best`."
    ],
+   "javaText": {
+    "items": [
+     "`l = 0`, `r = height.length - 1`, `best = 0`.",
+     "While `l < r`: area = `(r - l) * min(height[l], height[r])`. Update `best`.",
+     "Move the pointer at the **shorter** wall inward. If they're equal, move either.",
+     "Return `best`."
+    ]
+   },
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def maxArea(self, height: List[int]) -> int:\n        l, r = 0, len(height) - 1\n        best = 0\n        while l < r:\n            area = (r - l) * min(height[l], height[r])\n            best = max(best, area)\n            if height[l] < height[r]:\n                l += 1\n            else:\n                r -= 1\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int maxArea(int[] height) {\n        int l = 0, r = height.length - 1;\n        int best = 0;\n        while (l < r) {\n            int h = Math.min(height[l], height[r]);\n            best = Math.max(best, (r - l) * h);\n            if (height[l] < height[r]) {\n                l++;\n            } else {\n                r--;\n            }\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Start as wide as possible."
+     },
+     {
+      "line": 6,
+      "text": "The water level can't rise above the shorter wall."
+     },
+     {
+      "line": 9,
+      "text": "Greedy step: the shorter wall can't do better with any narrower partner."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

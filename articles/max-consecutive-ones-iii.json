@@ -1,0 +1,606 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Given a binary array and an integer `k`, return the largest number of consecutive 1s you can get by flipping at most `k` zeros.",
+   "type": "p"
+  },
+  {
+   "input": "nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2",
+   "output": "6",
+   "type": "example"
+  },
+  {
+   "input": "nums = [0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k = 3",
+   "output": "10",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Flipping at most `k` zeros in a stretch makes it all 1s. So the question is: what is the longest stretch with at most `k` zeros? Grow the window to the right; whenever it holds more than `k` zeros, shrink it from the left until it doesn't.",
+   "title": "Reword it as a window",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Find the longest window with at most 2 zeros: those zeros are the ones we flip. Grow the right end; when there are too many zeros, move the left end past one.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "0"
+        ],
+        [
+         "best",
+         "0"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 1 at 0: window 0..0, 0 zeros.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "0"
+        ],
+        [
+         "best",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 1 at 1: window 0..1, 0 zeros.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "0"
+        ],
+        [
+         "best",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 1 at 2: window 0..2, 0 zeros.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "0"
+        ],
+        [
+         "best",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 0 at 3: window 0..3, 1 zero.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "1"
+        ],
+        [
+         "best",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 0 at 4: window 0..4, 2 zeros.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "0": "window",
+        "1": "window",
+        "2": "window",
+        "3": "window",
+        "4": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "2"
+        ],
+        [
+         "best",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 0 at 5. Too many zeros, so the left end moves to 4.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "window",
+        "5": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "2"
+        ],
+        [
+         "best",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 1 at 6: window 4..6, 2 zeros.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "window",
+        "5": "window",
+        "6": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "2"
+        ],
+        [
+         "best",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 1 at 7: window 4..7, 2 zeros.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "2"
+        ],
+        [
+         "best",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 1 at 8: window 4..8, 2 zeros.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "2"
+        ],
+        [
+         "best",
+         "5",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 1 at 9: window 4..9, 2 zeros.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "4": "window",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "window",
+        "9": "active"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "2"
+        ],
+        [
+         "best",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "Take 0 at 10. Too many zeros, so the left end moves to 5.",
+     "parts": [
+      {
+       "kind": "array",
+       "label": "nums",
+       "marks": {
+        "10": "active",
+        "5": "window",
+        "6": "window",
+        "7": "window",
+        "8": "window",
+        "9": "window"
+       },
+       "values": [
+        "1",
+        "1",
+        "1",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0"
+       ]
+      },
+      {
+       "items": [
+        [
+         "zeros",
+         "2"
+        ],
+        [
+         "best",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def longestOnes(self, nums: List[int], k: int) -> int:\n        lo = zeros = best = 0\n        for hi, x in enumerate(nums):\n            if x == 0:\n                zeros += 1\n            while zeros > k:\n                if nums[lo] == 0:\n                    zeros -= 1\n                lo += 1\n            best = max(best, hi - lo + 1)\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int longestOnes(int[] nums, int k) {\n        int lo = 0;\n        int zeros = 0;\n        int best = 0;\n        for (int hi = 0; hi < nums.length; hi++) {\n            if (nums[hi] == 0) {\n                zeros++;\n            }\n            while (zeros > k) {\n                if (nums[lo] == 0) {\n                    zeros--;\n                }\n                lo++;\n            }\n            best = Math.max(best, hi - lo + 1);\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Too many zeros: shrink from the left until there are k."
+     },
+     {
+      "line": 16,
+      "text": "Every window here can be turned into all 1s."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Too many zeros: shrink from the left until there are k."
+    },
+    {
+     "line": 11,
+     "text": "Every window here can be turned into all 1s."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(1)",
+   "time": "O(n)",
+   "type": "complexity",
+   "why": "Each end of the window only moves forward."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Grow on the right, shrink on the left while the window breaks the rule, and measure after each step.",
+   "title": "Pattern: longest window with a limit",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "0: no flips allowed, and there are no 1s.",
+   "question": "nums = [0,0,0], k = 0?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Sliding Window",
+ "minutes": 5,
+ "patterns": [
+  "Sliding window"
+ ],
+ "schema": 2,
+ "signals": [
+  "flip at most k zeros",
+  "longest run of 1s"
+ ],
+ "slug": "max-consecutive-ones-iii",
+ "tagline": "Longest window with at most k zeros.",
+ "title": "Max Consecutive Ones III"
+}

@@ -40,6 +40,56 @@
   "space": "O(1)",
   "why": "A few passes over the matrix and one boolean."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int c = 0; c <= cols; c++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]",
+    "kind": "comparison",
+    "line": 5,
+    "want": "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "matrix[0][c] = 1;",
+    "got": "[[1, 1, 1], [0, 0, 0], [1, 1, 1]]",
+    "input": "matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]",
+    "kind": "start-value",
+    "line": 13,
+    "want": "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "if (matrix[0][c] == 0 && matrix[r][0] == 0) {",
+    "got": "[[1, 0, 1], [0, 0, 1], [1, 1, 1]]",
+    "input": "matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]",
+    "kind": "logic",
+    "line": 20,
+    "want": "[[1, 0, 1], [0, 0, 0], [1, 0, 1]]",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   }
+  ],
+  "code": "class Solution {\n    public void setZeroes(int[][] matrix) {\n        int rows = matrix.length, cols = matrix[0].length;\n        boolean firstRowZero = false;\n        for (int c = 0; c < cols; c++) {\n            if (matrix[0][c] == 0) {\n                firstRowZero = true;\n            }\n        }\n        for (int r = 1; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                if (matrix[r][c] == 0) {\n                    matrix[0][c] = 0;\n                    matrix[r][0] = 0;\n                }\n            }\n        }\n        for (int r = 1; r < rows; r++) {\n            for (int c = 1; c < cols; c++) {\n                if (matrix[0][c] == 0 || matrix[r][0] == 0) {\n                    matrix[r][c] = 0;\n                }\n            }\n        }\n        if (matrix[0][0] == 0) {\n            for (int r = 0; r < rows; r++) {\n                matrix[r][0] = 0;\n            }\n        }\n        if (firstRowZero) {\n            Arrays.fill(matrix[0], 0);\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public void setZeroes(int[][] matrix) {",
+    "        int rows = matrix.length, cols = matrix[0].length;\n        boolean firstRowZero = false;",
+    "        for (int c = 0; c < cols; c++) {\n            if (matrix[0][c] == 0) {",
+    "                firstRowZero = true;\n            }\n        }",
+    "        for (int r = 1; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {",
+    "                if (matrix[r][c] == 0) {\n                    matrix[0][c] = 0;",
+    "                    matrix[r][0] = 0;\n                }\n            }\n        }",
+    "        for (int r = 1; r < rows; r++) {\n            for (int c = 1; c < cols; c++) {",
+    "                if (matrix[0][c] == 0 || matrix[r][0] == 0) {",
+    "                    matrix[r][c] = 0;\n                }\n            }\n        }",
+    "        if (matrix[0][0] == 0) {\n            for (int r = 0; r < rows; r++) {\n                matrix[r][0] = 0;\n            }\n        }",
+    "        if (firstRowZero) {\n            Arrays.fill(matrix[0], 0);\n        }\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def setZeroes(self, matrix: List[List[int]]) -> None:",

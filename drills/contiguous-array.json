@@ -31,6 +31,60 @@
   "space": "O(n)",
   "why": "One pass; at most n + 1 balances."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int balance = 0, best = 1;",
+    "got": "1",
+    "input": "nums = [0]",
+    "kind": "start-value",
+    "line": 5,
+    "want": "0",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 0; i <= nums.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [0, 1]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "2",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "best = Math.min(best, i - at);",
+    "got": "0",
+    "input": "nums = [0, 1]",
+    "kind": "min-max",
+    "line": 10,
+    "want": "2",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int findMaxLength(int[] nums) {\n        Map<Integer, Integer> first = new HashMap<>();\n        first.put(0, -1);\n        int balance = 0, best = 0;\n        for (int i = 0; i < nums.length; i++) {\n            balance += nums[i] == 1 ? 1 : -1;\n            Integer at = first.get(balance);\n            if (at != null) {\n                best = Math.max(best, i - at);\n            } else {\n                first.put(balance, i);\n            }\n        }\n        return best;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int findMaxLength(int[] nums) {",
+    "        Map<Integer, Integer> first = new HashMap<>();",
+    "        first.put(0, -1);",
+    "        int balance = 0, best = 0;",
+    "        for (int i = 0; i < nums.length; i++) {",
+    "            balance += nums[i] == 1 ? 1 : -1;",
+    "            Integer at = first.get(balance);",
+    "            if (at != null) {",
+    "                best = Math.max(best, i - at);\n            } else {",
+    "                first.put(balance, i);\n            }\n        }",
+    "        return best;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def findMaxLength(self, nums: List[int]) -> int:",

@@ -718,11 +718,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import deque\n\nclass Solution:\n    def findOrder(self, numCourses: int, prerequisites: List[List[int]]) -> List[int]:\n        after = [[] for _ in range(numCourses)]\n        indeg = [0] * numCourses\n        for course, pre in prerequisites:\n            after[pre].append(course)\n            indeg[course] += 1\n        q = deque(c for c in range(numCourses) if indeg[c] == 0)\n        order = []\n        while q:\n            c = q.popleft()\n            order.append(c)\n            for nxt in after[c]:\n                indeg[nxt] -= 1\n                if indeg[nxt] == 0:\n                    q.append(nxt)\n        return order if len(order) == numCourses else []",
+   "java": {
+    "code": "class Solution {\n    public int[] findOrder(\n            int numCourses, int[][] prerequisites) {\n        List<List<Integer>> after = new ArrayList<>();\n        for (int i = 0; i < numCourses; i++) {\n            after.add(new ArrayList<>());\n        }\n        int[] indeg = new int[numCourses];\n        for (int[] p : prerequisites) {\n            after.get(p[1]).add(p[0]);\n            indeg[p[0]]++;\n        }\n        Deque<Integer> q = new ArrayDeque<>();\n        for (int c = 0; c < numCourses; c++) {\n            if (indeg[c] == 0) {\n                q.add(c);\n            }\n        }\n        int[] order = new int[numCourses];\n        int taken = 0;\n        while (!q.isEmpty()) {\n            int c = q.poll();\n            order[taken++] = c;\n            for (int next : after.get(c)) {\n                indeg[next]--;\n                if (indeg[next] == 0) {\n                    q.add(next);\n                }\n            }\n        }\n        return taken == numCourses ? order : new int[0];\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Edge pre → course: pre unlocks course."
+     },
+     {
+      "line": 23,
+      "text": "The only change from Course Schedule: record the order."
+     },
+     {
+      "line": 31,
+      "text": "Courses stuck in a cycle never reach in-degree 0."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

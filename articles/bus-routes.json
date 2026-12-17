@@ -176,11 +176,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import defaultdict\n\nclass Solution:\n    def numBusesToDestination(self, routes: List[List[int]], source: int, target: int) -> int:\n        if source == target:\n            return 0\n        by_stop = defaultdict(list)\n        for bus, route in enumerate(routes):\n            for stop in route:\n                by_stop[stop].append(bus)\n        used = set()\n        seen = {source}\n        stops = [source]\n        rides = 0\n        while stops:\n            rides += 1\n            nxt = []\n            for stop in stops:\n                for bus in by_stop[stop]:\n                    if bus in used:\n                        continue\n                    used.add(bus)\n                    for s in routes[bus]:\n                        if s == target:\n                            return rides\n                        if s not in seen:\n                            seen.add(s)\n                            nxt.append(s)\n            stops = nxt\n        return -1",
+   "java": {
+    "code": "class Solution {\n    public int numBusesToDestination(int[][] routes, int source,\n            int target) {\n        if (source == target) {\n            return 0;\n        }\n        Map<Integer, List<Integer>> byStop = new HashMap<>();\n        for (int bus = 0; bus < routes.length; bus++) {\n            for (int stop : routes[bus]) {\n                byStop.computeIfAbsent(stop,\n                        k -> new ArrayList<>()).add(bus);\n            }\n        }\n        boolean[] used = new boolean[routes.length];\n        Set<Integer> seen = new HashSet<>();\n        seen.add(source);\n        List<Integer> stops = List.of(source);\n        int rides = 0;\n        while (!stops.isEmpty()) {\n            rides++;\n            List<Integer> next = new ArrayList<>();\n            for (int stop : stops) {\n                List<Integer> buses =\n                        byStop.getOrDefault(stop, List.of());\n                for (int bus : buses) {\n                    if (used[bus]) {\n                        continue;\n                    }\n                    used[bus] = true;\n                    for (int s : routes[bus]) {\n                        if (s == target) {\n                            return rides;\n                        }\n                        if (seen.add(s)) {\n                            next.add(s);\n                        }\n                    }\n                }\n            }\n            stops = next;\n        }\n        return -1;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Already there: no bus needed."
+     },
+     {
+      "line": 29,
+      "text": "Each bus is boarded at most once in the whole search."
+     },
+     {
+      "line": 32,
+      "text": "The first time the target appears is with the fewest buses."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

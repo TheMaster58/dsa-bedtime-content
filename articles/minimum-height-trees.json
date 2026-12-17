@@ -379,11 +379,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import defaultdict\n\nclass Solution:\n    def findMinHeightTrees(self, n: int, edges: List[List[int]]) -> List[int]:\n        if n <= 2:\n            return list(range(n))\n        adj = defaultdict(set)\n        for a, b in edges:\n            adj[a].add(b)\n            adj[b].add(a)\n        leaves = [x for x in range(n) if len(adj[x]) == 1]\n        remaining = n\n        while remaining > 2:\n            remaining -= len(leaves)\n            new_leaves = []\n            for leaf in leaves:\n                nb = adj[leaf].pop()\n                adj[nb].remove(leaf)\n                if len(adj[nb]) == 1:\n                    new_leaves.append(nb)\n            leaves = new_leaves\n        return leaves",
+   "java": {
+    "code": "class Solution {\n    public List<Integer> findMinHeightTrees(\n            int n, int[][] edges) {\n        List<Integer> leaves = new ArrayList<>();\n        if (n <= 2) {\n            for (int i = 0; i < n; i++) {\n                leaves.add(i);\n            }\n            return leaves;\n        }\n        List<Set<Integer>> adj = new ArrayList<>();\n        for (int i = 0; i < n; i++) {\n            adj.add(new HashSet<>());\n        }\n        for (int[] e : edges) {\n            adj.get(e[0]).add(e[1]);\n            adj.get(e[1]).add(e[0]);\n        }\n        for (int x = 0; x < n; x++) {\n            if (adj.get(x).size() == 1) {\n                leaves.add(x);\n            }\n        }\n        int remaining = n;\n        while (remaining > 2) {\n            remaining -= leaves.size();\n            List<Integer> newLeaves = new ArrayList<>();\n            for (int leaf : leaves) {\n                int nb = adj.get(leaf).iterator().next();\n                adj.get(nb).remove(leaf);\n                if (adj.get(nb).size() == 1) {\n                    newLeaves.add(nb);\n                }\n            }\n            leaves = newLeaves;\n        }\n        return leaves;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "One or two nodes are all centres."
+     },
+     {
+      "line": 29,
+      "text": "A leaf has exactly one neighbour."
+     },
+     {
+      "line": 32,
+      "text": "That neighbour just became a leaf."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

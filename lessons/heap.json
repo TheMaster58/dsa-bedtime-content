@@ -22,6 +22,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Java's `PriorityQueue` keeps the smallest item at the front: `peek()` is O(1), `offer` and `poll` cost O(log n). For a max-heap, pass `Collections.reverseOrder()`."
+   },
    "text": "Python's `heapq` keeps a list where `heap[0]` is always the smallest item. `heappush` and `heappop` cost O(log n). For a max-heap, store negated values.",
    "type": "p"
   },
@@ -447,6 +450,10 @@
   },
   {
    "code": "import heapq\n\ndef k_largest(nums, k):\n    heap = []\n    for x in nums:\n        heapq.heappush(heap, x)\n        if len(heap) > k:\n            heapq.heappop(heap)    # drop the smallest of the k + 1\n    return heap                    # the k largest, in heap order",
+   "java": {
+    "code": "PriorityQueue<Integer> kLargest(int[] nums, int k) {\n    // smallest first\n    PriorityQueue<Integer> heap = new PriorityQueue<>();\n    for (int x : nums) {\n        heap.offer(x);\n        if (heap.size() > k) {\n            heap.poll();       // drop the smallest of the k + 1\n        }\n    }\n    return heap;               // the k largest, in heap order\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -460,6 +467,12 @@
     "Pushing tuples whose second item can't be compared (add a tie-breaking counter).",
     "Expecting the heap list to be fully sorted: only heap[0] is guaranteed."
    ],
+   "javaText": {
+    "items": [
+     "Comparing with `a - b`, which overflows: use `Integer.compare` or `Comparator.comparingInt`.",
+     "Expecting the heap to print or iterate in order: only `peek()` is guaranteed."
+    ]
+   },
    "type": "bullets"
   },
   {

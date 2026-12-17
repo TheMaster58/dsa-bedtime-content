@@ -139,11 +139,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nclass Solution:\n    def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode',\n                             q: 'TreeNode') -> 'TreeNode':\n        node = root\n        while node:\n            if p.val < node.val and q.val < node.val:\n                node = node.left\n            elif p.val > node.val and q.val > node.val:\n                node = node.right\n            else:\n                return node",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    public TreeNode lowestCommonAncestor(\n            TreeNode root, TreeNode p, TreeNode q) {\n        TreeNode node = root;\n        while (node != null) {\n            if (p.val < node.val && q.val < node.val) {\n                node = node.left;\n            } else if (p.val > node.val && q.val > node.val) {\n                node = node.right;\n            } else {\n                return node;\n            }\n        }\n        return null;\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Both on the left."
+     },
+     {
+      "line": 14,
+      "text": "They split here, or one of them is this node."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

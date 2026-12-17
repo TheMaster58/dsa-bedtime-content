@@ -28,6 +28,13 @@
     "**Fast and slow:** fast moves 2, slow moves 1. Detects cycles and finds the middle.",
     "**Reverse in place:** prev / curr / next, saving next before rewiring."
    ],
+   "javaText": {
+    "items": [
+     "**Dummy head:** `ListNode dummy = new ListNode(0, head);` so the real head is never a special case; return `dummy.next`.",
+     "**Fast and slow:** fast moves 2, slow moves 1. Detects cycles and finds the middle.",
+     "**Reverse in place:** prev / curr / next, saving next before rewiring."
+    ]
+   },
    "type": "bullets"
   },
   {
@@ -360,6 +367,10 @@
   },
   {
    "code": "def middle(head):\n    slow = fast = head\n    while fast and fast.next:\n        slow = slow.next\n        fast = fast.next.next\n    return slow        # for even lengths, the second of the two middles",
+   "java": {
+    "code": "ListNode middle(ListNode head) {\n    ListNode slow = head, fast = head;\n    while (fast != null && fast.next != null) {\n        slow = slow.next;\n        fast = fast.next.next;\n    }\n    return slow;   // for even lengths, the second of the two\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -374,6 +385,13 @@
     "Checking `fast.next.next` without first checking `fast.next`.",
     "Comparing nodes with `==` on values when you meant identity (`is`)."
    ],
+   "javaText": {
+    "items": [
+     "Changing `node.next` before saving it.",
+     "Checking `fast.next.next` without first checking `fast.next`.",
+     "Comparing `a.val == b.val` when you mean the same node (as in Intersection of Two Linked Lists): compare the nodes, `a == b`."
+    ]
+   },
    "type": "bullets"
   },
   {

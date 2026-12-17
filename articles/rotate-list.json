@@ -169,11 +169,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:\n        if not head:\n            return None\n        n, tail = 1, head\n        while tail.next:\n            tail = tail.next\n            n += 1\n        k %= n\n        if k == 0:\n            return head\n        tail.next = head\n        new_tail = head\n        for _ in range(n - k - 1):\n            new_tail = new_tail.next\n        new_head = new_tail.next\n        new_tail.next = None\n        return new_head",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public ListNode rotateRight(ListNode head, int k) {\n        if (head == null) {\n            return null;\n        }\n        int n = 1;\n        ListNode tail = head;\n        while (tail.next != null) {\n            tail = tail.next;\n            n++;\n        }\n        k %= n;\n        if (k == 0) {\n            return head;\n        }\n        tail.next = head;\n        ListNode newTail = head;\n        for (int i = 0; i < n - k - 1; i++) {\n            newTail = newTail.next;\n        }\n        ListNode newHead = newTail.next;\n        newTail.next = null;\n        return newHead;\n    }\n}",
+    "notes": [
+     {
+      "line": 15,
+      "text": "Full turns don't change anything."
+     },
+     {
+      "line": 19,
+      "text": "Close the ring."
+     },
+     {
+      "line": 22,
+      "text": "The new tail is n − k nodes from the start."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -19,6 +19,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "A HashMap plus a list of keys in order of use. Lookups are O(1), but moving a key to the end of a list, or removing from the front, is O(n)."
+   },
    "text": "A dict plus a list of keys in order of use. Lookups are O(1), but moving a key to the end of a list, or removing from the front, is O(n).",
    "type": "p"
   },
@@ -27,6 +30,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "A doubly linked list can unlink any node and append at the end in O(1), if you can find the node instantly, which is what the HashMap is for (key → node). Java's `LinkedHashMap` is exactly that pair: `putLast` and `pollFirstEntry` (Java 21) are both O(1)."
+   },
    "style": "insight",
    "text": "A doubly linked list can unlink any node and append at the end in O(1), if you can find the node instantly, which is what the dict is for (key → node). Python's `OrderedDict` is exactly that pair: `move_to_end` and `popitem(last=False)` are both O(1).",
    "title": "Hash map + doubly linked list",
@@ -233,11 +239,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.cap = capacity\n        self.data = OrderedDict()  # least recently used first\n\n    def get(self, key: int) -> int:\n        if key not in self.data:\n            return -1\n        self.data.move_to_end(key)\n        return self.data[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.data:\n            self.data.move_to_end(key)\n        self.data[key] = value\n        if len(self.data) > self.cap:\n            self.data.popitem(last=False)",
+   "java": {
+    "code": "class LRUCache {\n    private final int cap;\n    private final LinkedHashMap<Integer, Integer> data =\n            new LinkedHashMap<>();\n\n    public LRUCache(int capacity) {\n        cap = capacity;\n    }\n\n    public int get(int key) {\n        Integer v = data.get(key);\n        if (v == null) {\n            return -1;\n        }\n        data.putLast(key, v);\n        return v;\n    }\n\n    public void put(int key, int value) {\n        data.putLast(key, value);\n        if (data.size() > cap) {\n            data.pollFirstEntry();\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "A hash map that also remembers order: least recently used first."
+     },
+     {
+      "line": 11,
+      "text": "`Integer`, not `int`: a missing key gives null."
+     },
+     {
+      "line": 15,
+      "text": "A read is a use: `putLast` (Java 21) moves the key to the most recent end."
+     },
+     {
+      "line": 20,
+      "text": "Adds the key, or moves it to the end with its new value."
+     },
+     {
+      "line": 22,
+      "text": "Removes the oldest entry in O(1)."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -252,6 +284,10 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "Build it yourself: a HashMap `key → node` and a doubly linked list with dummy head and tail. `get` unlinks the node and re-adds it before the tail; `put` does the same, and on overflow removes `head.next` and deletes its key from the HashMap.",
+    "title": "If they ask for it without LinkedHashMap"
+   },
    "style": "tip",
    "text": "Build it yourself: a dict `key → node` and a doubly linked list with dummy head and tail. `get` unlinks the node and re-adds it before the tail; `put` does the same, and on overflow removes `head.next` and deletes its key from the dict.",
    "title": "If they ask for it without OrderedDict",
@@ -262,6 +298,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "why": "Every step is a HashMap access or a constant number of pointer changes."
+   },
    "space": "O(capacity)",
    "time": "O(1) per operation",
    "type": "complexity",

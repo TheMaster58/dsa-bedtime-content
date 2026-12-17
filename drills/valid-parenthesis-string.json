@@ -40,6 +40,56 @@
   "space": "O(1)",
   "why": "Two counters."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (c != '(') {",
+    "got": "false",
+    "input": "s = \"()\"",
+    "kind": "comparison",
+    "line": 5,
+    "want": "true",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "lo += 2;",
+    "got": "false",
+    "input": "s = \"()\"",
+    "kind": "step",
+    "line": 6,
+    "want": "true",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   },
+   {
+    "buggy": "lo = Math.min(lo, 0);",
+    "got": "false",
+    "input": "s = \"()\"",
+    "kind": "min-max",
+    "line": 18,
+    "want": "true",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public boolean checkValidString(String s) {\n        int lo = 0, hi = 0;\n        for (char c : s.toCharArray()) {\n            if (c == '(') {\n                lo++;\n                hi++;\n            } else if (c == ')') {\n                lo--;\n                hi--;\n            } else {\n                lo--;\n                hi++;\n            }\n            if (hi < 0) {\n                return false;\n            }\n            lo = Math.max(lo, 0);\n        }\n        return lo == 0;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean checkValidString(String s) {",
+    "        int lo = 0, hi = 0;",
+    "        for (char c : s.toCharArray()) {",
+    "            if (c == '(') {\n                lo++;",
+    "                hi++;\n            } else if (c == ')') {",
+    "                lo--;",
+    "                hi--;\n            } else {",
+    "                lo--;",
+    "                hi++;\n            }",
+    "            if (hi < 0) {\n                return false;\n            }",
+    "            lo = Math.max(lo, 0);\n        }",
+    "        return lo == 0;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def checkValidString(self, s: str) -> bool:",
@@ -75,6 +125,9 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "A string has `(`, `)` and `*`, where `*` can be `(`, `)` or empty. Return true if some choice makes the brackets valid."
+    },
     "text": "A string has `(`, `)` and `*`, where `*` can be `(`, `)` or empty. Return True if some choice makes the brackets valid.",
     "type": "p"
    },

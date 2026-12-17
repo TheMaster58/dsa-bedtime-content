@@ -1319,11 +1319,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def solveSudoku(self, board: List[List[str]]) -> None:\n        rows = [set() for _ in range(9)]\n        cols = [set() for _ in range(9)]\n        boxes = [set() for _ in range(9)]\n        empty = []\n        for r in range(9):\n            for c in range(9):\n                d = board[r][c]\n                if d == \".\":\n                    empty.append((r, c))\n                else:\n                    rows[r].add(d)\n                    cols[c].add(d)\n                    boxes[r // 3 * 3 + c // 3].add(d)\n\n        def solve(k):\n            if k == len(empty):\n                return True\n            r, c = empty[k]\n            b = r // 3 * 3 + c // 3\n            for d in \"123456789\":\n                if d in rows[r] or d in cols[c] or d in boxes[b]:\n                    continue\n                board[r][c] = d\n                rows[r].add(d)\n                cols[c].add(d)\n                boxes[b].add(d)\n                if solve(k + 1):\n                    return True\n                rows[r].remove(d)\n                cols[c].remove(d)\n                boxes[b].remove(d)\n            board[r][c] = \".\"\n            return False\n\n        solve(0)",
+   "java": {
+    "code": "class Solution {\n    private boolean[][] rows, cols, boxes;\n    private List<int[]> empty;\n    private char[][] board;\n\n    public void solveSudoku(char[][] board) {\n        this.board = board;\n        rows = new boolean[9][10];\n        cols = new boolean[9][10];\n        boxes = new boolean[9][10];\n        empty = new ArrayList<>();\n        for (int r = 0; r < 9; r++) {\n            for (int c = 0; c < 9; c++) {\n                if (board[r][c] == '.') {\n                    empty.add(new int[] {r, c});\n                } else {\n                    int d = board[r][c] - '0';\n                    rows[r][d] = cols[c][d] = true;\n                    boxes[r / 3 * 3 + c / 3][d] = true;\n                }\n            }\n        }\n        solve(0);\n    }\n\n    private boolean solve(int k) {\n        if (k == empty.size()) {\n            return true;\n        }\n        int r = empty.get(k)[0], c = empty.get(k)[1];\n        int b = r / 3 * 3 + c / 3;\n        for (int d = 1; d <= 9; d++) {\n            if (rows[r][d] || cols[c][d] || boxes[b][d]) {\n                continue;\n            }\n            board[r][c] = (char) ('0' + d);\n            rows[r][d] = cols[c][d] = boxes[b][d] = true;\n            if (solve(k + 1)) {\n                return true;\n            }\n            rows[r][d] = cols[c][d] = boxes[b][d] = false;\n        }\n        board[r][c] = '.';\n        return false;\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "[box][digit]: is the digit used there? Index 0 is unused."
+     },
+     {
+      "line": 19,
+      "text": "Box number 0–8 from the row and column."
+     },
+     {
+      "line": 39,
+      "text": "Stop as soon as the rest is solved."
+     },
+     {
+      "line": 43,
+      "text": "No digit worked: clear the cell before backing up."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -1373,6 +1395,9 @@
   },
   {
    "answer": "4 // 3 * 3 + 7 // 3 = 3 + 2 = 5.",
+   "javaText": {
+    "answer": "4 / 3 * 3 + 7 / 3 = 3 + 2 = 5."
+   },
    "question": "Which box is cell (4, 7) in?",
    "type": "quiz"
   }

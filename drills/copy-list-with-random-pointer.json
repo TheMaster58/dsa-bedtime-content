@@ -11,6 +11,23 @@
   "space": "O(n)",
   "why": "Two passes, and a dict of n entries. (Interleaving copies into the original list gets O(1) extra space.)"
  },
+ "java": {
+  "code": "class Solution {\n    public Node copyRandomList(Node head) {\n        Map<Node, Node> copy = new HashMap<>();\n        for (Node node = head; node != null; node = node.next) {\n            copy.put(node, new Node(node.val));\n        }\n        for (Node node = head; node != null; node = node.next) {\n            copy.get(node).next = copy.get(node.next);\n            copy.get(node).random = copy.get(node.random);\n        }\n        return copy.get(head);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public Node copyRandomList(Node head) {",
+    "        Map<Node, Node> copy = new HashMap<>();",
+    "        for (Node node = head; node != null; node = node.next) {\n            copy.put(node, new Node(node.val));\n        }",
+    "        for (Node node = head; node != null; node = node.next) {",
+    "            copy.get(node).next = copy.get(node.next);",
+    "            copy.get(node).random = copy.get(node.random);\n        }",
+    "        return copy.get(head);\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  },
+  "why": "Two passes, and a HashMap of n entries. (Interleaving copies into the original list gets O(1) extra space.)"
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':",

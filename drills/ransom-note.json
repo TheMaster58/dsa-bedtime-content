@@ -40,6 +40,51 @@
   "space": "O(1)",
   "why": "At most 26 letters to count."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (have[c - 'a'] != 0) {",
+    "got": "true",
+    "input": "ransomNote = \"a\", magazine = \"b\"",
+    "kind": "comparison",
+    "line": 9,
+    "want": "false",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "return true;",
+    "got": "true",
+    "input": "ransomNote = \"a\", magazine = \"b\"",
+    "kind": "return",
+    "line": 10,
+    "want": "false",
+    "why": "The method returns the opposite answer here."
+   },
+   {
+    "buggy": "return false;",
+    "got": "false",
+    "input": "ransomNote = \"aa\", magazine = \"aab\"",
+    "kind": "return",
+    "line": 14,
+    "want": "true",
+    "why": "The method returns the opposite answer here."
+   }
+  ],
+  "code": "class Solution {\n    public boolean canConstruct(\n            String ransomNote, String magazine) {\n        int[] have = new int[26];\n        for (char c : magazine.toCharArray()) {\n            have[c - 'a']++;\n        }\n        for (char c : ransomNote.toCharArray()) {\n            if (have[c - 'a'] == 0) {\n                return false;\n            }\n            have[c - 'a']--;\n        }\n        return true;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean canConstruct(\n            String ransomNote, String magazine) {",
+    "        int[] have = new int[26];",
+    "        for (char c : magazine.toCharArray()) {\n            have[c - 'a']++;\n        }",
+    "        for (char c : ransomNote.toCharArray()) {",
+    "            if (have[c - 'a'] == 0) {\n                return false;\n            }",
+    "            have[c - 'a']--;\n        }",
+    "        return true;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import Counter",
@@ -70,6 +115,9 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Return true if `ransomNote` can be built from the letters of `magazine`, using each magazine letter at most once."
+    },
     "text": "Return True if `ransomNote` can be built from the letters of `magazine`, using each magazine letter at most once.",
     "type": "p"
    },

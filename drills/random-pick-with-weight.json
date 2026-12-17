@@ -27,6 +27,55 @@
   "space": "O(n)",
   "why": "Prefix sums once; binary search per call."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int total = 1;",
+    "detail": "index 0 picked 2366 times out of 6000 for weights [1, 3]",
+    "kind": "start-value",
+    "line": 7,
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "int target = rand.nextInt(total);",
+    "detail": "index 0 picked 2971 times out of 6000 for weights [1, 3]",
+    "kind": "off-by-one",
+    "line": 16,
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "if (prefix[mid] <= target) {",
+    "detail": "index 0 picked 0 times out of 6000 for weights [1, 3]",
+    "kind": "comparison",
+    "line": 20,
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   }
+  ],
+  "code": "class Solution {\n    private final int[] prefix;\n    private final Random rand = new Random();\n\n    public Solution(int[] w) {\n        prefix = new int[w.length];\n        int total = 0;\n        for (int i = 0; i < w.length; i++) {\n            total += w[i];\n            prefix[i] = total;\n        }\n    }\n\n    public int pickIndex() {\n        int total = prefix[prefix.length - 1];\n        int target = rand.nextInt(total) + 1;\n        int lo = 0, hi = prefix.length - 1;\n        while (lo < hi) {\n            int mid = (lo + hi) / 2;\n            if (prefix[mid] < target) {\n                lo = mid + 1;\n            } else {\n                hi = mid;\n            }\n        }\n        return lo;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private final int[] prefix;\n    private final Random rand = new Random();\n    public Solution(int[] w) {",
+    "        prefix = new int[w.length];\n        int total = 0;",
+    "        for (int i = 0; i < w.length; i++) {\n            total += w[i];",
+    "            prefix[i] = total;\n        }\n    }",
+    "    public int pickIndex() {\n        int total = prefix[prefix.length - 1];",
+    "        int target = rand.nextInt(total) + 1;",
+    "        int lo = 0, hi = prefix.length - 1;",
+    "        while (lo < hi) {\n            int mid = (lo + hi) / 2;",
+    "            if (prefix[mid] < target) {",
+    "                lo = mid + 1;\n            } else {",
+    "                hi = mid;\n            }\n        }",
+    "        return lo;\n    }\n}"
+   ],
+   "groups": [
+    [
+     5,
+     6
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import bisect",

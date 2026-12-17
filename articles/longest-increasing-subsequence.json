@@ -96,6 +96,23 @@
       },
       {
        "code": "class Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        def go(i, prev):\n            if i == len(nums):\n                return 0\n            best = go(i + 1, prev)\n            if nums[i] > prev:\n                best = max(best, 1 + go(i + 1, nums[i]))\n            return best\n\n        return go(0, float(\"-inf\"))",
+       "java": {
+        "code": "class Solution {\n    private int[] nums;\n\n    public int lengthOfLIS(int[] nums) {\n        this.nums = nums;\n        return go(0, Long.MIN_VALUE);\n    }\n\n    private int go(int i, long prev) {\n        if (i == nums.length) {\n            return 0;\n        }\n        int best = go(i + 1, prev);\n        if (nums[i] > prev) {\n            best = Math.max(best, 1 + go(i + 1, nums[i]));\n        }\n        return best;\n    }\n}",
+        "notes": [
+         {
+          "line": 6,
+          "text": "A long below every int stands for \"nothing taken yet\"."
+         },
+         {
+          "line": 13,
+          "text": "Skip nums[i]."
+         },
+         {
+          "line": 15,
+          "text": "Or take it, if it keeps the run increasing."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -125,6 +142,9 @@
     {
      "blocks": [
       {
+       "javaText": {
+        "text": "A classic follow-up. Keep, for every run length, the smallest number that can end a run of that length. Each new number either extends the longest run or, found by binary search, replaces a tail with a smaller one. The list stays sorted, so a binary search for the first tail ≥ x finds the spot in O(log n)."
+       },
        "text": "A classic follow-up. Keep, for every run length, the smallest number that can end a run of that length. Each new number either extends the longest run or, found by binary search, replaces a tail with a smaller one. The list stays sorted, so `bisect_left` finds the spot in O(log n).",
        "type": "p"
       },
@@ -446,6 +466,9 @@
         },
         {
          "caption": "The answer is len(tails) = 4. (tails itself isn't necessarily a real subsequence.)",
+         "javaText": {
+          "caption": "The answer is tails.size() = 4. (tails itself isn't necessarily a real subsequence.)"
+         },
          "parts": [
           {
            "kind": "array",
@@ -488,6 +511,19 @@
       },
       {
        "code": "from bisect import bisect_left\n\nclass Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        tails = []\n        for x in nums:\n            k = bisect_left(tails, x)\n            if k == len(tails):\n                tails.append(x)\n            else:\n                tails[k] = x\n        return len(tails)",
+       "java": {
+        "code": "class Solution {\n    public int lengthOfLIS(int[] nums) {\n        List<Integer> tails = new ArrayList<>();\n        for (int x : nums) {\n            int lo = 0, hi = tails.size();\n            while (lo < hi) {\n                int mid = (lo + hi) / 2;\n                if (tails.get(mid) < x) {\n                    lo = mid + 1;\n                } else {\n                    hi = mid;\n                }\n            }\n            if (lo == tails.size()) {\n                tails.add(x);\n            } else {\n                tails.set(lo, x);\n            }\n        }\n        return tails.size();\n    }\n}",
+        "notes": [
+         {
+          "line": 5,
+          "text": "Binary search for the first tail ≥ x. Finding the first tail > x instead would wrongly allow equal numbers in a strictly increasing run."
+         },
+         {
+          "line": 17,
+          "text": "A smaller tail can only help later numbers extend this run."
+         }
+        ]
+       },
        "lang": "python",
        "notes": [
         {
@@ -978,11 +1014,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def lengthOfLIS(self, nums: List[int]) -> int:\n        dp = [1] * len(nums)  # every number alone is a run of 1\n        for i in range(len(nums)):\n            for j in range(i):\n                if nums[j] < nums[i]:\n                    dp[i] = max(dp[i], dp[j] + 1)\n        return max(dp)",
+   "java": {
+    "code": "class Solution {\n    public int lengthOfLIS(int[] nums) {\n        int[] dp = new int[nums.length];\n        Arrays.fill(dp, 1);\n        int best = 0;\n        for (int i = 0; i < nums.length; i++) {\n            for (int j = 0; j < i; j++) {\n                if (nums[j] < nums[i]) {\n                    dp[i] = Math.max(dp[i], dp[j] + 1);\n                }\n            }\n            best = Math.max(best, dp[i]);\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "Base case: each number on its own is an increasing run of length 1."
+     },
+     {
+      "line": 8,
+      "text": "Strictly increasing, so `<`, not `<=`."
+     },
+     {
+      "line": 12,
+      "text": "The best run can end anywhere, so keep the max over all of dp."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -1011,6 +1065,9 @@
    "why": "Each i looks back at every earlier j."
   },
   {
+   "javaText": {
+    "text": "Keep a list `tails` where tails[k] is the smallest possible last number of an increasing run of length k + 1. For each x, a binary search for the first tail ≥ x finds where it goes: replace that slot, or append if x is bigger than everything. The answer is `tails.size()`. Mention it in interviews; the O(n²) DP is the one to explain first."
+   },
    "style": "tip",
    "text": "Keep a list `tails` where tails[k] is the smallest possible last number of an increasing run of length k + 1. For each x, `bisect_left(tails, x)` finds where it goes: replace that slot, or append if x is bigger than everything. The answer is `len(tails)`. Mention it in interviews; the O(n²) DP is the one to explain first.",
    "title": "The O(n log n) follow-up",

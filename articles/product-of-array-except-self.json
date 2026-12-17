@@ -524,11 +524,33 @@
    "type": "callout"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def productExceptSelf(self, nums: List[int]) -> List[int]:\n        n = len(nums)\n        answer = [1] * n\n        prefix = 1\n        for i in range(n):\n            answer[i] = prefix\n            prefix *= nums[i]\n        suffix = 1\n        for i in range(n - 1, -1, -1):\n            answer[i] *= suffix\n            suffix *= nums[i]\n        return answer",
+   "java": {
+    "code": "class Solution {\n    public int[] productExceptSelf(int[] nums) {\n        int n = nums.length;\n        int[] answer = new int[n];\n        int prefix = 1;\n        for (int i = 0; i < n; i++) {\n            answer[i] = prefix;\n            prefix *= nums[i];\n        }\n        int suffix = 1;\n        for (int i = n - 1; i >= 0; i--) {\n            answer[i] *= suffix;\n            suffix *= nums[i];\n        }\n        return answer;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Product of everything strictly left of i."
+     },
+     {
+      "line": 8,
+      "text": "Now include nums[i], ready for the next index."
+     },
+     {
+      "line": 11,
+      "text": "Counts down from n - 1 to 0."
+     },
+     {
+      "line": 12,
+      "text": "`*=` combines the left product already stored with the right product."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

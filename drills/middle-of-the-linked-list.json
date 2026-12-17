@@ -40,6 +40,50 @@
   "space": "O(1)",
   "why": "One pass, two pointers."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (fast != null || fast.next != null) {",
+    "got": "raises NullPointerException",
+    "input": "head = [1]",
+    "kind": "logic",
+    "line": 4,
+    "want": "[1]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   },
+   {
+    "buggy": "slow = slow;",
+    "got": "[1, 2, 3, 4, 5]",
+    "input": "head = [1, 2, 3, 4, 5]",
+    "kind": "pointer",
+    "line": 5,
+    "want": "[3, 4, 5]",
+    "why": "The pointer no longer moves forward."
+   },
+   {
+    "buggy": "fast = fast.next;",
+    "got": "[5]",
+    "input": "head = [1, 2, 3, 4, 5]",
+    "kind": "pointer",
+    "line": 6,
+    "want": "[3, 4, 5]",
+    "why": "`.next.next` became `.next`: the pointer moves one step instead of two."
+   }
+  ],
+  "code": "class Solution {\n    public ListNode middleNode(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null && fast.next != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        return slow;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public ListNode middleNode(ListNode head) {",
+    "        ListNode slow = head, fast = head;",
+    "        while (fast != null && fast.next != null) {",
+    "            slow = slow.next;",
+    "            fast = fast.next.next;\n        }",
+    "        return slow;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def middleNode(self, head: Optional[ListNode]) -> Optional[ListNode]:",

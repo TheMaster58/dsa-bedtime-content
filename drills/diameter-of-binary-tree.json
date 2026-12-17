@@ -40,6 +40,59 @@
   "space": "O(h)",
   "why": "One visit per node; recursion as deep as the tree's height."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (node != null) {",
+    "got": "0",
+    "input": "root = [1, 2]",
+    "kind": "comparison",
+    "line": 11,
+    "want": "1",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "int left = height(node.right);",
+    "got": "0",
+    "input": "root = [1, 2]",
+    "kind": "left-right",
+    "line": 14,
+    "want": "1",
+    "why": "`.left` became `.right`: it follows the wrong child."
+   },
+   {
+    "buggy": "best = Math.min(best, left + right);",
+    "got": "0",
+    "input": "root = [1, 2]",
+    "kind": "min-max",
+    "line": 16,
+    "want": "1",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    private int best;\n\n    public int diameterOfBinaryTree(TreeNode root) {\n        best = 0;\n        height(root);\n        return best;\n    }\n\n    private int height(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        int left = height(node.left);\n        int right = height(node.right);\n        best = Math.max(best, left + right);\n        return 1 + Math.max(left, right);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private int best;\n    public int diameterOfBinaryTree(TreeNode root) {",
+    "        best = 0;",
+    "        height(root);",
+    "        return best;\n    }",
+    "    private int height(TreeNode node) {",
+    "        if (node == null) {\n            return 0;\n        }",
+    "        int left = height(node.left);",
+    "        int right = height(node.right);",
+    "        best = Math.max(best, left + right);",
+    "        return 1 + Math.max(left, right);\n    }\n}"
+   ],
+   "groups": [
+    [
+     6,
+     7
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def diameterOfBinaryTree(self, root: Optional[TreeNode]) -> int:",

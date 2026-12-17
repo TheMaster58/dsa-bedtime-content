@@ -11,6 +11,23 @@
   "space": "O(n · k)",
   "why": "n words of length up to k: counting letters is O(k) per word. Storing all words is O(n · k)."
  },
+ "java": {
+  "code": "class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {\n        Map<String, List<String>> groups = new HashMap<>();\n        for (String word : strs) {\n            int[] count = new int[26];\n            for (char ch : word.toCharArray()) {\n                count[ch - 'a']++;\n            }\n            String key = Arrays.toString(count);\n            groups.computeIfAbsent(key, x -> new ArrayList<>())\n                    .add(word);\n        }\n        return new ArrayList<>(groups.values());\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public List<List<String>> groupAnagrams(String[] strs) {",
+    "        Map<String, List<String>> groups = new HashMap<>();",
+    "        for (String word : strs) {",
+    "            int[] count = new int[26];",
+    "            for (char ch : word.toCharArray()) {\n                count[ch - 'a']++;\n            }",
+    "            String key = Arrays.toString(count);",
+    "            groups.computeIfAbsent(key, x -> new ArrayList<>())\n                    .add(word);\n        }",
+    "        return new ArrayList<>(groups.values());\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import defaultdict",

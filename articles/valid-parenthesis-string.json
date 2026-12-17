@@ -5,6 +5,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "A string has `(`, `)` and `*`, where `*` can be `(`, `)` or empty. Return true if some choice makes the brackets valid."
+   },
    "text": "A string has `(`, `)` and `*`, where `*` can be `(`, `)` or empty. Return True if some choice makes the brackets valid.",
    "type": "p"
   },
@@ -201,6 +204,21 @@
     },
     {
      "caption": "At the end lo = 0: zero open brackets is possible, so True.",
+     "javaText": {
+      "caption": "At the end lo = 0: zero open brackets is possible, so true.",
+      "parts": [
+       {
+        "items": [
+         [
+          "answer",
+          "true",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "items": [
@@ -218,11 +236,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def checkValidString(self, s: str) -> bool:\n        lo = hi = 0\n        for c in s:\n            if c == \"(\":\n                lo, hi = lo + 1, hi + 1\n            elif c == \")\":\n                lo, hi = lo - 1, hi - 1\n            else:\n                lo, hi = lo - 1, hi + 1\n            if hi < 0:\n                return False\n            lo = max(lo, 0)\n        return lo == 0",
+   "java": {
+    "code": "class Solution {\n    public boolean checkValidString(String s) {\n        int lo = 0, hi = 0;\n        for (char c : s.toCharArray()) {\n            if (c == '(') {\n                lo++;\n                hi++;\n            } else if (c == ')') {\n                lo--;\n                hi--;\n            } else {\n                lo--;\n                hi++;\n            }\n            if (hi < 0) {\n                return false;\n            }\n            lo = Math.max(lo, 0);\n        }\n        return lo == 0;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "The fewest and most opens that could be pending."
+     },
+     {
+      "line": 12,
+      "text": "A star: one fewer open (it's a ')') up to one more (it's a '(')."
+     },
+     {
+      "line": 16,
+      "text": "Even the most generous choice has too many ')'."
+     },
+     {
+      "line": 18,
+      "text": "Negative counts are never valid choices; drop them."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -266,6 +306,9 @@
   },
   {
    "answer": "False: lo ends at 1, the ( is never closed.",
+   "javaText": {
+    "answer": "false: lo ends at 1, the ( is never closed."
+   },
    "question": "s = \"*(\"?",
    "type": "quiz"
   }

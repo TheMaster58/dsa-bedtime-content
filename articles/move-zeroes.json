@@ -204,11 +204,21 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def moveZeroes(self, nums: List[int]) -> None:\n        write = 0\n        for i in range(len(nums)):\n            if nums[i] != 0:\n                nums[write], nums[i] = nums[i], nums[write]\n                write += 1",
+   "java": {
+    "code": "class Solution {\n    public void moveZeroes(int[] nums) {\n        int write = 0;\n        for (int i = 0; i < nums.length; i++) {\n            if (nums[i] != 0) {\n                int tmp = nums[write];\n                nums[write] = nums[i];\n                nums[i] = tmp;\n                write++;\n            }\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Swapping (not copying) leaves a 0 behind, so no second pass is needed."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

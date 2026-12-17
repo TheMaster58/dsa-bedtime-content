@@ -122,6 +122,21 @@
     },
     {
      "caption": "Positions matched: [0, 1, 2]. All three → True.",
+     "javaText": {
+      "caption": "Positions matched: [0, 1, 2]. All three → true.",
+      "parts": [
+       {
+        "items": [
+         [
+          "answer",
+          "true",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "items": [
@@ -139,11 +154,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def mergeTriplets(self, triplets: List[List[int]], target: List[int]) -> bool:\n        matched = set()\n        for t in triplets:\n            if t[0] > target[0] or t[1] > target[1] or t[2] > target[2]:\n                continue\n            for i in range(3):\n                if t[i] == target[i]:\n                    matched.add(i)\n        return len(matched) == 3",
+   "java": {
+    "code": "class Solution {\n    public boolean mergeTriplets(\n            int[][] triplets, int[] target) {\n        boolean[] matched = new boolean[3];\n        for (int[] t : triplets) {\n            if (t[0] > target[0] || t[1] > target[1]\n                    || t[2] > target[2]) {\n                continue;\n            }\n            for (int i = 0; i < 3; i++) {\n                if (t[i] == target[i]) {\n                    matched[i] = true;\n                }\n            }\n        }\n        return matched[0] && matched[1] && matched[2];\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Overshooting in any position: unusable."
+     },
+     {
+      "line": 12,
+      "text": "This position can be made exactly right."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -183,6 +212,9 @@
   },
   {
    "answer": "False: both have a middle value above 2.",
+   "javaText": {
+    "answer": "false: both have a middle value above 2."
+   },
    "question": "triplets = [[3, 4, 5], [4, 5, 6]], target = [3, 2, 5]?",
    "type": "quiz"
   }

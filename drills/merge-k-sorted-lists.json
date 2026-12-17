@@ -11,6 +11,38 @@
   "space": "O(k)",
   "why": "Each of the N nodes is pushed and popped once, and the heap never holds more than k entries."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "while (heap.isEmpty()) {",
+    "got": "raises NullPointerException",
+    "input": "lists = []",
+    "kind": "logic",
+    "line": 11,
+    "want": "[]",
+    "why": "A `!` went missing, so the test is inverted."
+   }
+  ],
+  "code": "class Solution {\n    public ListNode mergeKLists(ListNode[] lists) {\n        PriorityQueue<ListNode> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(a.val, b.val));\n        for (ListNode node : lists) {\n            if (node != null) {\n                heap.add(node);\n            }\n        }\n        ListNode dummy = new ListNode(), tail = dummy;\n        while (!heap.isEmpty()) {\n            ListNode node = heap.poll();\n            tail.next = node;\n            tail = node;\n            if (node.next != null) {\n                heap.add(node.next);\n            }\n        }\n        return dummy.next;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public ListNode mergeKLists(ListNode[] lists) {",
+    "        PriorityQueue<ListNode> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(a.val, b.val));",
+    "        for (ListNode node : lists) {",
+    "            if (node != null) {",
+    "                heap.add(node);\n            }\n        }",
+    "        ListNode dummy = new ListNode(), tail = dummy;",
+    "        while (!heap.isEmpty()) {",
+    "            ListNode node = heap.poll();",
+    "            tail.next = node;\n            tail = node;",
+    "            if (node.next != null) {",
+    "                heap.add(node.next);\n            }\n        }",
+    "        return dummy.next;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import heapq",

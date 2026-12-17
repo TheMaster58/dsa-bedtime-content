@@ -31,6 +31,49 @@
   "space": "O(n)",
   "why": "One pass and a map of prefix sums."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int total = 0, count = 1;",
+    "got": "3",
+    "input": "nums = [1, 1, 1], k = 2",
+    "kind": "start-value",
+    "line": 5,
+    "want": "2",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "count += seen.getOrDefault(total + k, 0);",
+    "got": "0",
+    "input": "nums = [1, 1, 1], k = 2",
+    "kind": "arithmetic",
+    "line": 8,
+    "want": "2",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int subarraySum(int[] nums, int k) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        seen.put(0, 1);\n        int total = 0, count = 0;\n        for (int x : nums) {\n            total += x;\n            count += seen.getOrDefault(total - k, 0);\n            seen.merge(total, 1, Integer::sum);\n        }\n        return count;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int subarraySum(int[] nums, int k) {",
+    "        Map<Integer, Integer> seen = new HashMap<>();",
+    "        seen.put(0, 1);",
+    "        int total = 0, count = 0;",
+    "        for (int x : nums) {",
+    "            total += x;",
+    "            count += seen.getOrDefault(total - k, 0);",
+    "            seen.merge(total, 1, Integer::sum);\n        }",
+    "        return count;\n    }\n}"
+   ],
+   "groups": [
+    [
+     2,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "from collections import Counter",

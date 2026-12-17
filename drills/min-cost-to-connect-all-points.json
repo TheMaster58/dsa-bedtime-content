@@ -40,6 +40,61 @@
   "space": "O(n²)",
   "why": "The graph is complete: about n² edges go through the heap."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int total = 0, joined = 1;",
+    "got": "12",
+    "input": "points = [[3, 12], [-2, 5], [-4, 1]]",
+    "kind": "start-value",
+    "line": 8,
+    "want": "18",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "while (joined <= n) {",
+    "got": "raises NullPointerException",
+    "input": "points = [[0, 0]]",
+    "kind": "comparison",
+    "line": 9,
+    "want": "0",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "seen[i] = false;",
+    "got": "0",
+    "input": "points = [[3, 12], [-2, 5], [-4, 1]]",
+    "kind": "flag",
+    "line": 15,
+    "want": "18",
+    "why": "A flag is set to the wrong value."
+   }
+  ],
+  "code": "class Solution {\n    public int minCostConnectPoints(int[][] points) {\n        int n = points.length;\n        boolean[] seen = new boolean[n];\n        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(a[0], b[0]));\n        heap.add(new int[] {0, 0});\n        int total = 0, joined = 0;\n        while (joined < n) {\n            int[] top = heap.poll();\n            int i = top[1];\n            if (seen[i]) {\n                continue;\n            }\n            seen[i] = true;\n            joined++;\n            total += top[0];\n            for (int j = 0; j < n; j++) {\n                if (!seen[j]) {\n                    int[] p = points[i], q = points[j];\n                    int d = Math.abs(p[0] - q[0])\n                            + Math.abs(p[1] - q[1]);\n                    heap.add(new int[] {d, j});\n                }\n            }\n        }\n        return total;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int minCostConnectPoints(int[][] points) {",
+    "        int n = points.length;\n        boolean[] seen = new boolean[n];",
+    "        PriorityQueue<int[]> heap = new PriorityQueue<>(\n                (a, b) -> Integer.compare(a[0], b[0]));",
+    "        heap.add(new int[] {0, 0});\n        int total = 0, joined = 0;\n        while (joined < n) {",
+    "            int[] top = heap.poll();\n            int i = top[1];",
+    "            if (seen[i]) {\n                continue;\n            }",
+    "            seen[i] = true;\n            joined++;",
+    "            total += top[0];\n            for (int j = 0; j < n; j++) {",
+    "                if (!seen[j]) {\n                    int[] p = points[i], q = points[j];",
+    "                    int d = Math.abs(p[0] - q[0])\n                            + Math.abs(p[1] - q[1]);",
+    "                    heap.add(new int[] {d, j});\n                }\n            }\n        }",
+    "        return total;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import heapq",

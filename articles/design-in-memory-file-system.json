@@ -27,6 +27,9 @@
    "frames": [
     {
      "caption": "Store the file system as a tree of dicts: every directory maps names to children; a file node also holds its content. A path is walked one name at a time.",
+     "javaText": {
+      "caption": "Store the file system as a tree of HashMaps: every directory maps names to children; a file node also holds its content. A path is walked one name at a time."
+     },
      "parts": [
       {
        "entries": [
@@ -195,11 +198,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Node:\n    def __init__(self):\n        self.children = {}\n        self.content = None  # None for a directory\n\nclass FileSystem:\n    def __init__(self):\n        self.root = Node()\n\n    def _walk(self, path):\n        node = self.root\n        for name in path.split(\"/\")[1:]:\n            if name:\n                node = node.children.setdefault(name, Node())\n        return node\n\n    def ls(self, path: str) -> List[str]:\n        node = self._walk(path)\n        if node.content is not None:\n            return [path.split(\"/\")[-1]]\n        return sorted(node.children)\n\n    def mkdir(self, path: str) -> None:\n        self._walk(path)\n\n    def addContentToFile(self, filePath: str, content: str) -> None:\n        node = self._walk(filePath)\n        node.content = (node.content or \"\") + content\n\n    def readContentFromFile(self, filePath: str) -> str:\n        return self._walk(filePath).content",
+   "java": {
+    "code": "class FileSystem {\n    private static class Node {\n        TreeMap<String, Node> children = new TreeMap<>();\n        String content;\n    }\n\n    private final Node root = new Node();\n\n    private Node walk(String path) {\n        Node node = root;\n        for (String name : path.split(\"/\")) {\n            if (!name.isEmpty()) {\n                node = node.children.computeIfAbsent(name,\n                        k -> new Node());\n            }\n        }\n        return node;\n    }\n\n    public List<String> ls(String path) {\n        Node node = walk(path);\n        if (node.content != null) {\n            String[] parts = path.split(\"/\");\n            return List.of(parts[parts.length - 1]);\n        }\n        return new ArrayList<>(node.children.keySet());\n    }\n\n    public void mkdir(String path) {\n        walk(path);\n    }\n\n    public void addContentToFile(\n            String filePath, String content) {\n        Node node = walk(filePath);\n        String old = node.content == null ? \"\" : node.content;\n        node.content = old + content;\n    }\n\n    public String readContentFromFile(String filePath) {\n        return walk(filePath).content;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "A TreeMap keeps names sorted, so `ls` lists them in order."
+     },
+     {
+      "line": 4,
+      "text": "null for a directory."
+     },
+     {
+      "line": 12,
+      "text": "Skips the empty piece before the first \"/\"."
+     },
+     {
+      "line": 13,
+      "text": "Create directories along the way if they're missing."
+     },
+     {
+      "line": 24,
+      "text": "ls on a file returns just its name."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

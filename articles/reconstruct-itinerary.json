@@ -572,11 +572,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import defaultdict\n\nclass Solution:\n    def findItinerary(self, tickets: List[List[str]]) -> List[str]:\n        adj = defaultdict(list)\n        for a, b in sorted(tickets, reverse=True):\n            adj[a].append(b)\n        stack, route = [\"JFK\"], []\n        while stack:\n            if adj[stack[-1]]:\n                stack.append(adj[stack[-1]].pop())\n            else:\n                route.append(stack.pop())\n        return route[::-1]",
+   "java": {
+    "code": "class Solution {\n    public List<String> findItinerary(\n            List<List<String>> tickets) {\n        List<List<String>> sorted = new ArrayList<>(tickets);\n        sorted.sort((a, b) -> {\n            int c = b.get(0).compareTo(a.get(0));\n            return c != 0 ? c : b.get(1).compareTo(a.get(1));\n        });\n        Map<String, List<String>> adj = new HashMap<>();\n        for (List<String> t : sorted) {\n            adj.computeIfAbsent(t.get(0),\n                    k -> new ArrayList<>()).add(t.get(1));\n        }\n        Deque<String> stack = new ArrayDeque<>();\n        stack.push(\"JFK\");\n        List<String> route = new ArrayList<>();\n        while (!stack.isEmpty()) {\n            List<String> dests = adj.get(stack.peek());\n            if (dests != null && !dests.isEmpty()) {\n                stack.push(dests.remove(dests.size() - 1));\n            } else {\n                route.add(stack.pop());\n            }\n        }\n        Collections.reverse(route);\n        return route;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Reverse order, so taking from the end of each list gives the smallest destination."
+     },
+     {
+      "line": 20,
+      "text": "Use a ticket: it's removed, so it can't be used twice."
+     },
+     {
+      "line": 22,
+      "text": "No way out of here: this airport goes at the end of what's left."
+     },
+     {
+      "line": 25,
+      "text": "The route comes out backwards; reverse it."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

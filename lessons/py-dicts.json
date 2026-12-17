@@ -321,6 +321,7 @@
   },
   {
    "code": "ages = {\"ann\": 31, \"bob\": 25}\nages[\"cat\"] = 40\nprint(ages.get(\"dan\"), ages.get(\"dan\", 0))  # None 0\nprint(\"ann\" in ages, len(ages))  # True 3\nfor name, age in ages.items():\n    print(name, age)  # ann 31; bob 25; cat 40\nseen = set()\nseen.add(3)\nprint(3 in seen, 4 in seen)  # True False",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -337,6 +338,7 @@
   },
   {
    "code": "from collections import defaultdict\ngroups = defaultdict(list)\nfor w in [\"eat\", \"tea\", \"tan\", \"ate\"]:\n    groups[\"\".join(sorted(w))].append(w)\nprint(dict(groups))\n# {'aet': ['eat', 'tea', 'ate'], 'ant': ['tan']}\ngraph = defaultdict(list)\ngraph[1].append(2)\nprint(graph[1], graph[7])  # [2] []",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -351,6 +353,7 @@
   },
   {
    "code": "from collections import Counter\nc = Counter(\"banana\")\nprint(c[\"a\"], c[\"z\"])  # 3 0\nprint(c.most_common(2))  # [('a', 3), ('n', 2)]\nprint(Counter(\"listen\") == Counter(\"silent\"))  # True",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"

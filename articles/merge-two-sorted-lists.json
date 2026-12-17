@@ -708,17 +708,38 @@
    "type": "viz"
   },
   {
+   "javaText": {
+    "text": "When the head itself might change or be removed, start with a fake node `ListNode dummy = new ListNode(0, head);` and return `dummy.next` at the end. The real head then has a node before it like every other node, so no special cases."
+   },
    "style": "tip",
    "text": "When the head itself might change or be removed, start with a fake node `dummy = ListNode(0, head)` and return `dummy.next` at the end. The real head then has a node before it like every other node, so no special cases.",
    "title": "The dummy node",
    "type": "callout"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def mergeTwoLists(self, list1: Optional[ListNode],\n                      list2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = tail = ListNode()\n        while list1 and list2:\n            if list1.val <= list2.val:\n                tail.next, list1 = list1, list1.next\n            else:\n                tail.next, list2 = list2, list2.next\n            tail = tail.next\n        tail.next = list1 or list2  # attach whatever is left\n        return dummy.next",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public ListNode mergeTwoLists(\n            ListNode list1, ListNode list2) {\n        ListNode dummy = new ListNode(), tail = dummy;\n        while (list1 != null && list2 != null) {\n            if (list1.val <= list2.val) {\n                tail.next = list1;\n                list1 = list1.next;\n            } else {\n                tail.next = list2;\n                list2 = list2.next;\n            }\n            tail = tail.next;\n        }\n        tail.next = list1 != null ? list1 : list2;\n        return dummy.next;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "The dummy node means the first attachment isn't a special case."
+     },
+     {
+      "line": 9,
+      "text": "`<=` takes list1's node on ties, which keeps the merge stable."
+     },
+     {
+      "line": 18,
+      "text": "At most one list still has nodes, and they're already sorted."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

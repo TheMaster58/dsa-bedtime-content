@@ -214,11 +214,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class MyQueue:\n    def __init__(self):\n        self.inbox = []\n        self.outbox = []\n\n    def push(self, x: int) -> None:\n        self.inbox.append(x)\n\n    def pop(self) -> int:\n        self.peek()\n        return self.outbox.pop()\n\n    def peek(self) -> int:\n        if not self.outbox:\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())\n        return self.outbox[-1]\n\n    def empty(self) -> bool:\n        return not self.inbox and not self.outbox",
+   "java": {
+    "code": "class MyQueue {\n    private Deque<Integer> inbox = new ArrayDeque<>();\n    private Deque<Integer> outbox = new ArrayDeque<>();\n\n    public void push(int x) {\n        inbox.push(x);\n    }\n\n    public int pop() {\n        peek();\n        return outbox.pop();\n    }\n\n    public int peek() {\n        if (outbox.isEmpty()) {\n            while (!inbox.isEmpty()) {\n                outbox.push(inbox.pop());\n            }\n        }\n        return outbox.peek();\n    }\n\n    public boolean empty() {\n        return inbox.isEmpty() && outbox.isEmpty();\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "Makes sure the outbox holds the front item."
+     },
+     {
+      "line": 15,
+      "text": "Only refill when empty; refilling early would break the order."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -341,11 +341,21 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\n\nclass Solution:\n    def findKthLargest(self, nums: List[int], k: int) -> int:\n        heap = []\n        for x in nums:\n            heapq.heappush(heap, x)\n            if len(heap) > k:\n                heapq.heappop(heap)\n        return heap[0]",
+   "java": {
+    "code": "class Solution {\n    public int findKthLargest(int[] nums, int k) {\n        PriorityQueue<Integer> heap = new PriorityQueue<>();\n        for (int x : nums) {\n            heap.add(x);\n            if (heap.size() > k) {\n                heap.poll();\n            }\n        }\n        return heap.peek();\n    }\n}",
+    "notes": [
+     {
+      "line": 10,
+      "text": "The smallest of the k largest."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -376,6 +386,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "\"k-th largest/smallest\" without needing everything sorted → heap of size k, or quickselect."
+   },
    "style": "remember",
    "text": "\"k-th largest/smallest\" without needing everything sorted → heap of size k, or quickselect. `heapq.nlargest(k, nums)[-1]` is the one-liner.",
    "title": "Pattern: selection",

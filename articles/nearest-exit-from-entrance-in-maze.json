@@ -1,0 +1,189 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "A maze has empty cells `.` and walls `+`. From `entrance` you can move up, down, left or right through empty cells. An exit is an empty cell on the border, not counting the entrance. Return the fewest steps to an exit, or −1 if there's none.",
+   "type": "p"
+  },
+  {
+   "explain": "Step up to (0, 2).",
+   "input": "maze = [[\"+\",\"+\",\".\",\"+\"],[\".\",\".\",\".\",\"+\"],[\"+\",\"+\",\"+\",\".\"]], entrance = [1,2]",
+   "output": "1",
+   "type": "example"
+  },
+  {
+   "input": "maze = [[\".\",\"+\"]], entrance = [0,0]",
+   "output": "-1",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "BFS visits cells in order of distance, so the first exit it reaches is the nearest. Mark a cell visited when you add it to the queue, so no cell is added twice.",
+   "title": "Fewest steps in an unweighted grid means BFS",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "BFS from the entrance. The first empty border cell (other than the entrance) that BFS reaches is the nearest exit.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "maze",
+       "marks": {
+        "1,2": "active"
+       },
+       "rows": [
+        [
+         "+",
+         "+",
+         ".",
+         "+"
+        ],
+        [
+         ".",
+         ".",
+         ".",
+         "+"
+        ],
+        [
+         "+",
+         "+",
+         "+",
+         "."
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "Reach (0, 2) in 1 step. It's on the border: the nearest exit.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "maze",
+       "marks": {
+        "0,2": "good",
+        "1,2": "active"
+       },
+       "rows": [
+        [
+         "+",
+         "+",
+         "1",
+         "+"
+        ],
+        [
+         ".",
+         ".",
+         ".",
+         "+"
+        ],
+        [
+         "+",
+         "+",
+         "+",
+         "."
+        ]
+       ]
+      },
+      {
+       "items": [
+        [
+         "steps",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def nearestExit(self, maze: List[List[str]], entrance: List[int]) -> int:\n        rows, cols = len(maze), len(maze[0])\n        r0, c0 = entrance\n        maze[r0][c0] = \"+\"\n        queue = deque([(r0, c0, 0)])\n        while queue:\n            r, c, steps = queue.popleft()\n            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= nr < rows and 0 <= nc < cols and maze[nr][nc] == \".\":\n                    if nr in (0, rows - 1) or nc in (0, cols - 1):\n                        return steps + 1\n                    maze[nr][nc] = \"+\"\n                    queue.append((nr, nc, steps + 1))\n        return -1",
+   "java": {
+    "code": "class Solution {\n    public int nearestExit(char[][] maze, int[] entrance) {\n        int rows = maze.length, cols = maze[0].length;\n        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n        maze[entrance[0]][entrance[1]] = '+';\n        Deque<int[]> queue = new ArrayDeque<>();\n        queue.add(new int[] {entrance[0], entrance[1], 0});\n        while (!queue.isEmpty()) {\n            int[] cur = queue.poll();\n            for (int[] d : dirs) {\n                int r = cur[0] + d[0], c = cur[1] + d[1];\n                if (r < 0 || r >= rows || c < 0 || c >= cols) {\n                    continue;\n                }\n                if (maze[r][c] != '.') {\n                    continue;\n                }\n                if (r == 0 || r == rows - 1\n                        || c == 0 || c == cols - 1) {\n                    return cur[2] + 1;\n                }\n                maze[r][c] = '+';\n                queue.add(new int[] {r, c, cur[2] + 1});\n            }\n        }\n        return -1;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Mark visited by walling it off."
+     },
+     {
+      "line": 20,
+      "text": "BFS reaches cells in order of distance: the first exit is the nearest."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 5,
+     "text": "Mark visited by walling it off, so the entrance never counts as an exit."
+    },
+    {
+     "line": 12,
+     "text": "BFS reaches cells in order of distance: the first exit is the nearest."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(m · n)",
+   "time": "O(m · n)",
+   "type": "complexity",
+   "why": "Each cell enters the queue at most once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Fewest moves on a grid or unweighted graph: BFS, carrying the step count, and stop at the first target.",
+   "title": "Pattern: BFS for shortest paths",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1: (0, 0) is a border cell next to the entrance.",
+   "question": "maze = [[\".\",\".\"]], entrance = [0,1]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph BFS",
+  "Matrix"
+ ],
+ "schema": 2,
+ "signals": [
+  "fewest steps",
+  "border cell"
+ ],
+ "slug": "nearest-exit-from-entrance-in-maze",
+ "tagline": "BFS from the entrance; the first border cell reached is the answer.",
+ "title": "Nearest Exit from Entrance in Maze"
+}

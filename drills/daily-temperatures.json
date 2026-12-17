@@ -31,6 +31,59 @@
   "space": "O(n)",
   "why": "Each day is pushed once and popped at most once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= temperatures.length; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "temperatures = [30, 30, 31]",
+    "kind": "comparison",
+    "line": 5,
+    "want": "[2, 1, 0]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "while (st.isEmpty()",
+    "got": "raises NullPointerException",
+    "input": "temperatures = [30, 30, 31]",
+    "kind": "logic",
+    "line": 7,
+    "want": "[2, 1, 0]",
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "ans[j] = i + j;",
+    "got": "[2, 3, 0]",
+    "input": "temperatures = [30, 30, 31]",
+    "kind": "arithmetic",
+    "line": 10,
+    "want": "[2, 1, 0]",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {\n        int[] ans = new int[temperatures.length];\n        Deque<Integer> st = new ArrayDeque<>();\n        for (int i = 0; i < temperatures.length; i++) {\n            int t = temperatures[i];\n            while (!st.isEmpty()\n                    && temperatures[st.peek()] < t) {\n                int j = st.pop();\n                ans[j] = i - j;\n            }\n            st.push(i);\n        }\n        return ans;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] dailyTemperatures(int[] temperatures) {",
+    "        int[] ans = new int[temperatures.length];",
+    "        Deque<Integer> st = new ArrayDeque<>();",
+    "        for (int i = 0; i < temperatures.length; i++) {",
+    "            int t = temperatures[i];",
+    "            while (!st.isEmpty()\n                    && temperatures[st.peek()] < t) {",
+    "                int j = st.pop();",
+    "                ans[j] = i - j;\n            }",
+    "            st.push(i);\n        }",
+    "        return ans;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:",

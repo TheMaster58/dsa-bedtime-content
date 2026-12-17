@@ -520,11 +520,25 @@
    "type": "callout"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def lengthOfLongestSubstring(self, s: str) -> int:\n        seen = set()\n        left = best = 0\n        for right, ch in enumerate(s):\n            while ch in seen:          # shrink until ch is unique\n                seen.remove(s[left])\n                left += 1\n            seen.add(ch)\n            best = max(best, right - left + 1)\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int lengthOfLongestSubstring(String s) {\n        Set<Character> seen = new HashSet<>();\n        int left = 0, best = 0;\n        for (int right = 0; right < s.length(); right++) {\n            char ch = s.charAt(right);\n            while (seen.contains(ch)) {\n                seen.remove(s.charAt(left));\n                left++;\n            }\n            seen.add(ch);\n            best = Math.max(best, right - left + 1);\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Shrink until ch is unique: remove from the left until the old copy of ch is gone."
+     },
+     {
+      "line": 12,
+      "text": "The window is valid here, so measure it."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -539,6 +553,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "Store each character's last index in a HashMap. On a repeat, jump `left = max(left, last[ch] + 1)` in one step. Same O(n), fewer moves."
+   },
    "style": "tip",
    "text": "Store each character's last index in a dict. On a repeat, jump `left = max(left, last[ch] + 1)` in one step. Same O(n), fewer moves.",
    "title": "Jump instead of crawl",

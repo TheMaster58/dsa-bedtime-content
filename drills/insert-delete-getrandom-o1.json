@@ -34,6 +34,50 @@
   "space": "O(n)",
   "why": "Dict operations and list appends/pops at the end."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "return true;",
+    "detail": "insert(3) returned the wrong value",
+    "kind": "return",
+    "line": 8,
+    "why": "The method returns the opposite answer here."
+   },
+   {
+    "buggy": "if (pos.containsKey(val)) {",
+    "detail": "raises NullPointerException (Cannot invoke \"java.lang.Integer.intValue()\" because the return value of \"java.util.Map.get(Object)\" is null)",
+    "kind": "logic",
+    "line": 16,
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "int i = pos.get(val), last = vals.get(vals.size());",
+    "detail": "raises IndexOutOfBoundsException (Index 4 out of bounds for length 4)",
+    "kind": "off-by-one",
+    "line": 19,
+    "why": "A `- 1` went missing: an off-by-one error."
+   }
+  ],
+  "code": "class RandomizedSet {\n    private final List<Integer> vals = new ArrayList<>();\n    private final Map<Integer, Integer> pos = new HashMap<>();\n    private final Random rand = new Random();\n\n    public boolean insert(int val) {\n        if (pos.containsKey(val)) {\n            return false;\n        }\n        pos.put(val, vals.size());\n        vals.add(val);\n        return true;\n    }\n\n    public boolean remove(int val) {\n        if (!pos.containsKey(val)) {\n            return false;\n        }\n        int i = pos.get(val), last = vals.get(vals.size() - 1);\n        vals.set(i, last);\n        pos.put(last, i);\n        vals.remove(vals.size() - 1);\n        pos.remove(val);\n        return true;\n    }\n\n    public int getRandom() {\n        return vals.get(rand.nextInt(vals.size()));\n    }\n}",
+  "order": {
+   "chunks": [
+    "class RandomizedSet {\n    private final List<Integer> vals = new ArrayList<>();\n    private final Map<Integer, Integer> pos = new HashMap<>();\n    private final Random rand = new Random();\n    public boolean insert(int val) {",
+    "        if (pos.containsKey(val)) {\n            return false;\n        }",
+    "        pos.put(val, vals.size());",
+    "        vals.add(val);\n        return true;\n    }",
+    "    public boolean remove(int val) {",
+    "        if (!pos.containsKey(val)) {\n            return false;\n        }",
+    "        int i = pos.get(val), last = vals.get(vals.size() - 1);",
+    "        vals.set(i, last);\n        pos.put(last, i);",
+    "        vals.remove(vals.size() - 1);",
+    "        pos.remove(val);\n        return true;\n    }",
+    "    public int getRandom() {",
+    "        return vals.get(rand.nextInt(vals.size()));\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "import random",

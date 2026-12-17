@@ -1,0 +1,445 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "`isConnected[i][j] = 1` means cities `i` and `j` are directly connected. Connections chain: if a links to b and b links to c, all three are in one province. Return the number of provinces.",
+   "type": "p"
+  },
+  {
+   "input": "isConnected = [[1,1,0],[1,1,0],[0,0,1]]",
+   "output": "2",
+   "type": "example"
+  },
+  {
+   "input": "isConnected = [[1,0,0],[0,1,0],[0,0,1]]",
+   "output": "3",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Go through the cities in order. When you meet one that isn't visited, it starts a new province: count it, then DFS from it to mark every city in that province. The count at the end is the answer. Union-Find works too.",
+   "title": "Provinces are connected components",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "Each city is a node, and isConnected[i][j] = 1 is an edge. Count how many times a fresh DFS has to start.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "isConnected",
+       "rows": [
+        [
+         "1",
+         "1",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1"
+        ]
+       ]
+      },
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 140,
+       "kind": "graph",
+       "label": "cities",
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.15,
+         "y": 0.3
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.3
+        },
+        {
+         "id": "2",
+         "x": 0.15,
+         "y": 0.8
+        },
+        {
+         "id": "3",
+         "x": 0.75,
+         "y": 0.3
+        },
+        {
+         "id": "4",
+         "x": 0.6,
+         "y": 0.8
+        },
+        {
+         "id": "5",
+         "x": 0.9,
+         "y": 0.8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "City 0 isn't visited yet: a new province. The DFS reaches [0, 1, 2].",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 140,
+       "kind": "graph",
+       "label": "cities",
+       "marks": {
+        "0": "good",
+        "1": "good",
+        "2": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.15,
+         "y": 0.3
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.3
+        },
+        {
+         "id": "2",
+         "x": 0.15,
+         "y": 0.8
+        },
+        {
+         "id": "3",
+         "x": 0.75,
+         "y": 0.3
+        },
+        {
+         "id": "4",
+         "x": 0.6,
+         "y": 0.8
+        },
+        {
+         "id": "5",
+         "x": 0.9,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "provinces",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "City 3 isn't visited yet: a new province. The DFS reaches [3, 4].",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 140,
+       "kind": "graph",
+       "label": "cities",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "good",
+        "4": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.15,
+         "y": 0.3
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.3
+        },
+        {
+         "id": "2",
+         "x": 0.15,
+         "y": 0.8
+        },
+        {
+         "id": "3",
+         "x": 0.75,
+         "y": 0.3
+        },
+        {
+         "id": "4",
+         "x": 0.6,
+         "y": 0.8
+        },
+        {
+         "id": "5",
+         "x": 0.9,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "provinces",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "City 5 isn't visited yet: a new province. The DFS reaches [5].",
+     "parts": [
+      {
+       "directed": false,
+       "edges": [
+        [
+         "0",
+         "1"
+        ],
+        [
+         "0",
+         "2"
+        ],
+        [
+         "3",
+         "4"
+        ]
+       ],
+       "height": 140,
+       "kind": "graph",
+       "label": "cities",
+       "marks": {
+        "0": "dim",
+        "1": "dim",
+        "2": "dim",
+        "3": "dim",
+        "4": "dim",
+        "5": "good"
+       },
+       "nodes": [
+        {
+         "id": "0",
+         "x": 0.15,
+         "y": 0.3
+        },
+        {
+         "id": "1",
+         "x": 0.4,
+         "y": 0.3
+        },
+        {
+         "id": "2",
+         "x": 0.15,
+         "y": 0.8
+        },
+        {
+         "id": "3",
+         "x": 0.75,
+         "y": 0.3
+        },
+        {
+         "id": "4",
+         "x": 0.6,
+         "y": 0.8
+        },
+        {
+         "id": "5",
+         "x": 0.9,
+         "y": 0.8
+        }
+       ]
+      },
+      {
+       "items": [
+        [
+         "provinces",
+         "3",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class Solution:\n    def findCircleNum(self, isConnected: List[List[int]]) -> int:\n        n = len(isConnected)\n        seen = [False] * n\n        def dfs(i):\n            seen[i] = True\n            for j in range(n):\n                if isConnected[i][j] and not seen[j]:\n                    dfs(j)\n        provinces = 0\n        for i in range(n):\n            if not seen[i]:\n                provinces += 1\n                dfs(i)\n        return provinces",
+   "java": {
+    "code": "class Solution {\n    public int findCircleNum(int[][] isConnected) {\n        int n = isConnected.length;\n        boolean[] seen = new boolean[n];\n        int provinces = 0;\n        for (int i = 0; i < n; i++) {\n            if (!seen[i]) {\n                provinces++;\n                dfs(isConnected, seen, i);\n            }\n        }\n        return provinces;\n    }\n\n    private void dfs(int[][] m, boolean[] seen, int i) {\n        seen[i] = true;\n        for (int j = 0; j < m.length; j++) {\n            if (m[i][j] == 1 && !seen[j]) {\n                dfs(m, seen, j);\n            }\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 8,
+      "text": "Unvisited after all earlier DFS runs: a new province."
+     },
+     {
+      "line": 17,
+      "text": "The matrix row lists i's neighbours."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "The matrix row lists i's neighbours."
+    },
+    {
+     "line": 13,
+     "text": "Unvisited after all earlier DFS runs: a new province."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(n²)",
+   "type": "complexity",
+   "why": "Every cell of the matrix is read once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "Loop over the nodes; each unvisited one starts a traversal and adds one to the count. Number of Islands is the same on a grid.",
+   "title": "Pattern: count components",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1: one city is one province.",
+   "question": "isConnected = [[1]]?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Graph",
+ "minutes": 5,
+ "patterns": [
+  "Graph DFS",
+  "Union-Find"
+ ],
+ "schema": 2,
+ "signals": [
+  "adjacency matrix",
+  "connected components"
+ ],
+ "slug": "number-of-provinces",
+ "tagline": "Count connected components: one new DFS per unvisited city.",
+ "title": "Number of Provinces"
+}

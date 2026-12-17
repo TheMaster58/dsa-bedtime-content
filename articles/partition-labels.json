@@ -556,11 +556,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def partitionLabels(self, s: str) -> List[int]:\n        last = {c: i for i, c in enumerate(s)}\n        sizes = []\n        start = end = 0\n        for i, c in enumerate(s):\n            end = max(end, last[c])\n            if i == end:\n                sizes.append(end - start + 1)\n                start = i + 1\n        return sizes",
+   "java": {
+    "code": "class Solution {\n    public List<Integer> partitionLabels(String s) {\n        int[] last = new int[26];\n        for (int i = 0; i < s.length(); i++) {\n            last[s.charAt(i) - 'a'] = i;\n        }\n        List<Integer> sizes = new ArrayList<>();\n        int start = 0, end = 0;\n        for (int i = 0; i < s.length(); i++) {\n            end = Math.max(end, last[s.charAt(i) - 'a']);\n            if (i == end) {\n                sizes.add(end - start + 1);\n                start = i + 1;\n            }\n        }\n        return sizes;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Later indexes overwrite earlier ones: the last appearance wins."
+     },
+     {
+      "line": 11,
+      "text": "Every letter so far is finished: a safe cut."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -1,0 +1,151 @@
+{
+ "bugs": [
+  {
+   "buggy": "if x is None and start > x:",
+   "got": "raises TypeError",
+   "input": "points = [[1, 10], [2, 3], [4, 5]]",
+   "kind": "logic",
+   "line": 6,
+   "want": "2",
+   "why": "`or` became `and`, so the condition is far too strict."
+  },
+  {
+   "buggy": "arrows += 2",
+   "got": "4",
+   "input": "points = [[1, 10], [2, 3], [4, 5]]",
+   "kind": "step",
+   "line": 7,
+   "want": "2",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  }
+ ],
+ "code": "class Solution:\n    def findMinArrowShots(self, points: List[List[int]]) -> int:\n        points.sort(key=lambda p: p[1])\n        arrows, x = 0, None\n        for start, end in points:\n            if x is None or start > x:\n                arrows += 1\n                x = end\n        return arrows",
+ "complexity": {
+  "answer": 0,
+  "choices": [
+   "O(n log n)",
+   "O(k log n)",
+   "O(n · m)",
+   "O(log n)"
+  ],
+  "space": "O(1)",
+  "why": "Sorting dominates; one pass after it."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int arrows = 1;",
+    "got": "3",
+    "input": "points = [[1, 10], [2, 3], [4, 5]]",
+    "kind": "start-value",
+    "line": 5,
+    "want": "2",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "if (p[0] >= x) {",
+    "got": "4",
+    "input": "points = [[1, 2], [2, 3], [3, 4], [4, 5]]",
+    "kind": "comparison",
+    "line": 8,
+    "want": "2",
+    "why": "`>` became `>=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "arrows += 2;",
+    "got": "4",
+    "input": "points = [[1, 10], [2, 3], [4, 5]]",
+    "kind": "step",
+    "line": 9,
+    "want": "2",
+    "why": "The step is 2 instead of 1, so values are skipped."
+   }
+  ],
+  "code": "class Solution {\n    public int findMinArrowShots(int[][] points) {\n        Arrays.sort(points,\n                (p, q) -> Integer.compare(p[1], q[1]));\n        int arrows = 0;\n        long x = Long.MIN_VALUE;\n        for (int[] p : points) {\n            if (p[0] > x) {\n                arrows++;\n                x = p[1];\n            }\n        }\n        return arrows;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int findMinArrowShots(int[][] points) {",
+    "        Arrays.sort(points,\n                (p, q) -> Integer.compare(p[1], q[1]));",
+    "        int arrows = 0;",
+    "        long x = Long.MIN_VALUE;",
+    "        for (int[] p : points) {",
+    "            if (p[0] > x) {",
+    "                arrows++;",
+    "                x = p[1];\n            }\n        }",
+    "        return arrows;\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     3
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def findMinArrowShots(self, points: List[List[int]]) -> int:",
+   "        points.sort(key=lambda p: p[1])",
+   "        arrows, x = 0, None",
+   "        for start, end in points:",
+   "            if x is None or start > x:",
+   "                arrows += 1",
+   "                x = end",
+   "        return arrows"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ],
+   [
+    5,
+    6
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "minimum-number-of-arrows-to-burst-balloons",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Graph BFS and DFS",
+   "Intervals",
+   "Greedy",
+   "Bit manipulation"
+  ],
+  "lesson": "intervals",
+  "patterns": [
+   "Greedy",
+   "Intervals"
+  ],
+  "problem": [
+   {
+    "text": "Each balloon covers `[start, end]` on the x-axis. An arrow shot straight up at `x` bursts every balloon with start ≤ x ≤ end. Return the fewest arrows that burst them all.",
+    "type": "p"
+   },
+   {
+    "explain": "Shoot at 6 and at 12.",
+    "input": "points = [[10,16],[2,8],[1,6],[7,12]]",
+    "output": "2",
+    "type": "example"
+   },
+   {
+    "input": "points = [[1,2],[3,4],[5,6],[7,8]]",
+    "output": "4",
+    "type": "example"
+   },
+   {
+    "explain": "Touching ends count: 2 bursts the first two.",
+    "input": "points = [[1,2],[2,3],[3,4],[4,5]]",
+    "output": "2",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "arrows",
+   "overlapping intervals"
+  ]
+ }
+}

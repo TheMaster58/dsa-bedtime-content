@@ -31,6 +31,39 @@
   "space": "O(1) extra",
   "why": "One O(1) step per number. The output list doesn't count as extra space."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int[] ans = new int[n];",
+    "got": "[]",
+    "input": "n = 0",
+    "kind": "off-by-one",
+    "line": 3,
+    "want": "[0]",
+    "why": "A `+ 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int i = 1; i < n; i++) {",
+    "got": "[0, 1, 0]",
+    "input": "n = 2",
+    "kind": "comparison",
+    "line": 4,
+    "want": "[0, 1, 1]",
+    "why": "`<=` became `<`, so the case where the two sides are equal is handled wrongly."
+   }
+  ],
+  "code": "class Solution {\n    public int[] countBits(int n) {\n        int[] ans = new int[n + 1];\n        for (int i = 1; i <= n; i++) {\n            ans[i] = ans[i >> 1] + (i & 1);\n        }\n        return ans;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int[] countBits(int n) {",
+    "        int[] ans = new int[n + 1];",
+    "        for (int i = 1; i <= n; i++) {\n            ans[i] = ans[i >> 1] + (i & 1);\n        }",
+    "        return ans;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def countBits(self, n: int) -> List[int]:",

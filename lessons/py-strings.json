@@ -164,6 +164,7 @@
   },
   {
    "code": "parts = []\nfor i in range(3):\n    parts.append(str(i))\nprint(\"-\".join(parts))  # 0-1-2\nprint(\"a,b,,c\".split(\",\"))  # ['a', 'b', '', 'c']\nprint(\"  two  words \".split())  # ['two', 'words']\nprint(\"Hello\".lower(), \"abc\".upper())  # hello ABC\nprint(\"ab\" * 3, \"x\" in \"box\")  # ababab True",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -174,6 +175,7 @@
   },
   {
    "code": "print(ord(\"a\"), ord(\"b\"), chr(99))  # 97 98 c\nprint(ord(\"e\") - ord(\"a\"))  # 4\nprint(\"a1 B\".isalnum(), \"7\".isdigit(), \"Q\".isalpha())\n# False True True\ns = \"A man, a plan\"\nprint(\"\".join(c.lower() for c in s if c.isalnum()))\n# amanaplan",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -186,6 +188,7 @@
   },
   {
    "code": "def key(word):\n    counts = [0] * 26\n    for c in word:\n        counts[ord(c) - ord(\"a\")] += 1\n    return tuple(counts)\nprint(key(\"tea\") == key(\"eat\"))  # True",
+   "fixed": true,
    "lang": "python",
    "notes": [],
    "type": "code"

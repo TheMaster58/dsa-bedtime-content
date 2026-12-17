@@ -40,6 +40,63 @@
   "space": "O(h)",
   "why": "Each node is visited once."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (node != null) {",
+    "got": "raises NullPointerException",
+    "input": "root = []",
+    "kind": "comparison",
+    "line": 7,
+    "want": "true",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "int left = height(node.right);",
+    "got": "true",
+    "input": "root = [1, 2, 2, 3, null, null, null, 4]",
+    "kind": "left-right",
+    "line": 10,
+    "want": "false",
+    "why": "`.left` became `.right`: it follows the wrong child."
+   },
+   {
+    "buggy": "if (Math.abs(left + right) > 1) {",
+    "got": "false",
+    "input": "root = [3, 9, 20, null, null, 15, 7]",
+    "kind": "arithmetic",
+    "line": 18,
+    "want": "true",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    public boolean isBalanced(TreeNode root) {\n        return height(root) != -1;\n    }\n\n    private int height(TreeNode node) {\n        if (node == null) {\n            return 0;\n        }\n        int left = height(node.left);\n        if (left == -1) {\n            return -1;\n        }\n        int right = height(node.right);\n        if (right == -1) {\n            return -1;\n        }\n        if (Math.abs(left - right) > 1) {\n            return -1;\n        }\n        return 1 + Math.max(left, right);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean isBalanced(TreeNode root) {",
+    "        return height(root) != -1;\n    }",
+    "    private int height(TreeNode node) {",
+    "        if (node == null) {\n            return 0;\n        }",
+    "        int left = height(node.left);",
+    "        if (left == -1) {\n            return -1;\n        }",
+    "        int right = height(node.right);",
+    "        if (right == -1) {\n            return -1;\n        }",
+    "        if (Math.abs(left - right) > 1) {\n            return -1;\n        }",
+    "        return 1 + Math.max(left, right);\n    }\n}"
+   ],
+   "groups": [
+    [
+     5,
+     6
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def isBalanced(self, root: Optional[TreeNode]) -> bool:",
@@ -80,6 +137,9 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "Return true if the binary tree is height-balanced: for **every** node, the heights of its left and right subtrees differ by at most one."
+    },
     "text": "Return True if the binary tree is height-balanced: for **every** node, the heights of its left and right subtrees differ by at most one.",
     "type": "p"
    },

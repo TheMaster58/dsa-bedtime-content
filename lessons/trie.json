@@ -376,6 +376,9 @@
     },
     {
      "caption": "search(\"ca\"): the path c → a exists, but its last node isn't a word end: **False**. startsWith(\"ca\") only needs the path: **True**.",
+     "javaText": {
+      "caption": "search(\"ca\"): the path c → a exists, but its last node isn't a word end: **false**. startsWith(\"ca\") only needs the path: **true**."
+     },
      "parts": [
       {
        "directed": true,
@@ -488,6 +491,9 @@
     },
     {
      "caption": "search(\"cart\"): the path exists and ends on a word mark: **True**.",
+     "javaText": {
+      "caption": "search(\"cart\"): the path exists and ends on a word mark: **true**."
+     },
      "parts": [
       {
        "directed": true,
@@ -609,6 +615,10 @@
   },
   {
    "code": "def build_trie(words):\n    root = {}\n    for w in words:\n        node = root\n        for ch in w:\n            node = node.setdefault(ch, {})\n        node['$'] = True          # a word ends here\n    return root\n\ndef has_prefix(root, prefix):\n    node = root\n    for ch in prefix:\n        if ch not in node:\n            return False\n        node = node[ch]\n    return True",
+   "java": {
+    "code": "class Node {\n    Map<Character, Node> next = new HashMap<>();\n    boolean end;                       // a word ends here\n}\n\nNode buildTrie(String[] words) {\n    Node root = new Node();\n    for (String w : words) {\n        Node node = root;\n        for (char ch : w.toCharArray()) {\n            node = node.next.computeIfAbsent(ch,\n                    c -> new Node());\n        }\n        node.end = true;\n    }\n    return root;\n}\n\nboolean hasPrefix(Node root, String prefix) {\n    Node node = root;\n    for (char ch : prefix.toCharArray()) {\n        node = node.next.get(ch);\n        if (node == null) {\n            return false;\n        }\n    }\n    return true;\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"

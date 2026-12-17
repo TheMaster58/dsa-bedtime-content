@@ -1,0 +1,168 @@
+{
+ "blocks": [
+  {
+   "text": "A 2D array is an array of rows. `grid.length` is the number of rows and `grid[0].length` the number of columns. New ones are filled with zeros.",
+   "type": "p"
+  },
+  {
+   "frames": [
+    {
+     "caption": "int[][] grid: grid.length rows, grid[0].length columns.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "rows": [
+        [
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "1",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "grid[1][2] is row 1, column 2.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "1,2": "active"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "1",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "caption": "The four neighbours of (1, 1), from the dirs array.",
+     "parts": [
+      {
+       "kind": "grid",
+       "label": "grid",
+       "marks": {
+        "0,1": "window",
+        "1,0": "window",
+        "1,1": "active",
+        "1,2": "window",
+        "2,1": "window"
+       },
+       "rows": [
+        [
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "0",
+         "1",
+         "0"
+        ],
+        [
+         "1",
+         "0",
+         "1"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "title": "Rows, columns and neighbours",
+   "type": "viz"
+  },
+  {
+   "code": "int[][] grid = new int[2][3];\ngrid[1][2] = 5;\nSystem.out.println(Arrays.deepToString(grid));\n// [[0, 0, 0], [0, 0, 5]]\nSystem.out.println(grid.length + \" \" + grid[0].length);  // 2 3\nboolean[][] seen = new boolean[2][3];\nSystem.out.println(seen[0][0]);  // false\nfor (int[] row : grid) {\n    Arrays.fill(row, 7);\n}\nSystem.out.println(Arrays.toString(grid[0]));  // [7, 7, 7]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "warning",
+   "text": "`Arrays.fill(grid, x)` doesn't fill cells: it tries to put x in place of each row. It compiles, then throws `ArrayStoreException`. Fill each row in a loop instead.",
+   "title": "Arrays.fill on a 2D array",
+   "type": "callout"
+  },
+  {
+   "text": "Neighbours with a dirs array",
+   "type": "heading"
+  },
+  {
+   "code": "int[][] g = {{1, 1, 0}, {0, 1, 0}, {1, 0, 1}};\nint[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\nint r = 1, c = 1;\nList<String> near = new ArrayList<>();\nfor (int[] d : dirs) {\n    int nr = r + d[0], nc = c + d[1];\n    if (nr >= 0 && nr < g.length && nc >= 0\n            && nc < g[0].length && g[nr][nc] == 1) {\n        near.add(nr + \",\" + nc);\n    }\n}\nSystem.out.println(near);  // [0,1]",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "text": "Copies are shallow",
+   "type": "heading"
+  },
+  {
+   "text": "`grid.clone()` copies the array of rows, but the rows themselves are shared. Copy each row to get a real copy.",
+   "type": "p"
+  },
+  {
+   "code": "int[][] a = {{1, 2}, {3, 4}};\nint[][] shallow = a.clone();\nint[][] deep = new int[a.length][];\nfor (int i = 0; i < a.length; i++) {\n    deep[i] = a[i].clone();\n}\na[0][0] = 9;\nSystem.out.println(shallow[0][0] + \" \" + deep[0][0]);  // 9 1",
+   "fixed": true,
+   "lang": "java",
+   "notes": [],
+   "type": "code"
+  },
+  {
+   "style": "tip",
+   "text": "To put a cell in a set or a queue, `r * cols + c` packs it into one `int`, and `/ cols` and `% cols` unpack it. It's cheaper than an `int[]`, which can't be a set key anyway.",
+   "title": "Cells as one number",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "Arrays use identity for `equals` and `hashCode`, so `new int[] {1, 2}` never matches another `{1, 2}`. Use a `boolean[][]`, the packed `r * cols + c`, or a record.",
+   "question": "Why can't you keep visited cells in a `HashSet<int[]>`?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Java",
+ "minutes": 5,
+ "patterns": [
+  "Grids and 2D arrays"
+ ],
+ "schema": 2,
+ "signals": [
+  "Grids and 2D arrays"
+ ],
+ "slug": "java-grids",
+ "tagline": "Making, copying and walking 2D arrays, with a dirs array for neighbours.",
+ "title": "Grids and 2D arrays"
+}

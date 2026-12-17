@@ -1081,11 +1081,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import deque\n\nclass Solution:\n    def getFood(self, grid: List[List[str]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n        start = next((r, c) for r in range(rows) for c in range(cols) if grid[r][c] == \"*\")\n        q = deque([(start[0], start[1], 0)])\n        seen = {start}\n        while q:\n            r, c, d = q.popleft()\n            if grid[r][c] == \"#\":\n                return d\n            for x, y in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                if 0 <= x < rows and 0 <= y < cols and grid[x][y] != \"X\" and (x, y) not in seen:\n                    seen.add((x, y))\n                    q.append((x, y, d + 1))\n        return -1",
+   "java": {
+    "code": "class Solution {\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n\n    public int getFood(char[][] grid) {\n        int rows = grid.length, cols = grid[0].length;\n        Deque<int[]> q = new ArrayDeque<>();\n        boolean[][] seen = new boolean[rows][cols];\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                if (grid[r][c] == '*') {\n                    q.add(new int[] {r, c, 0});\n                    seen[r][c] = true;\n                }\n            }\n        }\n        while (!q.isEmpty()) {\n            int[] cur = q.poll();\n            int r = cur[0], c = cur[1], d = cur[2];\n            if (grid[r][c] == '#') {\n                return d;\n            }\n            for (int[] dir : DIRS) {\n                int x = r + dir[0], y = c + dir[1];\n                if (x >= 0 && x < rows && y >= 0 && y < cols\n                        && grid[x][y] != 'X' && !seen[x][y]) {\n                    seen[x][y] = true;\n                    q.add(new int[] {x, y, d + 1});\n                }\n            }\n        }\n        return -1;\n    }\n}",
+    "notes": [
+     {
+      "line": 7,
+      "text": "Entries are {row, col, distance}."
+     },
+     {
+      "line": 21,
+      "text": "The first food taken from the queue is the nearest."
+     },
+     {
+      "line": 27,
+      "text": "Mark when queued, so nothing is queued twice."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

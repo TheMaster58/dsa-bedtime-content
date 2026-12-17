@@ -18,6 +18,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Keep a sorted list: inserting at the right place makes adding O(n) (shifting elements) and finding O(1). Or append and sort when asked: O(n log n) per query. Both are too slow for many calls."
+   },
    "text": "Keep a sorted list: `bisect.insort` makes adding O(n) (shifting elements) and finding O(1). Or append and sort when asked: O(n log n) per query. Both are too slow for many calls.",
    "type": "p"
   },
@@ -281,11 +284,37 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "import heapq\n\nclass MedianFinder:\n    def __init__(self):\n        self.small = []  # lower half, max-heap (stored as negatives)\n        self.large = []  # upper half, min-heap\n\n    def addNum(self, num: int) -> None:\n        heapq.heappush(self.small, -num)\n        # Move the lower half's largest up, keeping the halves ordered.\n        heapq.heappush(self.large, -heapq.heappop(self.small))\n        # Keep small the same size as large, or one bigger.\n        if len(self.large) > len(self.small):\n            heapq.heappush(self.small, -heapq.heappop(self.large))\n\n    def findMedian(self) -> float:\n        if len(self.small) > len(self.large):\n            return float(-self.small[0])\n        return (-self.small[0] + self.large[0]) / 2",
+   "java": {
+    "code": "class MedianFinder {\n    private final PriorityQueue<Integer> small =\n            new PriorityQueue<>(Collections.reverseOrder());\n    private final PriorityQueue<Integer> large =\n            new PriorityQueue<>();\n\n    public void addNum(int num) {\n        small.add(num);\n        large.add(small.poll());\n        if (large.size() > small.size()) {\n            small.add(large.poll());\n        }\n    }\n\n    public double findMedian() {\n        if (small.size() > large.size()) {\n            return small.peek();\n        }\n        return (small.peek() + large.peek()) / 2.0;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "The lower half as a max-heap: `reverseOrder` puts the largest first."
+     },
+     {
+      "line": 5,
+      "text": "The upper half as a min-heap, Java's default."
+     },
+     {
+      "line": 9,
+      "text": "Whatever came in, the largest of the lower half moves up. This keeps lower ≤ upper."
+     },
+     {
+      "line": 11,
+      "text": "Rebalance so small is the same size as large, or one bigger."
+     },
+     {
+      "line": 19,
+      "text": "Even count: average the two middle values. `2.0`, not `2`, so the division isn't rounded down."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

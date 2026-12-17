@@ -1,0 +1,151 @@
+{
+ "bugs": [
+  {
+   "buggy": "while read <= len(chars):",
+   "got": "raises IndexError",
+   "input": "chars = ['a']",
+   "kind": "comparison",
+   "line": 4,
+   "want": "(1, ['a'])",
+   "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+  },
+  {
+   "buggy": "while read < len(chars) or chars[read] == c:",
+   "got": "raises IndexError",
+   "input": "chars = ['a']",
+   "kind": "logic",
+   "line": 7,
+   "want": "(1, ['a'])",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "read += 2",
+   "got": "raises IndexError",
+   "input": "chars = ['a']",
+   "kind": "step",
+   "line": 8,
+   "want": "(1, ['a'])",
+   "why": "The step is 2 instead of 1, so values are skipped."
+  }
+ ],
+ "code": "class Solution:\n    def compress(self, chars: List[str]) -> int:\n        write = read = 0\n        while read < len(chars):\n            c = chars[read]\n            start = read\n            while read < len(chars) and chars[read] == c:\n                read += 1\n            chars[write] = c\n            write += 1\n            count = read - start\n            if count > 1:\n                for d in str(count):\n                    chars[write] = d\n                    write += 1\n        return write",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(1)",
+   "O(log n)",
+   "O(n)",
+   "O(n · m)"
+  ],
+  "space": "O(1)",
+  "why": "Each character is read once; everything is written into the same array."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int write = 0, read = 1;",
+    "got": "[0, []]",
+    "input": "chars = [\"a\"]",
+    "kind": "start-value",
+    "line": 3,
+    "want": "[1, [\"a\"]]",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "while (read <= chars.length) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "chars = [\"a\"]",
+    "kind": "comparison",
+    "line": 4,
+    "want": "[1, [\"a\"]]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "while (read < chars.length || chars[read] == c) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "chars = [\"a\"]",
+    "kind": "logic",
+    "line": 7,
+    "want": "[1, [\"a\"]]",
+    "why": "`&&` became `||`, so the condition is far too loose."
+   }
+  ],
+  "code": "class Solution {\n    public int compress(char[] chars) {\n        int write = 0, read = 0;\n        while (read < chars.length) {\n            char c = chars[read];\n            int start = read;\n            while (read < chars.length && chars[read] == c) {\n                read++;\n            }\n            chars[write++] = c;\n            int count = read - start;\n            if (count > 1) {\n                String digits = Integer.toString(count);\n                for (char d : digits.toCharArray()) {\n                    chars[write++] = d;\n                }\n            }\n        }\n        return write;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int compress(char[] chars) {",
+    "        int write = 0, read = 0;",
+    "        while (read < chars.length) {",
+    "            char c = chars[read];\n            int start = read;",
+    "            while (read < chars.length && chars[read] == c) {\n                read++;\n            }",
+    "            chars[write++] = c;",
+    "            int count = read - start;",
+    "            if (count > 1) {",
+    "                String digits = Integer.toString(count);",
+    "                for (char d : digits.toCharArray()) {",
+    "                    chars[write++] = d;\n                }\n            }\n        }",
+    "        return write;\n    }\n}"
+   ],
+   "groups": [
+    [
+     4,
+     5
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def compress(self, chars: List[str]) -> int:",
+   "        write = read = 0",
+   "        while read < len(chars):",
+   "            c = chars[read]\n            start = read",
+   "            while read < len(chars) and chars[read] == c:\n                read += 1",
+   "            chars[write] = c\n            write += 1",
+   "            count = read - start",
+   "            if count > 1:",
+   "                for d in str(count):",
+   "                    chars[write] = d",
+   "                    write += 1",
+   "        return write"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "string-compression",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Two pointers",
+   "Heaps and top-k",
+   "Simulation and in-place tricks",
+   "Tree BFS"
+  ],
+  "lesson": "two-pointers",
+  "patterns": [
+   "Two pointers",
+   "String"
+  ],
+  "problem": [
+   {
+    "text": "Compress an array of characters in place. Each run of the same character becomes the character, followed by the run's length if it is more than 1. A length of 10 or more takes several characters. Return the new length; only the first that many characters matter.",
+    "type": "p"
+   },
+   {
+    "input": "chars = [\"a\",\"a\",\"b\",\"b\",\"c\",\"c\",\"c\"]",
+    "output": "6, with [\"a\",\"2\",\"b\",\"2\",\"c\",\"3\"]",
+    "type": "example"
+   },
+   {
+    "input": "chars = [\"a\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\",\"b\"]",
+    "output": "4, with [\"a\",\"b\",\"1\",\"2\"]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "run-length in place",
+   "return the new length"
+  ]
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "bugs": [
+  {
+   "buggy": "slow = slow",
+   "got": "raises AttributeError",
+   "input": "head = [5, 4, 2, 1]",
+   "kind": "pointer",
+   "line": 5,
+   "want": "6",
+   "why": "The pointer no longer moves forward."
+  },
+  {
+   "buggy": "fast = fast.next",
+   "got": "0",
+   "input": "head = [5, 4, 2, 1]",
+   "kind": "pointer",
+   "line": 6,
+   "want": "6",
+   "why": "`.next.next` became `.next`: the pointer moves one step instead of two."
+  },
+  {
+   "buggy": "best = min(best, head.val + prev.val)",
+   "got": "0",
+   "input": "head = [5, 4, 2, 1]",
+   "kind": "min-max",
+   "line": 12,
+   "want": "6",
+   "why": "`max` became `min`: it keeps the wrong extreme."
+  }
+ ],
+ "code": "class Solution:\n    def pairSum(self, head: Optional[ListNode]) -> int:\n        slow, fast = head, head\n        while fast:\n            slow = slow.next\n            fast = fast.next.next\n        prev = None\n        while slow:\n            slow.next, prev, slow = prev, slow, slow.next\n        best = 0\n        while prev:\n            best = max(best, head.val + prev.val)\n            head, prev = head.next, prev.next\n        return best",
+ "complexity": {
+  "answer": 1,
+  "choices": [
+   "O(n + m)",
+   "O(n)",
+   "O(log n)",
+   "O(1)"
+  ],
+  "space": "O(1)",
+  "why": "Three passes over at most n nodes, no extra list."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "slow = slow;",
+    "got": "raises NullPointerException",
+    "input": "head = [5, 4, 2, 1]",
+    "kind": "pointer",
+    "line": 5,
+    "want": "6",
+    "why": "The pointer no longer moves forward."
+   },
+   {
+    "buggy": "fast = fast.next;",
+    "got": "0",
+    "input": "head = [5, 4, 2, 1]",
+    "kind": "pointer",
+    "line": 6,
+    "want": "6",
+    "why": "`.next.next` became `.next`: the pointer moves one step instead of two."
+   },
+   {
+    "buggy": "best = Math.min(best, head.val + prev.val);",
+    "got": "0",
+    "input": "head = [5, 4, 2, 1]",
+    "kind": "min-max",
+    "line": 17,
+    "want": "6",
+    "why": "`Math.max` became `Math.min`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class Solution {\n    public int pairSum(ListNode head) {\n        ListNode slow = head, fast = head;\n        while (fast != null) {\n            slow = slow.next;\n            fast = fast.next.next;\n        }\n        ListNode prev = null;\n        while (slow != null) {\n            ListNode next = slow.next;\n            slow.next = prev;\n            prev = slow;\n            slow = next;\n        }\n        int best = 0;\n        while (prev != null) {\n            best = Math.max(best, head.val + prev.val);\n            head = head.next;\n            prev = prev.next;\n        }\n        return best;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int pairSum(ListNode head) {",
+    "        ListNode slow = head, fast = head;",
+    "        while (fast != null) {\n            slow = slow.next;",
+    "            fast = fast.next.next;\n        }",
+    "        ListNode prev = null;\n        while (slow != null) {",
+    "            ListNode next = slow.next;",
+    "            slow.next = prev;\n            prev = slow;",
+    "            slow = next;\n        }",
+    "        int best = 0;\n        while (prev != null) {",
+    "            best = Math.max(best, head.val + prev.val);",
+    "            head = head.next;\n            prev = prev.next;\n        }",
+    "        return best;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def pairSum(self, head: Optional[ListNode]) -> int:",
+   "        slow, fast = head, head",
+   "        while fast:",
+   "            slow = slow.next",
+   "            fast = fast.next.next",
+   "        prev = None",
+   "        while slow:\n            slow.next, prev, slow = prev, slow, slow.next",
+   "        best = 0",
+   "        while prev:",
+   "            best = max(best, head.val + prev.val)",
+   "            head, prev = head.next, prev.next",
+   "        return best"
+  ],
+  "groups": [
+   [
+    3,
+    4
+   ],
+   [
+    6,
+    7
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "maximum-twin-sum-of-a-linked-list",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Simulation and in-place tricks",
+   "Hash maps and sets",
+   "Intervals",
+   "Linked list techniques"
+  ],
+  "lesson": "linked-list",
+  "patterns": [
+   "Fast & slow pointers",
+   "Linked list"
+  ],
+  "problem": [
+   {
+    "text": "A linked list has an even length `n`. Node `i` and node `n - 1 - i` are twins. Return the largest sum of a pair of twins.",
+    "type": "p"
+   },
+   {
+    "explain": "5 + 1 and 4 + 2 are both 6.",
+    "input": "head = [5,4,2,1]",
+    "output": "6",
+    "type": "example"
+   },
+   {
+    "explain": "4 + 3 = 7 beats 2 + 2.",
+    "input": "head = [4,2,2,3]",
+    "output": "7",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "twin nodes",
+   "largest sum"
+  ]
+ }
+}

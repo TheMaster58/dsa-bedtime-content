@@ -1,0 +1,114 @@
+{
+ "bugs": [
+  {
+   "buggy": "if str1 - str2 != str2 + str1:",
+   "got": "raises TypeError",
+   "input": "str1 = 'LEET', str2 = 'CODE'",
+   "kind": "arithmetic",
+   "line": 3,
+   "want": "''",
+   "why": "A `+` became `-`, so the computed value is wrong."
+  }
+ ],
+ "code": "class Solution:\n    def gcdOfStrings(self, str1: str, str2: str) -> str:\n        if str1 + str2 != str2 + str1:\n            return \"\"\n        a, b = len(str1), len(str2)\n        while b:\n            a, b = b, a % b\n        return str1[:a]",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n³)",
+   "O(2ⁿ)",
+   "O(m + n)",
+   "O(n²)"
+  ],
+  "space": "O(m + n)",
+  "why": "Building and comparing the two joined strings is linear; Euclid adds only O(log) steps."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if ((str1 + str2).equals(str2 + str1)) {",
+    "got": "\"LEET\"",
+    "input": "str1 = \"LEET\", str2 = \"CODE\"",
+    "kind": "logic",
+    "line": 3,
+    "want": "\"\"",
+    "why": "A `!` went missing, so the test is inverted."
+   }
+  ],
+  "code": "class Solution {\n    public String gcdOfStrings(String str1, String str2) {\n        if (!(str1 + str2).equals(str2 + str1)) {\n            return \"\";\n        }\n        int a = str1.length(), b = str2.length();\n        while (b != 0) {\n            int t = a % b;\n            a = b;\n            b = t;\n        }\n        return str1.substring(0, a);\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public String gcdOfStrings(String str1, String str2) {",
+    "        if (!(str1 + str2).equals(str2 + str1)) {\n            return \"\";\n        }",
+    "        int a = str1.length(), b = str2.length();",
+    "        while (b != 0) {",
+    "            int t = a % b;",
+    "            a = b;",
+    "            b = t;\n        }",
+    "        return str1.substring(0, a);\n    }\n}"
+   ],
+   "groups": [
+    [
+     1,
+     2
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def gcdOfStrings(self, str1: str, str2: str) -> str:",
+   "        if str1 + str2 != str2 + str1:\n            return \"\"",
+   "        a, b = len(str1), len(str2)",
+   "        while b:\n            a, b = b, a % b",
+   "        return str1[:a]"
+  ],
+  "groups": [
+   [
+    1,
+    2
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "greatest-common-divisor-of-strings",
+ "spot": {
+  "answer": 1,
+  "choices": [
+   "Tries",
+   "Simulation and in-place tricks",
+   "Topological sort",
+   "Greedy"
+  ],
+  "lesson": "simulation",
+  "patterns": [
+   "Math",
+   "String"
+  ],
+  "problem": [
+   {
+    "text": "A string `t` divides `s` if `s` is `t` repeated one or more times. Return the longest string that divides both `str1` and `str2`, or an empty string if none does.",
+    "type": "p"
+   },
+   {
+    "input": "str1 = \"ABCABC\", str2 = \"ABC\"",
+    "output": "\"ABC\"",
+    "type": "example"
+   },
+   {
+    "input": "str1 = \"ABABAB\", str2 = \"ABAB\"",
+    "output": "\"AB\"",
+    "type": "example"
+   },
+   {
+    "input": "str1 = \"LEET\", str2 = \"CODE\"",
+    "output": "\"\"",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "largest repeated block",
+   "divides both strings"
+  ]
+ }
+}

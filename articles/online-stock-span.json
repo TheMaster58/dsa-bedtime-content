@@ -1,0 +1,304 @@
+{
+ "blocks": [
+  {
+   "text": "The problem",
+   "type": "heading"
+  },
+  {
+   "text": "Build `StockSpanner`. `next(price)` takes today's price and returns its span: the number of days in a row, ending today and going back, whose price was at most today's.",
+   "type": "p"
+  },
+  {
+   "input": "next(100), next(80), next(60), next(70), next(60), next(75), next(85)",
+   "output": "1, 1, 1, 2, 1, 4, 6",
+   "type": "example"
+  },
+  {
+   "text": "The key insight",
+   "type": "heading"
+  },
+  {
+   "style": "insight",
+   "text": "Once today's price is at least as high as an earlier one, any later day that reaches today also covers that earlier day. So fold it into today's span and forget it. What's left is a stack of prices that go down from bottom to top, each with the number of days it stands for.",
+   "title": "A smaller earlier price never matters again",
+   "type": "callout"
+  },
+  {
+   "frames": [
+    {
+     "caption": "The stack holds (price, span) pairs with prices going down from bottom to top. A new price swallows every entry on top that is less than or equal to it, adding their spans.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack",
+       "values": []
+      }
+     ]
+    },
+    {
+     "caption": "next(100): nothing to pop; span = 1.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack (price:span)",
+       "marks": {
+        "0": "good"
+       },
+       "values": [
+        "100:1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "next(80): nothing to pop; span = 1.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack (price:span)",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "100:1",
+        "80:1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "next(60): nothing to pop; span = 1.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack (price:span)",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "100:1",
+        "80:1",
+        "60:1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "next(70): pop 60; span = 2.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack (price:span)",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "100:1",
+        "80:1",
+        "70:2"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "2",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "next(60): nothing to pop; span = 1.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack (price:span)",
+       "marks": {
+        "3": "good"
+       },
+       "values": [
+        "100:1",
+        "80:1",
+        "70:2",
+        "60:1"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "1",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "next(75): pop 60, 70; span = 4.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack (price:span)",
+       "marks": {
+        "2": "good"
+       },
+       "values": [
+        "100:1",
+        "80:1",
+        "75:4"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "4",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    },
+    {
+     "caption": "next(85): pop 75, 80; span = 6.",
+     "parts": [
+      {
+       "kind": "stack",
+       "label": "stack (price:span)",
+       "marks": {
+        "1": "good"
+       },
+       "values": [
+        "100:1",
+        "85:6"
+       ]
+      },
+      {
+       "items": [
+        [
+         "returns",
+         "6",
+         "hot"
+        ]
+       ],
+       "kind": "vars"
+      }
+     ]
+    }
+   ],
+   "type": "viz"
+  },
+  {
+   "role": "code",
+   "text": "Python code",
+   "type": "heading"
+  },
+  {
+   "code": "class StockSpanner:\n    def __init__(self):\n        self.stack = []\n\n    def next(self, price: int) -> int:\n        span = 1\n        while self.stack and self.stack[-1][0] <= price:\n            span += self.stack.pop()[1]\n        self.stack.append((price, span))\n        return span",
+   "java": {
+    "code": "class StockSpanner {\n    private final Deque<int[]> stack = new ArrayDeque<>();\n\n    public int next(int price) {\n        int span = 1;\n        while (!stack.isEmpty() && stack.peek()[0] <= price) {\n            span += stack.pop()[1];\n        }\n        stack.push(new int[] {price, span});\n        return span;\n    }\n}",
+    "notes": [
+     {
+      "line": 2,
+      "text": "Each entry is {price, span}."
+     },
+     {
+      "line": 6,
+      "text": "Earlier prices at or below today's fold into today."
+     }
+    ]
+   },
+   "lang": "python",
+   "notes": [
+    {
+     "line": 7,
+     "text": "Earlier prices at or below today's fold into today."
+    },
+    {
+     "line": 8,
+     "text": "Take over the days that entry stood for."
+    }
+   ],
+   "type": "code"
+  },
+  {
+   "text": "Complexity",
+   "type": "heading"
+  },
+  {
+   "space": "O(n)",
+   "time": "O(1) on average",
+   "type": "complexity",
+   "why": "Each price is pushed once and popped at most once."
+  },
+  {
+   "text": "Remember this",
+   "type": "heading"
+  },
+  {
+   "style": "remember",
+   "text": "To find the previous bigger element for each item, keep a stack that only goes one way and pop what the new item beats. Daily Temperatures is the same stack, looking forward.",
+   "title": "Pattern: monotonic stack",
+   "type": "callout"
+  },
+  {
+   "text": "Check yourself",
+   "type": "heading"
+  },
+  {
+   "answer": "1, 2, 3: equal prices count.",
+   "question": "next(5), next(5), next(5)?",
+   "type": "quiz"
+  }
+ ],
+ "category": "Stack",
+ "minutes": 5,
+ "patterns": [
+  "Monotonic stack",
+  "Design"
+ ],
+ "schema": 2,
+ "signals": [
+  "consecutive days",
+  "price at most today's"
+ ],
+ "slug": "online-stock-span",
+ "tagline": "A falling stack of (price, span); each new price absorbs the smaller ones.",
+ "title": "Online Stock Span"
+}

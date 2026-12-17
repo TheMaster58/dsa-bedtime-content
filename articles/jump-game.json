@@ -5,12 +5,18 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "You start at index 0 of `nums`. From index i you can jump **up to** `nums[i]` steps forward. Return `true` if you can reach the last index."
+   },
    "text": "You start at index 0 of `nums`. From index i you can jump **up to** `nums[i]` steps forward. Return `True` if you can reach the last index.",
    "type": "p"
   },
   {
    "explain": "0 → 1 → 4.",
    "input": "nums = [2, 3, 1, 1, 4]",
+   "javaText": {
+    "output": "true"
+   },
    "output": "True",
    "type": "example"
   },
@@ -154,6 +160,9 @@
     },
     {
      "caption": "goal reached index 0, so the start can reach the end: **True**.",
+     "javaText": {
+      "caption": "goal reached index 0, so the start can reach the end: **true**."
+     },
      "parts": [
       {
        "kind": "array",
@@ -178,11 +187,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def canJump(self, nums: List[int]) -> bool:\n        goal = len(nums) - 1\n        for i in range(len(nums) - 2, -1, -1):\n            if i + nums[i] >= goal:\n                goal = i\n        return goal == 0",
+   "java": {
+    "code": "class Solution {\n    public boolean canJump(int[] nums) {\n        int goal = nums.length - 1;\n        for (int i = nums.length - 2; i >= 0; i--) {\n            if (i + nums[i] >= goal) {\n                goal = i;\n            }\n        }\n        return goal == 0;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "The last index trivially reaches itself."
+     },
+     {
+      "line": 5,
+      "text": "Any jump up to nums[i] is allowed, so if i can reach goal or beyond, it can land exactly on goal."
+     },
+     {
+      "line": 9,
+      "text": "If the goal moved all the way to the start, the start can reach the end."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -232,6 +259,9 @@
   },
   {
    "answer": "False. Every path lands on index 3, where nums[3] = 0. goal stays at 4 because no index can reach past 3.",
+   "javaText": {
+    "answer": "false. Every path lands on index 3, where nums[3] = 0. goal stays at 4 because no index can reach past 3."
+   },
    "question": "What about [3, 2, 1, 0, 4]?",
    "type": "quiz"
   },

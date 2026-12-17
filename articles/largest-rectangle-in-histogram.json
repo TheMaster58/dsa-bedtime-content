@@ -379,11 +379,29 @@
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def largestRectangleArea(self, heights: List[int]) -> int:\n        st = []  # (start index, height), heights increasing\n        best = 0\n        for i, h in enumerate(heights + [0]):\n            start = i\n            while st and st[-1][1] > h:\n                s, hh = st.pop()\n                best = max(best, hh * (i - s))\n                start = s\n            st.append((start, h))\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int largestRectangleArea(int[] heights) {\n        Deque<int[]> st = new ArrayDeque<>();\n        int best = 0;\n        for (int i = 0; i <= heights.length; i++) {\n            int h = i == heights.length ? 0 : heights[i];\n            int start = i;\n            while (!st.isEmpty() && st.peek()[1] > h) {\n                int[] top = st.pop();\n                best = Math.max(best, top[1] * (i - top[0]));\n                start = top[0];\n            }\n            st.push(new int[] {start, h});\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "{start index, height}, with heights increasing up the stack."
+     },
+     {
+      "line": 6,
+      "text": "A final 0 is lower than every bar, so it pops everything left on the stack."
+     },
+     {
+      "line": 11,
+      "text": "The new, lower bar can stretch back to where the popped taller bar started."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

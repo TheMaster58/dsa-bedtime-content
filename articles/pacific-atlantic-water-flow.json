@@ -341,11 +341,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import deque\n\nclass Solution:\n    def pacificAtlantic(self, heights: List[List[int]]) -> List[List[int]]:\n        rows, cols = len(heights), len(heights[0])\n\n        def reach(starts):\n            seen = set(starts)\n            queue = deque(starts)\n            while queue:\n                r, c = queue.popleft()\n                for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n                    if (0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in seen\n                            and heights[nr][nc] >= heights[r][c]):   # uphill or flat\n                        seen.add((nr, nc))\n                        queue.append((nr, nc))\n            return seen\n\n        pacific = reach([(0, c) for c in range(cols)] + [(r, 0) for r in range(rows)])\n        atlantic = reach([(rows - 1, c) for c in range(cols)] +\n                         [(r, cols - 1) for r in range(rows)])\n        return [[r, c] for r, c in sorted(pacific & atlantic)]",
+   "java": {
+    "code": "class Solution {\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n    private int[][] heights;\n    private int rows, cols;\n\n    public List<List<Integer>> pacificAtlantic(\n            int[][] heights) {\n        this.heights = heights;\n        rows = heights.length;\n        cols = heights[0].length;\n        Deque<int[]> pac = new ArrayDeque<>();\n        Deque<int[]> atl = new ArrayDeque<>();\n        for (int c = 0; c < cols; c++) {\n            pac.add(new int[] {0, c});\n            atl.add(new int[] {rows - 1, c});\n        }\n        for (int r = 0; r < rows; r++) {\n            pac.add(new int[] {r, 0});\n            atl.add(new int[] {r, cols - 1});\n        }\n        boolean[][] pacific = reach(pac);\n        boolean[][] atlantic = reach(atl);\n        List<List<Integer>> res = new ArrayList<>();\n        for (int r = 0; r < rows; r++) {\n            for (int c = 0; c < cols; c++) {\n                if (pacific[r][c] && atlantic[r][c]) {\n                    res.add(List.of(r, c));\n                }\n            }\n        }\n        return res;\n    }\n\n    private boolean[][] reach(Deque<int[]> queue) {\n        boolean[][] seen = new boolean[rows][cols];\n        for (int[] s : queue) {\n            seen[s[0]][s[1]] = true;\n        }\n        while (!queue.isEmpty()) {\n            int[] cell = queue.poll();\n            int r = cell[0], c = cell[1];\n            for (int[] d : DIRS) {\n                int nr = r + d[0], nc = c + d[1];\n                if (nr < 0 || nr >= rows || nc < 0 || nc >= cols\n                        || seen[nr][nc]\n                        || heights[nr][nc] < heights[r][c]) {\n                    continue;\n                }\n                seen[nr][nc] = true;\n                queue.add(new int[] {nr, nc});\n            }\n        }\n        return seen;\n    }\n}",
+    "notes": [
+     {
+      "line": 12,
+      "text": "Cells are int[] {row, col} pairs."
+     },
+     {
+      "line": 27,
+      "text": "Cells both oceans reach. Scanning row by row lists them in sorted order."
+     },
+     {
+      "line": 47,
+      "text": "Backwards flow: we may only step to a cell at least as high."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -360,6 +378,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "A 200 × 200 grid can make a recursive search 40,000 calls deep, deep enough to overflow Java's default call stack. A queue has no such limit."
+   },
    "style": "tip",
    "text": "A 200 × 200 grid can make a recursive search 40,000 calls deep, past Python's default recursion limit. A queue has no such limit.",
    "title": "Why BFS and not recursive DFS here",

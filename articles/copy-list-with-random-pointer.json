@@ -27,6 +27,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "A random pointer can point forward, to a node not copied yet. So do two passes: first create every copy and record `old → new` in a HashMap; then set `new.next = map[old.next]` and `new.random = map[old.random]`. Mapping `null → null` handles the nulls."
+   },
    "style": "insight",
    "text": "A random pointer can point forward, to a node not copied yet. So do two passes: first create every copy and record `old → new` in a dict; then set `new.next = map[old.next]` and `new.random = map[old.random]`. Mapping `None → None` handles the nulls.",
    "title": "Separate making nodes from linking them",
@@ -85,6 +88,9 @@
     },
     {
      "caption": "Pass 1: make a copy of node 0 (7) and remember old → new in a dict. No links yet.",
+     "javaText": {
+      "caption": "Pass 1: make a copy of node 0 (7) and remember old → new in a HashMap. No links yet."
+     },
      "parts": [
       {
        "kind": "list",
@@ -144,6 +150,9 @@
     },
     {
      "caption": "Pass 1: make a copy of node 1 (13) and remember old → new in a dict. No links yet.",
+     "javaText": {
+      "caption": "Pass 1: make a copy of node 1 (13) and remember old → new in a HashMap. No links yet."
+     },
      "parts": [
       {
        "kind": "list",
@@ -208,6 +217,9 @@
     },
     {
      "caption": "Pass 1: make a copy of node 2 (11) and remember old → new in a dict. No links yet.",
+     "javaText": {
+      "caption": "Pass 1: make a copy of node 2 (11) and remember old → new in a HashMap. No links yet."
+     },
      "parts": [
       {
        "kind": "list",
@@ -277,6 +289,9 @@
     },
     {
      "caption": "Pass 1: make a copy of node 3 (10) and remember old → new in a dict. No links yet.",
+     "javaText": {
+      "caption": "Pass 1: make a copy of node 3 (10) and remember old → new in a HashMap. No links yet."
+     },
      "parts": [
       {
        "kind": "list",
@@ -351,6 +366,9 @@
     },
     {
      "caption": "Pass 1: make a copy of node 4 (1) and remember old → new in a dict. No links yet.",
+     "javaText": {
+      "caption": "Pass 1: make a copy of node 4 (1) and remember old → new in a HashMap. No links yet."
+     },
      "parts": [
       {
        "kind": "list",
@@ -752,11 +770,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class Node:\n#     def __init__(self, x, next=None, random=None):\n#         self.val = int(x)\n#         self.next = next\n#         self.random = random\n\nclass Solution:\n    def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':\n        new = {None: None}\n        node = head\n        while node:\n            new[node] = Node(node.val)\n            node = node.next\n        node = head\n        while node:\n            new[node].next = new[node.next]\n            new[node].random = new[node.random]\n            node = node.next\n        return new[head]",
+   "java": {
+    "code": "// LeetCode defines Node for you: an int `val`,\n// and `Node next, random`.\n\nclass Solution {\n    public Node copyRandomList(Node head) {\n        Map<Node, Node> copy = new HashMap<>();\n        for (Node node = head; node != null; node = node.next) {\n            copy.put(node, new Node(node.val));\n        }\n        for (Node node = head; node != null; node = node.next) {\n            copy.get(node).next = copy.get(node.next);\n            copy.get(node).random = copy.get(node.random);\n        }\n        return copy.get(head);\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "Original → copy. Nodes are map keys by identity, since Node doesn't override `equals`."
+     },
+     {
+      "line": 8,
+      "text": "Pass 1: nodes only."
+     },
+     {
+      "line": 11,
+      "text": "Pass 2: every target already has a copy. `get(null)` returns null, so null pointers copy to null without an if."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -779,6 +815,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "why": "Two passes, and a HashMap of n entries. (Interleaving copies into the original list gets O(1) extra space.)"
+   },
    "space": "O(n)",
    "time": "O(n)",
    "type": "complexity",

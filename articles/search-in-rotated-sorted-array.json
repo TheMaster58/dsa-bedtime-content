@@ -213,14 +213,45 @@
     "Otherwise the right half is sorted: go right if `nums[m] < target <= nums[r]`, else go left.",
     "If the loop ends, return `-1`."
    ],
+   "javaText": {
+    "items": [
+     "`l = 0`, `r = nums.length - 1`. Loop while `l <= r`.",
+     "`m = (l + r) / 2`. If `nums[m] == target`, return `m`.",
+     "If the left half is sorted (`nums[l] <= nums[m]`): go left if `nums[l] <= target && target < nums[m]`, else go right.",
+     "Otherwise the right half is sorted: go right if `nums[m] < target && target <= nums[r]`, else go left.",
+     "If the loop ends, return `-1`."
+    ]
+   },
    "type": "steps"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def search(self, nums: List[int], target: int) -> int:\n        l, r = 0, len(nums) - 1\n        while l <= r:\n            m = (l + r) // 2\n            if nums[m] == target:\n                return m\n            if nums[l] <= nums[m]:  # left half sorted\n                if nums[l] <= target < nums[m]:\n                    r = m - 1\n                else:\n                    l = m + 1\n            else:  # right half sorted\n                if nums[m] < target <= nums[r]:\n                    l = m + 1\n                else:\n                    r = m - 1\n        return -1",
+   "java": {
+    "code": "class Solution {\n    public int search(int[] nums, int target) {\n        int l = 0, r = nums.length - 1;\n        while (l <= r) {\n            int m = l + (r - l) / 2;\n            if (nums[m] == target) {\n                return m;\n            }\n            if (nums[l] <= nums[m]) {\n                if (nums[l] <= target && target < nums[m]) {\n                    r = m - 1;\n                } else {\n                    l = m + 1;\n                }\n            } else {\n                if (nums[m] < target && target <= nums[r]) {\n                    l = m + 1;\n                } else {\n                    r = m - 1;\n                }\n            }\n        }\n        return -1;\n    }\n}",
+    "notes": [
+     {
+      "line": 4,
+      "text": "`<=` here, because we're looking for an exact match, not narrowing to one cell."
+     },
+     {
+      "line": 9,
+      "text": "The left half is sorted. `<=` matters when l == m (two elements left)."
+     },
+     {
+      "line": 10,
+      "text": "Is target in [nums[l], nums[m])? Java needs two comparisons joined by `&&`."
+     },
+     {
+      "line": 16,
+      "text": "Mirror image for the sorted right half: is target in (nums[m], nums[r]]?"
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

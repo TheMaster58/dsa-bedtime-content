@@ -318,11 +318,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "from collections import deque\n\nclass Solution:\n    def numIslands(self, grid: List[List[str]]) -> int:\n        rows, cols = len(grid), len(grid[0])\n        islands = 0\n        for r in range(rows):\n            for c in range(cols):\n                if grid[r][c] != '1':\n                    continue\n                islands += 1                 # a new island\n                grid[r][c] = '0'             # sink it as we visit\n                queue = deque([(r, c)])\n                while queue:\n                    a, b = queue.popleft()\n                    for na, nb in ((a + 1, b), (a - 1, b), (a, b + 1), (a, b - 1)):\n                        if 0 <= na < rows and 0 <= nb < cols and grid[na][nb] == '1':\n                            grid[na][nb] = '0'\n                            queue.append((na, nb))\n        return islands",
+   "java": {
+    "code": "class Solution {\n    private static final int[][] DIRS =\n            {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};\n\n    public int numIslands(char[][] grid) {\n        int islands = 0;\n        for (int r = 0; r < grid.length; r++) {\n            for (int c = 0; c < grid[0].length; c++) {\n                if (grid[r][c] == '1') {\n                    islands++;\n                    sink(grid, r, c);\n                }\n            }\n        }\n        return islands;\n    }\n\n    private void sink(char[][] grid, int r, int c) {\n        grid[r][c] = '0';\n        Deque<int[]> queue = new ArrayDeque<>();\n        queue.add(new int[] {r, c});\n        while (!queue.isEmpty()) {\n            int[] cell = queue.poll();\n            for (int[] d : DIRS) {\n                int a = cell[0] + d[0], b = cell[1] + d[1];\n                boolean inside = a >= 0 && a < grid.length\n                        && b >= 0 && b < grid[0].length;\n                if (inside && grid[a][b] == '1') {\n                    grid[a][b] = '0';\n                    queue.add(new int[] {a, b});\n                }\n            }\n        }\n    }\n}",
+    "notes": [
+     {
+      "line": 9,
+      "text": "Unvisited land can only be the start of a new island."
+     },
+     {
+      "line": 19,
+      "text": "Turning visited land into water means no separate visited array (it does change the input)."
+     },
+     {
+      "line": 29,
+      "text": "Mark when adding to the queue, not when taking out, so no cell is queued twice."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

@@ -26,6 +26,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Along the path from the root, a downward path ending at the current node is the difference of two prefix sums. Keep a HashMap counting the prefix sums on the current path; at each node add `seen[sum − target]`. Remove the node's sum when the DFS returns, so other branches don't see it."
+   },
    "style": "insight",
    "text": "Along the path from the root, a downward path ending at the current node is the difference of two prefix sums. Keep a Counter of the prefix sums on the current path; at each node add `seen[sum − target]`. Remove the node's sum when the DFS returns, so other branches don't see it.",
    "title": "Subarray Sum Equals K on every root path",
@@ -250,11 +253,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class TreeNode:\n#     def __init__(self, val=0, left=None, right=None):\n#         self.val = val\n#         self.left = left\n#         self.right = right\n\nfrom collections import Counter\n\nclass Solution:\n    def pathSum(self, root: Optional[TreeNode], targetSum: int) -> int:\n        seen = Counter({0: 1})\n\n        def go(node, total):\n            if not node:\n                return 0\n            total += node.val\n            count = seen[total - targetSum]\n            seen[total] += 1\n            count += go(node.left, total) + go(node.right, total)\n            seen[total] -= 1\n            return count\n\n        return go(root, 0)",
+   "java": {
+    "code": "// LeetCode defines TreeNode for you: an int\n// `val` and `TreeNode left, right`.\n\nclass Solution {\n    private Map<Long, Integer> seen;\n    private int targetSum;\n\n    public int pathSum(TreeNode root, int targetSum) {\n        this.targetSum = targetSum;\n        seen = new HashMap<>();\n        seen.put(0L, 1);\n        return go(root, 0);\n    }\n\n    private int go(TreeNode node, long total) {\n        if (node == null) {\n            return 0;\n        }\n        total += node.val;\n        int count = seen.getOrDefault(total - targetSum, 0);\n        seen.merge(total, 1, Integer::sum);\n        count += go(node.left, total) + go(node.right, total);\n        seen.merge(total, -1, Integer::sum);\n        return count;\n    }\n}",
+    "notes": [
+     {
+      "line": 5,
+      "text": "Prefix sums as `long`: adding node values along a path can pass the int range."
+     },
+     {
+      "line": 20,
+      "text": "Paths ending here that start lower than some ancestor's prefix."
+     },
+     {
+      "line": 23,
+      "text": "Backtrack: this prefix isn't on other branches' paths."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

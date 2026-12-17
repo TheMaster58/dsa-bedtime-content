@@ -1,0 +1,156 @@
+{
+ "bugs": [
+  {
+   "buggy": "seen[i] = False",
+   "got": "raises RecursionError (it never stops recursing)",
+   "input": "isConnected = [[1]]",
+   "kind": "flag",
+   "line": 6,
+   "want": "1",
+   "why": "A flag is set to the wrong value."
+  },
+  {
+   "buggy": "if isConnected[i][j] or not seen[j]:",
+   "got": "raises RecursionError (it never stops recursing)",
+   "input": "isConnected = [[1]]",
+   "kind": "logic",
+   "line": 8,
+   "want": "1",
+   "why": "`and` became `or`, so the condition is far too loose."
+  },
+  {
+   "buggy": "provinces = 1",
+   "got": "2",
+   "input": "isConnected = [[1]]",
+   "kind": "start-value",
+   "line": 10,
+   "want": "1",
+   "why": "A starting or reset value is wrong: `0` became `1`."
+  }
+ ],
+ "code": "class Solution:\n    def findCircleNum(self, isConnected: List[List[int]]) -> int:\n        n = len(isConnected)\n        seen = [False] * n\n        def dfs(i):\n            seen[i] = True\n            for j in range(n):\n                if isConnected[i][j] and not seen[j]:\n                    dfs(j)\n        provinces = 0\n        for i in range(n):\n            if not seen[i]:\n                provinces += 1\n                dfs(i)\n        return provinces",
+ "complexity": {
+  "answer": 3,
+  "choices": [
+   "O(n · m)",
+   "O(n³)",
+   "O(n log n)",
+   "O(n²)"
+  ],
+  "space": "O(n)",
+  "why": "Every cell of the matrix is read once."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int provinces = 1;",
+    "got": "2",
+    "input": "isConnected = [[1]]",
+    "kind": "start-value",
+    "line": 5,
+    "want": "1",
+    "why": "A starting or reset value is wrong: `0` became `1`."
+   },
+   {
+    "buggy": "for (int i = 0; i <= n; i++) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "isConnected = [[1]]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "1",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (seen[i]) {",
+    "got": "0",
+    "input": "isConnected = [[1]]",
+    "kind": "logic",
+    "line": 7,
+    "want": "1",
+    "why": "A `!` went missing, so the test is inverted."
+   }
+  ],
+  "code": "class Solution {\n    public int findCircleNum(int[][] isConnected) {\n        int n = isConnected.length;\n        boolean[] seen = new boolean[n];\n        int provinces = 0;\n        for (int i = 0; i < n; i++) {\n            if (!seen[i]) {\n                provinces++;\n                dfs(isConnected, seen, i);\n            }\n        }\n        return provinces;\n    }\n\n    private void dfs(int[][] m, boolean[] seen, int i) {\n        seen[i] = true;\n        for (int j = 0; j < m.length; j++) {\n            if (m[i][j] == 1 && !seen[j]) {\n                dfs(m, seen, j);\n            }\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public int findCircleNum(int[][] isConnected) {",
+    "        int n = isConnected.length;",
+    "        boolean[] seen = new boolean[n];",
+    "        int provinces = 0;\n        for (int i = 0; i < n; i++) {",
+    "            if (!seen[i]) {\n                provinces++;",
+    "                dfs(isConnected, seen, i);\n            }\n        }",
+    "        return provinces;\n    }",
+    "    private void dfs(int[][] m, boolean[] seen, int i) {",
+    "        seen[i] = true;",
+    "        for (int j = 0; j < m.length; j++) {",
+    "            if (m[i][j] == 1 && !seen[j]) {",
+    "                dfs(m, seen, j);\n            }\n        }\n    }\n}"
+   ],
+   "groups": [
+    [
+     8,
+     9
+    ]
+   ],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def findCircleNum(self, isConnected: List[List[int]]) -> int:",
+   "        n = len(isConnected)",
+   "        seen = [False] * n\n        def dfs(i):",
+   "            seen[i] = True",
+   "            for j in range(n):",
+   "                if isConnected[i][j] and not seen[j]:\n                    dfs(j)",
+   "        provinces = 0",
+   "        for i in range(n):",
+   "            if not seen[i]:",
+   "                provinces += 1",
+   "                dfs(i)",
+   "        return provinces"
+  ],
+  "groups": [
+   [
+    9,
+    10
+   ]
+  ],
+  "locked": 1
+ },
+ "slug": "number-of-provinces",
+ "spot": {
+  "answer": 0,
+  "choices": [
+   "Graph BFS and DFS",
+   "Tree DFS (and BSTs)",
+   "1-D dynamic programming",
+   "2-D dynamic programming"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph DFS",
+   "Union-Find"
+  ],
+  "problem": [
+   {
+    "text": "`isConnected[i][j] = 1` means cities `i` and `j` are directly connected. Connections chain: if a links to b and b links to c, all three are in one province. Return the number of provinces.",
+    "type": "p"
+   },
+   {
+    "input": "isConnected = [[1,1,0],[1,1,0],[0,0,1]]",
+    "output": "2",
+    "type": "example"
+   },
+   {
+    "input": "isConnected = [[1,0,0],[0,1,0],[0,0,1]]",
+    "output": "3",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "adjacency matrix",
+   "connected components"
+  ]
+ }
+}

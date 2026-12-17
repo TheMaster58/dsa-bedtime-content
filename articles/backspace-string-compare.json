@@ -5,6 +5,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "In strings `s` and `t`, `#` means backspace. Return true if both end up as the same text. Backspace on empty text does nothing."
+   },
    "text": "In strings `s` and `t`, `#` means backspace. Return True if both end up as the same text. Backspace on empty text does nothing.",
    "type": "p"
   },
@@ -296,6 +299,20 @@
     },
     {
      "caption": "Both type \"c\" and \"ac\": different.",
+     "javaText": {
+      "parts": [
+       {
+        "items": [
+         [
+          "answer",
+          "false",
+          "hot"
+         ]
+        ],
+        "kind": "vars"
+       }
+      ]
+     },
      "parts": [
       {
        "items": [
@@ -313,11 +330,25 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def backspaceCompare(self, s: str, t: str) -> bool:\n        def typed(text):\n            out = []\n            for c in text:\n                if c != \"#\":\n                    out.append(c)\n                elif out:\n                    out.pop()\n            return out\n\n        return typed(s) == typed(t)",
+   "java": {
+    "code": "class Solution {\n    public boolean backspaceCompare(String s, String t) {\n        return typed(s).equals(typed(t));\n    }\n\n    private String typed(String text) {\n        StringBuilder out = new StringBuilder();\n        for (char c : text.toCharArray()) {\n            if (c != '#') {\n                out.append(c);\n            } else if (out.length() > 0) {\n                out.deleteCharAt(out.length() - 1);\n            }\n        }\n        return out.toString();\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "`equals` compares the text; `==` would compare objects."
+     },
+     {
+      "line": 12,
+      "text": "Backspace on an empty text box does nothing."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -328,6 +359,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "Use pointers i and j from the right. For each, skip letters while there are pending #s (count them as you go). Compare the next real letters; mismatch → false."
+   },
    "style": "tip",
    "text": "Use pointers i and j from the right. For each, skip letters while there are pending #s (count them as you go). Compare the next real letters; mismatch → False.",
    "title": "The O(1) space follow-up",
@@ -359,6 +393,9 @@
   },
   {
    "answer": "True: both type \"c\".",
+   "javaText": {
+    "answer": "true: both type \"c\"."
+   },
    "question": "s = \"a##c\", t = \"#a#c\"?",
    "type": "quiz"
   }

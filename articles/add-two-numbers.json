@@ -19,6 +19,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Turn both lists into integers, add, and turn the sum back into a list. In Java that overflows a long after 19 digits (BigInteger would cope), and interviewers want the digit-by-digit method, which works in any language."
+   },
    "text": "Turn both lists into integers, add, and turn the sum back into a list. Python's big integers make that work, but interviewers want the digit-by-digit method, which works in any language.",
    "type": "p"
   },
@@ -27,6 +30,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Adding by hand starts at the ones digit, and that's the head of each list. Walk both lists together, add the digits plus the carry, write `total % 10` and carry `total / 10`. Treat a finished list as zeros, and keep going while there's a carry."
+   },
    "style": "insight",
    "text": "Adding by hand starts at the ones digit, and that's the head of each list. Walk both lists together, add the digits plus the carry, write `total % 10` and carry `total // 10`. Treat a finished list as zeros, and keep going while there's a carry.",
    "title": "Reversed digits are a gift",
@@ -396,11 +402,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "# LeetCode defines this for you:\n# class ListNode:\n#     def __init__(self, val=0, next=None):\n#         self.val = val\n#         self.next = next\n\nclass Solution:\n    def addTwoNumbers(self, l1: Optional[ListNode], l2: Optional[ListNode]) -> Optional[ListNode]:\n        dummy = tail = ListNode()\n        carry = 0\n        while l1 or l2 or carry:\n            total = carry\n            if l1:\n                total += l1.val\n                l1 = l1.next\n            if l2:\n                total += l2.val\n                l2 = l2.next\n            carry, digit = divmod(total, 10)\n            tail.next = ListNode(digit)\n            tail = tail.next\n        return dummy.next",
+   "java": {
+    "code": "// LeetCode defines ListNode for you: an int\n// `val` and a `ListNode next`.\n\nclass Solution {\n    public ListNode addTwoNumbers(ListNode l1, ListNode l2) {\n        ListNode dummy = new ListNode(), tail = dummy;\n        int carry = 0;\n        while (l1 != null || l2 != null || carry != 0) {\n            int total = carry;\n            if (l1 != null) {\n                total += l1.val;\n                l1 = l1.next;\n            }\n            if (l2 != null) {\n                total += l2.val;\n                l2 = l2.next;\n            }\n            carry = total / 10;\n            tail.next = new ListNode(total % 10);\n            tail = tail.next;\n        }\n        return dummy.next;\n    }\n}",
+    "notes": [
+     {
+      "line": 6,
+      "text": "A dummy head means no special case for the first digit."
+     },
+     {
+      "line": 8,
+      "text": "Keep going for a final carry, as in 5 + 5 = 10."
+     },
+     {
+      "line": 18,
+      "text": "The carry and the digit: integer division and remainder."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -433,6 +457,9 @@
    "type": "heading"
   },
   {
+   "javaText": {
+    "text": "Merging, adding or comparing two lists → one loop with `while (a != null || b != null)`, treating a finished list as empty, plus a dummy head."
+   },
    "style": "remember",
    "text": "Merging, adding or comparing two lists → one loop with `while a or b`, treating a finished list as empty, plus a dummy head.",
    "title": "Pattern: walk two lists together",

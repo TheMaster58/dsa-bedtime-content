@@ -40,6 +40,50 @@
   "space": "O(1)",
   "why": "One backward pass with one variable."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "int goal = nums.length;",
+    "got": "false",
+    "input": "nums = [0]",
+    "kind": "off-by-one",
+    "line": 3,
+    "want": "true",
+    "why": "A `- 1` went missing: an off-by-one error."
+   },
+   {
+    "buggy": "for (int i = nums.length + 2; i >= 0; i--) {",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "nums = [0]",
+    "kind": "arithmetic",
+    "line": 4,
+    "want": "true",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   },
+   {
+    "buggy": "return goal != 0;",
+    "got": "false",
+    "input": "nums = [0]",
+    "kind": "comparison",
+    "line": 9,
+    "want": "true",
+    "why": "The test is inverted: `==` became `!=`."
+   }
+  ],
+  "code": "class Solution {\n    public boolean canJump(int[] nums) {\n        int goal = nums.length - 1;\n        for (int i = nums.length - 2; i >= 0; i--) {\n            if (i + nums[i] >= goal) {\n                goal = i;\n            }\n        }\n        return goal == 0;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public boolean canJump(int[] nums) {",
+    "        int goal = nums.length - 1;",
+    "        for (int i = nums.length - 2; i >= 0; i--) {",
+    "            if (i + nums[i] >= goal) {",
+    "                goal = i;\n            }\n        }",
+    "        return goal == 0;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def canJump(self, nums: List[int]) -> bool:",
@@ -66,12 +110,18 @@
   ],
   "problem": [
    {
+    "javaText": {
+     "text": "You start at index 0 of `nums`. From index i you can jump **up to** `nums[i]` steps forward. Return `true` if you can reach the last index."
+    },
     "text": "You start at index 0 of `nums`. From index i you can jump **up to** `nums[i]` steps forward. Return `True` if you can reach the last index.",
     "type": "p"
    },
    {
     "explain": "0 → 1 → 4.",
     "input": "nums = [2, 3, 1, 1, 4]",
+    "javaText": {
+     "output": "true"
+    },
     "output": "True",
     "type": "example"
    }

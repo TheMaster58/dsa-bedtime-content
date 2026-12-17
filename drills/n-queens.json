@@ -40,6 +40,56 @@
   "space": "O(n)",
   "why": "Row r has at most n − r safe columns; recursion depth n."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (r != n) {",
+    "got": "[[\"Q.\", \"Q.\"]]",
+    "input": "n = 2",
+    "kind": "comparison",
+    "line": 19,
+    "want": "[]",
+    "why": "The test is inverted: `==` became `!=`."
+   },
+   {
+    "buggy": "if (cols[c] && diag[r - c + n] || anti[r + c]) {",
+    "got": "[[\"Q.\", \"Q.\"], [\"Q.\", \".Q\"], [\".Q\", \".Q\"]]",
+    "input": "n = 2",
+    "kind": "logic",
+    "line": 31,
+    "want": "[]",
+    "why": "`||` became `&&`, so the condition is far too strict."
+   },
+   {
+    "buggy": "cols[c] = diag[r + c + n] = anti[r + c] = true;",
+    "got": "raises ArrayIndexOutOfBoundsException",
+    "input": "n = 3",
+    "kind": "arithmetic",
+    "line": 35,
+    "want": "[]",
+    "why": "A `-` became `+`, so the computed value is wrong."
+   }
+  ],
+  "code": "class Solution {\n    private List<List<String>> res;\n    private int[] queenCol;\n    private boolean[] cols, diag, anti;\n    private int n;\n\n    public List<List<String>> solveNQueens(int n) {\n        this.n = n;\n        res = new ArrayList<>();\n        queenCol = new int[n];\n        cols = new boolean[n];\n        diag = new boolean[2 * n];\n        anti = new boolean[2 * n];\n        go(0);\n        return res;\n    }\n\n    private void go(int r) {\n        if (r == n) {\n            List<String> board = new ArrayList<>();\n            for (int c : queenCol) {\n                char[] row = new char[n];\n                Arrays.fill(row, '.');\n                row[c] = 'Q';\n                board.add(new String(row));\n            }\n            res.add(board);\n            return;\n        }\n        for (int c = 0; c < n; c++) {\n            if (cols[c] || diag[r - c + n] || anti[r + c]) {\n                continue;\n            }\n            queenCol[r] = c;\n            cols[c] = diag[r - c + n] = anti[r + c] = true;\n            go(r + 1);\n            cols[c] = diag[r - c + n] = anti[r + c] = false;\n        }\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    private List<List<String>> res;\n    private int[] queenCol;\n    private boolean[] cols, diag, anti;\n    private int n;\n    public List<List<String>> solveNQueens(int n) {",
+    "        this.n = n;\n        res = new ArrayList<>();\n        queenCol = new int[n];\n        cols = new boolean[n];",
+    "        diag = new boolean[2 * n];\n        anti = new boolean[2 * n];\n        go(0);\n        return res;\n    }",
+    "    private void go(int r) {\n        if (r == n) {\n            List<String> board = new ArrayList<>();",
+    "            for (int c : queenCol) {\n                char[] row = new char[n];",
+    "                Arrays.fill(row, '.');\n                row[c] = 'Q';",
+    "                board.add(new String(row));\n            }",
+    "            res.add(board);\n            return;\n        }",
+    "        for (int c = 0; c < n; c++) {",
+    "            if (cols[c] || diag[r - c + n] || anti[r + c]) {\n                continue;\n            }",
+    "            queenCol[r] = c;\n            cols[c] = diag[r - c + n] = anti[r + c] = true;\n            go(r + 1);",
+    "            cols[c] = diag[r - c + n] = anti[r + c] = false;\n        }\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class Solution:\n    def solveNQueens(self, n: int) -> List[List[str]]:",

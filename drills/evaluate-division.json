@@ -1,0 +1,142 @@
+{
+ "bugs": [
+  {
+   "buggy": "if src in graph or dst not in graph:",
+   "got": "[-1.0, -1.0, -1.0, -1.0]",
+   "input": "equations = [['a', 'b']], values = [0.5], queries = [['a', 'b'], ['b', 'a'], ['a', 'c'], ['x', 'y']]",
+   "kind": "logic",
+   "line": 9,
+   "want": "[0.5, 2.0, -1.0, -1.0]",
+   "why": "A `not` went missing, so the test is inverted."
+  },
+  {
+   "buggy": "if node != dst:",
+   "got": "[1.0, 1.0, -1.0, -1.0]",
+   "input": "equations = [['a', 'b']], values = [0.5], queries = [['a', 'b'], ['b', 'a'], ['a', 'c'], ['x', 'y']]",
+   "kind": "comparison",
+   "line": 14,
+   "want": "[0.5, 2.0, -1.0, -1.0]",
+   "why": "The test is inverted: `==` became `!=`."
+  },
+  {
+   "buggy": "if nxt in seen:",
+   "got": "[-1.0, -1.0, -1.0, -1.0]",
+   "input": "equations = [['a', 'b']], values = [0.5], queries = [['a', 'b'], ['b', 'a'], ['a', 'c'], ['x', 'y']]",
+   "kind": "logic",
+   "line": 17,
+   "want": "[0.5, 2.0, -1.0, -1.0]",
+   "why": "A `not` went missing, so the test is inverted."
+  }
+ ],
+ "code": "class Solution:\n    def calcEquation(self, equations: List[List[str]], values: List[float],\n                     queries: List[List[str]]) -> List[float]:\n        graph = defaultdict(dict)\n        for (a, b), k in zip(equations, values):\n            graph[a][b] = k\n            graph[b][a] = 1 / k\n        def solve(src, dst):\n            if src not in graph or dst not in graph:\n                return -1.0\n            stack, seen = [(src, 1.0)], {src}\n            while stack:\n                node, product = stack.pop()\n                if node == dst:\n                    return product\n                for nxt, k in graph[node].items():\n                    if nxt not in seen:\n                        seen.add(nxt)\n                        stack.append((nxt, product * k))\n            return -1.0\n        return [solve(c, d) for c, d in queries]",
+ "complexity": {
+  "answer": 2,
+  "choices": [
+   "O(n³)",
+   "O(k log n)",
+   "O(q · (v + e))",
+   "O(n)"
+  ],
+  "space": "O(v + e)",
+  "why": "Each query may walk the whole graph of v variables and e equations."
+ },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "for (int i = 0; i <= values.length; i++) {",
+    "got": "raises IndexOutOfBoundsException",
+    "input": "equations = [[\"a\", \"b\"]], values = [0.5], queries = [[\"a\", \"b\"], [\"b\", \"a\"], [\"a\", \"c\"], [\"x\", \"y\"]]",
+    "kind": "comparison",
+    "line": 6,
+    "want": "[0.5, 2.0, -1.0, -1.0]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "for (int i = 0; i <= out.length; i++) {",
+    "got": "raises IndexOutOfBoundsException",
+    "input": "equations = [[\"a\", \"b\"]], values = [0.5], queries = [[\"a\", \"b\"], [\"b\", \"a\"], [\"a\", \"c\"], [\"x\", \"y\"]]",
+    "kind": "comparison",
+    "line": 15,
+    "want": "[0.5, 2.0, -1.0, -1.0]",
+    "why": "`<` became `<=`, so the equal case is let through when it shouldn't be."
+   },
+   {
+    "buggy": "if (adj.containsKey(src) || !adj.containsKey(dst)) {",
+    "got": "[-1.0, -1.0, -1.0, -1.0]",
+    "input": "equations = [[\"a\", \"b\"]], values = [0.5], queries = [[\"a\", \"b\"], [\"b\", \"a\"], [\"a\", \"c\"], [\"x\", \"y\"]]",
+    "kind": "logic",
+    "line": 24,
+    "want": "[0.5, 2.0, -1.0, -1.0]",
+    "why": "A `!` went missing, so the test is inverted."
+   }
+  ],
+  "code": "class Solution {\n    public double[] calcEquation(List<List<String>> equations,\n                                 double[] values,\n                                 List<List<String>> queries) {\n        Map<String, Map<String, Double>> adj = new HashMap<>();\n        for (int i = 0; i < values.length; i++) {\n            String a = equations.get(i).get(0);\n            String b = equations.get(i).get(1);\n            adj.computeIfAbsent(a, x -> new HashMap<>())\n                    .put(b, values[i]);\n            adj.computeIfAbsent(b, x -> new HashMap<>())\n                    .put(a, 1 / values[i]);\n        }\n        double[] out = new double[queries.size()];\n        for (int i = 0; i < out.length; i++) {\n            List<String> q = queries.get(i);\n            out[i] = solve(adj, q.get(0), q.get(1));\n        }\n        return out;\n    }\n\n    private double solve(Map<String, Map<String, Double>> adj,\n                         String src, String dst) {\n        if (!adj.containsKey(src) || !adj.containsKey(dst)) {\n            return -1.0;\n        }\n        Deque<String> nodes = new ArrayDeque<>();\n        Deque<Double> products = new ArrayDeque<>();\n        Set<String> seen = new HashSet<>();\n        nodes.push(src);\n        products.push(1.0);\n        seen.add(src);\n        while (!nodes.isEmpty()) {\n            String node = nodes.pop();\n            double product = products.pop();\n            if (node.equals(dst)) {\n                return product;\n            }\n            for (Map.Entry<String, Double> e\n                    : adj.get(node).entrySet()) {\n                if (seen.add(e.getKey())) {\n                    nodes.push(e.getKey());\n                    products.push(product * e.getValue());\n                }\n            }\n        }\n        return -1.0;\n    }\n}",
+  "order": {
+   "chunks": [
+    "class Solution {\n    public double[] calcEquation(List<List<String>> equations,\n                                 double[] values,\n                                 List<List<String>> queries) {",
+    "        Map<String, Map<String, Double>> adj = new HashMap<>();\n        for (int i = 0; i < values.length; i++) {",
+    "            String a = equations.get(i).get(0);\n            String b = equations.get(i).get(1);\n            adj.computeIfAbsent(a, x -> new HashMap<>())\n                    .put(b, values[i]);",
+    "            adj.computeIfAbsent(b, x -> new HashMap<>())\n                    .put(a, 1 / values[i]);\n        }",
+    "        double[] out = new double[queries.size()];\n        for (int i = 0; i < out.length; i++) {\n            List<String> q = queries.get(i);\n            out[i] = solve(adj, q.get(0), q.get(1));\n        }\n        return out;\n    }",
+    "    private double solve(Map<String, Map<String, Double>> adj,\n                         String src, String dst) {",
+    "        if (!adj.containsKey(src) || !adj.containsKey(dst)) {\n            return -1.0;\n        }\n        Deque<String> nodes = new ArrayDeque<>();\n        Deque<Double> products = new ArrayDeque<>();",
+    "        Set<String> seen = new HashSet<>();\n        nodes.push(src);\n        products.push(1.0);\n        seen.add(src);",
+    "        while (!nodes.isEmpty()) {\n            String node = nodes.pop();\n            double product = products.pop();",
+    "            if (node.equals(dst)) {\n                return product;\n            }\n            for (Map.Entry<String, Double> e\n                    : adj.get(node).entrySet()) {",
+    "                if (seen.add(e.getKey())) {\n                    nodes.push(e.getKey());\n                    products.push(product * e.getValue());\n                }\n            }\n        }",
+    "        return -1.0;\n    }\n}"
+   ],
+   "groups": [],
+   "locked": 1
+  }
+ },
+ "order": {
+  "chunks": [
+   "class Solution:\n    def calcEquation(self, equations: List[List[str]], values: List[float],",
+   "                     queries: List[List[str]]) -> List[float]:",
+   "        graph = defaultdict(dict)\n        for (a, b), k in zip(equations, values):",
+   "            graph[a][b] = k\n            graph[b][a] = 1 / k",
+   "        def solve(src, dst):\n            if src not in graph or dst not in graph:\n                return -1.0",
+   "            stack, seen = [(src, 1.0)], {src}\n            while stack:\n                node, product = stack.pop()",
+   "                if node == dst:\n                    return product",
+   "                for nxt, k in graph[node].items():",
+   "                    if nxt not in seen:\n                        seen.add(nxt)",
+   "                        stack.append((nxt, product * k))",
+   "            return -1.0",
+   "        return [solve(c, d) for c, d in queries]"
+  ],
+  "groups": [],
+  "locked": 1
+ },
+ "slug": "evaluate-division",
+ "spot": {
+  "answer": 3,
+  "choices": [
+   "Tree BFS",
+   "Intervals",
+   "2-D dynamic programming",
+   "Graph BFS and DFS"
+  ],
+  "lesson": "graph-traversal",
+  "patterns": [
+   "Graph DFS",
+   "Weighted graph"
+  ],
+  "problem": [
+   {
+    "text": "`equations[i] = [A, B]` and `values[i] = k` mean A / B = k. For each query [C, D], return C / D worked out from the equations, or −1.0 if it can't be determined.",
+    "type": "p"
+   },
+   {
+    "explain": "x and e never appear in an equation, so even x / x is unknown.",
+    "input": "equations = [[\"a\",\"b\"],[\"b\",\"c\"]], values = [2.0,3.0], queries = [[\"a\",\"c\"],[\"b\",\"a\"],[\"a\",\"e\"],[\"a\",\"a\"],[\"x\",\"x\"]]",
+    "output": "[6.0,0.5,-1.0,1.0,-1.0]",
+    "type": "example"
+   }
+  ],
+  "signals": [
+   "A / B = k",
+   "answer queries"
+  ]
+ }
+}

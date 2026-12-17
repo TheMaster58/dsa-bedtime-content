@@ -169,11 +169,29 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def subsetsWithDup(self, nums: List[int]) -> List[List[int]]:\n        nums.sort()\n        res = [[]]\n        start = 0\n        for i, x in enumerate(nums):\n            begin = start if i > 0 and x == nums[i - 1] else 0\n            start = len(res)\n            res += [s + [x] for s in res[begin:]]\n        return res",
+   "java": {
+    "code": "class Solution {\n    public List<List<Integer>> subsetsWithDup(int[] nums) {\n        Arrays.sort(nums);\n        List<List<Integer>> res = new ArrayList<>();\n        res.add(new ArrayList<>());\n        int start = 0;\n        for (int i = 0; i < nums.length; i++) {\n            boolean repeat = i > 0 && nums[i] == nums[i - 1];\n            int begin = repeat ? start : 0;\n            start = res.size();\n            for (int j = begin; j < start; j++) {\n                List<Integer> s = new ArrayList<>(res.get(j));\n                s.add(nums[i]);\n                res.add(s);\n            }\n        }\n        return res;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Puts equal numbers next to each other."
+     },
+     {
+      "line": 9,
+      "text": "A repeat starts where the last round's new subsets begin."
+     },
+     {
+      "line": 10,
+      "text": "Remember where this round's new subsets will begin."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {
@@ -192,6 +210,9 @@
    "type": "code"
   },
   {
+   "javaText": {
+    "text": "In `go(start, path)`, loop `i` from `start`; skip `i > start && nums[i] == nums[i - 1]`. That rule, \"don't pick the same value twice at one level\", also solves Combination Sum II."
+   },
    "style": "tip",
    "text": "In `go(start, path)`, loop `i` from `start`; skip `i > start and nums[i] == nums[i - 1]`. That rule, \"don't pick the same value twice at one level\", also solves Combination Sum II.",
    "title": "The backtracking version",

@@ -674,11 +674,33 @@
    "type": "viz"
   },
   {
+   "role": "code",
    "text": "Python code",
    "type": "heading"
   },
   {
    "code": "class Solution:\n    def characterReplacement(self, s: str, k: int) -> int:\n        count = {}\n        left = best = max_freq = 0\n        for right, ch in enumerate(s):\n            count[ch] = count.get(ch, 0) + 1\n            max_freq = max(max_freq, count[ch])\n            while (right - left + 1) - max_freq > k:\n                count[s[left]] -= 1\n                left += 1\n            best = max(best, right - left + 1)\n        return best",
+   "java": {
+    "code": "class Solution {\n    public int characterReplacement(String s, int k) {\n        int[] count = new int[26];\n        int left = 0, best = 0, maxFreq = 0;\n        for (int right = 0; right < s.length(); right++) {\n            int ch = s.charAt(right) - 'A';\n            count[ch]++;\n            maxFreq = Math.max(maxFreq, count[ch]);\n            while (right - left + 1 - maxFreq > k) {\n                count[s.charAt(left) - 'A']--;\n                left++;\n            }\n            best = Math.max(best, right - left + 1);\n        }\n        return best;\n    }\n}",
+    "notes": [
+     {
+      "line": 3,
+      "text": "Uppercase letters only, so an array of 26 counts beats a map."
+     },
+     {
+      "line": 6,
+      "text": "A `char` minus 'A' is an int from 0 to 25."
+     },
+     {
+      "line": 8,
+      "text": "Only ever goes up, even when the window shrinks. See the tip below."
+     },
+     {
+      "line": 9,
+      "text": "Too many letters to change: shrink from the left."
+     }
+    ]
+   },
    "lang": "python",
    "notes": [
     {

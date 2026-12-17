@@ -34,6 +34,44 @@
   "space": "O(n)",
   "why": "Each operation touches only the top; we store one extra number per value."
  },
+ "java": {
+  "bugs": [
+   {
+    "buggy": "if (st.isEmpty()) {",
+    "detail": "raises NullPointerException (Cannot load from int array because the return value of \"java.util.Deque.peek()\" is null)",
+    "kind": "logic",
+    "line": 6,
+    "why": "A `!` went missing, so the test is inverted."
+   },
+   {
+    "buggy": "m = Math.max(m, st.peek()[1]);",
+    "detail": "getMin() wrong for stack [0, 2, -5]",
+    "kind": "min-max",
+    "line": 7,
+    "why": "`Math.min` became `Math.max`: it keeps the wrong extreme."
+   }
+  ],
+  "code": "class MinStack {\n    private final Deque<int[]> st = new ArrayDeque<>();\n\n    public void push(int val) {\n        int m = val;\n        if (!st.isEmpty()) {\n            m = Math.min(m, st.peek()[1]);\n        }\n        st.push(new int[] {val, m});\n    }\n\n    public void pop() {\n        st.pop();\n    }\n\n    public int top() {\n        return st.peek()[0];\n    }\n\n    public int getMin() {\n        return st.peek()[1];\n    }\n}",
+  "order": {
+   "chunks": [
+    "class MinStack {\n    private final Deque<int[]> st = new ArrayDeque<>();\n    public void push(int val) {",
+    "        int m = val;",
+    "        if (!st.isEmpty()) {\n            m = Math.min(m, st.peek()[1]);\n        }",
+    "        st.push(new int[] {val, m});\n    }",
+    "    public void pop() {\n        st.pop();\n    }",
+    "    public int top() {\n        return st.peek()[0];\n    }",
+    "    public int getMin() {",
+    "        return st.peek()[1];\n    }\n}"
+   ],
+   "groups": [
+    [
+     4,
+     5
+    ]
+   ],
+   "locked": 1
+  }
+ },
  "order": {
   "chunks": [
    "class MinStack:\n    def __init__(self):",

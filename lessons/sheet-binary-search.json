@@ -23,6 +23,10 @@
   },
   {
    "code": "def first_true(lo, hi, ok):        # smallest x in [lo, hi] with ok(x)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if ok(mid):\n            hi = mid               # mid might be the answer: keep it\n        else:\n            lo = mid + 1           # mid is too small: drop it\n    return lo",
+   "java": {
+    "code": "// The smallest x in [lo, hi] with ok(x).\n// (IntPredicate is in java.util.function.)\nint firstTrue(int lo, int hi, IntPredicate ok) {\n    while (lo < hi) {\n        int mid = lo + (hi - lo) / 2;   // can't overflow\n        if (ok.test(mid)) {\n            hi = mid;       // mid might be the answer: keep it\n        } else {\n            lo = mid + 1;   // mid is too small: drop it\n        }\n    }\n    return lo;\n}",
+    "notes": []
+   },
    "lang": "python",
    "notes": [],
    "type": "code"
@@ -43,7 +47,11 @@
     "**Median of Two Sorted Arrays** · O(log(min(m, n))) time · O(1) space",
     "**First Bad Version** · O(log n) time · O(1) space",
     "**Find K Closest Elements** · O(log(n − k) + k) time · O(1) extra space",
-    "**Random Pick with Weight** · O(n) setup, O(log n) per pick time · O(n) space"
+    "**Random Pick with Weight** · O(n) setup, O(log n) per pick time · O(n) space",
+    "**Guess Number Higher or Lower** · O(log n) time · O(1) space",
+    "**Successful Pairs of Spells and Potions** · O((n + m) log m) time · O(1) space",
+    "**Find Peak Element** · O(log n) time · O(1) space",
+    "**Search Suggestions System** · O(n log n + L · log n) time · O(1) space"
    ],
    "type": "bullets"
   },
